@@ -1,0 +1,36 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+    paths: [assets/kit/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: 키트 정적 파일 준비
+        run: |
+          mkdir -p _site/kit
+          cp assets/kit/{index.html,kit.css,kit.js,decor.css,doc.css,doc.js} _site/kit/
+          cp LICENSE _site/
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><title>jstyle Kit</title><a href="kit/index.html#layout">jstyle Kit</a>' > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment

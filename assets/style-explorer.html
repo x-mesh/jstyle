@@ -74,7 +74,7 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 .film .th{flex:none;width:176px;display:grid;grid-template-columns:none;gap:6px;padding:0;border-radius:0;background:none;color:var(--soft)}.film .th:hover{background:none;color:var(--text)}
 .film .th-pic{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px var(--line-2);transition:box-shadow .2s}.film .th:hover .th-pic{box-shadow:0 0 0 1px var(--soft)}.film .th[aria-current=true] .th-pic{box-shadow:0 0 0 2px var(--text)}.film .th-pic .stage{margin:0;border-radius:0}.film .th-pic .static{display:none}
 .film .th .fc{position:absolute;right:6px;top:6px;z-index:2}.film .th-meta{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;white-space:nowrap}.film .th[aria-current=true]{color:var(--text)}
-.film-go{flex:none;margin-left:auto;align-self:center;display:grid;gap:6px;justify-items:end}.film-go .pick:not([data-on]){background:var(--accent);color:#fff;box-shadow:none}.film-go .pick:not([data-on]) kbd{color:#fff;box-shadow:inset 0 0 0 1px #ffffff66}.film-go .film-send{font-size:12.5px;color:var(--soft)}.film-go .film-send:hover{color:var(--text);text-decoration:underline}.film-go .film-send:disabled{opacity:.5;text-decoration:none;cursor:default}
+.film-go{flex:none;margin-left:auto;align-self:center;display:grid;gap:6px;justify-items:end}.film-go .pick:not([data-on]){background:var(--accent);color:#fff;box-shadow:none}.film-go .pick:not([data-on]) kbd{color:#fff;box-shadow:inset 0 0 0 1px #ffffff66}
 .commenting #film .stage iframe{pointer-events:none}
 .film button{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:7px 10px;border-radius:8px;color:var(--soft);text-align:left;transition:color .2s,background .15s}.film button:hover{color:var(--text)}.film button:not([aria-current=true]):hover{background:#00000006}.film button[aria-current=true]{color:var(--text)}
 .film .fn{font-family:var(--mono);font-size:12.5px;color:var(--faint);grid-row:span 2}.film .fc{grid-row:span 2;min-width:20px;padding:0 6px;border-radius:99px;background:var(--note);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}.film .fc:empty{display:none}.film .ft{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.film .strip-mini{margin:0;width:48px;height:3px}
@@ -90,12 +90,13 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 @keyframes live{50%{box-shadow:0 0 0 6px #4ade8000}}
 .theme-toggle{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--well);color:var(--soft);transition:color .2s,background .2s}.theme-toggle:hover{color:var(--text)}.theme-toggle svg{width:17px;height:17px}
 .comment-hint{position:fixed;left:calc((100vw - var(--panel-w,0px)) / 2);top:calc(var(--bar-h) + 10px);z-index:30;transform:translateX(-50%);display:flex;align-items:center;gap:4px;max-width:calc(100vw - var(--panel-w,0px) - 32px);padding:4px 4px 4px 14px;border-radius:99px;background:var(--note);color:#fff;font-size:13px;line-height:1.5;box-shadow:0 10px 24px -10px #00000066}.comment-hint .go{display:flex;align-items:center;gap:8px;padding:2px 8px 2px 0;color:inherit;text-align:left}.comment-hint kbd{font-family:var(--mono);font-size:11.5px;padding:0 5px;border-radius:4px;box-shadow:inset 0 0 0 1px #ffffff66}.comment-hint .x{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:inherit;opacity:.75}.comment-hint .x:hover{opacity:1;background:#ffffff1f}.comment-hint[data-idle]{background:#1f2326eb;color:#eceee9}.comment-hint[data-idle] .go:hover{text-decoration:underline}.comment-hint:not([data-idle]){padding-right:14px}
-.commenting .stage[data-review] iframe{pointer-events:auto}.commenting .stage[data-review]:has(iframe) .hit{display:none}.commenting .frame:hover{transform:none}
+.commenting .stage[data-review].ready iframe{pointer-events:auto}.commenting .stage[data-review].ready .hit{display:none}.commenting .frame:hover{transform:none}
 .bubble{position:fixed;z-index:35;width:320px;max-width:calc(100vw - 24px);padding:12px;border-radius:10px;background:var(--raised);box-shadow:0 0 0 1px var(--line-2),0 18px 44px -12px #00000059;display:grid;gap:8px}
 .bubble h3{margin:0;font-size:13px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}.bubble h3 code{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--soft)}
 .kinds{display:flex;gap:6px}.kinds button{font-size:12.5px;padding:3px 10px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--soft)}.kinds button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:none}
 .bubble textarea,.review textarea{width:100%;min-height:64px;padding:8px 10px;border:0;border-radius:8px;background:var(--canvas);box-shadow:inset 0 0 0 1px var(--line-2);font-size:13.5px;line-height:1.6;color:var(--text);resize:vertical}.bubble textarea::placeholder,.review textarea::placeholder{color:var(--faint)}
 .bubble .row{display:flex;justify-content:flex-end;gap:8px}
+.input-shortcuts{color:var(--soft);font-size:12px;line-height:1.5}.input-shortcuts kbd{font:inherit;font-family:var(--mono);color:var(--text);white-space:nowrap}
 .dock{position:fixed;left:calc((100vw - var(--panel-w,0px)) / 2);bottom:18px;z-index:15;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--line-2),0 12px 30px -14px #00000099}
 .dock button{min-width:32px;height:32px;padding:0 10px;border-radius:8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}.dock button:hover{background:var(--well);color:var(--text)}.dock .zoom-now{min-width:58px;font-family:var(--mono);color:var(--text)}.dock kbd{font-family:var(--mono);font-size:11px;margin-left:6px;padding:0 4px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--faint)}
 .dock .dock-hint{padding:0 10px 0 6px;font-size:12px;color:var(--faint);white-space:nowrap}.dock .sep{width:1px;height:20px;background:var(--line-2);margin:0 4px}
@@ -110,6 +111,7 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 .rv-group .what{min-width:0;text-align:left;overflow-wrap:anywhere}.rv-group .what code{display:block;font-family:var(--mono);font-size:12px;color:var(--soft)}.rv-group .what:hover code{color:var(--text)}.rv-group .rm{grid-column:3;justify-self:start;font-size:12px;color:var(--faint);padding:0}.rv-group .rm:hover{color:var(--text);text-decoration:underline}
 .review .notes{display:grid;gap:6px;font-size:12.5px;color:var(--soft)}.review .notes textarea{min-height:56px}
 .panel-foot{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}.panel-foot .pick{flex:1;padding:8px 12px;font-size:13.5px}.panel-foot .pick:disabled{opacity:.45;cursor:default}.panel-foot .pick:disabled:hover{background:none}
+#send-choice[data-unsent]{color:#fff;background:var(--accent);box-shadow:none}#send-choice[data-unsent]:hover{filter:brightness(1.1)}.review-status{padding:4px 8px;border-radius:4px;background:var(--well);color:var(--text);font-size:12px;font-weight:600;white-space:nowrap}
 .panel[data-folded] .panel-scroll,.panel[data-folded] .panel-foot,.panel[data-folded] .panel-head .sum span{display:none}.panel[data-folded] .panel-head{flex-direction:column-reverse;padding:10px 6px;border:0;gap:10px}.panel[data-folded] .panel-head .sum{flex:none;flex-direction:column}.panel[data-folded] .panel-head .sum b{padding:1px 7px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tool{font-size:13px;padding:5px 12px;border-radius:6px;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line-2);transition:color .15s,background .2s}.tool:hover{color:var(--text)}.tool[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:none}
 .hint{font-size:12px;line-height:1.9;color:var(--faint)}.hint kbd{font-family:var(--mono);font-size:12px;padding:0 5px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--soft)}
@@ -164,6 +166,7 @@ html[data-vt=reshape]::view-transition-new(*):only-child{animation:vt-in .3s .08
 <header class="bar" id="bar" hidden>
  <div class="bar-l"><a class="brand" href="#project" data-i18n-title="brandTitle" data-i18n-aria-label="brandLabel"><img src="jstyle-mark.svg" alt=""><span class="wm">jstyle</span><span id="pro-badge" class="pro-badge">PRO</span></a><span class="sep" aria-hidden="true"></span><span class="proj" id="project"></span><div class="pages" id="pages" hidden></div></div>
  <div class="bar-c">
+  <span id="review-status" class="review-status" role="status" hidden></span>
   <button type="button" id="comment-mode" class="comment-toggle" aria-pressed="false" hidden></button>
   <button type="button" id="theme-toggle" class="theme-toggle"></button>
   <label class="preview-setting" id="preview-setting" lang="en">
@@ -253,12 +256,11 @@ const I18N = {
     "peek": "누르면 크게 보기",
     "fit": "창에 맞추기",
     "actual": "실제 크기 100%",
-    "keyboardHint": "<kbd>←</kbd> <kbd>→</kbd> 다른 안 보기 · <kbd>P</kbd> 고르고 복사 · <kbd>C</kbd> 의견 달기<br><kbd>Esc</kbd> 나란히 보기로 돌아가기",
-    "selectedCopy": "고름 · 복사",
+    "keyboardHint": "<kbd>←</kbd> <kbd>→</kbd> 다른 안 보기 · <kbd>P</kbd> 고르기 · <kbd>C</kbd> 의견 달기<br><kbd>Esc</kbd> 나란히 보기로 돌아가기",
     "select": "고르기",
     "selectDirection": "이 안 고르기",
-    "recopyTitle": "한 번 더 누르면 이 안을 다시 복사합니다",
-    "selectTitle": "이 안을 골라 에이전트에게 보낼 문장을 복사합니다",
+    "selectTitle": "이 안 고르기",
+    "clearSelection": "선택 해제",
     "copyRound": "{round}회: ",
     "copyChoice": "{round}{number} {name} 안을 고릅니다",
     "copied": "복사했습니다. 에이전트에게 붙여 넣어 주세요.",
@@ -266,8 +268,6 @@ const I18N = {
     "notesLabel": "전체 의견",
     "notesPlaceholder": "좋은 점, 바꿀 점",
 
-    "sendTitle": "이 안을 골라 의견과 함께 에이전트에게 보냅니다",
-    "resendTitle": "한 번 더 누르면 지금 의견으로 다시 보냅니다",
     "sent": "에이전트에게 보냈습니다",
     "savedOnly": "choice.json에 저장했습니다. 대화창에 붙여 넣으려면 복사를 누르세요.",
     "discoverHint": "시안의 요소를 눌러 의견을 남길 수 있습니다",
@@ -282,7 +282,6 @@ const I18N = {
     "msgComments": "요소 의견",
     "msgWhere": "위치: {path}",
     "msgNote": "의견: {note}",
-    "sendCommentsOnly": "고르지 않고 의견만 보내기",
     "sendFailed": "보내지 못해 복사했습니다.",
     "retryChoice": "다시 보내기",
     "copyPendingChoice": "선택 복사",
@@ -294,7 +293,6 @@ const I18N = {
     "claudeSubmitted": "Claude Code 세션으로 보냈습니다.",
     "relaySaved": "선택은 저장됐습니다. 세션 연결을 확인해 주세요.",
     "staleChoice": "보드가 바뀌었습니다. 이 선택을 복사하거나 최신 보드에서 다시 골라 주세요.",
-    "keyboardHintLive": "<kbd>←</kbd> <kbd>→</kbd> 다른 안 보기 · <kbd>P</kbd> 고르고 보내기 · <kbd>C</kbd> 의견 달기<br><kbd>Esc</kbd> 나란히 보기로 돌아가기",
     "commentMode": "의견 달기",
     "commentHint": "의견을 남길 요소를 누르세요. Esc를 누르면 끝납니다.",
     "commentKind": "의견 성격",
@@ -302,6 +300,9 @@ const I18N = {
     "kindChange": "고침",
     "elementNotePlaceholder": "이 요소에 대한 의견",
     "addComment": "추가",
+    "shortcutAdd": "추가",
+    "shortcutSend": "보내기",
+    "shortcutBreak": "줄바꿈",
     "cancel": "취소",
     "removeComment": "지우기",
     "commentCount": "의견 {n}",
@@ -320,6 +321,7 @@ const I18N = {
     "reviewPanel": "검토 패널",
     "backToBoard": "모두 보기",
     "sendFeedback": "보내기",
+    "unsentReview": "아직 보내지 않음",
     "sendFeedbackTitle": "고른 안과 의견을 에이전트에게 보냅니다. 고른 안이 없으면 의견만 보냅니다.",
     "noComments": "아직 요소 의견이 없습니다. 의견 달기를 켜고 시안의 요소를 누르세요.",
     "themeLight": "도구를 밝게 보기",
@@ -364,12 +366,11 @@ const I18N = {
     "peek": "Click to open",
     "fit": "Fit to window",
     "actual": "Actual size (100%)",
-    "keyboardHint": "<kbd>←</kbd> <kbd>→</kbd> Switch direction · <kbd>P</kbd> Select and copy · <kbd>C</kbd> Comment<br><kbd>Esc</kbd> Back to compare",
-    "selectedCopy": "Selected · Copy",
+    "keyboardHint": "<kbd>←</kbd> <kbd>→</kbd> Switch direction · <kbd>P</kbd> Select · <kbd>C</kbd> Comment<br><kbd>Esc</kbd> Back to compare",
     "select": "Select",
     "selectDirection": "Choose this direction",
-    "recopyTitle": "Click again to copy this direction",
-    "selectTitle": "Choose this direction and copy a message for your agent",
+    "selectTitle": "Select this direction",
+    "clearSelection": "Clear selection",
     "copyRound": "Round {round}: ",
     "copyChoice": "{round}Go with {number} {name}",
     "copied": "Copied. Paste it to your agent.",
@@ -377,8 +378,6 @@ const I18N = {
     "notesLabel": "Overall notes",
     "notesPlaceholder": "What works, what to change",
 
-    "sendTitle": "Select this direction and send it to the agent with your notes",
-    "resendTitle": "Click again to send it again with the current notes",
     "sent": "Sent to the agent",
     "savedOnly": "Saved to choice.json. To paste it into the chat, press Copy.",
     "discoverHint": "Click an element in a draft to comment on it",
@@ -393,7 +392,6 @@ const I18N = {
     "msgComments": "Element comments",
     "msgWhere": "Where: {path}",
     "msgNote": "Note: {note}",
-    "sendCommentsOnly": "Send comments without a pick",
     "sendFailed": "Couldn’t send. Copied the choice instead.",
     "retryChoice": "Retry",
     "copyPendingChoice": "Copy choice",
@@ -405,7 +403,6 @@ const I18N = {
     "claudeSubmitted": "Submitted to your Claude Code session.",
     "relaySaved": "Choice saved. Check the session connection.",
     "staleChoice": "The board changed. Copy this choice or select again on the latest board.",
-    "keyboardHintLive": "<kbd>←</kbd> <kbd>→</kbd> Switch direction · <kbd>P</kbd> Select and send · <kbd>C</kbd> Comment<br><kbd>Esc</kbd> Back to compare",
     "commentMode": "Comment",
     "commentHint": "Click the element you want to comment on. Press Esc to stop.",
     "commentKind": "Comment type",
@@ -413,6 +410,9 @@ const I18N = {
     "kindChange": "Change",
     "elementNotePlaceholder": "Notes on this element",
     "addComment": "Add",
+    "shortcutAdd": "add",
+    "shortcutSend": "send",
+    "shortcutBreak": "new line",
     "cancel": "Cancel",
     "removeComment": "Remove",
     "commentCount": "{n} comments",
@@ -431,6 +431,7 @@ const I18N = {
     "reviewPanel": "Review panel",
     "backToBoard": "Show all",
     "sendFeedback": "Send",
+    "unsentReview": "Not sent yet",
     "sendFeedbackTitle": "Send the selected direction and the comments to the agent. Without a selection, only the comments are sent.",
     "noComments": "No element comments yet. Turn on Comment and click an element in a draft.",
     "themeLight": "Use light tools",
@@ -570,6 +571,7 @@ function t(key, values={}) {
   if(previous)syncPreview(previous);
  }
  function showHover(s){
+  if(hoveredStage===s)return;
   clearHover();hoveredStage=s;syncPreview(s);
  }
  function stage(c,role,screen){
@@ -582,13 +584,13 @@ function t(key, values={}) {
    if(c.kind==='url')s.append(serviceNotice());
    if(role==='board'){
     s.addEventListener('pointerenter',event=>{
-     if(st.preview==='always'||event.pointerType==='touch')return;
+     if(st.preview==='always'||event.pointerType==='touch'||(commenting&&(!s.hasAttribute('data-review')||pending)))return;
      clearTimeout(hoverTimer);
      hoverTimer=setTimeout(()=>showHover(s),commenting?0:80);
     });
     s.addEventListener('pointerleave',()=>{
      clearTimeout(hoverTimer);
-     if(hoveredStage===s)clearHover();
+     if(hoveredStage===s&&!commenting)clearHover();
     });
    }
   }
@@ -745,7 +747,7 @@ function t(key, values={}) {
   $$('.slide').forEach(sl=>{const on=sl.dataset.id===st.current;sl.classList.toggle('is-current',on);sl.inert=!on;sl.dataset.zoom=on&&zoomActual?'actual':'fit';sl.firstElementChild.style.viewTransitionName=on?vtName(byId[sl.dataset.id],st.screen):'none';});
   $('#prev').disabled=i<=0;$('#next').disabled=i>=list.length-1;
   $$('#film button[data-id]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===st.current)));
-  const go2=$('#film .film-go');if(go2){go2.replaceChildren(pickButton(byId[st.current]));if(TOKEN){const only=el('button','film-send',t('sendCommentsOnly'));only.type='button';only.disabled=!comments.length&&!notes.trim();only.addEventListener('click',()=>{if(sendingChoice)return;st.chosen=null;save();paintChoice();send();});go2.append(only);}}
+  const go2=$('#film .film-go');if(go2)go2.replaceChildren(pickButton(byId[st.current]));
   const tabs=$('#screen-tabs');tabs.hidden=!SCREENS;
   if(SCREENS)tabs.replaceChildren(...SCREENS.map(screen=>{const b=el('button',null,screen),has=!!cellOf(byId[st.current],screen);b.type='button';b.disabled=!has;if(!has)b.title=t('screenMissing');b.setAttribute('aria-pressed',String(screen===st.screen));b.addEventListener('click',()=>setScreen(screen));return b;}));
   syncPreviews();renderInfo(dir);placeFilm(!dir);if(REVIEW&&dir)renderPanel();
@@ -756,7 +758,7 @@ function t(key, values={}) {
   const c=byId[st.current],body=$('#info-body');
   const sw=el('div','big-sw');(c.palette||[]).forEach(h=>{const d=el('div');const x=el('i');x.style.background=h;d.append(x,h.toUpperCase());sw.append(d);});
   const tools=el('div','tools');const z=el('button','tool',zoomActual?t('fit'):t('actual'));z.id='zoom';z.type='button';z.setAttribute('aria-pressed',String(zoomActual));z.addEventListener('click',toggleZoom);tools.append(z);
-  const hint=el('p','hint');hint.innerHTML=(TOKEN?t('keyboardHintLive'):t('keyboardHint'))+(SCREENS?`<br>${t('screenHint')}`:'');
+  const hint=el('p','hint');hint.innerHTML=t('keyboardHint')+(SCREENS?`<br>${t('screenHint')}`:'');
   const blocks=[el('span','idx',no(c)),el('h2','name',c.name)];
   if(c.concept)blocks.push(el('p','north',c.concept));if(sw.children.length)blocks.push(sw);const spec=specList(c);if(spec)blocks.push(spec);
   blocks.push(pickButton(c),tools,hint);
@@ -780,7 +782,7 @@ function t(key, values={}) {
  function setCommenting(on){
   commenting=on;root.classList.toggle('commenting',on);
   const b=$('#comment-mode');b.setAttribute('aria-pressed',String(on));
-  if(!on)closeBubble();syncFrames();renderPanel();
+  if(!on){closeBubble();clearHover();}syncFrames();renderPanel();
  }
  // Interactive and live candidates can post their own "picked" messages, so only the fields and
  // limits jstyle serve accepts are kept; anything else would make sending or copying fail later.
@@ -813,6 +815,17 @@ function t(key, values={}) {
   b.style.left=`${Math.max(12,Math.min(left,innerWidth-w-12))}px`;
   b.style.top=`${below+h<=innerHeight-12||above<12?Math.max(12,Math.min(below,innerHeight-h-12)):above}px`;
  }
+ function shortcutHint(box,id,action){
+  const hint=el('p','input-shortcuts');hint.id=id;
+  hint.append(el('kbd',null,'Enter'),document.createTextNode(` ${action} · `),el('kbd',null,'Shift+Enter'),document.createTextNode(` ${t('shortcutBreak')}`));
+  box.setAttribute('aria-describedby',id);
+  return hint;
+ }
+ function submitOnEnter(event,submit){
+  if(event.key!=='Enter'||event.shiftKey||event.altKey||event.isComposing||event.keyCode===229)return;
+  event.preventDefault();
+  if(!event.repeat)submit();
+ }
  function openBubble(p){
   pending={...p,kind:pending?.kind||'change',note:''};
   const c=byId[p.id],b=$('#bubble'),title=el('h3'),kinds=el('div','kinds'),box=el('textarea'),row=el('div','row'),add=el('button','tool',t('addComment')),cancel=el('button','tool',t('cancel'));
@@ -820,18 +833,18 @@ function t(key, values={}) {
   kinds.setAttribute('role','group');kinds.setAttribute('aria-label',t('commentKind'));
   for(const kind of ['change','keep']){const k=el('button',null,(kind==='keep'?t('kindKeep'):t('kindChange')));k.type='button';k.dataset.kind=kind;k.setAttribute('aria-pressed',String(pending.kind===kind));k.addEventListener('click',()=>{pending.kind=kind;kinds.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.kind===kind)));});kinds.append(k);}
   box.placeholder=t('elementNotePlaceholder');box.maxLength=2000;box.addEventListener('input',()=>{pending.note=box.value;});
-  box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeBubble();}else if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();add.click();}});
+  box.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing){e.preventDefault();closeBubble();}else submitOnEnter(e,()=>add.click());});
   add.type=cancel.type='button';
   add.addEventListener('click',()=>{const note=box.value.trim();if(!note){box.focus();return;}comments.push({id:p.id,...(SCREENS?{screen:p.screen}:{}),element:p.element,note,kind:pending.kind});fresh=comments.length-1;folded=false;closeBubble();syncFrames();renderPanel();});
   cancel.addEventListener('click',closeBubble);
-  row.append(cancel,add);b.replaceChildren(title,kinds,box,row);b.hidden=false;placeBubble();box.focus();
+  row.append(cancel,add);b.replaceChildren(title,kinds,box,shortcutHint(box,'element-note-shortcuts',t('shortcutAdd')),row);b.hidden=false;placeBubble();box.focus();
  }
  function closeBubble(){pending=null;const b=$('#bubble');b.hidden=true;b.replaceChildren();}
  window.addEventListener('scroll',placeBubble,{capture:true,passive:true});window.addEventListener('resize',placeBubble,{passive:true});
  // The panel's width changes the board's room, so a fitted board refits after it.
  const relayout=()=>requestAnimationFrame(()=>{if(st.layout==='compare')sizeCards();fitAll();});
  // The review panel sits beside both views. Without a server it only shows the open direction.
- const panelShown=()=>REVIEW||st.layout==='loupe';
+ const panelShown=()=>REVIEW||!!st.chosen||st.layout==='loupe';
  function layoutPanel(){
   const p=$('#panel'),on=panelShown();p.hidden=!on;p.toggleAttribute('data-folded',folded);
   root.style.setProperty('--panel-w',on?(folded?'48px':'var(--panel-open)'):'0px');
@@ -841,13 +854,11 @@ function t(key, values={}) {
  function renderPanel(){
   layoutPanel();
   const sum=$('#panel-sum'),review=$('#review'),foot=$('#panel-foot');
-  sum.replaceChildren();review.replaceChildren();foot.replaceChildren();review.hidden=foot.hidden=!REVIEW;
+  sum.replaceChildren();review.replaceChildren();foot.replaceChildren();review.hidden=foot.hidden=!panelShown();
   paintHint();
-  if(!REVIEW){relayout();return;}
   const total=el('b',null,String(comments.length));total.toggleAttribute('data-empty',!comments.length);sum.append(total,el('span',null,t('comments')));
-  const count=$('#comment-mode .count');count.textContent=String(comments.length);count.hidden=!comments.length;
+  const count=$('#comment-mode .count');if(count){count.textContent=String(comments.length);count.hidden=!comments.length;}
   $$('#film button[data-id]').forEach(b=>{b.querySelector('.fc').textContent=String(comments.filter(x=>x.id===b.dataset.id).length||'');});
-  const only=$('#film .film-send');if(only)only.disabled=!comments.length&&!notes.trim();
   if(!comments.length)review.append(el('p','rv-empty',t('noComments')));
   const order=st.layout==='loupe'?[byId[st.current],...C.filter(c=>c.id!==st.current)]:C;
   for(const c of order){
@@ -870,13 +881,16 @@ function t(key, values={}) {
    review.append(g);
   }
   const label=el('label','notes'),box=el('textarea');box.value=notes;box.placeholder=t('notesPlaceholder');box.maxLength=4000;
-  const sendB=el('button','pick',t('sendFeedback'));sendB.type='button';sendB.title=t('sendFeedbackTitle');
-  const ready=()=>{sendB.disabled=!comments.length&&!notes.trim()&&!st.chosen;};
-  box.addEventListener('input',()=>{notes=box.value;ready();const only=$('#film .film-send');if(only)only.disabled=!comments.length&&!notes.trim();});
+  const sendB=el('button','pick',t('sendFeedback'));sendB.type='button';sendB.id='send-choice';sendB.title=t('sendFeedbackTitle');
+  box.addEventListener('input',()=>{notes=box.value;updateSendButton();});
   label.append(el('span',null,t('notesLabel')),box);review.append(label);
+  if(TOKEN){
+   review.append(shortcutHint(box,'review-note-shortcuts',t('shortcutSend')));
+   box.addEventListener('keydown',e=>submitOnEnter(e,()=>sendB.click()));
+  }
   const mode=el('button','comment-toggle');mode.type='button';mode.setAttribute('aria-pressed',String(commenting));mode.append(...commentLabel());mode.addEventListener('click',()=>setCommenting(!commenting));
-  const copyB=el('button',TOKEN?'tool copy-msg':'pick copy-msg',t('copyForAgent'));copyB.type='button';copyB.title=t('copyForAgentTitle');copyB.addEventListener('click',()=>copy(agentMessage()));
-  ready();sendB.addEventListener('click',()=>send());foot.append(mode,...(TOKEN?[sendB]:[]),copyB);
+  const copyB=el('button',TOKEN?'tool copy-msg':'pick copy-msg',t('copyForAgent'));copyB.type='button';copyB.title=t('copyForAgentTitle');copyB.addEventListener('click',()=>copy(st.chosen&&!comments.length&&!notes.trim()?copyText():agentMessage()));
+  sendB.addEventListener('click',()=>send());foot.append(...(REVIEW?[mode]:[]),...(TOKEN?[sendB]:[]),copyB);updateSendButton();
   if(fresh>=0){$('#review li.fresh')?.scrollIntoView({block:'nearest'});fresh=-1;}
   relayout();
  }
@@ -936,18 +950,17 @@ function t(key, values={}) {
  function step(d){const list=loupeList(),i=list.findIndex(c=>c.id===st.current),n=list[i+d];if(n)go(n.id);else nudge(d);}
  function nudge(d){animate($('.slide.is-current .stage'),[{transform:'none'},{transform:`translateX(${d*14}px)`},{transform:'none'}],{duration:320,easing:'ease-out'});}
 
- // 고르면 복사합니다：다시 누르기“고름”이 안을 다시 복사
  function choose(id){
   if(sendingChoice)return;
-  const fresh=st.chosen!==id;st.chosen=id;save();paintChoice();
+  const fresh=st.chosen!==id;st.chosen=fresh?id:null;if(fresh)folded=false;save();paintChoice();
   if(fresh){
    animate($(`.card[data-id="${CSS.escape(id)}"] .pick-mark`),[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)'}],{duration:500,easing:ease('pop')});
   }
-  if(TOKEN){renderPanel();send();}else copy(comments.length||notes.trim()?agentMessage():copyText());
+  renderPanel();
  }
  function paintChoice(){
   $$('.card').forEach(a=>a.classList.toggle('is-chosen',a.dataset.id===st.chosen));
-  $$('[data-pick]').forEach(b=>{const on=b.dataset.pick===st.chosen,short=!!b.closest('.cap');b.replaceChildren(document.createTextNode(on?((short||TOKEN)?t('selected'):t('selectedCopy')):(short?t('select'):t('selectDirection'))));if(!short)b.append(el('kbd',null,'P'));b.toggleAttribute('data-on',on);b.title=on?(TOKEN?t('resendTitle'):t('recopyTitle')):(TOKEN?t('sendTitle'):t('selectTitle'));});
+  $$('[data-pick]').forEach(b=>{const on=b.dataset.pick===st.chosen,short=!!b.closest('.cap');b.replaceChildren(document.createTextNode(on?t('selected'):(short?t('select'):t('selectDirection'))));if(!short)b.append(el('kbd',null,'P'));b.toggleAttribute('data-on',on);b.title=on?t('clearSelection'):t('selectTitle');b.setAttribute('aria-pressed',String(on));});
   $$('#film button[data-id]').forEach(b=>b.querySelector('.ft').classList.toggle('chosen',b.dataset.id===st.chosen));
  }
  async function restoreChoice(){
@@ -967,6 +980,7 @@ function t(key, values={}) {
     const element=cleanElement(item.element);
     if(element)comments.push({...item,element});
    }
+   lastSentBody=reviewKey(choiceBody());
    save();paintChoice();syncFrames();renderPanel();placeFilm(true);
   }catch{}
  }
@@ -976,9 +990,24 @@ function t(key, values={}) {
   try{await navigator.clipboard.writeText(t);ok=true;}catch{const a=el('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{}a.remove();}
   toast(ok,t,ok?label:null);
  }
+ let lastSentBody=null;
+ function choiceBody(){return {id:st.chosen??null,notes,viewport:st.viewport,comments:comments.map(x=>({id:x.id,...(SCREENS?{screen:x.screen}:{}),kind:x.kind,note:x.note,element:x.element}))};}
+ function reviewKey({id,notes,comments}){return JSON.stringify({id,notes,comments});}
+ function hasUnsent(body){return !!(body.id||body.notes.trim()||body.comments.length)&&reviewKey(body)!==lastSentBody;}
+ function updateSendButton(){
+  const button=$('#send-choice'),status=$('#review-status');
+  const unsent=!!button&&hasUnsent(choiceBody()),hidden=!unsent&&!sendingChoice,changed=status.hidden!==hidden;
+  if(button){
+   button.disabled=!unsent||sendingChoice;
+   button.toggleAttribute('data-unsent',unsent&&!sendingChoice);
+  }
+  status.hidden=hidden;
+  const text=sendingChoice?t('retryingChoice'):unsent?t('unsentReview'):'';
+  if(status.textContent!==text)status.textContent=text;
+  if(changed)syncBars();
+ }
  function send(){
-  if(sendingChoice)return;
-  const body={id:st.chosen??null,notes,viewport:st.viewport,comments:comments.map(x=>({id:x.id,...(SCREENS?{screen:x.screen}:{}),kind:x.kind,note:x.note,element:x.element}))};
+  const body=choiceBody();if(sendingChoice||!hasUnsent(body))return;
   if(JSON.stringify(recovery?.body)!==JSON.stringify(body)){
    const deliveryId=Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join('');
    recovery={body,text:agentMessage(),deliveryId};
@@ -988,7 +1017,7 @@ function t(key, values={}) {
  async function deliverRecovery(copyOnFailure=false){
   if(!TOKEN||!recovery||sendingChoice)return;
   const {body,text,deliveryId}=recovery;
-  sendingChoice=true;recoveryStale=false;paintRecovery();
+  sendingChoice=true;recoveryStale=false;paintRecovery();updateSendButton();
   try{localStorage.setItem(RECOVERY_KEY,JSON.stringify(recovery));}catch{}
   try{
    const r=await fetch('/__jstyle/choice',{
@@ -1000,6 +1029,7 @@ function t(key, values={}) {
    const reply=await r.json().catch(()=>({}));
    if(r.status===409&&reply.error==='fingerprint'){showRecovery=true;recoveryStale=true;return;}
    if(!r.ok)throw new Error(String(r.status));
+   if(!reply.relay||reply.relay.state!=='saved')lastSentBody=reviewKey(body);
    clearRecovery();
    const status=reply.duplicate?t('duplicateChoice'):reply.relay?.state==='queued'?t('codexQueued'):reply.relay?.state==='submitted'?t('claudeSubmitted'):reply.relay?t('relaySaved'):reply.waiting?t('sent'):t('savedOnly');
    toast(true,body.id?byId[body.id].name:t('commentCount',{n:body.comments.length}),status);
@@ -1007,10 +1037,10 @@ function t(key, values={}) {
    showRecovery=true;
    if(copyOnFailure)await copy(text,t('sendFailed'));
   }finally{
-   sendingChoice=false;paintRecovery();
+   sendingChoice=false;paintRecovery();updateSendButton();
   }
  }
- // One paste-ready message for the copy button, recovery and a file-mode pick.
+ // One paste-ready message for the copy button and recovery.
  function agentMessage(){
   const head=[t('msgHead'),DATA.project,DATA.round?t('msgRound',{round:DATA.round}):''].filter(Boolean).join(' · ');
   const c=st.chosen&&byId[st.chosen],lines=[head,c?t('msgPick',{pick:`${no(c)} ${c.name}`}):t('msgNoPick')];

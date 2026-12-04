@@ -466,7 +466,7 @@ export function createServer({ root, page, choice = null, onActivity = null }) {
       if (!target) return json(404, { error: "page" });
       const saved = readSavedChoice(target.file, target.data.fingerprint ?? "");
       if (!saved) return send(204, {});
-      return json(200, { id: saved.id, notes: saved.notes, comments: saved.comments, fingerprint: saved.fingerprint });
+      return json(200, { id: saved.id, notes: saved.notes, comments: saved.comments, viewport: saved.viewport, fingerprint: saved.fingerprint });
     }
     if (choice?.hub && request.method === "POST" && url.pathname === PROJECTS_PATH) return receiveProject(request, choice, json);
     if (choice?.hub && request.method === "POST" && url.pathname === WAITERS_PATH) return receiveWaiter(request, choice, json);

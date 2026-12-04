@@ -315,7 +315,7 @@ test("default viewports and narrow native canvas fitting", () => {
   const fit = before(after(template, " function fit(s){"), "\n const fitAll=");
   const program = String.raw`
 const SIZES={desktop:{w:1280,h:900},mobile:{w:390,h:844}},st={viewport:'desktop'};
-const byId={a:{}},viewOf=s=>byId[s.dataset.id],innerHeight=844,$=()=>({offsetHeight:100});
+const byId={a:{}},viewOf=s=>byId[s.dataset.id],innerHeight=844,$=selector=>({offsetHeight:selector==='#bar'?100:0});
 const narrow=()=>true,getComputedStyle=()=>({paddingLeft:'12',paddingRight:'12',paddingTop:'16',paddingBottom:'16'});
 const m={style:{}},box={clientWidth:390,clientHeight:0,dataset:{zoom:'fit'},classList:{contains:()=>false}};
 const s={isConnected:true,dataset:{id:'a'},parentElement:box,querySelectorAll:()=>[m],style:{}};
@@ -372,24 +372,43 @@ test("rendered native viewports fit cards, loupe and actual size", { skip: CHROM
  await tick();const cards=[...document.querySelectorAll('.card .stage')].map(measure);
  document.querySelector('[data-viewport=mobile]').click();await tick();
  const mobile=[...document.querySelectorAll('.card .stage')].map(measure);
- const loupe=[],actual=[];
+ const loupe=[],actual=[],widths=[];
  for(const card of document.querySelectorAll('.card')){
   card.querySelector('.hit').click();await tick();
-  loupe.push(measure(document.querySelector('.slide.is-current .stage')));
-  document.querySelector('#zoom').click();await tick();
+  document.querySelector('[data-loupe-zoom=width]').click();await tick();
+  const stage=document.querySelector('.slide.is-current .stage');
+  const width=measure(stage);
+  if(widths.length===0)document.querySelector('#loupe-focus').click();
+  else document.dispatchEvent(new KeyboardEvent('keydown',{key:'f',bubbles:true}));
+  await tick();
+  const focused=measure(stage),panel=document.querySelector('#panel').hidden,film=document.querySelector('#film').hidden;
+  document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await tick();
+  widths.push({width,focused,panel,film,restored:!document.querySelector('#panel').hidden&&!document.querySelector('#film').hidden&&!document.querySelector('#loupe').hidden});
+  document.querySelector('[data-loupe-zoom=fit]').click();await tick();
+  loupe.push(measure(stage));
+  document.querySelector('[data-loupe-zoom=actual]').click();await tick();
   actual.push(measure(document.querySelector('.slide.is-current .stage')));
   document.querySelector('[data-layout=compare]').click();await tick();
  }
  const out=document.createElement('pre');out.id='viewport-result';
- out.textContent=JSON.stringify({cards,mobile,loupe,actual});document.body.append(out);
+ out.textContent=JSON.stringify({cards,mobile,loupe,actual,widths});document.body.append(out);
 })();
 </script>`;
   writeText(f.output, f.page().replaceAll("</body></html>", () => probe + "</body></html>"));
-  const probed = f.runBrowserProbe("viewport-result", "chrome-native");
+  const probed = f.runBrowserProbe("viewport-result", "chrome-native", asUri(f.output), "1100,1100");
   assert.equal(probed.status, 0, probed.stderr);
   const result = JSON.parse(probed.stdout);
+  for (const { width, focused, panel, film, restored } of result.widths) {
+    assert.ok(panel && film && restored);
+    almostEqual(width.stage[0], Math.min(width.width, width.available[0]), 0.1);
+    assert.ok(focused.stage[0] >= width.stage[0]);
+  }
+  const compact = result.widths.find(({ width }) => width.id === "c").width;
+  assert.ok(compact.height > 242);
+  almostEqual(compact.stage[1], compact.available[1], 1);
   const sizes = { a: [1920, 1080], b: [1920, 720], c: [198, 242] };
-  for (const [mode, samples] of Object.entries(result)) {
+  for (const mode of ["cards", "mobile", "loupe", "actual"]) {
+    const samples = result[mode];
     assert.equal(samples.length, 3, mode);
     for (const sample of samples) {
       await t.test(`mode=${mode} id=${sample.id}`, () => {
@@ -495,7 +514,7 @@ test("rendered interfaces do not mix languages", { skip: CHROME_SKIP("rendered i
  };
  const initial={loupe:!document.querySelector('#loupe').hidden,current:document.querySelector('.slide.is-current').dataset.id,mobile:document.querySelector('[data-viewport=mobile]').getAttribute('aria-pressed'),cards:document.querySelectorAll('.card').length,descriptions:[...document.querySelectorAll('.lede')].every(n=>getComputedStyle(n).display!=='none')};
  capture();document.querySelector('[data-layout=loupe]').click();capture();
- document.querySelector('#zoom').click();capture();document.querySelector('#zoom').click();
+ document.querySelector('[data-loupe-zoom=actual]').click();capture();document.querySelector('[data-loupe-zoom=fit]').click();
  document.querySelector('#info-body [data-pick]').click();document.querySelector('#panel-foot .copy-msg').click();await Promise.resolve();capture();
  navigator.clipboard.writeText=async()=>{throw Error('denied')};document.execCommand=()=>false;
  document.querySelector('#panel-foot .copy-msg').click();await Promise.resolve();await Promise.resolve();capture();
@@ -826,7 +845,8 @@ for (const interactive of [false, true]) {
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));const wait=async test=>{for(let i=0;i<120&&!test();i++)await sleep(50);return test();};
  let reply=null;addEventListener('message',e=>{if(e.data&&typeof e.data.probeScroll==='number')reply=e.data;});
  document.querySelector('[data-layout=loupe]').click();
- await wait(()=>document.querySelector('#loupe .slide.is-current .stage.ready'));await sleep(300);
+ await wait(()=>document.querySelector('#loupe .slide.is-current .stage.ready'));
+ document.querySelector('[data-loupe-zoom=fit]').click();await sleep(300);
  // The discovery hint sits over the top of the frame; with wider fonts it covers the "#" link.
  document.querySelector('#comment-hint .x')?.click();await sleep(100);
  const frame=document.querySelector('#loupe .slide.is-current .stage iframe');let loads=0;frame.addEventListener('load',()=>loads++);

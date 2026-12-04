@@ -496,9 +496,9 @@ test("rendered interfaces do not mix languages", { skip: CHROME_SKIP("rendered i
  const initial={loupe:!document.querySelector('#loupe').hidden,current:document.querySelector('.slide.is-current').dataset.id,mobile:document.querySelector('[data-viewport=mobile]').getAttribute('aria-pressed'),cards:document.querySelectorAll('.card').length,descriptions:[...document.querySelectorAll('.lede')].every(n=>getComputedStyle(n).display!=='none')};
  capture();document.querySelector('[data-layout=loupe]').click();capture();
  document.querySelector('#zoom').click();capture();document.querySelector('#zoom').click();
- document.querySelector('#info-body [data-pick]').click();await Promise.resolve();capture();
+ document.querySelector('#info-body [data-pick]').click();document.querySelector('#panel-foot .copy-msg').click();await Promise.resolve();capture();
  navigator.clipboard.writeText=async()=>{throw Error('denied')};document.execCommand=()=>false;
- document.querySelector('#info-body [data-pick]').click();await Promise.resolve();await Promise.resolve();capture();
+ document.querySelector('#panel-foot .copy-msg').click();await Promise.resolve();await Promise.resolve();capture();
  const result=document.createElement('pre');result.id='i18n-result';result.textContent=JSON.stringify({lang:document.documentElement.lang,title:document.title,snapshots,copied,initial,saved:JSON.parse(localStorage.getItem(${"`"}jstyle:${"${DATA.fingerprint}"}${"`"}))});document.body.append(result);
 })();
 </script>`;
@@ -558,15 +558,29 @@ test("a served page sends the pick and notes instead of copying", { skip: CHROME
  document.querySelector('[data-layout=loupe]').click();
  const box=document.querySelector('#review .notes textarea');
  box.value='헤더 여백 줄이기';box.dispatchEvent(new Event('input'));
- document.querySelector('#info-body [data-pick]').click();
+ const fetchOriginal=window.fetch;let posts=0;
+ window.fetch=(url,options)=>{if(options?.method==='POST')posts++;return fetchOriginal(url,options);};
+ const pick=()=>document.querySelector('#info-body [data-pick]').click();
+ pick();pick();
+ const cleared=!document.querySelector('#info-body [data-pick]').hasAttribute('data-on');
+ pick();
+ const entry=document.querySelector('#review .notes textarea');
+ const key=options=>{const event=new KeyboardEvent('keydown',{key:'Enter',cancelable:true,bubbles:true,...options});entry.dispatchEvent(event);return event.defaultPrevented;};
+ const pending=()=>[!document.querySelector('#review-status').hidden,document.querySelector('#send-choice').hasAttribute('data-unsent')];
+ const pendingBefore=pending();
+ const shift=key({shiftKey:true}),composing=key({isComposing:true}),before=posts;
+ const enter=key({});
  const label=()=>document.querySelector('#toast b').textContent;
  for(let i=0;i<100&&!label();i++)await new Promise(r=>setTimeout(r,50));
- const sent=label();
+ const sent=label(),disabled=document.querySelector('#send-choice').disabled,pendingAfter=pending();
+ document.querySelector('#send-choice').click();
+ const afterRepeat=posts;
  await new Promise(r=>setTimeout(r,800));
- document.querySelector('#info-body [data-pick]').click();
+ const edit=document.querySelector('#review .notes textarea');edit.value+='!';edit.dispatchEvent(new Event('input'));
+ document.querySelector('#send-choice').click();
  for(let i=0;i<100&&label()===sent;i++)await new Promise(r=>setTimeout(r,50));
  const result=document.createElement('pre');result.id='send-result';
- result.textContent=JSON.stringify({tools,toast:sent,after:label(),button:document.querySelector('#info-body [data-pick]').firstChild.textContent,copied,stored:localStorage.getItem(${"`"}jstyle:${"${DATA.fingerprint}"}${"`"})});
+ result.textContent=JSON.stringify({before,cleared,disabled,afterRepeat,shift,composing,enter,pendingBefore,pendingAfter,tools,toast:sent,after:label(),button:document.querySelector('#info-body [data-pick]').firstChild.textContent,copied,stored:localStorage.getItem(${"`"}jstyle:${"${DATA.fingerprint}"}${"`"})});
  document.body.append(result);
 })();
 </script>`;
@@ -590,10 +604,13 @@ test("a served page sends the pick and notes instead of copying", { skip: CHROME
   const observed = JSON.parse(probed.stdout);
   const table = i18nTable().ko;
   assert.equal(observed.toast, table.sent);
+  assert.deepEqual([observed.before, observed.cleared, observed.disabled, observed.afterRepeat], [0, true, true, 1]);
+  assert.deepEqual([observed.shift, observed.composing, observed.enter], [false, false, true]);
+  assert.deepEqual([observed.pendingBefore, observed.pendingAfter], [[true, true], [false, false]]);
   assert.equal(observed.button, table.selected);
   assert.deepEqual(observed.tools, ["dark", "light", "light", "dark", "dark"]);
   assert.equal(observed.after, table.sendFailed);
-  assert.deepEqual(observed.copied, ["jstyle 비교 결과 · 프로젝트 · 01회\n고른 안: 01 첫 번째 안\n전체 의견: 헤더 여백 줄이기"]);
+  assert.deepEqual(observed.copied, ["jstyle 비교 결과 · 프로젝트 · 01회\n고른 안: 01 첫 번째 안\n전체 의견: 헤더 여백 줄이기!"]);
   assert.doesNotMatch(observed.stored ?? "", /헤더 여백/);
   assert.equal(await exit, 0);
   const picked = JSON.parse(stdout.trim().split("\n").at(-1));
@@ -632,7 +649,7 @@ test("comment mode collects element comments across candidates and sends them wi
   titles.push(bubble.querySelector('h3').textContent);
   if(kind)bubble.querySelector('[data-kind="'+kind+'"]').click();
   const box=bubble.querySelector('textarea');box.value=note;box.dispatchEvent(new Event('input'));
-  bubble.querySelector('.row button:last-child').click();
+  box.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
   await wait(()=>bubble.hidden);
  }
  const summary=document.querySelector('#panel-sum').textContent;
@@ -1889,6 +1906,7 @@ test("a matrix board shows pages as rows, moves by page in the loupe and picks a
  const chosenBefore=document.querySelectorAll('#grid .card.is-chosen').length;
  document.querySelector('#grid .stage[data-id="a"][data-screen="설정"] .hit').click();await sleep(300);
  key('p');
+ document.querySelector('#send-choice').click();
  const toast=()=>document.querySelector('#toast b').textContent;await wait(toast);
  key('Escape');await sleep(300);
  const chosen=[...document.querySelectorAll('#grid .card.is-chosen')].map(a=>a.dataset.id);
@@ -1961,6 +1979,11 @@ test("on-demand previews use snapshots and limit live frames", { skip: CHROME_SK
  const out={initial:count(),mode:mode.value,snapshot:card.querySelector('.snapshot').getAttribute('src')?.startsWith('data:image/png')};
  card.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));await wait(180);out.hover=count();
  card.dispatchEvent(new PointerEvent('pointerleave',{pointerType:'mouse'}));out.leave=count();
+ const commentMode=document.querySelector('#comment-mode');
+ commentMode.click();
+ card.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));await wait(180);
+ card.dispatchEvent(new PointerEvent('pointerleave',{pointerType:'mouse'}));out.reviewLeave=count();
+ commentMode.click();out.reviewClosed=count();
  setMode('always');out.always=count();
  setMode('on-demand');out.reset=count();
  card.querySelector('.hit').click();await wait(800);
@@ -1972,7 +1995,7 @@ test("on-demand previews use snapshots and limit live frames", { skip: CHROME_SK
   const observed = f.runBrowserProbe("preview-result", "chrome-preview");
   assert.equal(observed.status, 0, observed.stderr);
   assert.deepEqual(JSON.parse(observed.stdout), {
-    mode: "on-demand", snapshot: true, initial: 0, hover: 1, leave: 0, always: 6, reset: 0, single: 1, film: 0,
+    mode: "on-demand", snapshot: true, initial: 0, hover: 1, leave: 0, reviewLeave: 1, reviewClosed: 0, always: 6, reset: 0, single: 1, film: 0,
   });
 });
 
@@ -2000,6 +2023,7 @@ test("an unsent choice is persisted and retried with the same delivery ID", { sk
  const notes=document.querySelector('#review .notes textarea');
  notes.value='Keep the header';notes.dispatchEvent(new Event('input'));
  document.querySelector('#grid [data-pick]').click();
+ document.querySelector('#send-choice').click();
  await wait(()=>!document.querySelector('#choice-recovery').hidden);
  const prior=store(),visible=!document.querySelector('#choice-recovery').hidden;
  disconnected=false;

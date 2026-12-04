@@ -164,7 +164,16 @@ try{
  if(!result)throw Error('The page did not complete its interface/copy probe');
  console.log(result);
 }catch(error){console.error(error);process.exitCode=1;}
-finally{clearTimeout(deadline);chrome.kill();}
+finally{
+ clearTimeout(deadline);
+ if(chrome.exitCode===null&&chrome.signalCode===null){
+  const exited=new Promise(resolve=>chrome.once('exit',resolve));
+  const kill=setTimeout(()=>chrome.kill('SIGKILL'),2500);
+  send('Browser.close').catch(()=>{});
+  await exited;
+  clearTimeout(kill);
+ }
+}
 `;
     runner = runner.replaceAll("#i18n-result", "#" + resultId);
     return run([process.execPath, "--input-type=module", "-e", runner, CHROME, path.join(this.folder, profile), url, windowSize],

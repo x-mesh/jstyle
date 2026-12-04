@@ -1944,7 +1944,7 @@ test("on-demand previews use snapshots and limit live frames", { skip: CHROME_SK
  const setMode=value=>{mode.value=value;mode.dispatchEvent(new Event('change'));};
  const card=document.querySelector('#grid .stage');
  const out={initial:count(),mode:mode.value,snapshot:card.querySelector('.snapshot').getAttribute('src')?.startsWith('data:image/png')};
- card.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));await wait(450);out.hover=count();
+ card.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));await wait(180);out.hover=count();
  card.dispatchEvent(new PointerEvent('pointerleave',{pointerType:'mouse'}));out.leave=count();
  setMode('always');out.always=count();
  setMode('on-demand');out.reset=count();

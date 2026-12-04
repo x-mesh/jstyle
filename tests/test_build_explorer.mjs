@@ -623,8 +623,8 @@ test("comment mode collects element comments across candidates and sends them wi
  await sleep(300);
  const titles=[];
  for(const [id,x,kind,note] of [['a',300,null,'상태 열 머리글이 너무 촘촘함'],['b',100,'keep','담당자 열은 이대로']]){
-  // The probe window is small: bring the top of each card just under the sticky bar.
-  const frame=document.querySelector('#grid .stage[data-id="'+id+'"] iframe');scrollBy(0,frame.getBoundingClientRect().top-document.querySelector('#bar').offsetHeight-40);await sleep(150);
+  // Center the frame in whichever scroller the responsive board uses.
+  const frame=document.querySelector('#grid .stage[data-id="'+id+'"] iframe');frame.scrollIntoView({block:'center',inline:'nearest'});await sleep(150);
   const rect=frame.getBoundingClientRect(),scale=rect.width/frame.offsetWidth;
   window.__probeClick=[rect.left+x*scale,rect.top+20*scale];
   const bubble=document.querySelector('#bubble');

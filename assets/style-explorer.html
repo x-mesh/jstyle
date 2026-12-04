@@ -65,13 +65,17 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 .view{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column}
 .surface{position:relative;flex:1;min-height:0;overflow:clip}
 .track{display:flex;height:100%;transition:transform var(--glide-d) var(--glide)}
-.slide{flex:0 0 100%;min-width:0;height:100%;overflow:auto;padding:20px 72px;display:flex;justify-content:center;align-items:center}.slide[data-zoom=actual]{display:block}
+.slide{flex:0 0 100%;min-width:0;height:100%;overflow:auto;padding:12px clamp(12px,2vw,28px);display:flex;justify-content:center;align-items:center}.slide:not([data-zoom=fit]){display:block}
 .slide .stage{flex:none;box-shadow:0 0 0 1px #00000014,0 40px 80px -40px #00000059;transition:transform var(--glide-d) var(--glide),opacity var(--glide-d) ease-out}.slide:not(.is-current) .stage{transform:scale(.92);opacity:.4}.slide.is-current .stage iframe{pointer-events:auto}
-.nav{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#ffffffd9;color:var(--ink);box-shadow:0 0 0 1px #00000014,0 8px 24px -6px #00000033;backdrop-filter:blur(8px);opacity:.85;transition:opacity .2s,transform .35s var(--snap)}.nav:hover{opacity:1}.nav:active{transform:scale(.9);transition-duration:.2s,.08s}.nav.prev{left:14px}.nav.next{right:14px}.nav:disabled{opacity:0;pointer-events:none;transform:scale(.8)}
+.loupe-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line-2);background:var(--surface)}
+.loupe-toolbar .loupe-modes{display:flex;gap:2px;margin-inline:auto}
+.loupe-toolbar button{min-height:30px;padding:4px 9px;border-radius:5px;font-size:13px;color:var(--soft);white-space:nowrap}
+.loupe-toolbar button:hover:not(:disabled),.loupe-toolbar button[aria-pressed=true]{background:var(--chip);color:var(--text)}
+.loupe-toolbar .nav{font-size:17px;min-width:32px}.loupe-toolbar .nav:disabled{opacity:.35;cursor:default}
 .film{position:relative;display:flex;align-items:stretch;gap:4px;padding:8px 12px;overflow-x:auto;background:var(--surface);border-top:1px solid var(--line-2)}.film .film-all{flex:none;display:flex;align-items:center;gap:6px;padding:7px 12px;margin-right:6px;border-radius:8px;font-size:13px;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line-2)}.film .film-all:hover{color:var(--text)}
 .film-ind{position:absolute;left:0;top:0;width:0;height:0;border-radius:8px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);transition:transform var(--snap-d) var(--snap),width var(--snap-d) var(--snap),height var(--snap-d) var(--snap)}
 .film{align-items:flex-end;gap:12px;padding:12px 16px}.film .film-ind{display:none}.film .film-all{align-self:center}
-.film .th{flex:none;width:176px;display:grid;grid-template-columns:none;gap:6px;padding:0;border-radius:0;background:none;color:var(--soft)}.film .th:hover{background:none;color:var(--text)}
+.film .th{flex:1 1 176px;min-width:96px;max-width:220px;display:grid;grid-template-columns:none;gap:6px;padding:0;border-radius:0;background:none;color:var(--soft)}.film .th:hover{background:none;color:var(--text)}
 .film .th-pic{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px var(--line-2);transition:box-shadow .2s}.film .th:hover .th-pic{box-shadow:0 0 0 1px var(--soft)}.film .th[aria-current=true] .th-pic{box-shadow:0 0 0 2px var(--text)}.film .th-pic .stage{margin:0;border-radius:0}.film .th-pic .static{display:none}
 .film .th .fc{position:absolute;right:6px;top:6px;z-index:2}.film .th-meta{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;white-space:nowrap}.film .th[aria-current=true]{color:var(--text)}
 .film-go{flex:none;margin-left:auto;align-self:center;display:grid;gap:6px;justify-items:end}.film-go .pick:not([data-on]){background:var(--accent);color:#fff;box-shadow:none}.film-go .pick:not([data-on]) kbd{color:#fff;box-shadow:inset 0 0 0 1px #ffffff66}
@@ -113,7 +117,7 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 .panel-foot{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}.panel-foot .pick{flex:1;padding:8px 12px;font-size:13.5px}.panel-foot .pick:disabled{opacity:.45;cursor:default}.panel-foot .pick:disabled:hover{background:none}
 #send-choice[data-unsent]{color:#fff;background:var(--accent);box-shadow:none}#send-choice[data-unsent]:hover{filter:brightness(1.1)}.review-status{padding:4px 8px;border-radius:4px;background:var(--well);color:var(--text);font-size:12px;font-weight:600;white-space:nowrap}
 .panel[data-folded] .panel-scroll,.panel[data-folded] .panel-foot,.panel[data-folded] .panel-head .sum span{display:none}.panel[data-folded] .panel-head{flex-direction:column-reverse;padding:10px 6px;border:0;gap:10px}.panel[data-folded] .panel-head .sum{flex:none;flex-direction:column}.panel[data-folded] .panel-head .sum b{padding:1px 7px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tool{font-size:13px;padding:5px 12px;border-radius:6px;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line-2);transition:color .15s,background .2s}.tool:hover{color:var(--text)}.tool[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:none}
+.tool{font-size:13px;padding:5px 12px;border-radius:6px;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line-2);transition:color .15s,background .2s}.tool:hover{color:var(--text)}.tool[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:none}
 .hint{font-size:12px;line-height:1.9;color:var(--faint)}.hint kbd{font-family:var(--mono);font-size:12px;padding:0 5px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--soft)}
 
 
@@ -160,7 +164,7 @@ html[data-vt=reshape]::view-transition-new(*):only-child{animation:vt-in .3s .08
 .screen-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 72px 0}.screen-tabs button{font-size:13px;line-height:1.5;padding:4px 12px;border-radius:99px;color:var(--soft);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2)}.screen-tabs button:hover{color:var(--text)}.screen-tabs button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}.screen-tabs button:disabled{opacity:.45;cursor:default}
 
 @media(max-width:1180px){.dock .dock-hint{display:none}.bar{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}}
-@media(max-width:760px){.bar{grid-template-columns:1fr;padding:10px 16px}.bar-c .seg{min-width:0}.bar-c .seg button{padding-inline:9px}.bar-c{flex-wrap:wrap}.intro{padding:24px 16px 0}.grid{--cols:1!important;padding:24px 16px 48px;gap:48px}.loupe{position:static;display:flex;flex-direction:column}.surface{flex:none}.track{height:auto;align-items:flex-start}.slide{height:auto;padding:16px 12px}.loupe{right:0}#compare-view{position:static;display:block;overflow:visible}.grid{flex-direction:column;width:auto;padding:20px 16px 48px}.intro{position:static;padding:20px 16px 0}.dock{display:none}.panel{position:static;width:auto;border-left:0;border-top:1px solid var(--line-2);box-shadow:none}#compare-view{margin-right:0}.panel-scroll{overflow:visible}.info-body{padding:20px 16px}.nav{display:none}.comment-hint{left:50%;top:auto;bottom:16px;max-width:calc(100vw - 32px);word-break:keep-all}.rows{display:none}.slot,.row-head{height:auto}.slot.is-empty{min-height:96px}.screen-tabs{padding:12px 12px 0}.slot-label{display:block;align-self:flex-start;margin:0 0 6px;font-size:13px;font-weight:600;color:var(--soft)}.matrix .cap{position:static}}
+@media(max-width:760px){.bar{grid-template-columns:1fr;padding:10px 16px}.bar-c .seg{min-width:0}.bar-c .seg button{padding-inline:9px}.bar-c{flex-wrap:wrap}.intro{padding:24px 16px 0}.grid{--cols:1!important;padding:24px 16px 48px;gap:48px}.loupe{position:static;display:flex;flex-direction:column}.surface{flex:none}.track{height:auto;align-items:flex-start}.slide{height:auto;padding:16px 12px}.loupe{right:0}#compare-view{position:static;display:block;overflow:visible}.grid{flex-direction:column;width:auto;padding:20px 16px 48px}.intro{position:static;padding:20px 16px 0}.dock{display:none}.panel{position:static;width:auto;border-left:0;border-top:1px solid var(--line-2);box-shadow:none}#compare-view{margin-right:0}.panel-scroll{overflow:visible}.info-body{padding:20px 16px}.comment-hint{left:50%;top:auto;bottom:16px;max-width:calc(100vw - 32px);word-break:keep-all}.rows{display:none}.slot,.row-head{height:auto}.slot.is-empty{min-height:96px}.screen-tabs{padding:12px 12px 0}.slot-label{display:block;align-self:flex-start;margin:0 0 6px;font-size:13px;font-weight:600;color:var(--soft)}.matrix .cap{position:static}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;animation-delay:0s!important}.frame:hover{transform:none}}
 </style></head><body>
 <header class="bar" id="bar" hidden>
@@ -194,10 +198,18 @@ html[data-vt=reshape]::view-transition-new(*):only-child{animation:vt-in .3s .08
 </div>
 <main id="loupe" class="loupe" hidden data-i18n-aria-label="singleView">
  <div class="view">
-  <button type="button" class="nav prev" id="prev" data-i18n-aria-label="previous">←</button>
+  <div class="loupe-toolbar" id="loupe-tools" role="group" data-i18n-aria-label="loupeTools">
+   <button type="button" class="nav" id="prev" data-i18n-aria-label="previous">←</button>
+   <button type="button" class="nav" id="next" data-i18n-aria-label="next">→</button>
+   <div class="loupe-modes" role="group" data-i18n-aria-label="loupeSizing">
+    <button type="button" data-loupe-zoom="width" aria-pressed="true" data-i18n="widthFit"></button>
+    <button type="button" data-loupe-zoom="fit" aria-pressed="false" data-i18n="fit"></button>
+    <button type="button" data-loupe-zoom="actual" aria-pressed="false" data-i18n-aria-label="actual" data-i18n-title="actual">100%</button>
+   </div>
+   <button type="button" id="loupe-focus" aria-pressed="false" aria-keyshortcuts="F" data-i18n="focusView"></button>
+  </div>
   <div id="screen-tabs" class="screen-tabs" role="group" data-i18n-aria-label="screenTabs" hidden></div>
   <div id="surface" class="surface"><div id="track" class="track"></div></div>
-  <button type="button" class="nav next" id="next" data-i18n-aria-label="next">→</button>
  </div>
  <nav id="film" class="film" data-i18n-aria-label="switchDirection"></nav>
 </main>
@@ -254,9 +266,13 @@ const I18N = {
     "viewDirection": "{name} 한 장씩 보기",
     "selected": "고름",
     "peek": "누르면 크게 보기",
-    "fit": "창에 맞추기",
-    "actual": "실제 크기 100%",
-    "keyboardHint": "<kbd>←</kbd> <kbd>→</kbd> 다른 안 보기 · <kbd>P</kbd> 고르기 · <kbd>C</kbd> 의견 달기<br><kbd>Esc</kbd> 나란히 보기로 돌아가기",
+    "fit": "화면 맞춤",
+    "actual": "실제 크기",
+    "widthFit": "너비 맞춤",
+    "loupeSizing": "미리보기 크기",
+    "loupeTools": "한 장 보기 도구",
+    "focusView": "집중 보기",
+    "keyboardHint": "<kbd>←</kbd> <kbd>→</kbd> 다른 안 보기 · <kbd>P</kbd> 고르기 · <kbd>C</kbd> 의견 달기 · <kbd>F</kbd> 집중 보기<br><kbd>Esc</kbd> 나란히 보기로 돌아가기",
     "select": "고르기",
     "selectDirection": "이 안 고르기",
     "selectTitle": "이 안 고르기",
@@ -364,9 +380,13 @@ const I18N = {
     "viewDirection": "View {name}",
     "selected": "Selected",
     "peek": "Click to open",
-    "fit": "Fit to window",
-    "actual": "Actual size (100%)",
-    "keyboardHint": "<kbd>←</kbd> <kbd>→</kbd> Switch direction · <kbd>P</kbd> Select · <kbd>C</kbd> Comment<br><kbd>Esc</kbd> Back to compare",
+    "fit": "Fit screen",
+    "actual": "Actual size",
+    "widthFit": "Fit width",
+    "loupeSizing": "Preview sizing",
+    "loupeTools": "Single-view controls",
+    "focusView": "Focus view",
+    "keyboardHint": "<kbd>←</kbd> <kbd>→</kbd> Switch direction · <kbd>P</kbd> Select · <kbd>C</kbd> Comment · <kbd>F</kbd> Focus view<br><kbd>Esc</kbd> Back to compare",
     "select": "Select",
     "selectDirection": "Choose this direction",
     "selectTitle": "Select this direction",
@@ -512,7 +532,7 @@ function t(key, values={}) {
  const commentLabel=()=>[icon('comment'),document.createTextNode(t('commentMode')),el('kbd',null,'C')];
  const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)'),narrow=()=>matchMedia('(max-width:760px)').matches;
  const ease=n=>getComputedStyle(root).getPropertyValue(`--${n}`).trim()||'ease-out';
- let st={layout:'compare',viewport:'desktop',current:C[0].id,chosen:null,preview:'on-demand',...(SCREENS?{screen:null}:{})},stored=true,zoomActual=false,compareScroll=null,gridKey='',loupeKey='',toastTimer=0;
+ let st={layout:'compare',viewport:'desktop',current:C[0].id,chosen:null,preview:'on-demand',...(SCREENS?{screen:null}:{})},stored=true,loupeZoom='width',focusLoupe=false,compareScroll=null,gridKey='',loupeKey='',toastTimer=0;
  try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){for(const key of Object.keys(st))if(key in saved)st[key]=saved[key];if(!byId[st.chosen])st.chosen=null;if(!byId[st.current])st.current=C[0].id;if(!['compare','loupe'].includes(st.layout))st.layout='compare';if(!SIZES[st.viewport])st.viewport='desktop';if(st.preview!=='always')st.preview='on-demand';}}catch{stored=false;}
  if(SCREENS&&!cellOf(byId[st.current],st.screen))st.screen=byId[st.current].screens[0].screen;
  function save(){if(!stored)return;try{localStorage.setItem(KEY,JSON.stringify(st));}catch{stored=false;}}
@@ -629,11 +649,19 @@ function t(key, values={}) {
  const syncPreviews=()=>$$('.stage').forEach(syncPreview);
  function fit(s){
   if(!s.isConnected)return;
-  const native=viewOf(s).nativeViewport,size=native?{w:native.width,h:native.height}:SIZES[st.viewport],box=s.parentElement;let r;
-  if(box.classList.contains('slide')){const cs=getComputedStyle(box),w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),h=narrow()?(native?innerHeight-$('#bar').offsetHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom):Infinity):box.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);r=box.dataset.zoom==='actual'?1:Math.min(w/size.w,h/size.h,1);}
+  const view=viewOf(s),native=view.nativeViewport,size=native?{w:native.width,h:native.height}:SIZES[st.viewport],box=s.parentElement;
+  let r,height=size.h;
+  if(box.classList.contains('slide')){
+   const cs=getComputedStyle(box),w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+   const paddingY=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+   const h=(narrow()?innerHeight-$('#bar').offsetHeight-$('#loupe-tools').offsetHeight-$('#screen-tabs').offsetHeight:box.clientHeight)-paddingY;
+   const widthMode=box.dataset.zoom==='width';
+   r=box.dataset.zoom==='actual'?1:Math.min(w/size.w,widthMode?Infinity:h/size.h,1);
+   if(widthMode&&view.kind!=='image'&&r>0)height=Math.max(height,Math.floor(h/r));
+  }
   else r=Math.min(box.clientWidth/size.w,1);
   if(!(r>0))return;
-  s.style.width=`${size.w*r}px`;s.style.height=`${size.h*r}px`;s.querySelectorAll('iframe,img').forEach(m=>{m.style.width=`${size.w}px`;m.style.height=`${size.h}px`;m.style.transform=`scale(${r})`;});
+  s.style.width=`${size.w*r}px`;s.style.height=`${height*r}px`;s.querySelectorAll('iframe,img').forEach(m=>{m.style.width=`${size.w}px`;m.style.height=`${m.tagName==='IFRAME'?height:size.h}px`;m.style.transform=`scale(${r})`;});
  }
  // The picker inside a frame sizes its outlines by this scale; fit() itself stays free of comment state.
  function scaleNote(s){const m=s.querySelector('iframe');if(!REVIEW||!m)return;m.dataset.k=parseFloat(m.style.transform.slice(6))||1;tell(m,{type:'scale',k:Number(m.dataset.k)});}
@@ -744,7 +772,7 @@ function t(key, values={}) {
   if(!dir)track.style.transition='none';
   track.style.transform=`translateX(${-i*100}%)`;
   if(!dir){track.offsetWidth;track.style.transition='';}
-  $$('.slide').forEach(sl=>{const on=sl.dataset.id===st.current;sl.classList.toggle('is-current',on);sl.inert=!on;sl.dataset.zoom=on&&zoomActual?'actual':'fit';sl.firstElementChild.style.viewTransitionName=on?vtName(byId[sl.dataset.id],st.screen):'none';});
+  $$('.slide').forEach(sl=>{const on=sl.dataset.id===st.current;sl.classList.toggle('is-current',on);sl.inert=!on;sl.dataset.zoom=loupeZoom;sl.firstElementChild.style.viewTransitionName=on?vtName(byId[sl.dataset.id],st.screen):'none';});
   $('#prev').disabled=i<=0;$('#next').disabled=i>=list.length-1;
   $$('#film button[data-id]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===st.current)));
   const go2=$('#film .film-go');if(go2)go2.replaceChildren(pickButton(byId[st.current]));
@@ -757,11 +785,10 @@ function t(key, values={}) {
  function renderInfo(dir){
   const c=byId[st.current],body=$('#info-body');
   const sw=el('div','big-sw');(c.palette||[]).forEach(h=>{const d=el('div');const x=el('i');x.style.background=h;d.append(x,h.toUpperCase());sw.append(d);});
-  const tools=el('div','tools');const z=el('button','tool',zoomActual?t('fit'):t('actual'));z.id='zoom';z.type='button';z.setAttribute('aria-pressed',String(zoomActual));z.addEventListener('click',toggleZoom);tools.append(z);
   const hint=el('p','hint');hint.innerHTML=t('keyboardHint')+(SCREENS?`<br>${t('screenHint')}`:'');
   const blocks=[el('span','idx',no(c)),el('h2','name',c.name)];
   if(c.concept)blocks.push(el('p','north',c.concept));if(sw.children.length)blocks.push(sw);const spec=specList(c);if(spec)blocks.push(spec);
-  blocks.push(pickButton(c),tools,hint);
+  blocks.push(pickButton(c),hint);
   body.replaceChildren(...blocks);paintChoice();
   if(dir)animate(body,[{opacity:0,transform:`translateX(${dir*18}px)`},{opacity:1,transform:'none'}],{duration:420,easing:ease('glide')});
  }
@@ -844,10 +871,10 @@ function t(key, values={}) {
  // The panel's width changes the board's room, so a fitted board refits after it.
  const relayout=()=>requestAnimationFrame(()=>{if(st.layout==='compare')sizeCards();fitAll();});
  // The review panel sits beside both views. Without a server it only shows the open direction.
- const panelShown=()=>REVIEW||!!st.chosen||st.layout==='loupe';
+ const panelShown=()=>!focusLoupe&&(REVIEW||!!st.chosen||st.layout==='loupe');
  function layoutPanel(){
   const p=$('#panel'),on=panelShown();p.hidden=!on;p.toggleAttribute('data-folded',folded);
-  root.style.setProperty('--panel-w',on?(folded?'48px':'var(--panel-open)'):'0px');
+  root.style.setProperty('--panel-w',on?(folded?'48px':st.layout==='loupe'?'clamp(248px,28vw,var(--panel-open))':'var(--panel-open)'):'0px');
   const f=$('#panel-fold');f.textContent=folded?'‹':'›';f.title=folded?t('panelUnfold'):t('panelFold');f.setAttribute('aria-label',f.title);f.setAttribute('aria-expanded',String(!folded));
   $('#info-body').hidden=st.layout!=='loupe';
  }
@@ -899,8 +926,18 @@ function t(key, values={}) {
   if(e.key.toLowerCase()==='c'){e.preventDefault();setCommenting(!commenting);}
   else if(e.key==='Escape'&&(pending||commenting)){e.stopImmediatePropagation();if(pending)closeBubble();else setCommenting(false);}
  });
- function toggleZoom(){
-  morph(()=>{zoomActual=!zoomActual;const sl=$('.slide.is-current');sl.dataset.zoom=zoomActual?'actual':'fit';fitAll();sl.scrollTo(0,0);const z=$('#zoom');z.textContent=zoomActual?t('fit'):t('actual');z.setAttribute('aria-pressed',String(zoomActual));},'reshape');
+ function setLoupeZoom(mode){
+  if(loupeZoom===mode)return;
+  loupeZoom=mode;
+  $$('[data-loupe-zoom]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.loupeZoom===mode)));
+  $$('.slide').forEach(sl=>sl.dataset.zoom=mode);
+  fitAll();$('.slide.is-current')?.scrollTo(0,0);
+ }
+ function setFocusLoupe(on){
+  focusLoupe=on;
+  $('#loupe-focus').setAttribute('aria-pressed',String(on));
+  $('#film').hidden=on;
+  layoutPanel();fitAll();placeFilm(true);
  }
 
  function render(){
@@ -917,7 +954,7 @@ function t(key, values={}) {
   if(layout===st.layout&&!(id&&id!==st.current)&&!(screen&&screen!==st.screen))return;
   const board=$('#compare-view');if(layout==='loupe'&&st.layout==='compare')compareScroll={x:board.scrollLeft,y:board.scrollTop};
   closeBubble();clearHover();
-  if(id)st.current=id;if(screen)st.screen=screen;st.layout=layout;zoomActual=false;
+  if(id)st.current=id;if(screen)st.screen=screen;st.layout=layout;if(layout==='compare')setFocusLoupe(false);
   if(SCREENS&&!cellOf(byId[st.current],st.screen))st.screen=byId[st.current].screens[0].screen;save();
   morph(()=>{
    render();
@@ -931,11 +968,11 @@ function t(key, values={}) {
  function go(id){
   const list=loupeList(),from=list.findIndex(c=>c.id===st.current),to=list.findIndex(c=>c.id===id);
   if(to<0||to===from)return;
-  closeBubble();st.current=id;zoomActual=false;save();syncLoupe(Math.sign(to-from));fitAll();
+  closeBubble();st.current=id;save();syncLoupe(Math.sign(to-from));fitAll();
  }
  function setScreen(screen){
   if(!SCREENS||screen===st.screen||!cellOf(byId[st.current],screen))return;
-  closeBubble();st.screen=screen;zoomActual=false;save();syncLoupe(0);fitAll();
+  closeBubble();st.screen=screen;save();syncLoupe(0);fitAll();
  }
  // Up and down keep the direction and move to its next page that exists.
  function stepScreen(d){
@@ -945,7 +982,7 @@ function t(key, values={}) {
  }
  function goCell(id,screen){
   if(!SCREENS||screen===st.screen){go(id);return;}
-  closeBubble();st.current=id;st.screen=screen;zoomActual=false;save();syncLoupe(0);fitAll();
+  closeBubble();st.current=id;st.screen=screen;save();syncLoupe(0);fitAll();
  }
  function step(d){const list=loupeList(),i=list.findIndex(c=>c.id===st.current),n=list[i+d];if(n)go(n.id);else nudge(d);}
  function nudge(d){animate($('.slide.is-current .stage'),[{transform:'none'},{transform:`translateX(${d*14}px)`},{transform:'none'}],{duration:320,easing:'ease-out'});}
@@ -1056,7 +1093,7 @@ function t(key, values={}) {
  // The top hint says comments exist before anyone finds the button; it leaves after the first comment or a close.
  function paintHint(){
   const h=$('#comment-hint');if(!h)return;
-  const idle=!commenting&&!comments.length&&!hintClosed&&REVIEW;h.hidden=!(commenting||idle);h.toggleAttribute('data-idle',idle);
+  const idle=!commenting&&!comments.length&&!hintClosed&&REVIEW;h.hidden=st.layout==='loupe'||!(commenting||idle);h.toggleAttribute('data-idle',idle);
   if(h.hidden)return;
   if(!idle){h.replaceChildren(document.createTextNode(t('commentHint')));return;}
   const go=el('button','go');go.type='button';go.append(document.createTextNode(t('discoverHint')),el('kbd',null,'C'));go.addEventListener('click',()=>setCommenting(true));
@@ -1100,10 +1137,12 @@ function t(key, values={}) {
  $$('button[data-viewport]').forEach(b=>b.addEventListener('click',()=>{if(st.viewport===b.dataset.viewport)return;st.viewport=b.dataset.viewport;save();fitting=true;morph(render,'reshape');}));
  // 모든 안에 고정 캔버스가 있으면，넓은 화면과 휴대폰을 바꿔도 달라지지 않습니다，접기。
  if(VIEWS.every(c=>c.nativeViewport))$('[data-i18n-aria-label="viewportLabel"]').style.display='none';
+ $$('[data-loupe-zoom]').forEach(b=>b.addEventListener('click',()=>setLoupeZoom(b.dataset.loupeZoom)));
+ $('#loupe-focus').addEventListener('click',()=>setFocusLoupe(!focusLoupe));
  $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
  document.addEventListener('keydown',e=>{
   if(e.target.closest?.('textarea,input,summary')||e.metaKey||e.ctrlKey||e.altKey||st.layout!=='loupe')return;
-  if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(SCREENS&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();stepScreen(e.key==='ArrowDown'?1:-1);}else if(e.key==='Escape')setLayout('compare');else if(e.key.toLowerCase()==='p')choose(st.current);
+  if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(SCREENS&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();stepScreen(e.key==='ArrowDown'?1:-1);}else if(e.key==='Escape'){if(focusLoupe)setFocusLoupe(false);else setLayout('compare');}else if(e.key.toLowerCase()==='f')setFocusLoupe(!focusLoupe);else if(e.key.toLowerCase()==='p')choose(st.current);
  });
  function syncBars(){root.style.setProperty('--bar-h',`${$('#bar').offsetHeight}px`);placeThumbs(true);placeFilm(true);if(st.layout==='compare')requestAnimationFrame(()=>{sizeCards();fitAll();});else refit();}
  window.addEventListener('resize',syncBars,{passive:true});

@@ -28,7 +28,7 @@ function waitingProcess() {
   }
   return null;
 }
-const LAUNCHED_BY = process.argv.includes("--wait") ? waitingProcess() : null;
+const LAUNCHED_BY = process.argv.some((arg) => arg === "--wait" || arg === "--session") ? waitingProcess() : null;
 const SCRIPTS = path.join(ROOT, "scripts");
 // JSTYLE_TEST_VERSION lets tests stand in an older daemon.
 const VERSION = process.env.JSTYLE_TEST_VERSION || JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).version;
@@ -51,11 +51,12 @@ usage   jstyle <command> [options]
 
 비교와 보기
   explore  디자인 시안 폴더를 비교 화면 한 장으로 만들고 띄웁니다
+  open     비교 화면을 열고 선택을 받을 연결을 준비합니다
   serve    파일이나 폴더를 캐시 없는 로컬 서버로 띄웁니다
   kit      컴포넌트 키트를 엽니다
   library  패턴 라이브러리를 엽니다
   hub      여러 페이지의 비교 화면을 한 서버로 모아 띄웁니다
-  daemon   모든 프로젝트를 띄우는 데몬 (보통 hub·explore·serve가 자동으로 띄움)
+  daemon   모든 프로젝트를 띄우는 데몬 (보통 open·hub·explore·serve가 자동으로 띄움)
 
 캡처와 자료
   shoot    화면 크기별 캡처, 연속 프레임, 녹화
@@ -77,7 +78,7 @@ usage   jstyle <command> [options]
 각 명령의 옵션: jstyle <command> --help
 `;
 
-const EXPLORE_HELP = `usage: jstyle explore <inputs...> [--output FILE] [--force] [--serve|--no-serve] [--wait] [--idle MIN] [--no-open] [--host HOST] [--port PORT]
+const EXPLORE_HELP = `usage: jstyle explore <inputs...> [--output FILE] [--force] [--serve|--no-serve] [--wait|--session] [--idle MIN] [--no-open] [--host HOST] [--port PORT]
 
 디자인 시안 폴더, HTML 파일 또는 manifest.json으로 비교 화면을 만듭니다.
 터미널에서 실행하면 만든 뒤 로컬 서버로 띄워 엽니다. 파이프나 에이전트처럼
@@ -85,7 +86,7 @@ const EXPLORE_HELP = `usage: jstyle explore <inputs...> [--output FILE] [--force
 결과 JSON 한 줄은 stdout, 안내는 stderr로 나옵니다.
 
 띄운 비교 화면에서 안을 고르면 의견과 함께 비교 화면 옆 choice.json에 저장됩니다.
---wait는 띄운 뒤 첫 선택을 기다렸다가 고른 안을 JSON 한 줄로 stdout에 쓰고 끝납니다.
+--wait는 첫 선택을 JSON 한 줄로 쓰고 끝납니다. --session은 선택과 의견을 계속 받아 호출한 프로세스가 끝날 때 닫습니다.
 같은 포트에 jstyle hub가 떠 있으면 서버를 띄우지 않고 그 허브에서 기다립니다.
 기본 주소(127.0.0.1:8765)에서는 데몬(jstyle daemon)에 붙고, 떠 있는 데몬이 없으면 분리 실행합니다.
 에이전트는 이 명령을 백그라운드로 실행하고, 끝나면 그 결과로 작업을 이어 갑니다.
@@ -124,19 +125,23 @@ function splitExploreArgs(argv) {
     };
     if (arg === "--serve") view.serve = true;
     else if (arg === "--wait") view.wait = true;
+    else if (arg === "--session") view.session = true;
     else if (arg === "--idle") view.idle = Number(value());
     else if (arg === "--no-serve") view.serve = false;
     else if (arg === "--no-open") view.open = false;
     else if (arg === "--host") view.host = value();
-    else if (arg === "--port") view.port = Number(value());
+    else if (arg === "--port") Object.assign(view, { port: Number(value()), portGiven: true });
     else if (arg === "-h" || arg === "--help") view.help = true;
     else if (arg === "--help-build") view.helpBuild = true;
     else build.push(arg);
   }
   if (!Number.isInteger(view.port) || view.port < 0 || view.port > 65535) throw new Error("--port는 0~65535 사이의 정수여야 합니다");
+  if (view.wait && view.session) throw new Error("--wait와 --session은 함께 쓸 수 없습니다");
+  if (view.session && view.serve === false) throw new Error("--session은 --no-serve와 함께 쓸 수 없습니다");
   if (view.wait && view.serve === false) throw new Error("--wait는 --no-serve와 함께 쓸 수 없습니다");
   if (view.idle !== undefined && !(view.idle >= 0)) throw new Error("--idle은 0 이상의 분이어야 합니다(0은 끄지 않음)");
-  if (view.wait) view.serve = true;
+  if (view.wait || view.session) view.serve = true;
+  if (view.session && !view.portGiven) view.port = 0;
   return [build, view];
 }
 
@@ -160,10 +165,10 @@ async function explore(argv) {
   process.stderr.write(`${green("✓")} 비교 화면 ${built.candidates}개 안 ${dim(`(${built.bytes} bytes)`)}\n  ${built.output}\n`);
   const shouldServe = view.serve ?? Boolean(process.stdout.isTTY && process.stdin.isTTY);
   if (!shouldServe) {
-    hint("next", `jstyle serve ${JSON.stringify(built.output)} --wait`);
+    hint("next", `jstyle open ${JSON.stringify(built.output)} --wait`);
     return 0;
   }
-  return serveExplorer({ root: path.dirname(built.output), page: path.basename(built.output), host: view.host, port: view.port, open: view.open, wait: Boolean(view.wait), idle: view.idle, kind: "explore" });
+  return serveExplorer({ root: path.dirname(built.output), page: path.basename(built.output), host: view.host, port: view.port, open: view.open, wait: Boolean(view.wait), session: Boolean(view.session), idle: view.idle, kind: "explore" });
 }
 
 // Serves a page; an explorer page also accepts the picked direction. With wait,
@@ -174,8 +179,25 @@ async function explore(argv) {
 const DEFAULT_IDLE = 30;
 const idleFor = (idle, pinged) => idle ?? (pinged ? DEFAULT_IDLE : 0);
 
-async function serveExplorer({ root, page, host, port, open, wait, idle, kind = "serve" }) {
+async function serveExplorer({ root, page, host, port, open, wait, session, idle, kind = "serve" }) {
   const { serve, explorerChoice } = await import("../scripts/serve.mjs");
+  if (session) {
+    const parent = LAUNCHED_BY ?? process.ppid;
+    if (parent <= 1) return fail("연결을 유지할 상위 프로세스를 찾을 수 없습니다");
+    const { sessionAddress, sessionRelay } = await import("../scripts/lib/session-relay.mjs");
+    const owner = process.platform === "win32" ? "" : spawnSync("ps", ["-o", "comm=", "-p", String(parent)], { encoding: "utf8" }).stdout?.trim() ?? "";
+    const address = sessionAddress(path.basename(owner));
+    const report = (record, file) => process.stdout.write(JSON.stringify({ ...record, file }) + "\n");
+    const choice = explorerChoice(root, page, report, { session: true, relay: address ? sessionRelay(address) : null });
+    if (!choice) return fail(`${path.join(root, page)}는 jstyle explore로 만든 비교 화면이 아닙니다`);
+    try {
+      await serve({ root, page, host, port, open, choice, registry: { kind, session: true, parent, idle: idle ?? 0 } });
+      process.stderr.write(`${dim("session:")} ${address ? address.split(":")[0] + " 세션에 선택과 의견을 넣습니다." : "선택과 의견을 stdout으로 받습니다."} 호출한 프로세스가 끝나면 연결을 닫습니다\n`);
+      return null;
+    } catch (error) {
+      return fail(error.message, 1);
+    }
+  }
   const file = path.join(root, page.split("#")[0]);
   if (explorerChoice(root, page, null)) {
     // A comparison page goes to the hub on the port, starting the daemon when there is none.
@@ -184,6 +206,7 @@ async function serveExplorer({ root, page, host, port, open, wait, idle, kind = 
     if (done !== null) return done;
     port = await freePortFor(port, fellBack);
   } else {
+    if (kind === "open") return fail(`${path.join(root, page)}는 jstyle explore로 만든 비교 화면이 아닙니다`);
     if (wait) return fail(`${path.join(root, page)}는 jstyle explore로 만든 비교 화면이 아니어서 --wait를 쓸 수 없습니다`);
     // A file goes to the daemon with its folder as a project. A bare folder stays here: on a hub its address is the project page, not a listing.
     if (page && daemonWanted(host, port)) {
@@ -240,17 +263,26 @@ JSTYLE_NO_DAEMON=1, 다른 --port, loopback이 아닌 --host에서는 이 명령
 이 명령이 띄운 kit, library와 다른 파일은 열린 화면 신호를 보내지 않으므로 기본으로 직접 끌 때까지 둡니다.
 `;
 
+const OPEN_HELP = `usage: jstyle open [<style-explorer.html|folder>] [--wait|--session] [--no-open] [--host HOST] [--port PORT] [--idle MIN]
+
+비교 화면을 열고 고른 안을 choice.json에 저장합니다.
+파일 대신 폴더를 주거나 경로를 생략하면 그 폴더의 style-explorer.html을 엽니다.
+필요한 로컬 서버는 자동으로 띄웁니다.
+--wait는 첫 선택을 받으면 끝납니다.
+--session은 별도 데몬 없이 선택과 의견을 계속 받으며, 호출한 프로세스가 끝나면 닫힙니다.
+`;
+
 // fixedPage is set for kit and library, which always serve the jstyle folder.
-async function serveCommand(argv, fixedPage = null) {
+async function serveCommand(argv, fixedPage = null, openExplorer = false) {
   const { parseServeArgs, serve } = await import("../scripts/serve.mjs");
   let options;
   try {
-    options = parseServeArgs(argv, { host: "127.0.0.1", port: DAEMON_PORT, open: true });
+    options = parseServeArgs(argv, { host: "127.0.0.1", port: DAEMON_PORT, open: true, allowSession: openExplorer });
   } catch (error) {
     return fail(error.message);
   }
   if (options.help) {
-    process.stdout.write(SERVE_HELP);
+    process.stdout.write(openExplorer ? OPEN_HELP : SERVE_HELP);
     return 0;
   }
   let root;
@@ -261,18 +293,18 @@ async function serveCommand(argv, fixedPage = null) {
     page = fixedPage + (options.pageGiven ? "#" + options.page.replace(/^#/, "") : "");
   } else if (options.root) {
     root = path.resolve(options.root);
-    page = options.page ?? "";
+    page = options.page ?? (openExplorer ? "style-explorer.html" : "");
   } else {
-    if (!options.pageGiven) return fail("띄울 파일이나 폴더를 주세요. 예: jstyle serve explore/style-explorer.html");
-    const target = path.resolve(options.page);
+    if (!options.pageGiven && !openExplorer) return fail("띄울 파일이나 폴더를 주세요. 예: jstyle serve explore/style-explorer.html");
+    const target = path.resolve(options.page ?? ".");
     const info = fs.statSync(target, { throwIfNoEntry: false });
     if (!info) return fail(`찾을 수 없습니다: ${target}`);
-    [root, page] = info.isDirectory() ? [target, ""] : [path.dirname(target), path.basename(target)];
+    [root, page] = info.isDirectory() ? [target, openExplorer ? "style-explorer.html" : ""] : [path.dirname(target), path.basename(target)];
   }
   if (page && !fs.statSync(path.join(root, page.split("#")[0]), { throwIfNoEntry: false })?.isFile()) {
     return fail(`${page.split("#")[0]}가 ${root}에 없습니다`);
   }
-  if (!fixedPage) return serveExplorer({ root, page, host: options.host, port: options.port, open: options.open, wait: Boolean(options.wait), idle: options.idle });
+  if (!fixedPage) return serveExplorer({ root, page, host: options.host, port: options.port, open: options.open, wait: Boolean(options.wait), session: Boolean(options.session), idle: options.idle, kind: openExplorer ? "open" : "serve" });
   if (daemonWanted(options.host, options.port)) {
     // kit and library open from the daemon's own copy of the skill folder.
     const { SKILL_SLUG } = await import("../scripts/serve.mjs");
@@ -899,7 +931,7 @@ async function psCommand(argv) {
     return 0;
   }
   for (const r of records) {
-    const idle = r.idle > 0 ? `${r.idle}분 유휴 시 종료` : r.wait ? "선택을 받으면 종료" : "직접 끌 때까지";
+    const idle = r.session ? "호출한 프로세스와 함께 종료" : r.idle > 0 ? `${r.idle}분 유휴 시 종료` : r.wait ? "선택을 받으면 종료" : "직접 끌 때까지";
     const name = Array.isArray(r.projects) ? r.projects.map((p) => p.slug).join(", ") : r.project ?? "";
     process.stdout.write(`${cyan(String(r.port).padEnd(6))}${String(r.daemon ? "daemon" : r.kind ?? "?").padEnd(8)}${name}  ${dim(`${ago(r.started)} 전 시작 · 마지막 요청 ${ago(r.lastActivity)} 전 · ${idle}`)}\n`);
     const home = process.env.HOME || "";
@@ -1198,6 +1230,8 @@ async function main(argv) {
       return 0;
     case "explore":
       return explore(rest);
+    case "open":
+      return serveCommand(rest, null, true);
     case "serve":
       return serveCommand(rest);
     case "kit":
@@ -1229,7 +1263,7 @@ async function main(argv) {
     case "update":
       return updateCommand(rest);
     default: {
-      const names = ["explore", "hub", "ps", "stop", "serve", "kit", "library", "shoot", "media", "image", "measure", "check", "eval", "doctor", "update", "version"];
+      const names = ["explore", "hub", "ps", "stop", "open", "serve", "kit", "library", "shoot", "media", "image", "measure", "check", "eval", "doctor", "update", "version"];
       const near = names.find((name) => name.startsWith(command.slice(0, 2)));
       fail(`알 수 없는 명령: ${command}`);
       if (near) hint("try", `jstyle ${near}`);

@@ -923,6 +923,8 @@ function loadManifestData(raw, manifestPath, { includeManifest }) {
     if (cell ? !isBool(interactive) : !isBool(baseline) || !isBool(interactive)) {
       problems.push(cell ? `${where}interactive는 true 또는 false여야 합니다` : `${where}baseline과 interactive는 true 또는 false여야 합니다`);
     } else if (interactive && kind !== "html" && kind !== null) problems.push(`${where}interactive는 html 안에만 쓸 수 있습니다`);
+    const elementReview = getOr(spec, "elementReview", false);
+    if (!isBool(elementReview) || (elementReview && kind !== "url")) problems.push(`${where}elementReview는 URL 안에 true 또는 false로 지정합니다`);
     let source = null;
     let url = null;
     if (kind === "url") {
@@ -947,7 +949,7 @@ function loadManifestData(raw, manifestPath, { includeManifest }) {
         if (source) inputs.add(source);
       }
     }
-    return { kind, interactive, source, url, viewport: cellViewport };
+    return { kind, interactive, source, url, viewport: cellViewport, elementReview, snapshot: spec.has("snapshot") ? attempt(() => textField(spec, "snapshot", { where })) : null };
   };
   const renderCell = (cell, where) => {
     const { kind, interactive, source, url } = cell;
@@ -999,10 +1001,10 @@ function loadManifestData(raw, manifestPath, { includeManifest }) {
       specs = [[null, checkCell(candidate, where, candidateViewport, baseline)]];
     } else {
       if (!isBool(baseline)) problems.push(`${where}baseline은 true 또는 false여야 합니다`);
-      const mixed = ["source", "url", "kind", "interactive"].filter((name) => candidate.has(name));
+      const mixed = ["source", "url", "kind", "interactive", "snapshot", "elementReview"].filter((name) => candidate.has(name));
       const cellMap = candidate.has("screens") ? candidate.get("screens") : null;
       if (mixed.length) {
-        problems.push(`${where}맨 위에 screens가 있으면 source, url, kind, interactive는 screens 안의 칸에 씁니다. 예: "screens": {"목록": {"source": "a/list.html"}}`);
+        problems.push(`${where}맨 위에 screens가 있으면 source, url, kind, interactive, snapshot, elementReview는 screens 안의 칸에 씁니다. 예: "screens": {"목록": {"source": "a/list.html"}}`);
       } else if (cellMap === null) {
         problems.push(`${where}맨 위에 screens가 있으면 안마다 screens가 필요합니다. 예: "screens": {"목록": {"source": "a/list.html"}}`);
       } else if (!isDict(cellMap)) {
@@ -1038,13 +1040,29 @@ function loadManifestData(raw, manifestPath, { includeManifest }) {
     if (problems.length > before || !specs.length) return;
     const cells = [];
     for (const [screen, spec] of specs) {
-      const cell = renderCell(spec, screen === null ? where : `${where}${screen}: `);
+      const cellWhere = screen === null ? where : `${where}${screen}: `;
+      const cell = renderCell(spec, cellWhere);
       if (!cell) return;
-      cells.push({ screen, ...cell });
+      const snapshots = {};
+      if (cell.kind !== "image") {
+        const sizes = cell.viewport ? { fixed: Object.fromEntries(cell.viewport) } : { desktop: { width: 1280, height: 900 }, mobile: { width: 390, height: 844 } };
+        for (const [mode, size] of Object.entries(sizes)) {
+          const automatic = screen === null ? joinPath(joinPath(folder, "shots"), `${identifier}-${size.width}x${size.height}.png`) : null;
+          const filename = cell.snapshot ? resolvePath(joinPath(folder, cell.snapshot)) : automatic;
+          if (filename && (cell.snapshot || isFile(filename))) {
+            const image = attempt(() => {
+              if (!isFile(filename)) throw valueError(`${cellWhere}snapshot 파일을 찾을 수 없습니다: ${cell.snapshot}`);
+              return prepareImage(filename, inputs);
+            });
+            if (image) snapshots[mode] = image;
+          }
+        }
+      }
+      cells.push({ screen, ...cell, snapshots });
     }
     const [first] = cells;
     if (candidateName === null) candidateName = inferredName(first.kind, first.source, first.url, index);
-    const shown = (cell) => ({ kind: cell.kind, content: cell.content, sourceLabel: cell.sourceLabel });
+    const shown = (cell) => ({ kind: cell.kind, content: cell.content, sourceLabel: cell.sourceLabel, ...(cell.elementReview ? { elementReview: true } : {}), ...(Object.keys(cell.snapshots).length ? { snapshots: cell.snapshots } : {}) });
     const fixed = (cell) => (cell.viewport ? { nativeViewport: cell.viewport } : {});
     output.push({
       id: identifier,
@@ -1066,7 +1084,12 @@ function loadManifestData(raw, manifestPath, { includeManifest }) {
   // The current version always sits first so every direction is read against it.
   output.sort((a, b) => Number(!a.baseline) - Number(!b.baseline));
   data.candidates = output;
-  const canonical = jsonDumps(data, { sortKeys: true, separators: [",", ":"] });
+  const withoutReview = ({ elementReview, ...view }) => view;
+  const identity = output.map(({ screens, ...candidate }) => ({
+    ...withoutReview(candidate),
+    ...(screens ? { screens: screens.map(withoutReview) } : {}),
+  }));
+  const canonical = jsonDumps({ ...data, candidates: identity }, { sortKeys: true, separators: [",", ":"] });
   data.fingerprint = createHash("sha256").update(encodeUtf8(canonical)).digest("hex").slice(0, 24);
   return [data, inputs];
 }
@@ -1215,6 +1238,7 @@ concept/typography/palette/traits는 설명을 더하며 비우면 보이지 않
   kind: html, image(PNG/JPEG/WebP), url. url은 source 대신 url을 씁니다.
     localhost, 127.0.0.1, ::1의 개발 서버만 받을 수 있습니다.
   serve: {"command":"실행 명령", "cwd":"프로젝트 절대 경로", "url":"서비스 주소"}
+  snapshot: 파일로 준비한 PNG, JPEG 또는 WebP 미리보기.
   interactive: 움직이는 단일 HTML. 스크립트는 안에 넣고 외부 통신·파일을 읽지 않습니다.
     저장소는 닫은 뒤 비우며 alert/confirm 대신 페이지 안 대화상자를 씁니다.
   baseline: 기존 화면을 첫 항목으로 보입니다. 한 회차에 최대 하나입니다.

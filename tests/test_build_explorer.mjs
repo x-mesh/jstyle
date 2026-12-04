@@ -581,7 +581,7 @@ test("a served page sends the pick and notes instead of copying", { skip: CHROME
   const observed = JSON.parse(probed.stdout);
   const table = i18nTable().ko;
   assert.equal(observed.toast, table.sent);
-  assert.equal(observed.button, table.selectedSent);
+  assert.equal(observed.button, table.selected);
   assert.deepEqual(observed.tools, ["dark", "light", "light", "dark", "dark"]);
   assert.equal(observed.after, table.sendFailed);
   assert.deepEqual(observed.copied, ["jstyle 비교 결과 · 프로젝트 · 01회\n고른 안: 01 첫 번째 안\n전체 의견: 헤더 여백 줄이기"]);
@@ -1465,6 +1465,12 @@ test("live candidates accept only local dev servers", (t) => {
   f.save();
   f.build();
   assert.deepEqual(payload(f.page()).candidates.map((c) => c.id), ["live", "a"]);
+  const beforeReview = payload(f.page()).fingerprint;
+  f.data.candidates[1].elementReview = true;
+  f.save();
+  f.build(true);
+  assert.equal(payload(f.page()).candidates[0].elementReview, true);
+  assert.equal(payload(f.page()).fingerprint, beforeReview);
   for (const url of ["https://example.com/", "file:///etc/passwd", "http://user:pw@localhost:3000/"]) {
     f.data.candidates[1].url = url;
     f.save();
@@ -1808,10 +1814,10 @@ test("changing one matrix cell changes the fingerprint", (t) => {
 
 test("matrix manifests report each problem", async (t) => {
   const cases = [
-    ["mixing page cells with a candidate source", (d) => { d.candidates[0].source = "a-list.html"; }, /안 a: 맨 위에 screens가 있으면 source, url, kind, interactive, snapshot은 screens 안의 칸에 씁니다/],
+    ["mixing page cells with a candidate source", (d) => { d.candidates[0].source = "a-list.html"; }, /안 a: 맨 위에 screens가 있으면 source, url, kind, interactive, snapshot, elementReview는 screens 안의 칸에 씁니다/],
     ["an unknown page", (d) => { d.candidates[0].screens["도움말"] = { source: "a-list.html" }; }, /안 a: screens의 "도움말"은 맨 위 screens에 없습니다/],
     ["a direction without cells", (d) => { d.candidates[0].screens = {}; }, /안 a: screens에 칸이 하나 이상 필요합니다/],
-    ["a direction with a source and no screens", (d) => { delete d.candidates[0].screens; d.candidates[0].source = "a-list.html"; }, /안 a: 맨 위에 screens가 있으면 source, url, kind, interactive, snapshot은/],
+    ["a direction with a source and no screens", (d) => { delete d.candidates[0].screens; d.candidates[0].source = "a-list.html"; }, /안 a: 맨 위에 screens가 있으면 source, url, kind, interactive, snapshot, elementReview는/],
     ["a direction without screens", (d) => { delete d.candidates[0].screens; }, /안 a: 맨 위에 screens가 있으면 안마다 screens가 필요합니다/],
     ["repeated page names", (d) => { d.screens = ["목록", "목록"]; }, /manifest\.screens의 페이지 이름 "목록"이 겹칩니다/],
     ["page names that differ only by spaces", (d) => { d.screens = ["목록", " 목록 "]; }, /manifest\.screens의 페이지 이름 "목록"이 겹칩니다/],
@@ -1958,5 +1964,57 @@ test("on-demand previews use snapshots and limit live frames", { skip: CHROME_SK
   assert.equal(observed.status, 0, observed.stderr);
   assert.deepEqual(JSON.parse(observed.stdout), {
     mode: "on-demand", snapshot: true, initial: 0, hover: 1, leave: 0, always: 6, reset: 0, single: 1, film: 0,
+  });
+});
+
+test("an unsent choice is persisted and retried with the same delivery ID", { skip: CHROME_SKIP("choice recovery checks") }, async (t) => {
+  const f = new Fixture(t);
+  f.data.lang = "en";
+  f.save();
+  f.build();
+  const probe = String.raw`<script>
+(async()=>{
+ const key='jstyle:'+DATA.fingerprint+':pending-choice:'+location.pathname;
+ const store=()=>JSON.parse(localStorage.getItem(key));
+ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const wait=async condition=>{for(let n=0;n<100&&!condition();n++)await delay(40);};
+ const showResult=(value)=>{const result=document.createElement('pre');result.id='recovery-result';result.textContent=JSON.stringify(value);document.body.append(result);};
+ const original=window.fetch;
+ let retry,disconnected=true;
+ window.fetch=async (url, options)=>{
+  if(url!=='/__jstyle/choice')return original(url,options);
+  if(disconnected)throw new TypeError('Disconnected');
+  retry=JSON.parse(options.body);
+  return Response.json({ok:true,waiting:0});
+ };
+ Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{}},configurable:true});
+ const notes=document.querySelector('#review .notes textarea');
+ notes.value='Keep the header';notes.dispatchEvent(new Event('input'));
+ document.querySelector('#grid [data-pick]').click();
+ await wait(()=>!document.querySelector('#choice-recovery').hidden);
+ const prior=store(),visible=!document.querySelector('#choice-recovery').hidden;
+ disconnected=false;
+ document.querySelector('#choice-retry').click();
+ await wait(()=>!store());
+ showResult({visible,retained:prior?.body.notes,retry:retry?.notes,sameId:retry?.deliveryId===prior?.deliveryId,cleared:!store(),hidden:document.querySelector('#choice-recovery').hidden});
+})();
+</script>`;
+  writeText(f.output, f.page().replace("</body></html>", () => probe + "</body></html>"));
+  const child = spawn(process.execPath, [path.join(ROOT, "bin", "jstyle.mjs"), "open", f.output, "--no-open", "--port", "0"]);
+  t.after(() => child.kill());
+  const url = await new Promise((resolve, reject) => {
+    let stderr = "";
+    child.stderr.on("data", chunk => {
+      stderr += chunk;
+      const match = / at (http:\/\/\S+\?t=[0-9a-f]+)/.exec(stderr);
+      if (match) resolve(match[1]);
+    });
+    child.once("exit", code => reject(new Error(`exited ${code}: ${stderr}`)));
+  });
+  const observed = f.runBrowserProbe("recovery-result", "chrome-recovery", url);
+  assert.equal(observed.status, 0, observed.stderr);
+  assert.deepEqual(JSON.parse(observed.stdout), {
+    visible: true, retained: "Keep the header", retry: "Keep the header", sameId: true,
+    cleared: true, hidden: true,
   });
 });

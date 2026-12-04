@@ -23,9 +23,9 @@ function jstyle(args, options = {}) {
   return spawnSync(process.execPath, [CLI, ...args], { encoding: "utf8", env: { ...process.env, NO_COLOR: "1" }, ...options });
 }
 
-function fetch(port, method, pathname, { headers = {}, body, host = "127.0.0.1" } = {}) {
+function fetch(port, method, pathname, { headers = {}, body, host = "127.0.0.1", agent } = {}) {
   return new Promise((resolve, reject) => {
-    const req = request({ host, port, method, path: pathname, headers }, (response) => {
+    const req = request({ host, port, method, path: pathname, headers, agent }, (response) => {
       const chunks = [];
       response.on("data", (chunk) => chunks.push(chunk));
       response.on("end", () => resolve({ status: response.statusCode, headers: response.headers, body: Buffer.concat(chunks).toString("utf8") }));
@@ -297,7 +297,7 @@ test("explore builds without serving when it is not run from a terminal", (t) =>
   assert.equal(result.candidates, 2);
   // .native expands Windows 8.3 short names (RUNNER~1) as the builder's path resolution does.
   assert.equal(fs.realpathSync.native(result.output), fs.realpathSync.native(path.join(folder, "style-explorer.html")));
-  assert.match(run.stderr, /next: jstyle serve .* --wait/);
+  assert.match(run.stderr, /next: jstyle open .* --wait/);
   const again = jstyle(["explore", folder]);
   assert.equal(again.status, 1);
   assert.match(again.stderr, /--force/);
@@ -1796,7 +1796,7 @@ test("a daemon of another version with no waiter hands over to a new daemon with
   assert.deepEqual(daemon.projects.map((p) => p.slug).sort(), [slug, path.basename(second)].sort());
   // Tabs opened on the old daemon keep its token, so their picks still save.
   assert.equal(daemon.token, old.token);
-  const pick = await fetch(port, "POST", CHOICE_PATH, { headers: old.headers, body: JSON.stringify({ page: `/${slug}/admin/explore/01/style-explorer.html`, id: "candidate-1" }) });
+  const pick = await fetch(port, "POST", CHOICE_PATH, { agent: false, headers: old.headers, body: JSON.stringify({ page: `/${slug}/admin/explore/01/style-explorer.html`, id: "candidate-1" }) });
   assert.equal(pick.status, 200, pick.body);
 });
 
@@ -2159,4 +2159,114 @@ test("jstyle daemon stop refuses arguments it does not take", () => {
     assert.equal(refused.status, 2, extra);
   }
   assert.equal(jstyle(["daemon", "stop", "--help"], { env: daemonEnv(1) }).status, 0);
+});
+
+test("open in a board directory receives a choice without a daemon and acknowledges its retry", async (t) => {
+  const folder = buildExplorer(t);
+  const child = spawn(process.execPath, [CLI, "open", "--wait", "--no-open", "--port", "0"], {
+    cwd: folder,
+    env: { ...process.env, NO_COLOR: "1" },
+  });
+  t.after(() => child.kill());
+  let stdout = "";
+  child.stdout.on("data", (chunk) => { stdout += chunk; });
+  const exit = new Promise((resolve) => child.once("exit", resolve));
+  const { port, token } = await waitForUrl(child);
+  const data = explorerChoice(folder, "style-explorer.html").data;
+  const body = { id: "candidate-1", notes: "Keep the header", fingerprint: data.fingerprint, deliveryId: "a".repeat(32) };
+  const headers = { "Content-Type": "application/json", "X-Jstyle-Token": token };
+  const post = (payload) => fetch(port, "POST", CHOICE_PATH, { headers, body: JSON.stringify(payload) });
+  const stale = await post({ ...body, fingerprint: "old" });
+  assert.equal(stale.status, 409);
+  assert.equal(JSON.parse(stale.body).error, "fingerprint");
+  const first = await post(body);
+  assert.equal(first.status, 200);
+  assert.equal(JSON.parse(first.body).waiting, 1);
+  const retry = await post(body);
+  assert.equal(retry.status, 200);
+  assert.deepEqual(JSON.parse(retry.body), { ok: true, duplicate: true, waiting: 0 });
+  assert.equal(await exit, 0);
+  const lines = stdout.trim().split("\n");
+  assert.equal(lines.length, 1);
+  assert.equal(JSON.parse(lines[0]).notes, body.notes);
+});
+
+test("a session receives repeated element feedback and closes with its owner", async (t) => {
+  const folder = buildExplorer(t);
+  const page = path.join(folder, "style-explorer.html");
+  const script = `
+    const {spawn} = require("node:child_process");
+    spawn(process.execPath, ${JSON.stringify([CLI, "open", page, "--session", "--no-open"])}, {stdio: "inherit"});
+  `;
+  const owner = spawn(process.execPath, ["-e", script], { env: { ...process.env, NO_COLOR: "1" } });
+  t.after(() => owner.kill());
+  let stdout = "";
+  owner.stdout.on("data", chunk => { stdout += chunk; });
+  const { port, token } = await waitForUrl(owner);
+  const headers = { "Content-Type": "application/json", "X-Jstyle-Token": token };
+  const element = { label: "h1", path: "body > h1" };
+  const comment = { id: "candidate-2", kind: "change", note: "Use the bigger heading", element };
+  for (const body of [{ id: "candidate-1" }, { id: "candidate-2", comments: [comment] }]) {
+    const response = await fetch(port, "POST", CHOICE_PATH, { headers, body: JSON.stringify(body) });
+    assert.equal(response.status, 200);
+    assert.equal(JSON.parse(response.body).waiting, 1);
+  }
+  for (let n = 0; n < 40 && stdout.trim().split("\n").length < 2; n++) await new Promise(resolve => setTimeout(resolve, 25));
+  const delivered = stdout.trim().split("\n").map(line => JSON.parse(line));
+  assert.deepEqual(delivered.map(record => record.id), ["candidate-1", "candidate-2"]);
+  assert.equal(delivered.at(-1).comments[0].note, comment.note);
+  owner.kill("SIGKILL");
+  let closed = false;
+  for (let n = 0; n < 50 && !closed; n++) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    closed = !(await fetch(port, "GET", "/__jstyle/alive").catch(() => null));
+  }
+  assert.ok(closed, "the session server stayed up after its owner ended");
+
+  const reopened = spawn(process.execPath, [CLI, "open", page, "--no-open", "--port", "0"], { env: { ...process.env, NO_COLOR: "1" } });
+  t.after(() => reopened.kill());
+  const viewer = await waitForUrl(reopened);
+  const response = await fetch(viewer.port, "GET", CHOICE_PATH, { headers: { "X-Jstyle-Token": viewer.token } });
+  assert.equal(response.status, 200);
+  const saved = JSON.parse(response.body);
+  assert.equal(saved.id, "candidate-2");
+  assert.equal(saved.comments[0].note, comment.note);
+});
+
+test("session review submits once to its bound Codex or Claude thread", { skip: process.platform === "win32" }, async (t) => {
+  const folder = buildExplorer(t);
+  const fakeBin = path.join(folder, "bin");
+  fs.mkdirSync(fakeBin);
+  fs.writeFileSync(path.join(fakeBin, "xm"), `#!/usr/bin/env node
+const fs = require('node:fs');
+const args = process.argv.slice(2);
+const [provider, id] = args[args.indexOf('--to') + 1].split(':');
+const message = fs.readFileSync(args[args.indexOf('--message-file') + 1], 'utf8');
+fs.appendFileSync(process.env.JSTYLE_RELAY_TEST_LOG, JSON.stringify({provider, id, message}) + '\\n');
+const target = {ok:true, provider, state:provider === 'codex' ? 'queued' : 'submitted', [provider === 'codex' ? 'thread_id' : 'session_id']:id};
+console.log(JSON.stringify({ok:true, results:[target]}));
+`, { mode: 0o755 });
+  const log = path.join(folder, "relay-test.jsonl");
+  for (const [provider, id, state, letter] of [
+    ["codex", "aaaaaaaa-1111-2222-3333-aaaaaaaaaaaa", "queued", "a"],
+    ["claude", "bbbbbbbb-1111-2222-3333-bbbbbbbbbbbb", "submitted", "b"],
+  ]) {
+    const child = spawn(process.execPath, [CLI, "open", folder, "--session", "--no-open"], {
+      env: { ...process.env, PATH: fakeBin + path.delimiter + process.env.PATH, JSTYLE_SESSION_TARGET: `${provider}:${id}`, JSTYLE_RELAY_TEST_LOG: log },
+    });
+    t.after(() => child.kill());
+    const { port, token } = await waitForUrl(child);
+    const headers = { "Content-Type": "application/json", "X-Jstyle-Token": token };
+    const body = JSON.stringify({ id: "candidate-1", notes: provider, deliveryId: letter.repeat(32) });
+    const first = await fetch(port, "POST", CHOICE_PATH, { headers, body });
+    assert.deepEqual(JSON.parse(first.body), { ok: true, waiting: 0, relay: { provider, state } });
+    const retry = await fetch(port, "POST", CHOICE_PATH, { headers, body });
+    assert.equal(JSON.parse(retry.body).duplicate, true);
+  }
+  const events = fs.readFileSync(log, "utf8").trim().split("\n").map(line => JSON.parse(line));
+  assert.deepEqual(events.map(event => event.provider), ["codex", "claude"]);
+  for (const event of events) {
+    const eventFile = event.message.split("\n")[1].split(": ")[1];
+    assert.equal(JSON.parse(fs.readFileSync(eventFile)).notes, event.provider);
+  }
 });

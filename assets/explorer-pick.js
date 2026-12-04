@@ -24,7 +24,9 @@
   let scale = 1;
   const px = (value) => `${value / scale}px`;
 
-  const post = (message) => window.parent.postMessage({ jstyle: "pick", ...message }, "*");
+  const live = document.currentScript?.hasAttribute("data-jstyle-live");
+  let parentOrigin = "*";
+  const post = (message) => window.parent.postMessage({ jstyle: "pick", ...message }, parentOrigin);
   // Same limits as jstyle serve, so one long id or a deep tree does not get the whole send refused.
   const clip = (text, limit) => (text.length > limit ? `${text.slice(0, limit - 1)}…` : text);
   const clipPath = (text) => (text.length > 2000 ? `… ${text.slice(text.length - 1997)}` : text);
@@ -249,6 +251,11 @@
   addEventListener("resize", replace, { passive: true });
   addEventListener("message", (event) => {
     if (event.source !== window.parent || event.data?.jstyle !== "explorer") return;
+    if (live) {
+      if (!/^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(event.origin)) return;
+      if (parentOrigin !== "*" && parentOrigin !== event.origin) return;
+      parentOrigin = event.origin;
+    }
     if (event.data.type === "pick") setOn(Boolean(event.data.on));
     else if (event.data.type === "marks" && Array.isArray(event.data.items)) {
       lastMarks = event.data.items.filter((item) => typeof item?.path === "string");

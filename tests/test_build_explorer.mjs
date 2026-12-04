@@ -309,7 +309,7 @@ const SIZES={desktop:{w:1280,h:900},mobile:{w:390,h:844}},st={viewport:'desktop'
 const byId={a:{}},viewOf=s=>byId[s.dataset.id],innerHeight=844,$=()=>({offsetHeight:100});
 const narrow=()=>true,getComputedStyle=()=>({paddingLeft:'12',paddingRight:'12',paddingTop:'16',paddingBottom:'16'});
 const m={style:{}},box={clientWidth:390,clientHeight:0,dataset:{zoom:'fit'},classList:{contains:()=>false}};
-const s={isConnected:true,dataset:{id:'a'},parentElement:box,querySelector:()=>m,style:{}};
+const s={isConnected:true,dataset:{id:'a'},parentElement:box,querySelectorAll:()=>[m],style:{}};
 ` + "function fit(s){" + fit + String.raw`
 const result=[];
 fit(s);result.push({...m.style,stage:{...s.style}});
@@ -359,6 +359,7 @@ test("rendered native viewports fit cards, loupe and actual size", { skip: CHROM
    available:[box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),
               box.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)]};
  };
+ const mode=document.querySelector('#preview-mode');mode.value='always';mode.dispatchEvent(new Event('change'));
  await tick();const cards=[...document.querySelectorAll('.card .stage')].map(measure);
  document.querySelector('[data-viewport=mobile]').click();await tick();
  const mobile=[...document.querySelectorAll('.card .stage')].map(measure);
@@ -514,7 +515,7 @@ test("rendered interfaces do not mix languages", { skip: CHROME_SKIP("rendered i
       assert.equal(observed.lang, table[lang].htmlLang);
       assert.equal(observed.title, table[lang].projectTitle.replace("{project}", () => "Demo").replace("{edition}", () => (payload(page).edition === "pro" ? " Pro" : "")));
       assert.deepEqual(observed.initial, { loupe: true, current: "b", mobile: "true", cards: 2, descriptions: true });
-      assert.deepEqual(Object.keys(observed.saved).sort(), ["chosen", "current", "layout", "viewport"]);
+      assert.deepEqual(Object.keys(observed.saved).sort(), ["chosen", "current", "layout", "preview", "viewport"]);
       assert.equal(observed.saved.chosen, "b");
       const strings = observed.snapshots;
       assert.ok(!strings.includes("Old private note"));
@@ -606,6 +607,7 @@ test("comment mode collects element comments across candidates and sends them wi
  const bad=[];addEventListener('message',e=>{if(e.data&&e.data.bad)bad.push(1);});
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const wait=async test=>{for(let i=0;i<120&&!test();i++)await sleep(50);return test();};
+ const mode=document.querySelector('#preview-mode');mode.value='always';mode.dispatchEvent(new Event('change'));
  await wait(()=>document.querySelectorAll('#grid .stage.ready').length===2);
  document.querySelector('#comment-mode').click();
  const hint=!document.querySelector('#comment-hint').hidden;
@@ -679,6 +681,7 @@ test("the board zooms with shift+wheel around the pointer and by keys", { skip: 
   const probe = String.raw`<script>
 (async()=>{
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const mode=document.querySelector('#preview-mode');mode.value='always';mode.dispatchEvent(new Event('change'));
  for(let i=0;i<60&&document.querySelectorAll('#grid .stage.ready').length<2;i++)await sleep(50);
  await sleep(200);
  const v=document.querySelector('#compare-view'),pct=()=>parseInt(document.querySelector('#zoom-now').textContent,10),card=()=>document.querySelector('.card[data-id="b"]').getBoundingClientRect();
@@ -750,6 +753,7 @@ test("a page opened as a file still takes comments and copies a message for the 
  Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>copied.push(text)},configurable:true});
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const wait=async test=>{for(let i=0;i<120&&!test();i++)await sleep(50);return test();};
+ const mode=document.querySelector('#preview-mode');mode.value='always';mode.dispatchEvent(new Event('change'));
  await wait(()=>document.querySelector('#grid .stage.ready'));await sleep(200);
  const hint=document.querySelector('#comment-hint'),idle=!hint.hidden&&hint.hasAttribute('data-idle'),button=!document.querySelector('#comment-mode').hidden;
  hint.querySelector('.go').click();await sleep(300);
@@ -846,6 +850,7 @@ test("a long element id is clipped to what the server accepts", { skip: CHROME_S
 (async()=>{
  const copied=[];Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>copied.push(text)},configurable:true});
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));const wait=async test=>{for(let i=0;i<120&&!test();i++)await sleep(50);return test();};
+ const mode=document.querySelector('#preview-mode');mode.value='always';mode.dispatchEvent(new Event('change'));
  await wait(()=>document.querySelector('#grid .stage.ready'));await sleep(200);
  document.querySelector('#comment-mode').click();await sleep(300);
  const frame=document.querySelector('#grid .stage iframe');scrollBy(0,frame.getBoundingClientRect().top-document.querySelector('#bar').offsetHeight-40);await sleep(150);
@@ -921,6 +926,7 @@ test("a static candidate with content before its head still blocks its own scrip
   f.build(true);
   const probe = String.raw`<script>
 (async()=>{
+ addEventListener('DOMContentLoaded',()=>document.querySelector('#grid .hit').click());
  const seen=[];addEventListener('message',e=>{if(e.data&&e.data.bad)seen.push(e.data.bad);else if(e.data&&e.data.jstyle==='pick'&&e.data.type==='ready')seen.push('ready');});
  await new Promise(r=>setTimeout(r,2500));
  const result=document.createElement('pre');result.id='csp-result';result.textContent=JSON.stringify(seen);document.body.append(result);
@@ -1299,7 +1305,7 @@ test("shell secondary text meets body contrast", async (t) => {
     }
   }
   // jstyle's own tools redefine the tokens on a dark ground.
-  const toolRule = template.match(/:is\(\.bar,\.panel,\.film,\.dock,\.bubble\)\{([^}]*)\}/)[1];
+  const toolRule = template.match(/:is\(\.bar,\.panel,\.dock,\.bubble\)\{([^}]*)\}/)[1];
   const tool = Object.fromEntries(Array.from(toolRule.matchAll(/--(surface|raised|well|faint|soft|text|accent):(#[0-9a-f]{6})/g), (match) => [match[1], match[2]]));
   for (const text of ["faint", "soft", "text"]) {
     for (const ground of ["surface", "raised", "well"]) {
@@ -1440,7 +1446,9 @@ test("rendered inlined assets and completed head work offline", { skip: CHROME_S
   f.data.candidates[0].interactive = true;
   f.save();
   f.build();
-  const probe = `<script>window.addEventListener('message',event=>{
+  const probe = `<script>
+        addEventListener('DOMContentLoaded',()=>document.querySelector('#grid .hit').click());
+        window.addEventListener('message',event=>{
           if(event.data?.probe!=='offline-assets')return;
           const out=document.createElement('pre');out.id='offline-result';
           out.textContent=JSON.stringify(event.data);document.body.append(out);
@@ -1800,10 +1808,10 @@ test("changing one matrix cell changes the fingerprint", (t) => {
 
 test("matrix manifests report each problem", async (t) => {
   const cases = [
-    ["mixing page cells with a candidate source", (d) => { d.candidates[0].source = "a-list.html"; }, /안 a: 맨 위에 screens가 있으면 source, url, kind, interactive는 screens 안의 칸에 씁니다/],
+    ["mixing page cells with a candidate source", (d) => { d.candidates[0].source = "a-list.html"; }, /안 a: 맨 위에 screens가 있으면 source, url, kind, interactive, snapshot은 screens 안의 칸에 씁니다/],
     ["an unknown page", (d) => { d.candidates[0].screens["도움말"] = { source: "a-list.html" }; }, /안 a: screens의 "도움말"은 맨 위 screens에 없습니다/],
     ["a direction without cells", (d) => { d.candidates[0].screens = {}; }, /안 a: screens에 칸이 하나 이상 필요합니다/],
-    ["a direction with a source and no screens", (d) => { delete d.candidates[0].screens; d.candidates[0].source = "a-list.html"; }, /안 a: 맨 위에 screens가 있으면 source, url, kind, interactive는/],
+    ["a direction with a source and no screens", (d) => { delete d.candidates[0].screens; d.candidates[0].source = "a-list.html"; }, /안 a: 맨 위에 screens가 있으면 source, url, kind, interactive, snapshot은/],
     ["a direction without screens", (d) => { delete d.candidates[0].screens; }, /안 a: 맨 위에 screens가 있으면 안마다 screens가 필요합니다/],
     ["repeated page names", (d) => { d.screens = ["목록", "목록"]; }, /manifest\.screens의 페이지 이름 "목록"이 겹칩니다/],
     ["page names that differ only by spaces", (d) => { d.screens = ["목록", " 목록 "]; }, /manifest\.screens의 페이지 이름 "목록"이 겹칩니다/],
@@ -1834,6 +1842,7 @@ test("a matrix board shows pages as rows, moves by page in the loupe and picks a
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const wait=async test=>{for(let i=0;i<160&&!test();i++)await sleep(50);return test();};
  const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));
+ const mode=document.querySelector('#preview-mode');mode.value='always';mode.dispatchEvent(new Event('change'));
  await wait(()=>document.querySelectorAll('#grid .stage.ready').length===8);
  const board={
   columns:[...document.querySelectorAll('#grid .card')].map(a=>a.dataset.id),
@@ -1916,4 +1925,38 @@ test("a matrix board shows pages as rows, moves by page in the loupe and picks a
   assert.deepEqual(picked.comments.map((c) => [c.id, c.screen, c.note]), [["a", "상세", "상세 제목이 작음"]]);
   const saved = JSON.parse(readText(path.join(path.dirname(f.output), "choice.json")));
   assert.equal(saved.comments[0].screen, "상세");
+});
+
+test("on-demand previews use snapshots and limit live frames", { skip: CHROME_SKIP("preview lifecycle checks") }, (t) => {
+  const f = new Fixture(t);
+  f.data.nativeViewport = "1280x900";
+  f.data.candidates.push({ ...f.data.candidates[0], id: "b" });
+  const shots = path.join(f.folder, "shots");
+  fs.mkdirSync(shots);
+  fs.writeFileSync(path.join(shots, "a-1280x900.png"), Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j7ioAAAAASUVORK5CYII=", "base64"));
+  f.save();
+  f.build();
+  const probe = String.raw`<script>
+(async()=>{
+ const count=()=>document.querySelectorAll('.stage iframe').length;
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const mode=document.querySelector('#preview-mode');
+ const setMode=value=>{mode.value=value;mode.dispatchEvent(new Event('change'));};
+ const card=document.querySelector('#grid .stage');
+ const out={initial:count(),mode:mode.value,snapshot:card.querySelector('.snapshot').getAttribute('src')?.startsWith('data:image/png')};
+ card.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));await wait(180);out.hover=count();
+ card.dispatchEvent(new PointerEvent('pointerleave',{pointerType:'mouse'}));out.leave=count();
+ setMode('always');out.always=count();
+ setMode('on-demand');out.reset=count();
+ card.querySelector('.hit').click();await wait(800);
+ out.single=count();out.film=document.querySelectorAll('#film iframe').length;
+ const result=document.createElement('pre');result.id='preview-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</script>`;
+  writeText(f.output, f.page().replaceAll("</body></html>", () => probe + "</body></html>"));
+  const observed = f.runBrowserProbe("preview-result", "chrome-preview");
+  assert.equal(observed.status, 0, observed.stderr);
+  assert.deepEqual(JSON.parse(observed.stdout), {
+    mode: "on-demand", snapshot: true, initial: 0, hover: 1, leave: 0, always: 6, reset: 0, single: 1, film: 0,
+  });
 });

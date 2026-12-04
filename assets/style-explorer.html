@@ -658,7 +658,7 @@ function t(key, values={}) {
    const columns=Math.min(list.length,board.clientWidth>=1120?4:board.clientWidth>=600?2:1);
    const gap=parseFloat(style.columnGap),cardPadding=2*parseFloat(style.getPropertyValue('--card-padding'));
    const trackWidth=Math.floor((available-gap*(columns-1))/columns);
-   if(zoom===null||fitting)zoom=Math.min(ZMAX,(trackWidth-cardPadding)/widest);
+   if(zoom===null||fitting)zoom=Math.min(ZMAX,Math.max(1,trackWidth-cardPadding)/widest);
    grid.style.setProperty('--cols',columns);
    cardWidth=()=>Math.floor(widest*zoom)+cardPadding;
   }

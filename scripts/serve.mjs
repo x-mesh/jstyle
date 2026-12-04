@@ -1082,7 +1082,7 @@ export function parseServeArgs(argv, defaults) {
     if (arg === "-h" || arg === "--help") options.help = true;
     else if (arg === "--root") options.root = value();
     else if (arg === "--host") options.host = value();
-    else if (arg === "--port") options.port = Number(value());
+    else if (arg === "--port") Object.assign(options, { port: Number(value()), portGiven: true });
     else if (arg === "--no-open") options.open = false;
     else if (arg === "--wait") options.wait = true;
     else if (arg === "--session" && defaults.allowSession) options.session = true;
@@ -1092,6 +1092,7 @@ export function parseServeArgs(argv, defaults) {
     else Object.assign(options, { page: arg, pageGiven: true });
   }
   if (options.wait && options.session) throw new Error("--wait와 --session은 함께 쓸 수 없습니다");
+  if (options.session && !options.portGiven) options.port = 0;
   if (!Number.isInteger(options.port) || options.port < 0 || options.port > 65535) throw new Error("--port는 0~65535 사이의 정수여야 합니다");
   if (options.idle !== undefined && !(options.idle >= 0)) throw new Error("--idle은 0 이상의 분이어야 합니다(0은 끄지 않음)");
   return options;

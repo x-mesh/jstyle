@@ -130,7 +130,7 @@ function splitExploreArgs(argv) {
     else if (arg === "--no-serve") view.serve = false;
     else if (arg === "--no-open") view.open = false;
     else if (arg === "--host") view.host = value();
-    else if (arg === "--port") view.port = Number(value());
+    else if (arg === "--port") Object.assign(view, { port: Number(value()), portGiven: true });
     else if (arg === "-h" || arg === "--help") view.help = true;
     else if (arg === "--help-build") view.helpBuild = true;
     else build.push(arg);
@@ -141,6 +141,7 @@ function splitExploreArgs(argv) {
   if (view.wait && view.serve === false) throw new Error("--wait는 --no-serve와 함께 쓸 수 없습니다");
   if (view.idle !== undefined && !(view.idle >= 0)) throw new Error("--idle은 0 이상의 분이어야 합니다(0은 끄지 않음)");
   if (view.wait || view.session) view.serve = true;
+  if (view.session && !view.portGiven) view.port = 0;
   return [build, view];
 }
 
@@ -184,13 +185,13 @@ async function serveExplorer({ root, page, host, port, open, wait, session, idle
     const parent = LAUNCHED_BY ?? process.ppid;
     if (parent <= 1) return fail("연결을 유지할 상위 프로세스를 찾을 수 없습니다");
     const { sessionAddress, sessionRelay } = await import("../scripts/lib/session-relay.mjs");
-    const owner = spawnSync("ps", ["-o", "comm=", "-p", String(parent)], { encoding: "utf8" }).stdout?.trim() ?? "";
+    const owner = process.platform === "win32" ? "" : spawnSync("ps", ["-o", "comm=", "-p", String(parent)], { encoding: "utf8" }).stdout?.trim() ?? "";
     const address = sessionAddress(path.basename(owner));
     const report = (record, file) => process.stdout.write(JSON.stringify({ ...record, file }) + "\n");
     const choice = explorerChoice(root, page, report, { session: true, relay: address ? sessionRelay(address) : null });
     if (!choice) return fail(`${path.join(root, page)}는 jstyle explore로 만든 비교 화면이 아닙니다`);
     try {
-      await serve({ root, page, host, port: port === DAEMON_PORT ? 0 : port, open, choice, registry: { kind, session: true, parent, idle: idle ?? 0 } });
+      await serve({ root, page, host, port, open, choice, registry: { kind, session: true, parent, idle: idle ?? 0 } });
       process.stderr.write(`${dim("session:")} ${address ? address.split(":")[0] + " 세션에 선택과 의견을 넣습니다." : "선택과 의견을 stdout으로 받습니다."} 호출한 프로세스가 끝나면 연결을 닫습니다\n`);
       return null;
     } catch (error) {

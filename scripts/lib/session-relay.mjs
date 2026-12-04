@@ -7,9 +7,11 @@ import { promisify } from "node:util";
 const run = promisify(execFile);
 const ADDRESS = /^(codex|claude):[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-export function sessionAddress(owner, env = process.env) {
+export function sessionAddress(owner, env = process.env, platform = process.platform) {
   const inherited = { codex: env.CODEX_THREAD_ID, claude: env.CLAUDE_CODE_SESSION_ID };
-  const address = env.JSTYLE_SESSION_TARGET ?? (inherited[owner] ? `${owner}:${inherited[owner]}` : "");
+  const available = Object.keys(inherited).filter(provider => inherited[provider]);
+  const provider = inherited[owner] ? owner : platform === "win32" && available.length === 1 ? available[0] : null;
+  const address = env.JSTYLE_SESSION_TARGET ?? (provider ? `${provider}:${inherited[provider]}` : "");
   return ADDRESS.test(address) ? address.toLowerCase() : null;
 }
 

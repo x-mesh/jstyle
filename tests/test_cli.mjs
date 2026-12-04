@@ -2270,3 +2270,25 @@ console.log(JSON.stringify({ok:true, results:[target]}));
     assert.equal(JSON.parse(fs.readFileSync(eventFile)).notes, event.provider);
   }
 });
+
+test("session mode honors an explicit daemon port and validates conflicting flags", async (t) => {
+  for (const args of [["open", "--session", "--wait"], ["explore", "--session", "--no-serve"]]) {
+    assert.equal(jstyle(args).status, 2);
+  }
+  const folder = buildExplorer(t);
+  const port = await freePort();
+  const child = spawn(process.execPath, [CLI, "open", folder, "--session", "--no-open", "--port", String(port)], {
+    env: { ...process.env, JSTYLE_DAEMON_PORT: String(port) },
+  });
+  t.after(() => child.kill());
+  assert.equal((await waitForUrl(child)).port, port);
+});
+
+test("Windows session routing uses a single known inherited address", async () => {
+  const { sessionAddress } = await import("../scripts/lib/session-relay.mjs");
+  const id = "aaaaaaaa-1111-2222-3333-aaaaaaaaaaaa";
+  assert.equal(sessionAddress("", { CODEX_THREAD_ID: id }, "win32"), `codex:${id}`);
+  assert.equal(sessionAddress("", { CLAUDE_CODE_SESSION_ID: id }, "win32"), `claude:${id}`);
+  assert.equal(sessionAddress("", { CODEX_THREAD_ID: id, CLAUDE_CODE_SESSION_ID: id }, "win32"), null);
+  assert.equal(sessionAddress("", { CODEX_THREAD_ID: id }, "darwin"), null);
+});

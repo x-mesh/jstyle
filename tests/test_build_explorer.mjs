@@ -378,9 +378,12 @@ test("rendered native viewports fit cards, loupe and actual size", { skip: CHROM
   document.querySelector('[data-loupe-zoom=width]').click();await tick();
   const stage=document.querySelector('.slide.is-current .stage');
   const width=measure(stage);
-  document.querySelector('#loupe-focus').click();await tick();
-  widths.push({width,focused:measure(stage),panel:document.querySelector('#panel').hidden,film:document.querySelector('#film').hidden});
-  document.querySelector('#loupe-focus').click();await tick();
+  if(widths.length===0)document.querySelector('#loupe-focus').click();
+  else document.dispatchEvent(new KeyboardEvent('keydown',{key:'f',bubbles:true}));
+  await tick();
+  const focused=measure(stage),panel=document.querySelector('#panel').hidden,film=document.querySelector('#film').hidden;
+  document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await tick();
+  widths.push({width,focused,panel,film,restored:!document.querySelector('#panel').hidden&&!document.querySelector('#film').hidden&&!document.querySelector('#loupe').hidden});
   document.querySelector('[data-loupe-zoom=fit]').click();await tick();
   loupe.push(measure(stage));
   document.querySelector('[data-loupe-zoom=actual]').click();await tick();
@@ -395,8 +398,8 @@ test("rendered native viewports fit cards, loupe and actual size", { skip: CHROM
   const probed = f.runBrowserProbe("viewport-result", "chrome-native", asUri(f.output), "1100,1100");
   assert.equal(probed.status, 0, probed.stderr);
   const result = JSON.parse(probed.stdout);
-  for (const { width, focused, panel, film } of result.widths) {
-    assert.ok(panel && film);
+  for (const { width, focused, panel, film, restored } of result.widths) {
+    assert.ok(panel && film && restored);
     almostEqual(width.stage[0], Math.min(width.width, width.available[0]), 0.1);
     assert.ok(focused.stage[0] >= width.stage[0]);
   }

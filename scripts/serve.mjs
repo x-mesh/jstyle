@@ -35,6 +35,7 @@ const MAX_CHOICE_BYTES = 256 * 1024;
 const MAX_NOTES = 4000;
 const MAX_COMMENTS = 50;
 const MAX_COMMENT = 2000;
+const MAX_RECENT_DELIVERIES = 32;
 
 function escapeHtml(text) {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -164,6 +165,32 @@ function sameToken(given, token) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+function choiceTarget(choice, pagePath) {
+  if (!choice.hub) return { data: choice.data, file: choice.file };
+  if (typeof pagePath !== "string" || !pagePath.startsWith("/") || pagePath.length > 2000) return null;
+  const at = projectAt(choice, pagePath);
+  if (!at) return null;
+  const html = localPath(at.root, at.rest);
+  if (!insideRoot(at.root, html)) return null;
+  const data = readExplorerData(html);
+  if (!data) return null;
+  return {
+    data,
+    file: path.join(path.dirname(html), CHOICE_FILE),
+    page: path.relative(at.root, html).split(path.sep).join("/"),
+    project: at.slug,
+  };
+}
+
+function readSavedChoice(file, fingerprint) {
+  try {
+    const record = JSON.parse(fs.readFileSync(file, "utf8"));
+    return record.fingerprint === fingerprint ? record : null;
+  } catch {
+    return null;
+  }
+}
+
 // choice: { token, data, file, onChoice, once } accepts one POST route for the
 // explorer page. The custom token header forces a CORS preflight that this
 // server never answers, so other sites cannot post to it, and the token keeps
@@ -180,10 +207,10 @@ function receiveChoice(request, choice, send) {
     if (size > MAX_CHOICE_BYTES) tooLarge = true;
     else chunks.push(chunk);
   });
-  request.on("end", () => {
+  request.on("end", async () => {
     // An unexpected error answers 500 instead of ending the server and a waiting --wait.
     try {
-      handleChoice();
+      await handleChoice();
     } catch (error) {
       try {
         json(500, { error: String(error?.message ?? error) });
@@ -192,7 +219,7 @@ function receiveChoice(request, choice, send) {
       }
     }
   });
-  function handleChoice() {
+  async function handleChoice() {
     if (tooLarge) return json(413, { error: "size" });
     let body;
     try {
@@ -204,40 +231,39 @@ function receiveChoice(request, choice, send) {
     if (body.notes != null && (typeof body.notes !== "string" || body.notes.length > MAX_NOTES)) return json(400, { error: "notes" });
     if (body.viewport != null && typeof body.viewport !== "string") return json(400, { error: "viewport" });
     if (body.comments != null && (!Array.isArray(body.comments) || body.comments.length > MAX_COMMENTS)) return json(400, { error: "comments" });
-    // A hub serves many explorers: the page names which one, and only a built explorer under the root counts.
-    let { data, file } = choice;
-    let page = null;
-    let project = null;
-    if (choice.hub) {
-      if (typeof body.page !== "string" || !body.page.startsWith("/") || body.page.length > 2000) return json(400, { error: "page" });
-      const at = projectAt(choice, body.page);
-      if (!at) return json(400, { error: "page" });
-      const html = localPath(at.root, at.rest);
-      if (!insideRoot(at.root, html)) return json(400, { error: "page" });
-      data = readExplorerData(html);
-      if (!data) return json(400, { error: "page" });
-      usedProject(choice, at.slug);
-      file = path.join(path.dirname(html), CHOICE_FILE);
-      page = path.relative(at.root, html).split(path.sep).join("/");
-      project = at.slug;
-    }
+    if (body.deliveryId !== undefined && (typeof body.deliveryId !== "string" || !/^[0-9a-f]{32}$/.test(body.deliveryId))) return json(400, { error: "deliveryId" });
+    const target = choiceTarget(choice, body.page);
+    if (!target) return json(400, { error: "page" });
+    const { data, file, project, page } = target;
+    if (project) usedProject(choice, project);
+    if (body.fingerprint !== undefined && body.fingerprint !== data.fingerprint) return json(409, { error: "fingerprint" });
     const record = choiceRecord(data, body);
     if (!record) return json(400, { error: body.comments?.length ? "comments" : "id" });
     // Nothing picked, noted or commented: refusing it keeps --wait from ending with an empty result.
     if (record.id === null && !record.comments.length && !record.notes.trim()) return json(400, { error: "empty" });
     if (page) Object.assign(record, { project, page });
+    const saved = readSavedChoice(file, record.fingerprint);
+    let deliveryIds = Array.isArray(saved?.deliveryIds) ? saved.deliveryIds.slice(-MAX_RECENT_DELIVERIES) : [];
+    if (body.deliveryId && deliveryIds.includes(body.deliveryId)) return json(200, { ok: true, duplicate: true, waiting: 0 });
+    if (body.deliveryId) deliveryIds = [...deliveryIds, body.deliveryId].slice(-MAX_RECENT_DELIVERIES);
     // With once (--wait), later picks are refused so choice.json keeps what was printed.
     if (choice.closed) return json(409, { error: "closed" });
     if (choice.once) choice.closed = true;
     try {
-      writeAtomic(file, JSON.stringify(record, null, 2) + "\n");
+      writeAtomic(file, JSON.stringify(deliveryIds.length ? { ...record, deliveryIds } : record, null, 2) + "\n");
     } catch (error) {
       choice.closed = false;
       return json(500, { error: error.message });
     }
     // waiting counts the agents that receive this now (--wait or hub waiters); 0 means only choice.json keeps it.
+    if (choice.relay) {
+      const relay = await choice.relay(record, file);
+      json(200, { ok: true, waiting: 0, relay });
+      choice.onChoice?.(record, file);
+      return;
+    }
     const delivered = choice.hub ? deliverPick(choice, record, file) : 0;
-    json(200, { ok: true, waiting: (choice.once ? 1 : 0) + delivered });
+    json(200, { ok: true, waiting: (choice.once || choice.session ? 1 : 0) + delivered });
     choice.onChoice?.(record, file);
   }
 }
@@ -434,10 +460,19 @@ export function createServer({ root, page, choice = null, onActivity = null }) {
     // Open pages call this to keep an idle server up; the pid lets `jstyle stop` check it ends a jstyle server.
     if (url.pathname === ALIVE_PATH) return send(204, { "X-Jstyle-Pid": String(process.pid) });
     if (choice && request.method === "POST" && url.pathname === CHOICE_PATH) return receiveChoice(request, choice, send);
+    if (choice && request.method === "GET" && url.pathname === CHOICE_PATH) {
+      if (!sameToken(request.headers["x-jstyle-token"], choice.token)) return json(403, { error: "token" });
+      const target = choiceTarget(choice, url.searchParams.get("page"));
+      if (!target) return json(404, { error: "page" });
+      const saved = readSavedChoice(target.file, target.data.fingerprint ?? "");
+      if (!saved) return send(204, {});
+      return json(200, { id: saved.id, notes: saved.notes, comments: saved.comments, fingerprint: saved.fingerprint });
+    }
     if (choice?.hub && request.method === "POST" && url.pathname === PROJECTS_PATH) return receiveProject(request, choice, json);
     if (choice?.hub && request.method === "POST" && url.pathname === WAITERS_PATH) return receiveWaiter(request, choice, json);
     if (choice?.hub && request.method === "POST" && url.pathname === HANDOFF_PATH) return receiveHandoff(request, choice, json);
     if (choice?.hub && url.pathname.startsWith(`${WAITERS_PATH}/`)) return waiterRequest(request, response, choice, json, url);
+    if (choice && !choice.hub && request.method === "GET" && url.pathname === HUB_PATH) return send(204, {});
     if (choice?.hub && (request.method === "GET" || request.method === "HEAD")) {
       if (url.pathname === HUB_PATH) {
         let body;
@@ -529,11 +564,11 @@ export function pageUrls({ host, port, page, search = "" }) {
 
 // With choices, an explorer page can post the picked direction back; it is
 // written to choice.json next to the page and passed to onChoice.
-export function explorerChoice(root, page, onChoice, { once = false } = {}) {
+export function explorerChoice(root, page, onChoice, { once = false, session = false, relay = null } = {}) {
   const file = path.join(root, page.split("#")[0]);
   const data = readExplorerData(file);
   if (!data) return null;
-  return { token: randomBytes(16).toString("hex"), data, file: path.join(path.dirname(file), CHOICE_FILE), onChoice, once, closed: false };
+  return { token: randomBytes(16).toString("hex"), data, file: path.join(path.dirname(file), CHOICE_FILE), onChoice, once, session, relay, closed: false };
 }
 
 // A hub serves one or more project folders, each under /<slug>/, and takes
@@ -968,6 +1003,7 @@ function track({ server, root, page, host, local, other, out, registry }) {
     url: local,
     other,
     wait: Boolean(registry.wait),
+    ...(registry.session ? { session: true } : {}),
     idle: registry.idle ?? null,
     started: new Date(started).toISOString(),
     lastActivity: new Date(started).toISOString(),
@@ -1017,7 +1053,7 @@ function track({ server, root, page, host, local, other, out, registry }) {
       else if (Date.now() - last > limit) shutdown(`${registry.idle}분 동안 요청이 없어 서버를 닫습니다`);
     }, Math.max(200, Math.min(30000, limit / 4))).unref();
   }
-  if (registry.wait && registry.parent > 1) {
+  if ((registry.wait || registry.session) && registry.parent > 1) {
     // registry.parent is the process waiting on --wait; once it is gone, nobody will read the pick.
     const check = () => {
       if (!isAlive(registry.parent)) shutdown(`기다리던 프로세스 ${registry.parent}가 끝나 서버를 닫습니다`);
@@ -1049,11 +1085,13 @@ export function parseServeArgs(argv, defaults) {
     else if (arg === "--port") options.port = Number(value());
     else if (arg === "--no-open") options.open = false;
     else if (arg === "--wait") options.wait = true;
+    else if (arg === "--session" && defaults.allowSession) options.session = true;
     else if (arg === "--idle") options.idle = Number(value());
     else if (arg.startsWith("-")) throw new Error(`알 수 없는 옵션: ${arg}`);
     else if (options.pageGiven) throw new Error(`page는 하나만 받습니다: ${arg}`);
     else Object.assign(options, { page: arg, pageGiven: true });
   }
+  if (options.wait && options.session) throw new Error("--wait와 --session은 함께 쓸 수 없습니다");
   if (!Number.isInteger(options.port) || options.port < 0 || options.port > 65535) throw new Error("--port는 0~65535 사이의 정수여야 합니다");
   if (options.idle !== undefined && !(options.idle >= 0)) throw new Error("--idle은 0 이상의 분이어야 합니다(0은 끄지 않음)");
   return options;

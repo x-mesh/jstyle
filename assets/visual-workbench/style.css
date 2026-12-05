@@ -1,0 +1,26 @@
+:root{--paper:#f6f5ee;--panel:#fff;--ink:#242b25;--muted:#59645a;--accent:#245741;--line:#d9e0d6;--wash:#eaf1e7;--preview:#eef1ea}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-weight:650;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--wash);color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mast{border-bottom:1px solid var(--line);padding:12px max(20px,calc((100vw - 1180px)/2));display:flex;align-items:center;gap:18px;color:var(--muted)}
+.mast strong{font-size:26px;letter-spacing:-.075em;color:var(--ink)}.mast strong span{color:var(--accent)}
+main{max-width:1220px;margin:auto;padding:38px 20px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(31px,5vw,55px);letter-spacing:-.075em;line-height:1.15}
+.lede{color:var(--muted);margin:12px 0 25px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.preview,.inspector{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.toolbar,.group,.adjust{display:flex;flex-wrap:wrap;gap:7px}.toolbar{padding:11px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.canvas{background:var(--preview);padding:12px}
+iframe{width:100%;height:490px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:block}
+.inspector{padding:18px}.inspector h2{font-size:18px}.inspector p{font-size:13px;color:var(--muted);margin:6px 0}.adjust{margin-top:12px}.adjust button{font-size:13px}
+ol{padding-inline-start:22px;font-size:13px;overflow-wrap:anywhere}
+label{display:block;font-weight:700;margin-bottom:6px}form{border-top:1px solid var(--line);padding-top:14px}
+textarea{display:block;width:100%;min-height:102px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:9px;margin-bottom:8px}
+.primary{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>jstyle · 시각 편집 작업대</title><link rel="stylesheet" href="style.css"><script type="module" src="workbench.js"></script></head>
+<body>
+<header class="mast"><strong>jstyle<span>.</span></strong><span>시각 편집 작업대</span></header>
+<main>
+<h1>써보고, 화면에서 고치기</h1>
+<p class="lede">계획과 보드에서 같은 할 일을 찾아보세요. 바꾸고 싶은 부분은 화면에서 직접 편집할 수 있습니다.</p>
+<div class="workspace">
+<section class="preview" aria-label="시안 미리보기">
+<header class="toolbar">
+<div class="group" aria-label="시안"><button data-variant="plan" aria-pressed="true">계획</button><button data-variant="board" aria-pressed="false">보드</button></div>
+<div class="group" aria-label="작업 모드"><button data-mode="interact" aria-pressed="true">써보기</button><button data-mode="select" aria-pressed="false">직접 편집</button></div>
+<button id="free-move" type="button" aria-pressed="false" hidden>자유 이동</button>
+</header>
+<div class="canvas"><iframe id="preview" title="조작 가능한 할 일 시안"></iframe></div>
+</section>
+<aside class="inspector">
+<h2>화면에서 바꾸기</h2>
+<p id="selection">직접 편집을 켜고 요소를 클릭하세요.</p>
+<div class="adjust"><button id="text" disabled>문구 편집</button><button id="up" disabled>앞으로</button><button id="down" disabled>뒤로</button><button id="undo" disabled>되돌리기</button></div>
+<ol id="changes"></ol>
+<form id="feedback">
+<label for="note">어떻게 바꾸고 싶나요?</label>
+<textarea id="note" maxlength="2000" placeholder="예: 마감일을 먼저 보고 싶어서 이 항목을 위로 옮겼어요."></textarea>
+<button class="primary" type="submit">Codex에 보내기</button>
+<p id="status" role="status"></p>
+</form>
+</aside>
+</div>
+</main>
+</body></html>

@@ -122,8 +122,9 @@
     <li><a href="#tabs">탭·세그먼트</a></li>
     <li><a href="#fields">입력 필드</a></li>
     <li><a href="#choices">선택 컨트롤</a></li>
+    <li><a href="#rules">조건 편집기</a></li>
     <li><a href="#filterbar">필터 바·일괄 선택</a></li>
-    <li><a href="#profile">페이지 머리</a></li>
+    <li><a href="#profile">서비스 머리·페이지 머리</a></li>
     <li><a href="#side">측면 정보</a></li>
     <li><a href="#posts">기록 카드·첨부·처리 내역</a></li>
     <li><a href="#rows">정보 행</a></li>
@@ -807,7 +808,7 @@
       <h3>19 고객 인용</h3>
       <div class="doc-demo">
         <section class="jk-lp jk-lp-soft jk-lp-quote" aria-label="고객 인용">
-          <blockquote><p><strong>"시스템 모니터링가 너무 쉬워졌어요.</strong> 앱 하나로 일정을 만들고 바로 공유하니 따로 정리할 필요가 없어요. 반복되는 확인 요청도 거의 사라졌습니다."</p><footer><span class="jk-avatar jk-avatar-s" style="--jk-hue:30" aria-hidden="true">김</span><b>김하늘</b> 모의 카페 매니저</footer></blockquote>
+          <blockquote><p><strong>"장애 대응이 훨씬 빨라졌어요.</strong> 서비스 상태와 알림을 대시보드 하나에서 보니 채널마다 따로 확인할 필요가 없어요. 반복되던 상태 문의도 거의 사라졌습니다."</p><footer><span class="jk-avatar jk-avatar-s" style="--jk-hue:30" aria-hidden="true">김</span><b>김하늘</b> 모의 플랫폼 운영 리드</footer></blockquote>
         </section>
       </div>
       <p class="doc-fx-note">고객의 말 한 줄을 크게 둡니다. 첫 문장만 진하게 하고 나머지는 회색입니다.</p>
@@ -1151,6 +1152,30 @@
 
   </section>
 
+  <section class="doc-section" id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">조건 편집기</h2>
+    <p>조건은 위쪽 막대에서 모두 만족할지, 하나라도 만족할지를 먼저 고르고, 아래에 항목·비교·값 세 칸짜리 행을 번호와 함께 쌓습니다. 조건을 더하면 새 행의 첫 칸으로 초점이 갑니다.</p>
+    <div class="doc-example">
+      <h3>조건 편집기</h3>
+      <div class="doc-demo">
+        <div class="jk-query" role="group" aria-labelledby="kit-query-label">
+          <div class="jk-query-head">
+            <span id="kit-query-label">경고 규칙 대상: 다음 조건을</span>
+            <div class="jk-segment" role="group" aria-label="조건 결합 방식" data-jk="pressed" data-jk-mode="single"><button type="button" aria-pressed="true" value="모두">모두</button><button type="button" aria-pressed="false" value="하나라도">하나라도</button></div>
+            <span>만족하는 서비스</span>
+          </div>
+          <ol class="jk-query-rows" id="kit-rules">
+            <li class="jk-query-row"><select class="jk-select jk-select-s" aria-label="항목"><option>환경</option><option>유형</option><option>최근 점검</option></select><select class="jk-select jk-select-s" aria-label="비교"><option>같음</option><option>다름</option></select><select class="jk-select jk-select-s" aria-label="값"><option>운영</option><option>테스트</option></select></li>
+            <li class="jk-query-row"><select class="jk-select jk-select-s" aria-label="항목"><option>최근 점검</option><option>환경</option><option>유형</option></select><select class="jk-select jk-select-s" aria-label="비교"><option>이전</option><option>이후</option></select><select class="jk-select jk-select-s" aria-label="값"><option>30일 전</option><option>7일 전</option></select></li>
+          </ol>
+          <template id="kit-rule-row"><li class="jk-query-row"><select class="jk-select jk-select-s" aria-label="항목"><option>유형</option><option>환경</option><option>최근 점검</option></select><select class="jk-select jk-select-s" aria-label="비교"><option>같음</option><option>다름</option></select><select class="jk-select jk-select-s" aria-label="값"><option>API</option><option>작업 큐</option></select></li></template>
+          <div class="jk-query-foot"><button type="button" class="jk-btn" data-jk="append" data-jk-target="#kit-rules" data-jk-template="#kit-rule-row" data-jk-status="#kit-rules-status"><svg class="jk-i" aria-hidden="true"><use href="#i-plus"/></svg> 조건</button></div>
+          <p class="jk-sr" id="kit-rules-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="doc-section" id="filterbar" aria-labelledby="filterbar-title">
     <h2 id="filterbar-title">필터 바·일괄 선택</h2>
     <p>목록 위 필터 바에는 항목별 필터 버튼, 필터 추가, 결과 수, 초기화, 보기 저장을 한 줄에 둡니다. 적용한 필터는 파란 테두리로 바뀌고, 여러 값을 고르면 개수를 초록 숫자로 붙입니다. 행을 하나라도 고르면 일괄 처리 막대가 나타납니다.</p>
@@ -1191,8 +1216,27 @@
   </section>
 
   <section class="doc-section" id="profile" aria-labelledby="profile-title">
-    <h2 id="profile-title">페이지 머리</h2>
-    <p>한 사람의 화면은 표지 띠 위에 큰 아바타를 걸치고, 이름과 역할을 아바타 오른쪽에 둡니다. 저장 전에 고칠 수 있는 화면은 제목과 설명을 입력란 그대로 두고 테두리 없이 보여 줍니다.</p>
+    <h2 id="profile-title">서비스 머리·페이지 머리</h2>
+    <p>서비스 하나의 화면은 왼쪽에 네모난 표시, 가운데에 경로와 이름·상태, 오른쪽에 동작을 한 줄로 두고, 그 아래 구분선 뒤에 핵심 수치를 이름과 값 쌍으로 늘어놓습니다. 저장 전에 고칠 수 있는 화면은 제목과 설명을 입력란 그대로 두고 테두리 없이 보여 줍니다.</p>
+    <div class="doc-example">
+      <h3>서비스 머리</h3>
+      <div class="doc-demo">
+        <header class="jk-entity-head">
+          <span class="jk-entity-mark" aria-hidden="true"><svg class="jk-i"><use href="#i-pulse"/></svg></span>
+          <div>
+            <p class="jk-entity-path">운영 환경 · 결제</p>
+            <h3 class="jk-entity-name">결제 API <span class="jk-status" data-status="doing">정상</span></h3>
+          </div>
+          <div class="jk-entity-actions"><button type="button" class="jk-btn"><svg class="jk-i" aria-hidden="true"><use href="#i-list"/></svg> 로그</button><button type="button" class="jk-btn jk-btn-primary"><svg class="jk-i" aria-hidden="true"><use href="#i-upload"/></svg> 배포</button><button type="button" class="jk-btn jk-btn-icon" aria-label="더 보기"><svg class="jk-i" aria-hidden="true"><use href="#i-more"/></svg></button></div>
+          <dl class="jk-entity-facts">
+            <div><dt>가용성 30일</dt><dd>99.97%</dd></div>
+            <div><dt>p95 응답</dt><dd>184ms</dd></div>
+            <div><dt>마지막 배포</dt><dd>11. 28 14:02 · v2.14.1</dd></div>
+            <div><dt>담당</dt><dd>서하늘</dd></div>
+          </dl>
+        </header>
+      </div>
+    </div>
     <div class="doc-example">
       <h3>편집형 제목과 날짜 버튼</h3>
       <div class="doc-demo">
@@ -1708,7 +1752,7 @@
 
   <section class="doc-section" id="calendar" aria-labelledby="calendar-title">
     <h2 id="calendar-title">캘린더·일정</h2>
-    <p>날짜를 넘기는 단추는 테두리 상자 하나에 이전, 범위, 다음을 넣고, 옆에 오늘 단추를 둡니다. 일정은 종류마다 옅은 바탕색을 정해 블록으로 그립니다. 오늘은 초록 글자, 고른 날은 짙은 원, 휴일은 빨간 글자입니다.</p>
+    <p>날짜를 넘기는 단추는 테두리 상자 하나에 이전, 범위, 다음을 넣고, 옆에 오늘 단추를 둡니다. 일정은 종류마다 옅은 바탕색을 정해 블록으로 그립니다. 오늘은 초록 글자, 고른 날은 짙은 원, 휴일은 빨간 글자입니다. 서비스별 이벤트 줄은 가로선 하나에 장애는 빨간 구간, 점검은 점선 구간, 배포는 세로 눈금과 버전으로 표시합니다.</p>
     <div class="doc-example">
       <h3>날짜 넘기기와 달력</h3>
       <div class="doc-demo">
@@ -1742,6 +1786,22 @@
             <div class="jk-week-day"><span class="jk-event" style="--from:0;--to:3"><b>백업 실행</b>오전 9:00 – 12:00</span><span class="jk-event is-remote" style="--from:4;--to:9"><b>배포 점검</b>오후 1:00 – 6:00</span></div>
             <div class="jk-week-day"><span class="jk-event is-field" style="--from:0;--to:5"><b>배포 방문</b>오전 9:00 – 오후 2:00</span><span class="jk-event" style="--from:5;--to:9"><b>백업 실행</b>오후 2:00 – 6:00</span></div>
             <div class="jk-week-day"><span class="jk-event is-leave" style="--from:0;--to:9"><b>워크숍</b>하루 종일</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="doc-example">
+      <h3>서비스별 이벤트 줄</h3>
+      <div class="doc-demo">
+        <div class="jk-table-wrap" tabindex="0" role="region" aria-label="오늘 서비스 이벤트">
+          <div class="jk-eventline">
+            <div class="jk-eventline-name"><b>결제 API</b><small>운영</small></div>
+            <div class="jk-eventline-track"><span class="jk-eventline-mark" style="--at:.12"><span><span class="jk-sr">배포 </span>v2.14.0</span></span><span class="jk-eventline-span is-incident" style="--from:.3;--to:.42">장애 58분</span><span class="jk-eventline-mark" style="--at:.44"><span><span class="jk-sr">배포 </span>v2.14.1</span></span></div>
+            <div class="jk-eventline-name"><b>인증 API</b><small>운영</small></div>
+            <div class="jk-eventline-track"><span class="jk-eventline-span is-maint" style="--from:.55;--to:.8">DB 점검</span></div>
+            <div class="jk-eventline-name"><b>알림 작업 큐</b><small>테스트</small></div>
+            <div class="jk-eventline-track"><span class="jk-eventline-mark" style="--at:.7"><span><span class="jk-sr">배포 </span>v0.9.3</span></span></div>
+            <p class="jk-eventline-scale"><span>9시</span><span>11시</span><span>13시</span><span>15시</span><span>17시</span></p>
           </div>
         </div>
       </div>

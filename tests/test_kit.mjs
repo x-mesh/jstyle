@@ -188,7 +188,7 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     assert.match(await text("#kit-templates-status"), /모두 3개/);
     await click('#rules [data-jk="append"]');
     assert.equal(await evaluate("document.querySelectorAll('#kit-rules .jk-query-row').length"), 3);
-    assert.equal(await evaluate("document.activeElement.closest('#kit-rules') !== null"), true);
+    assert.equal(await evaluate("document.activeElement === document.querySelector('#kit-rules .jk-query-row:last-child select')"), true);
     await click('.jk-form-panel [type=submit]');
     assert.equal(await attr("#lay-range", "aria-invalid"), "true");
     assert.equal(await evaluate("document.getElementById('lay-range-error').hidden"), false);

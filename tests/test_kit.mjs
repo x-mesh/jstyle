@@ -117,6 +117,11 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     assert.equal((await evaluate(previewColors))[1], "rgb(28, 42, 0)");
     await click('[data-doc-theme-switch] [value=""]');
     assert.equal(await evaluate("'jkTheme' in document.documentElement.dataset"), false);
+    // A jk:change with no pressed button keeps the current theme.
+    await click('[data-doc-theme-switch] [value="purple"]');
+    await evaluate(`(() => { const group = document.querySelector('[data-doc-theme-switch]'); group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false')); group.dispatchEvent(new CustomEvent('jk:change', { bubbles: true, detail: {} })); })()`);
+    assert.equal(await evaluate("document.documentElement.dataset.jkTheme"), "purple");
+    await click('[data-doc-theme-switch] [value=""]');
 
     await click('#menu .jk-menu [value="완료율"]');
     assert.equal(await attr('#menu .jk-menu [value="완료율"]', "aria-pressed"), "true");
@@ -181,6 +186,9 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     assert.equal(await evaluate("[...document.querySelectorAll('#kit-templates li')].at(-1).textContent.trim()"), "분기 회고");
     assert.equal(await evaluate("document.querySelector('#lists [data-jk=append] input').value"), "");
     assert.match(await text("#kit-templates-status"), /모두 3개/);
+    await click('#rules [data-jk="append"]');
+    assert.equal(await evaluate("document.querySelectorAll('#kit-rules .jk-query-row').length"), 3);
+    assert.equal(await evaluate("document.activeElement.closest('#kit-rules') !== null"), true);
     await click('.jk-form-panel [type=submit]');
     assert.equal(await attr("#lay-range", "aria-invalid"), "true");
     assert.equal(await evaluate("document.getElementById('lay-range-error').hidden"), false);
@@ -292,6 +300,12 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     assert.equal(await evaluate("getComputedStyle(document.body).backgroundColor"), "rgb(15, 16, 18)");
     // The default theme keeps white primary button text in both schemes.
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.jk-btn-primary')).color"), "rgb(255, 255, 255)");
+    const primaryText = "getComputedStyle(document.documentElement).getPropertyValue('--jk-primary-text').trim()";
+    await click('#foundations [data-doc-theme-switch] [value="indigo"]');
+    assert.equal(await evaluate(primaryText), "#c3bdff");
+    await click('#foundations [data-doc-theme-switch] [value="graphite"]');
+    assert.equal(await evaluate(primaryText), "#c5cfdd");
+    await click('#foundations [data-doc-theme-switch] [value=""]');
     await cdp("Page.reload");
     await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0");
     assert.equal(await evaluate("document.documentElement.dataset.jkScheme"), "dark");

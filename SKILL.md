@@ -41,6 +41,7 @@ metadata:
 - 여러 페이지·DESIGN.md·규칙 충돌: [디자인 규칙](references/extended/design-system.md).
 - 카드·컴포넌트·펼침: [컴포넌트](references/extended/components.md).
 - 목록·표·설정·일정·승인이 많은 업무용 SaaS 화면, "jstyle 키트"·"키트로"를 언급한 요청, `jstyle check`가 키트 사용으로 판단한 프로젝트, React·Vue 프로젝트에서 키트를 쓰는 화면: [컴포넌트 키트](references/extended/kit.md).
+- React로 만드는 AI 에이전트의 실행 기록·승인 요청 화면: [에이전트 화면 컴포넌트](references/extended/agent-ui.md).
 - 시각·시작 효과: [효과](references/extended/effects.md).
 - CLI 출력·도움말·진행 표시·TUI: [CLI와 터미널 출력](references/cli.md).
 - 완성한 화면과 흐름: [살펴보기와 고치기](references/extended/review-loop.md).

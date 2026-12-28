@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode, type SVGProps } from "react";
 
+// Icons: Lucide, Copyright (c) 2026 Lucide Icons and Contributors, ISC License, https://lucide.dev/license
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 const Icon = ({ size, ...props }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props} />
@@ -201,6 +202,8 @@ const FLEET_CSS = `
 
 /** Every text the component writes itself. */
 export type AgentFleetLabels = {
+  /** Formats every length of time. */
+  time: (ms: number) => string;
   title: string;
   states: Record<FleetStatus, string>;
   needYou: (n: number) => string;
@@ -216,6 +219,7 @@ export type AgentFleetLabels = {
 };
 
 const LABELS: AgentFleetLabels = {
+  time: formatElapsed,
   title: "Agents",
   states: { queued: "Queued", running: "Running", waiting: "Needs you", done: "Done", failed: "Failed", stopped: "Stopped" },
   needYou: (n) => `${n} need you`,
@@ -317,10 +321,6 @@ function resolveNote(value: string | Record<string, string> | undefined, agent: 
   return value[agent.id];
 }
 
-function formatTook(ms: number): string {
-  return formatElapsed(ms);
-}
-
 function StepsWindow({
   agent,
   text,
@@ -404,7 +404,7 @@ function StepsWindow({
                 {step.tool && <span className="ui-fl__steptool">{step.tool}</span>}
                 {step.took !== undefined && (
                   <span style={{ fontSize: 10, color: "var(--ui-fl-muted)", flex: "none", fontVariantNumeric: "tabular-nums" }}>
-                    {formatTook(step.took)}
+                    {text.time(step.took)}
                   </span>
                 )}
               </div>
@@ -517,7 +517,7 @@ function Card({
         <span className="ui-fl__cost">{formatCost(cost)}</span>
         {elapsedMs !== null && (
           <span className="ui-fl__elapsed">
-            <Clock3 size={11} /> {formatElapsed(elapsedMs)}
+            <Clock3 size={11} /> {text.time(elapsedMs)}
           </span>
         )}
         {onSteps && (

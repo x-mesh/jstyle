@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type SVGProps } from "react";
 
+// Icons: Lucide, Copyright (c) 2026 Lucide Icons and Contributors, ISC License, https://lucide.dev/license
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 const Icon = ({ size, ...props }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props} />
@@ -75,6 +76,8 @@ export interface WorkflowRunTimelineProps {
 
 /** Every text the component writes itself. */
 export type WorkflowRunTimelineLabels = {
+  /** Formats every length of time. */
+  time: (ms: number) => string;
   title: string;
   kinds: Record<PhaseKind, string>;
   runs: (n: number) => string;
@@ -88,6 +91,7 @@ export type WorkflowRunTimelineLabels = {
 };
 
 const LABELS: WorkflowRunTimelineLabels = {
+  time: wrtDur,
   title: "Runs",
   kinds: { trigger: "Trigger", lookup: "Lookup", agent: "Agent", approval: "Approval", action: "Action", wait: "Wait", record: "Record" },
   runs: (n) => `${n} runs`,
@@ -440,7 +444,7 @@ export function WorkflowRunTimeline({
           {nextMs !== undefined ? (
             <>
               {" · "}
-              <b>{text.nextIn(wrtDur(nextMs - nowMs))}</b>
+              <b>{text.nextIn(text.time(nextMs - nowMs))}</b>
             </>
           ) : null}
         </span>
@@ -575,7 +579,7 @@ export function WorkflowRunTimeline({
                       }}
                       title={`${p.title}\n${wrtFmtTime(p.start)}${
                         p.end !== undefined ? `–${wrtFmtTime(p.end)}` : ` → ${text.now}`
-                      } · ${wrtDur(end - start)}${p.note ? `\n${p.note}` : ""}`}
+                      } · ${text.time(end - start)}${p.note ? `\n${p.note}` : ""}`}
                     >
                       <span className="ui-wrt__segtxt">{p.title}</span>
                     </span>

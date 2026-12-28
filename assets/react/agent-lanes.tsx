@@ -115,6 +115,7 @@ const ALN_CSS = `
   color: var(--ui-aln-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
 }
+.ui-aln { width: 100%; }
 .ui-aln__bar { display: flex; align-items: baseline; gap: 8px; }
 .ui-aln__title { font-size: 14px; font-weight: 650; }
 .ui-aln__clock { font-size: 11.5px; color: var(--ui-aln-muted); font-variant-numeric: tabular-nums; }
@@ -123,7 +124,8 @@ const ALN_CSS = `
   grid-template-columns: 170px minmax(0, 1fr);
   gap: 12px;
 }
-.ui-aln__ticks { position: relative; height: 14px; }
+.ui-aln__ticks { position: relative; height: 14px; container-type: inline-size; }
+@container (max-width: 240px) { .ui-aln__tick:nth-last-child(even) { display: none; } }
 .ui-aln__tick {
   position: absolute;
   top: 0;
@@ -311,8 +313,8 @@ export function AgentLanes({
               </span>
               <span className="ui-aln__nowline" style={{ left: xOf(t) }} aria-hidden />
               {lane.map((task) => {
-                const end = task.end ?? t;
-                if (end < t - span) return null;
+                const end = Math.min(task.end ?? t, t);
+                if (end < t - span || task.start > t) return null;
                 const left = Math.max(task.start, t - span);
                 const width = ((end - left) / span) * 100;
                 const running = task.status === "running";

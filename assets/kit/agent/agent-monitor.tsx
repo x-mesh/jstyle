@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AgentMonitor, type AgentMonitorLabels, type AgentRunStep, type MonitorState } from "../../react/agent-monitor";
 
 const labels: Partial<AgentMonitorLabels> = {
+  time: (ms) => (ms < 60_000 ? `${Math.round(ms / 1000)}초` : `${Math.floor(ms / 60_000)}분`),
   states: { idle: "대기", running: "실행 중", waiting: "허락 대기", paused: "멈춤", finished: "완료", failed: "실패", cancelled: "취소됨" },
   fold: "카드 접기", unfold: "카드 펼치기", log: "기록", allow: "허용", decline: "거절", pause: "멈춤", resume: "재개", cancel: "취소", retry: "다시 시도",
   steps: (n) => `단계 ${n}개`, files: (n) => `파일 ${n}개`,

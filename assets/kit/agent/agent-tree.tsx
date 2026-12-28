@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AgentTree, type AgentTreeLabels, type TreeAgent } from "../../react/agent-tree";
 
 const labels: Partial<AgentTreeLabels> = {
+  time: (ms) => (ms < 60_000 ? `${Math.round(ms / 1000)}초` : `${Math.floor(ms / 60_000)}분`),
   title: "출시 준비", queued: "대기", running: "실행 중", waiting: "확인 필요", needsYou: "확인 필요", failed: "실패", broke: "실패", done: "완료", stopped: "멈춤",
   approve: "승인", reject: "거절", retry: "다시 시도", dismiss: "닫기", fold: "가지 접기", unfold: "가지 펼치기",
 };

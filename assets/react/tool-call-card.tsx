@@ -59,6 +59,8 @@ export type ToolCallCardProps = {
 };
 
 export type ToolCallLabels = {
+  /** Formats every length of time. A live time still counts. */
+  time: (ms: number, live: boolean) => string;
   running: (name: string) => string;
   finished: (name: string) => string;
   failed: string;
@@ -77,6 +79,7 @@ export type ToolCallLabels = {
 };
 
 const LABELS: ToolCallLabels = {
+  time: formatMs,
   running: (name) => `${name} running`,
   finished: (name) => `${name} finished`,
   failed: "Failed",
@@ -94,11 +97,14 @@ const LABELS: ToolCallLabels = {
 };
 
 export type ToolCallGroupLabels = {
+  /** Formats every length of time. A live time still counts. */
+  time: (ms: number, live: boolean) => string;
   used: (count: number) => string;
   failed: (count: number) => string;
 };
 
 const GROUP_LABELS: ToolCallGroupLabels = {
+  time: formatMs,
   used: (count) => `Used ${count.toLocaleString("en-US")} ${count === 1 ? "tool" : "tools"}`,
   failed: (count) => `${count} failed`,
 };
@@ -218,7 +224,7 @@ export function ToolCallCard({
           )}
           {status === "error" && <ErrorIcon />}
           <span className="ui-tcl__time">
-            {status === "error" ? text.failed : ms != null ? formatMs(ms, status === "running") : null}
+            {status === "error" ? text.failed : ms != null ? text.time(ms, status === "running") : null}
           </span>
         </span>
         <Chevron />
@@ -337,7 +343,7 @@ export function ToolCallGroup({
             {title}
           </span>
           {!running && failed > 0 && <span className="ui-tcl-group__failed">· {text.failed(failed)}</span>}
-          {ms != null && <span className="ui-tcl-group__time">· {formatMs(ms, running)}</span>}
+          {ms != null && <span className="ui-tcl-group__time">· {text.time(ms, running)}</span>}
         </span>
         <Chevron />
       </button>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode, type SVGProps } from "react";
 
+// Icons: Lucide, Copyright (c) 2026 Lucide Icons and Contributors, ISC License, https://lucide.dev/license
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 const Icon = ({ size, ...props }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props} />
@@ -81,6 +82,8 @@ export interface AgentMonitorProps {
 
 /** Every text the component writes itself. */
 export type AgentMonitorLabels = {
+  /** Formats every length of time. */
+  time: (ms: number) => string;
   states: Record<MonitorState, string>;
   agent: string;
   fold: string;
@@ -97,6 +100,7 @@ export type AgentMonitorLabels = {
 };
 
 const LABELS: AgentMonitorLabels = {
+  time: formatClock,
   states: { idle: "Idle", running: "Running", waiting: "Waiting", paused: "Paused", finished: "Finished", failed: "Failed", cancelled: "Cancelled" },
   agent: "Agent",
   fold: "Fold agent card",
@@ -426,7 +430,7 @@ export function AgentMonitor({
                 <span className="ui-amn__wellicon">{stepIcon(current)}</span>
                 <span className="ui-amn__wellabel">{current.label}</span>
                 <span className="ui-amn__wellclock">
-                  {elapsed !== undefined ? formatClock(elapsed) : ""}
+                  {elapsed !== undefined ? text.time(elapsed) : ""}
                 </span>
               </div>
               <span className="ui-amn__bar">
@@ -457,7 +461,7 @@ export function AgentMonitor({
                   <span className="ui-amn__rowlabel">{step.label}</span>
                   {step.took !== undefined && (
                     <span className="ui-amn__rowtook">
-                      {formatClock(step.took)}
+                      {text.time(step.took)}
                     </span>
                   )}
                   {step.state === "done" && (

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AgentGraph, type AgentGraphLabels, type GraphCall, type GraphNode } from "../../react/agent-graph";
 
 const labels: Partial<AgentGraphLabels> = {
+  time: (ms) => `${(ms / 1000).toFixed(1)}초`,
   title: "에이전트 연결도", perMinute: (n) => `1분에 ${n}회 호출`, needYou: (n) => `확인 필요 ${n}건`, failed: (n) => `실패 ${n}건`, oneFailed: (name) => `${name} 실패`,
   states: { idle: "대기", working: "작업 중", waiting: "확인 필요", error: "실패", done: "완료" },
   lead: "총괄 에이전트", agent: "에이전트", tool: "도구", you: "사용자", status: "상태", model: "모델", source: "출처", cost: "비용", calls: "호출", close: "카드 닫기",

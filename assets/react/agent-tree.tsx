@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode, type SVGProps } from "react";
 
+// Icons: Lucide, Copyright (c) 2026 Lucide Icons and Contributors, ISC License, https://lucide.dev/license
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 const Icon = ({ size, ...props }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props} />
@@ -32,6 +33,8 @@ export type TreeResolveAction = "approve" | "reject" | "retry" | "dismiss";
 
 /** Every text the component writes itself. */
 export type AgentTreeLabels = {
+  /** Formats every length of time. */
+  time: (ms: number) => string;
   title: string;
   queued: string;
   running: string;
@@ -50,6 +53,7 @@ export type AgentTreeLabels = {
 };
 
 const LABELS: AgentTreeLabels = {
+  time: fmtDur,
   title: "Agents",
   queued: "Queued",
   running: "Running",
@@ -105,11 +109,11 @@ function hasRunning(a: TreeAgent): boolean {
   return (a.children ?? []).some(hasRunning);
 }
 
-function agentTime(a: TreeAgent, now: number): string | null {
+function agentTime(a: TreeAgent, now: number): number | null {
   if (a.started === undefined) return null;
   const end = a.ended ?? (a.status === "running" ? now : null);
   if (end === null) return null;
-  return fmtDur(end - a.started);
+  return end - a.started;
 }
 
 function useTick(active: boolean) {
@@ -170,7 +174,7 @@ const ATREE_CSS = `
 .ui-atree__card--click:hover { border-color: color-mix(in srgb, var(--ui-atree-muted) 45%, var(--ui-atree-border)); }
 .ui-atree__card--queued, .ui-atree__card--stopped { background: color-mix(in srgb, var(--ui-atree-soft) 55%, var(--ui-atree-surface)); }
 .ui-atree__card--queued .ui-atree__name, .ui-atree__card--stopped .ui-atree__name { color: var(--ui-atree-muted); }
-.ui-atree__top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ui-atree__top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
 .ui-atree__dot { width: 7px; height: 7px; border-radius: var(--jk-radius-pill, 999px); flex: none; background: var(--ui-atree-border); }
 .ui-atree__card--running .ui-atree__dot { background: var(--ui-atree-blue); animation: ui-atree-pulse 1.6s ease-in-out infinite; }
 .ui-atree__card--waiting .ui-atree__dot { background: var(--ui-atree-amber); }
@@ -279,7 +283,7 @@ function TreeCard({
           {agent.avatar && <span className="ui-atree__avatar">{agent.avatar}</span>}
           <span className="ui-atree__name">{agent.name}</span>
           {agent.model && <span className="ui-atree__model">{agent.model}</span>}
-          {time && <span className="ui-atree__time">{time}</span>}
+          {time !== null && <span className="ui-atree__time">{L.time(time)}</span>}
           <span className="ui-atree__badge">{badgeText}</span>
           {kids.length > 0 && (
             <span className="ui-atree__count">

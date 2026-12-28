@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AgentPlan } from "../../react/agent-plan";
 
 const labels = {
+  time: (ms: number) => (ms < 60_000 ? `${Math.round(ms / 1000)}초` : `${Math.floor(ms / 60_000)}분`),
   steps: "계획 단계",
   review: "검토",
   running: "실행 중",

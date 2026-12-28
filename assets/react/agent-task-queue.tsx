@@ -37,6 +37,8 @@ export interface AgentTaskQueueProps {
 
 /** Every text the component writes itself. */
 export type AgentTaskQueueLabels = {
+  /** Formats every length of time. */
+  time: (ms: number) => string;
   queue: string;
   stack: string;
   showAll: string;
@@ -48,6 +50,7 @@ export type AgentTaskQueueLabels = {
 };
 
 const LABELS: AgentTaskQueueLabels = {
+  time: (ms) => fmtSec(ms / 1000),
   queue: "Queue",
   stack: "Stack",
   showAll: "Show all",
@@ -129,7 +132,7 @@ const ATQ_CSS = `
 .ui-atq__ffoot { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--ui-atq-muted); margin-top: 2px; }
 .ui-atq__foot-item { display: inline-flex; align-items: center; gap: 3px; }
 .ui-atq__foot-item svg { width: 12px; height: 12px; }
-.ui-atq__clock { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.ui-atq__clock { margin-left: auto; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
 .ui-atq__list { display: flex; flex-direction: column; border-top: 1px solid var(--ui-atq-border); padding: 6px 8px; gap: 2px; }
 .ui-atq__row {
   display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: var(--jk-radius-s, 8px);
@@ -269,7 +272,7 @@ export function AgentTaskQueue({
                     <circle cx="12" cy="13" r="8" />
                     <path d="M12 9v4l2.5 2.5" />
                   </svg>
-                  {fmtSec(front.eta)}
+                  {text.time(front.eta * 1000)}
                 </span>
               ) : null}
               {front.tools !== undefined ? (
@@ -285,7 +288,7 @@ export function AgentTaskQueue({
                   <circle cx="12" cy="13" r="8" />
                   <path d="M12 9v4l2.5 2.5" />
                 </svg>
-                {fmtSec(elapsed)}
+                {text.time(elapsed * 1000)}
               </span>
             </div>
           </div>
@@ -303,7 +306,7 @@ export function AgentTaskQueue({
                 <span className="ui-atq__rtitle">{j.title}</span>
                 {j.text ? <span className="ui-atq__rtext">{j.text}</span> : null}
                 <span className="ui-atq__rmeta">
-                  {j.eta !== undefined ? <span>{fmtSec(j.eta)}</span> : null}
+                  {j.eta !== undefined ? <span>{text.time(j.eta * 1000)}</span> : null}
                   {j.tools !== undefined ? <span>{text.tools(j.tools)}</span> : null}
                 </span>
               </span>

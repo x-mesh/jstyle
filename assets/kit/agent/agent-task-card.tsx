@@ -1,6 +1,7 @@
 import { AgentTaskCard, type AgentTaskCardLabels } from "../../react/agent-task-card";
 
 const labels: Partial<AgentTaskCardLabels> = {
+  time: (ms) => (ms < 60_000 ? `${Math.round(ms / 1000)}초` : `${Math.floor(ms / 60_000)}분`),
   menu: "작업 메뉴", priority: "우선순위", runtime: "걸린 시간", agents: "담당",
   priorities: { urgent: "긴급", high: "높음", medium: "보통", low: "낮음" },
   statuses: { todo: "할 일", "in-progress": "진행 중", "in-review": "검토 중", done: "완료" },

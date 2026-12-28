@@ -2,6 +2,7 @@ import { useState } from "react";
 import { WorkflowRunTimeline, type WorkflowRunTimelineLabels } from "../../react/workflow-run-timeline";
 
 const labels: Partial<WorkflowRunTimelineLabels> = {
+  time: (ms) => (ms < 3_600_000 ? `${Math.round(ms / 60_000)}분` : `${Math.round(ms / 3_600_000)}시간`),
   title: "신규 문의 처리", now: "지금", earlier: "이전", later: "다음", empty: "이 기간에 실행이 없습니다.",
   kinds: { trigger: "시작", lookup: "조회", agent: "에이전트", approval: "승인", action: "처리", wait: "대기", record: "기록" },
   runs: (n) => `실행 ${n}건`, needYou: (n) => `확인 필요 ${n}건`, failed: (n) => `실패 ${n}건`, nextIn: (time) => `다음 실행 ${time} 뒤`,

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 
+// Icons: Lucide, Copyright (c) 2026 Lucide Icons and Contributors, ISC License, https://lucide.dev/license
 const cn = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(" ");
 
 const Icon = ({ d, size, className }: { d: string; size?: number; className?: string }) => (

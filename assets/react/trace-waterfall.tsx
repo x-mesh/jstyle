@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 
+// Icons: Lucide, Copyright (c) 2026 Lucide Icons and Contributors, ISC License, https://lucide.dev/license
 const cn = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(" ");
 
 const Icon = ({ d, size, className }: { d: string; size?: number; className?: string }) => (
@@ -331,6 +332,8 @@ const TWH_CSS = `
 `;
 
 export type TraceLabels = {
+  /** Formats every length of time. */
+  time: (ms: number) => string;
   title: string;
   running: string;
   slowest: string;
@@ -351,6 +354,7 @@ export type TraceLabels = {
 };
 
 const LABELS: TraceLabels = {
+  time: twhMs,
   title: "Trace",
   running: "running",
   slowest: "Slowest",
@@ -526,7 +530,7 @@ export function TraceWaterfall({
         <div className="ui-tw__axis" style={{ flex: 1, marginLeft: 6, marginRight: 68 }}>
           {ticks.map((t) => (
             <span key={t} className="ui-tw__tick" style={{ left: `${pct(t)}%` }}>
-              {t === 0 ? "0" : twhMs(t)}
+              {t === 0 ? "0" : text.time(t)}
             </span>
           ))}
         </div>
@@ -627,10 +631,10 @@ export function TraceWaterfall({
               {text.status} <b>{text.statuses[openSpan.status]}</b>
             </span>
             <span>
-              {text.start} <b>{twhMs(openSpan.start)}</b>
+              {text.start} <b>{text.time(openSpan.start)}</b>
             </span>
             <span>
-              {text.duration} <b>{twhMs(twhEnd(openSpan, now) - openSpan.start)}</b>
+              {text.duration} <b>{text.time(twhEnd(openSpan, now) - openSpan.start)}</b>
             </span>
             {openSpan.tokensIn !== undefined ? (
               <span>

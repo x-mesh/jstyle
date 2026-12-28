@@ -41,6 +41,8 @@ export interface AgentPlanProps {
 }
 
 export type PlanLabels = {
+  /** Formats every length of time. */
+  time: (ms: number) => string;
   steps: string;
   review: string;
   running: string;
@@ -58,6 +60,7 @@ export type PlanLabels = {
 };
 
 const LABELS: PlanLabels = {
+  time: fmtMs,
   steps: "Plan steps",
   review: "Review",
   running: "Running",
@@ -410,7 +413,7 @@ export function AgentPlan({
                     )}
                     {st === "running" && (
                       <span className="ui-apl__timer">
-                        {fmtMs(now - runStart.current)}
+                        {text.time(now - runStart.current)}
                       </span>
                     )}
                   </div>

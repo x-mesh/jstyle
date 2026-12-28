@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AgentQueue, type AgentQueueLabels, type QueueJob } from "../../react/agent-queue";
 
 const labels: Partial<AgentQueueLabels> = {
+  time: (ms) => (ms < 60_000 ? `${Math.round(ms / 1000)}초` : `${Math.floor(ms / 60_000)}분`),
   queued: (n) => `대기 ${n}건`, running: (n) => `실행 ${n}건`, finished: (n) => `완료 ${n}건`, idle: "비어 있음", rateLimited: "호출 한도", left: (time) => `${time} 남음`, jobs: "작업 목록",
   kind: { llm: "모델", tool: "도구", agent: "에이전트", human: "사람" }, status: { queued: "대기", running: "실행 중", done: "완료", failed: "실패" },
   priority: { high: "우선순위 높음", normal: "우선순위 보통", low: "우선순위 낮음" },

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AgentFleet, type AgentFleetLabels, type FleetAgent } from "../../react/agent-fleet";
 
 const labels: Partial<AgentFleetLabels> = {
+  time: (ms) => (ms < 60_000 ? `${Math.round(ms / 1000)}초` : `${Math.floor(ms / 60_000)}분`),
   title: "에이전트", states: { queued: "대기", running: "실행 중", waiting: "확인 필요", done: "완료", failed: "실패", stopped: "멈춤" },
   needYou: (n) => `확인 필요 ${n}건`, failed: (n) => `실패 ${n}건`, total: (cost) => `합계 ${cost}`, steps: (n) => `${n}단계`, details: "자세히",
   approve: "승인", reject: "거절", retry: "다시 시도", dismiss: "닫기", close: "닫기",

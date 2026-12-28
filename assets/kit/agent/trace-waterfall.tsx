@@ -15,7 +15,7 @@ export default function Demo() {
           },
         ],
       }}
-      labels={{ slowest: "최장", running: "실행 중", kind: "종류", status: "상태", start: "시작", duration: "걸린 시간", error: "오류" }}
+      labels={{ time: (ms) => `${(ms / 1000).toFixed(1)}초`, slowest: "최장", running: "실행 중", kind: "종류", status: "상태", start: "시작", duration: "걸린 시간", error: "오류" }}
     />
   );
 }

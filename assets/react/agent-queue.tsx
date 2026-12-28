@@ -78,6 +78,8 @@ export interface AgentQueueProps {
 
 /** Every text the component writes itself. */
 export type AgentQueueLabels = {
+  /** Formats every length of time. */
+  time: (ms: number) => string;
   queued: (n: number) => string;
   running: (n: number) => string;
   finished: (n: number) => string;
@@ -102,6 +104,7 @@ export type AgentQueueLabels = {
 };
 
 const LABELS: AgentQueueLabels = {
+  time: fmtDur,
   queued: (n) => `${n} queued`,
   running: (n) => `${n} running`,
   finished: (n) => `${n} finished`,
@@ -537,7 +540,7 @@ export function AgentQueue({
                   {slotPaused && (
                     <span className="ui-aq__cd">
                       {activeLimit?.label ?? text.rateLimited} ·{" "}
-                      {text.left(fmtDur(remain))}
+                      {text.left(text.time(remain))}
                     </span>
                   )}
                 </>
@@ -592,16 +595,16 @@ export function AgentQueue({
         <div className="ui-aq__detail">
           <div className="ui-aq__detrow">
             <span>
-              {text.waited} <b>{fmtDur((leftQueueAt(openJob) ?? now) - openJob.enqueuedAt)}</b>
+              {text.waited} <b>{text.time((leftQueueAt(openJob) ?? now) - openJob.enqueuedAt)}</b>
             </span>
             {openJob.startedAt !== undefined && (
               <span>
-                {text.started} <b>{fmtDur(now - openJob.startedAt)}</b>
+                {text.started} <b>{text.time(now - openJob.startedAt)}</b>
               </span>
             )}
             {openJob.estimate !== undefined && (
               <span>
-                {text.estimate} <b>{fmtDur(openJob.estimate)}</b>
+                {text.estimate} <b>{text.time(openJob.estimate)}</b>
               </span>
             )}
             {openJob.worker !== undefined && (

@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type SVGProps } from "react";
 
+// Icons: Lucide, Copyright (c) 2026 Lucide Icons and Contributors, ISC License, https://lucide.dev/license
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 const Icon = ({ size, ...props }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props} />
@@ -49,6 +50,8 @@ export type GraphCall = {
 
 /** Every text the component writes itself. */
 export type AgentGraphLabels = {
+  /** Formats every length of time. */
+  time: (ms: number) => string;
   title: string;
   perMinute: (n: number) => string;
   needYou: (n: number) => string;
@@ -68,6 +71,7 @@ export type AgentGraphLabels = {
 };
 
 const LABELS: AgentGraphLabels = {
+  time: (ms) => `${ms}ms`,
   title: "Agent graph",
   perMinute: (n) => `${n} calls/min`,
   needYou: (n) => `${n} need you`,
@@ -487,7 +491,7 @@ function Card({
                   {out ? "→" : "←"} {target}
                   {call.label ? ` · ${call.label}` : ""}
                 </span>
-                {call.ms !== undefined && <span className="ui-ag__callms">{call.ms}ms</span>}
+                {call.ms !== undefined && <span className="ui-ag__callms">{text.time(call.ms)}</span>}
               </div>
             );
           })}

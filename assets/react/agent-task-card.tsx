@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type SVGProps } from "react";
 
+// Icons: Lucide, Copyright (c) 2026 Lucide Icons and Contributors, ISC License, https://lucide.dev/license
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 const Icon = ({ size, ...props }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props} />
@@ -56,6 +57,8 @@ export type AgentTaskCardProps = {
 
 /** Every text the component writes itself. */
 export type AgentTaskCardLabels = {
+  /** Formats every length of time. */
+  time: (ms: number) => string;
   menu: string;
   priority: string;
   runtime: string;
@@ -65,6 +68,7 @@ export type AgentTaskCardLabels = {
 };
 
 const LABELS: AgentTaskCardLabels = {
+  time: (ms) => fmtRuntime(ms / 1000),
   menu: "Task menu",
   priority: "Priority",
   runtime: "Runtime",
@@ -251,7 +255,7 @@ export function AgentTaskCard({ title, icon, color, subtasks, agents, priority, 
             <span className="ui-atc__foldmeta">
               {list.length > 0 && <span>{doneCount}/{list.length}</span>}
               {status && <span>{text.statuses[status]}</span>}
-              {runtime !== undefined && <span>{fmtRuntime(runtime)}</span>}
+              {runtime !== undefined && <span>{text.time(runtime * 1000)}</span>}
             </span>
           )}
         </span>
@@ -306,7 +310,7 @@ export function AgentTaskCard({ title, icon, color, subtasks, agents, priority, 
           {runtime !== undefined && (
             <div className="ui-atc__info">
               <span className="ui-atc__infolabel">{text.runtime}</span>
-              <span>{fmtRuntime(runtime)}</span>
+              <span>{text.time(runtime * 1000)}</span>
             </div>
           )}
           {(agents ?? []).length > 0 && (

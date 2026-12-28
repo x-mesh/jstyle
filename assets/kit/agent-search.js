@@ -13,7 +13,7 @@ window.jstyleSearch = [
   {"title":"에이전트 현황","note":"실행 현황 · agent-monitor","href":"agent-status.html#agent-monitor","words":"에이전트 하나가 지금 하는 일, 지난 단계, 비용을 카드 한 장에 보여 줍니다. 허락을 기다릴 때는 카드 안에서 바로 답합니다."},
   {"title":"실행 중인 작업","note":"실행 현황 · running-now","href":"agent-status.html#running-now","words":"화면 위쪽에 두는 작은 단추입니다. 누르면 실행 중, 멈춤, 확인이 필요한 작업이 펼쳐집니다."},
   {"title":"에이전트 계층","note":"실행 현황 · agent-tree","href":"agent-status.html#agent-tree","words":"하위 에이전트를 가지로 묶어 상태와 합산 비용을 보여 줍니다. 끝난 가지는 접힌 채로 시작합니다."},
-  {"title":"에이전트별 시간표","note":"실행 현황 · agent-lanes","href":"agent-status.html#agent-lanes","words":"에이전트마다 한 줄씩, 최근에 한 일과 지금 하는 일을 시간 막대로 보여 줍니다."},
+  {"title":"에이전트별 시간표","note":"실행 현황 · agent-lanes","href":"agent-status.html#agent-lanes","words":"에이전트마다 한 줄씩, 최근에 한 일과 지금 하는 일을 시간 막대로 보여 줍니다. 실행 중인 막대는 지금 시각까지 이어지며 빛이 흐르고, 넘긴 일은 점선으로 잇습니다."},
   {"title":"워크플로 실행 시간표","note":"실행 현황 · workflow-run-timeline","href":"agent-status.html#workflow-run-timeline","words":"여러 실행을 하루나 며칠 범위에 겹쳐 봅니다. 막대 색은 단계의 종류이고, 점선 테두리는 사람을 기다리는 단계입니다."},
   {"title":"체크포인트","note":"실행 현황 · agent-checkpoints","href":"agent-status.html#agent-checkpoints","words":"실행 도중 저장한 지점을 시간 순서로 잇습니다. 되돌린 뒤 새로 시도한 흐름은 선이 옆으로 갈라지고, 버린 시도는 흐려집니다. 되돌리기는 요청만 알리며, 여기서 쓴 replay는 시연에만 씁니다."},
   {"title":"작업 카드","note":"실행 현황 · agent-task-card","href":"agent-status.html#agent-task-card","words":"보드나 목록에 놓는 작업 한 건입니다. 접으면 진행 수와 걸린 시간만, 펼치면 하위 작업과 담당 에이전트를 보여 줍니다."},

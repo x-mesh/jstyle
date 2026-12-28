@@ -227,6 +227,7 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `permission-request`의 `risk="destructive"`는 항상 허용을 제공하지 않습니다. 허용 기간이 끝났을 때 실제 권한을 거두는 일은 서버가 합니다.
 - `chat-composer`의 `approval`은 서버의 승인 상태를 그대로 넣습니다. 누르자마자 승인된 것처럼 바꾸지 않습니다. 음성 인식, 첨부, 모델, 앱은 해당 속성을 넣을 때만 나타납니다.
 - `context-window`의 압축과 제거는 요청만 알립니다. 압축이 끝나면 줄어든 `parts`를 다시 넣습니다.
+- `agent-lanes`의 `handoffTo`에는 받을 에이전트의 `id`나 이름을 넣습니다. 받은 쪽이 그 뒤에 시작한 첫 작업까지 점선으로 잇습니다. `tools`에 `{ name, icon }`을 넣으면 막대에 아이콘이 나옵니다.
 - `trace-waterfall`의 `start`, `end`, `now`는 추적을 시작한 뒤 흐른 ms이고, `startedAt`만 실제 시각입니다.
 - `agent-activity-log`의 `replay`는 소개나 시연에만 씁니다. 실제 실행 화면에서는 새 기록을 `entries`에 더합니다.
 - 실행 현황 컴포넌트의 멈춤, 취소, 승인, 되돌리기, 순서 변경은 요청만 알립니다. 서버가 처리한 뒤 바뀐 상태를 다시 넣습니다.

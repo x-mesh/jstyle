@@ -192,6 +192,7 @@ export function AgentSteering({
   const words = { ...LABELS, ...labels };
   const [ownDraft, setOwnDraft] = useState("");
   const [now, setNow] = useState(() => Date.now());
+  const [pauses, setPauses] = useState<{ from: number; to: number }[]>([]);
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const isControlled = draft !== undefined;
   const text = isControlled ? draft : ownDraft;
@@ -199,6 +200,13 @@ export function AgentSteering({
     if (!isControlled) setOwnDraft(v);
     onDraftChange?.(v);
   };
+
+  useEffect(() => {
+    if (status !== "paused") return;
+    const from = Date.now();
+    setNow(from);
+    return () => setPauses((all) => [...all, { from, to: Date.now() }]);
+  }, [status]);
 
   const ticking = startedAt !== undefined || steps.some((s) => s.status === "active" && s.startedAt !== undefined && s.duration === undefined);
   useEffect(() => {
@@ -209,7 +217,9 @@ export function AgentSteering({
   }, [status, ticking]);
 
   const startMs = toMs(startedAt);
-  const elapsed = startMs > 0 ? now - startMs : 0;
+  const worked = (start: number) =>
+    pauses.reduce((ms, { from, to }) => ms - Math.max(0, Math.min(to, now) - Math.max(from, start)), now - start);
+  const elapsed = startMs > 0 ? worked(startMs) : 0;
 
   const submit = (interrupt: boolean) => {
     const v = text.trim();
@@ -245,7 +255,7 @@ export function AgentSteering({
       <div className="ui-asg__steps">
         {steps.map((s, i) => {
           const st = s.status ?? (i === 0 && status === "running" ? "active" : "pending");
-          const spent = s.duration ?? (st === "active" && s.startedAt !== undefined ? now - s.startedAt : undefined);
+          const spent = s.duration ?? (st === "active" && s.startedAt !== undefined ? worked(s.startedAt) : undefined);
           return (
             <div key={s.id} className={cn("ui-asg__step", `ui-asg__step--${st}`)}>
               <div className="ui-asg__steprow">

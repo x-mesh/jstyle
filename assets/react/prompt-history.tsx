@@ -193,12 +193,14 @@ export function PromptHistory({
   const lanes = useMemo(() => {
     const map = new Map<string, number>();
     const followed = new Set<string>();
+    const branching = turns.some((t) => t.parent != null);
     let last = 0;
     for (const t of turns) {
       const parentId = t.parent;
       const p = parentId != null ? map.get(parentId) : undefined;
       if (parentId == null || p == null) {
-        map.set(t.id, 0);
+        // Another first prompt is an edit of the first one, unless the list has no parents at all
+        map.set(t.id, branching && map.size > 0 ? (last += 1) : 0);
         continue;
       }
       map.set(t.id, followed.has(parentId) ? (last += 1) : p);

@@ -322,9 +322,13 @@ export function MemoryPanel({
     return () => window.clearTimeout(trayTimer.current);
   }, [tray, undoFor]);
 
+  const editingId = editing?.id;
   useEffect(() => {
-    if (editing !== null) editTextRef.current?.focus();
-  }, [editing]);
+    const box = editTextRef.current;
+    if (editingId === undefined || box === null) return;
+    box.focus();
+    box.setSelectionRange(box.value.length, box.value.length);
+  }, [editingId]);
 
   useEffect(() => {
     if (newOpen) newInputRef.current?.focus();

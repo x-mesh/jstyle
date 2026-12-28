@@ -19,6 +19,7 @@ export type CacheRange = { id: string; label: string; long?: string };
 export type CacheFlowProps = {
   sources: CacheSource[];
   models: CacheModel[];
+  /** Name that picks the pattern of the mark; it is not shown. */
   agent?: string;
   previousHitRate?: number;
   ranges?: CacheRange[];

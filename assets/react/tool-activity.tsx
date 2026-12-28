@@ -129,8 +129,9 @@ const TAA_CSS = `
   position: sticky;
   left: 0;
   z-index: 1;
-  padding-right: 4px;
+  align-self: stretch;
   background: var(--ui-taa-surface);
+  box-shadow: -2px 0 0 var(--ui-taa-surface), 10px 0 0 var(--ui-taa-surface);
   display: flex;
   align-items: center;
   gap: 6px;

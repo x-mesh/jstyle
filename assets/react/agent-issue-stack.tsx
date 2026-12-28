@@ -192,6 +192,7 @@ const AIS_CSS = `
 .ui-aisk .ui-aisk__navbtn:focus-visible { outline: 2px solid var(--ui-aisk-focus); outline-offset: 2px; }
 .ui-aisk__stack { display: grid; padding-bottom: 20px; }
 .ui-aisk__layer { grid-area: 1 / 1; display: grid; min-width: 0; transform-origin: bottom; }
+.ui-aisk__layer[aria-hidden="true"] > * > * { visibility: hidden; }
 .ui-aisk__cycle { display: flex; flex-direction: column; gap: 6px; }
 .ui-aisk .ui-aisk__strip {
   display: flex;

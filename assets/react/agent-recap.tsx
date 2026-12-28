@@ -163,7 +163,7 @@ const AGR_CSS = `
 .ui-arcp__bar--done { background: var(--ui-arcp-green); opacity: 0.55; }
 .ui-arcp__board {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
   gap: 10px;
   padding: 4px 16px 16px;
 }

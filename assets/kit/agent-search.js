@@ -20,7 +20,7 @@ window.jstyleSearch = [
   {"title":"에이전트의 다음 작업","note":"실행 현황 · agent-task-queue","href":"agent-status.html#agent-task-queue","words":"에이전트 한 명이 이어서 할 일을 보여 주고 순서를 바꾸거나 뺍니다. 목록을 보는 동안에는 onHoldChange로 새 작업을 멈출 수 있습니다."},
   {"title":"작업 대기열","note":"실행 현황 · agent-queue","href":"agent-status.html#agent-queue","words":"여러 작업자가 나눠 처리하는 대기열입니다. 위쪽 막대는 시간에 따라 기다리던 작업 수이고, 점선은 밀림 기준입니다."},
   {"title":"에이전트 전체 현황","note":"실행 현황 · agent-fleet","href":"agent-status.html#agent-fleet","words":"주 에이전트의 카드를 누르면 하위 에이전트가 펼쳐집니다. 비용은 가지별로 합산하고, 확인이 필요한 일은 창에서 답합니다."},
-  {"title":"에이전트 연결도","note":"실행 현황 · agent-graph","href":"agent-status.html#agent-graph","words":"누가 누구를 호출하는지 보여 줍니다. 최근에 호출이 많을수록 선이 굵고, 새 호출은 점이 되어 움직입니다."},
+  {"title":"에이전트 연결도","note":"실행 현황 · agent-graph","href":"agent-status.html#agent-graph","words":"누가 누구를 호출하는지 보여 줍니다. 새 호출과 응답은 빛이 되어 선을 따라 흐르고, 최근에 호출이 많을수록 선이 굵습니다. 여기서는 호출을 시연용으로 만들어 넣습니다."},
   {"title":"에이전트와 프로젝트","note":"실행 현황 · agent-board","href":"agent-status.html#agent-board","words":"에이전트가 어느 프로젝트에서 무엇을 만들어 어디로 보냈는지 이어 줍니다. 카드에 마우스를 올리면 이어진 것만 남습니다."},
   {"title":"결정 카드","note":"판단과 승인 · decision-card","href":"agent-decision.html#decision-card","words":"에이전트가 묻는 질문에 보기를 고르거나 직접 답합니다. 보기는 한 번 누르면 선택되고, 한 번 더 누르거나 Enter를 누르면 답으로 보냅니다."},
   {"title":"승인 요청 모음","note":"판단과 승인 · approval-gates","href":"agent-decision.html#approval-gates","words":"여러 에이전트의 승인 요청을 하나씩 처리합니다. 입력을 고쳐서 승인할 수 있고, 처리한 요청은 아래에 남습니다."},

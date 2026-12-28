@@ -153,5 +153,6 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `rate-limit-planner`의 시각은 자정부터 센 분입니다. `today`를 넣으면 그날 돌지 않는 작업은 계산에서 빠집니다. 그래프는 예상값이므로 실제 한도는 서버에서 지켜야 합니다.
 - `usage-meter`의 단추는 `onUpgrade`를, 기간 단추는 `onPeriodChange`를 넣어야 나옵니다.
 - `model-pull`의 `eta`는 초입니다.
+- `memory-graph`의 `onToggle`은 바뀐 뒤의 사용 여부를 세 번째 값으로 넘깁니다. 추가 창은 `catalog`나 `onAddFiles`를 넣어야 열립니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

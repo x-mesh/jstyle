@@ -101,6 +101,21 @@ AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 �
 | `context-relay` | 컨텍스트가 찬 에이전트가 다음 에이전트에 넘기는 과정을 보일 때 | 역할이 다른 에이전트 사이의 인계. `agent-handoff`를 씁니다 |
 | `memory-graph` | 기억과 도구가 많지 않고 관계를 함께 보일 때 | 기억을 고치거나 많이 늘어놓을 때. `memory-panel`을 씁니다 |
 
+일의 순서와 인계를 그림으로 보이는 화면은 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `agent-loop` | 정해진 단계를 되풀이하며 돌아간 횟수와 이유를 보일 때 | 되풀이가 없는 단계. `agent-plan`을 씁니다 |
+| `self-review-loop` | 초안을 점수로 검토해 고쳐 쓰는 과정을 보일 때 | 점수가 없는 검토 |
+| `agent-state-machine` | 정해진 상태 사이를 오가는 에이전트의 현재 위치를 보일 때 | 상태가 10개를 넘을 때 |
+| `agent-sequence` | 누가 누구에게 무엇을 요청하고 답했는지 따질 때 | 구간별 걸린 시간. `trace-waterfall`을 씁니다 |
+| `agent-router` | 들어온 요청을 담당 에이전트나 사람에게 나눌 때 | 요청을 모델에 나눌 때. `model-router`를 씁니다 |
+| `handoff-relay` | 끝난 인계 과정을 다시 재생할 때 | 지금 작업을 넘길 때. `agent-handoff`를 씁니다 |
+| `handoff-swimlanes` | 담당별로 나눈 작업의 앞뒤 관계와 승인 지점을 보일 때 | 시각이 중요한 일정. `agent-lanes`를 씁니다 |
+| `agent-branches` | 하위 에이전트가 갈라지고 합쳐진 시점을 보일 때 | 사건을 글로 읽을 때. `agent-activity-log`를 씁니다 |
+| `critical-path` | 어떤 작업을 줄여야 전체가 빨리 끝나는지 볼 때 | 실제 작업을 바꾸는 편집 화면 |
+| `flow-builder` | 사용자가 자동 실행 흐름을 직접 만들 때 | 이미 돌아간 흐름. `workflow-run-timeline`을 씁니다 |
+
 ## 붙이는 방법
 
 ```text
@@ -154,5 +169,11 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `usage-meter`의 단추는 `onUpgrade`를, 기간 단추는 `onPeriodChange`를 넣어야 나옵니다.
 - `model-pull`의 `eta`는 초입니다.
 - `memory-graph`의 `onToggle`은 바뀐 뒤의 사용 여부를 세 번째 값으로 넘깁니다. 추가 창은 `catalog`나 `onAddFiles`를 넣어야 열립니다.
+- `agent-branches`의 `start`, `end`, `duration`, `labels.time`은 밀리초가 아니라 초입니다.
+- `handoff-relay`는 스스로 재생합니다. 실제 진행에 맞추려면 `time`에 밀리초를 넣습니다. 그러면 재생 단추가 사라집니다.
+- `agent-state-machine`은 승인해도 스스로 옮겨 가지 않습니다. 앱이 `current`를 바꿔야 합니다. 같은 상태로 다시 들어오면 승인 단추가 다시 나옵니다.
+- `handoff-swimlanes`의 승인 단추는 `kind`가 `gate`이고 상태가 `waiting`이거나 비어 있을 때만 나옵니다.
+- `critical-path`에서 바꾼 시간과 담당은 가정일 뿐입니다. 실제로 반영하려면 `onChange`로 받아 앱이 처리합니다.
+- `flow-builder`의 실행 단추는 `onRun`을, 멈춤 단추는 `onStop`을 넣어야 나옵니다. 기본 단계 이름은 영어이므로 `templates`와 `triggers`를 함께 넣습니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

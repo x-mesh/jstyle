@@ -67,6 +67,16 @@
     "latency-range": "시간대별 답변 시간과 목표",
     "rate-limit-planner": "분당 한도에 맞춘 실행 시간 계획",
     "context-relay": "컨텍스트가 찬 에이전트의 인계",
-    "memory-graph": "에이전트의 기억과 도구 관계"
+    "memory-graph": "에이전트의 기억과 도구 관계",
+    "agent-loop": "되풀이하는 단계와 돌아간 이유",
+    "self-review-loop": "목표 점수까지 쓰고 검토하기",
+    "agent-state-machine": "에이전트의 상태와 이동",
+    "agent-sequence": "참여자 사이의 요청과 응답 순서",
+    "agent-router": "들어온 요청을 담당에게 나누기",
+    "handoff-relay": "담당자 사이의 인계 재생",
+    "handoff-swimlanes": "담당별 줄로 나눈 작업 순서",
+    "agent-branches": "갈라졌다 합쳐지는 하위 에이전트",
+    "critical-path": "전체 시간을 정하는 작업과 가정",
+    "flow-builder": "자동 실행 흐름 만들기"
   }
 }

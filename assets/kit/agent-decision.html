@@ -28,7 +28,7 @@
   <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
   <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
   <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
-  <p class="doc-switch doc-pages"><a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <b aria-current="page">판단과 승인</b></p>
+  <p class="doc-switch doc-pages"><a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <b aria-current="page">판단과 승인</b> · <a href="agent-answer.html">대화와 답변</a></p>
   <ol>
     <li><a href="#decision-card">결정 카드</a></li>
     <li><a href="#approval-gates">승인 요청 모음</a></li>
@@ -49,7 +49,7 @@
   <header class="doc-intro">
     <h1>판단과 승인</h1>
     <p>에이전트가 사람에게 묻고, 스스로 판단하고, 되돌리는 과정을 보여 주는 React 컴포넌트입니다. React 19 이상이 필요하고 다른 패키지는 쓰지 않습니다. React를 쓰지 않는 화면에는 <a href="index.html#layout">업무 화면 컴포넌트</a>를 씁니다.</p>
-    <p>묶음: <a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <b aria-current="page">판단과 승인</b></p>
+    <p>묶음: <a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <b aria-current="page">판단과 승인</b> · <a href="agent-answer.html">대화와 답변</a></p>
     <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
     <div class="jk-segment" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main">
       <button type="button" aria-pressed="true" value="">Green (Default)</button>
@@ -110,7 +110,7 @@
 
   <section class="doc-section" id="autonomy-dial" aria-labelledby="autonomy-dial-title">
     <h2 id="autonomy-dial-title">자율 실행 범위</h2>
-    <p>묻지 않고 해도 되는 일의 범위를 세 단계로 정합니다. 자물쇠를 잠근 작업은 단계와 관계없이 항상 묻습니다.</p>
+    <p>묻지 않고 해도 되는 일의 범위를 세 단계로 정합니다. 자물쇠를 잠근 작업과 되돌릴 수 없는 작업은 단계와 관계없이 항상 묻습니다.</p>
     <div class="doc-example" data-agent-demo="autonomy-dial">
       <h3><code>jstyle add autonomy-dial</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>

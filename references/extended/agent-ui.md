@@ -53,6 +53,22 @@ AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 �
 | `agent-ledger` | 에이전트가 바꾼 것을 골라 되돌리게 할 때 | 실행 과정의 기록. `agent-activity-log`를 씁니다 |
 | `guardrail-funnel` | 운영자가 검사 단계별 차단 수와 사례를 볼 때 | 사용자에게 보이는 거절 안내 |
 
+에이전트가 생각하고 답하는 과정이나 답변을 평가하고 고치는 화면을 만들 때는 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `ai-answer` | 출처 번호, 평가, 이어서 물을 질문까지 한 답변에 담을 때 | 문장마다 근거를 대조할 때. `cited-answer`를 씁니다 |
+| `response-stream` | 작성 중인 답변을 멈추거나 이어 쓰게 할 때 | 이미 끝난 답변만 보일 때. `ai-answer`를 씁니다 |
+| `thinking-state` | 답하기 전에 거친 단계를 짧게 보일 때 | 단계별 시간과 모델까지 보일 때. `reasoning-summary`를 씁니다 |
+| `reasoning-summary` | 모델별 추론 시간, 토큰, 비용을 요약할 때 | 호출 하나하나의 분석. `trace-waterfall`을 씁니다 |
+| `message-actions` | 답변 아래에 복사, 다시 답하기, 평가를 둘 때 | 답변 자체. `ai-answer`에는 이 단추가 들어 있습니다 |
+| `prompt-library` | 빈칸이 있는 프롬프트를 골라 쓰게 할 때 | 자유롭게 묻는 입력란. `chat-composer`를 씁니다 |
+| `prompt-history` | 질문을 고쳐 다시 물은 갈래를 보일 때 | 실행 상태를 되돌릴 때. `agent-checkpoints`를 씁니다 |
+| `agent-steering` | 실행 중인 작업에 지시를 더할 때 | 실행 전의 계획 확인. `agent-plan`을 씁니다 |
+| `voice-session` | 음성 대화의 상태와 응답 시간을 보일 때 | 녹음한 파일의 재생 |
+| `deep-research-progress` | 여러 출처를 읽고 보고서를 쓰는 과정을 보일 때 | 짧은 검색 한 번. `thinking-state`를 씁니다 |
+| `away-summary` | 돌아온 사람에게 그동안의 일을 요약할 때 | 답을 기다리는 결정만 모을 때. `decision-inbox`를 씁니다 |
+
 ## 붙이는 방법
 
 ```text
@@ -86,10 +102,15 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `agent-monitor`의 `pausedFor`에는 지금까지 멈춰 있던 시간을 넣습니다. 넣지 않으면 재개한 뒤 멈춘 시간까지 실행 시간에 더해집니다.
 - `agent-queue`의 밀림 추이는 `jobs`의 `enqueuedAt`과 `startedAt`으로 계산하므로, 최근에 끝난 작업도 함께 넣습니다.
 - 판단과 승인 컴포넌트의 답, 기준, 권한, 되돌리기는 요청만 알립니다. 실제 권한 확인과 실행 여부는 서버가 다시 확인합니다.
-- `autonomy-dial`의 모두 맡기기 단계는 되돌릴 수 없는 작업도 묻지 않습니다. 그런 작업은 `defaultPinned`나 `pinned`에 넣어 항상 묻게 합니다.
+- `autonomy-dial`은 `risk: "destructive"`인 작업을 모두 맡기기 단계에서도 항상 묻습니다. 되돌릴 수 없는 작업에는 이 값을 넣습니다.
 - `decision-tree`의 `onChoose`가 Promise를 돌려주면 끝날 때까지 기다리고, 실패하면 결정을 열어 둡니다. 실패한 이유는 앱이 따로 알립니다.
 - `agent-ledger`의 `dependsOn`을 빠뜨리면 그 작업에 기댄 변경이 남은 채 되돌려집니다.
 - `agent-handoff`의 인계는 끌어 놓기로만 할 수 있습니다. 키보드로도 넘겨야 하는 화면에는 담당자를 고르는 메뉴를 함께 둡니다.
 - `decision-pipeline`의 `ms`는 밀리초입니다. 전체 시간은 단계별 시간을 더한 값입니다.
+- `ai-answer`와 `response-stream`에는 지금까지 받은 글 전체를 넣습니다. 새로 받은 부분만 넣으면 다른 답변으로 보고 처음부터 다시 보여 줍니다.
+- `thinking-state`는 받은 단계를 차례로 보여 줄 뿐 실제 진행을 알지 못합니다. 단계가 더 남았으면 `running`을 넣습니다.
+- `message-actions`의 다시 답하기와 소리 내어 읽기는 `onRegenerate`와 `onSpeak`를 넣어야 나옵니다. 읽는 중인지는 `speaking`으로 알려 줍니다.
+- `agent-steering`과 `reasoning-summary`의 시간은 밀리초이고, `deep-research-progress`의 `elapsed`는 초입니다.
+- `voice-session`은 소리를 녹음하거나 재생하지 않습니다. 소리 크기는 앱이 0에서 1 사이의 `levels`로 넣습니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

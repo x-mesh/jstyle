@@ -581,27 +581,29 @@ const css = `
 .ui-tcl,
 .ui-tcl-group {
   --ui-tcl-card: var(--jk-surface, #ffffff);
-  --ui-tcl-strong: var(--jk-ink, #171717);
-  --ui-tcl-ink: var(--jk-ink, #171717);
-  --ui-tcl-text: var(--jk-sub, #6b6b6b);
-  --ui-tcl-muted: var(--jk-hint, #737373);
-  --ui-tcl-icon: var(--jk-hint, #737373);
-  --ui-tcl-line: var(--jk-line-strong, #e7e7e7);
-  --ui-tcl-wash: var(--jk-fill, #f5f5f5);
-  --ui-tcl-wash-big: var(--jk-fill, #fafafa);
+  --ui-tcl-strong: #000000;
+  --ui-tcl-ink: rgba(0, 0, 0, 0.88);
+  --ui-tcl-text: rgba(0, 0, 0, 0.61);
+  --ui-tcl-muted: rgba(0, 0, 0, 0.45);
+  --ui-tcl-faint: rgba(0, 0, 0, 0.27);
+  --ui-tcl-icon: rgba(0, 0, 0, 0.447);
+  --ui-tcl-line: rgba(0, 0, 0, 0.06);
+  --ui-tcl-wash: rgba(0, 0, 0, 0.03);
+  --ui-tcl-wash-big: rgba(0, 0, 0, 0.015);
   /* The code panel: kept opaque so the fade of capped blocks can end on it */
-  --ui-tcl-code: var(--jk-canvas, #fafafa);
-  --ui-tcl-accent: var(--jk-blue, #1a6cbd);
-  --ui-tcl-red: var(--jk-red-text, #c4320a);
-  --ui-tcl-red-bg: color-mix(in srgb, var(--jk-red, #f04438) 4%, transparent);
-  --ui-tcl-red-line: color-mix(in srgb, var(--jk-red, #f04438) 14%, transparent);
-  --ui-tcl-key: var(--jk-ink, #171717);
-  --ui-tcl-str: var(--jk-blue, #0a6f9c);
-  --ui-tcl-num: var(--jk-warm-text, #a35500);
-  --ui-tcl-lit: var(--jk-pink, #8a35d6);
-  --ui-tcl-shine: color-mix(in srgb, var(--ui-tcl-card) 82%, transparent);
+  --ui-tcl-code: #fafafa;
+  --ui-tcl-accent: rgba(0, 96, 226, 0.765);
+  --ui-tcl-mark: #ffffff;
+  --ui-tcl-red: #f04438;
+  --ui-tcl-red-bg: color-mix(in srgb, #f04438 4%, transparent);
+  --ui-tcl-red-line: color-mix(in srgb, #f04438 14%, transparent);
+  --ui-tcl-key: rgba(0, 0, 0, 0.88);
+  --ui-tcl-str: color-mix(in srgb, #14b3f0 90%, transparent);
+  --ui-tcl-num: #b25e00;
+  --ui-tcl-lit: #a651f0;
+  --ui-tcl-shine: rgba(255, 255, 255, 0.82);
   /* Strokes are shadows: a hairline plus a soft lift */
-  --ui-tcl-shadow: 0 0 0 1px var(--ui-tcl-line), var(--jk-shadow-control, 0 1px 2px rgb(0 0 0 / .04));
+  --ui-tcl-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --ui-tcl-focus: var(--jk-focus, #0060e2);
   --ui-tcl-ease: var(--jk-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
   --ui-tcl-mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -726,9 +728,9 @@ const css = `
 /* Done: a solid blue dot whose check draws itself */
 .ui-tcl__ok { animation: ui-tcl-pop 460ms var(--jk-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both; }
 .ui-tcl__ok circle { fill: var(--ui-tcl-accent); }
-.ui-tcl__ok path { stroke: var(--ui-tcl-card); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ui-tcl-draw 360ms var(--ui-tcl-ease) 160ms forwards; }
+.ui-tcl__ok path { stroke: var(--ui-tcl-mark); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ui-tcl-draw 360ms var(--ui-tcl-ease) 160ms forwards; }
 .ui-tcl__err circle { fill: var(--ui-tcl-red); }
-.ui-tcl__err path { stroke: var(--ui-tcl-card); stroke-width: 1.6; stroke-linecap: round; }
+.ui-tcl__err path { stroke: var(--ui-tcl-mark); stroke-width: 1.6; stroke-linecap: round; }
 
 .ui-tcl__chevron {
   flex: none;
@@ -761,7 +763,7 @@ const css = `
   display: grid;
   gap: 14px;
   padding: 12px 14px 14px;
-  border-top: 1px solid var(--ui-tcl-line);
+  border-top: 0.5px solid var(--ui-tcl-line);
 }
 
 .ui-tcl__section { display: grid; gap: 6px; min-width: 0; }
@@ -823,7 +825,7 @@ const css = `
   overflow: hidden;
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-tcl-code);
-  box-shadow: inset 0 0 0 1px var(--ui-tcl-line);
+  box-shadow: inset 0 0 0 0.5px var(--ui-tcl-line);
   color: var(--ui-tcl-muted);
   font-family: var(--ui-tcl-mono);
   font-size: 12px;
@@ -877,7 +879,7 @@ const css = `
   padding: 8px 8px 8px 12px;
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-tcl-red-bg);
-  box-shadow: inset 0 0 0 1px var(--ui-tcl-red-line);
+  box-shadow: inset 0 0 0 0.5px var(--ui-tcl-red-line);
 }
 .ui-tcl__error > .ui-tcl__err { flex: none; align-self: flex-start; width: 16px; height: 16px; margin-top: 6px; }
 .ui-tcl__error-text {
@@ -963,7 +965,7 @@ const css = `
 }
 .ui-tcl-group__label.ui-tcl__shine { color: var(--ui-tcl-muted); }
 .ui-tcl-group__failed { flex: none; color: var(--ui-tcl-red); }
-.ui-tcl-group__time { flex: none; color: var(--ui-tcl-muted); font-variant-numeric: tabular-nums; }
+.ui-tcl-group__time { flex: none; color: var(--ui-tcl-faint); font-variant-numeric: tabular-nums; }
 .ui-tcl-group__list { display: grid; gap: 8px; padding: 6px 4px 4px; }
 .ui-tcl-group > .ui-tcl__body > .ui-tcl__clip { margin-inline: -4px; }
 
@@ -1019,24 +1021,26 @@ const css = `
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-tcl,
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-tcl-group {
   --ui-tcl-card: var(--jk-surface, #161618);
-  --ui-tcl-strong: var(--jk-ink, #ededed);
-  --ui-tcl-ink: var(--jk-ink, #ededed);
-  --ui-tcl-text: var(--jk-sub, #a1a1a1);
-  --ui-tcl-muted: var(--jk-hint, #8f8f8f);
-  --ui-tcl-icon: var(--jk-hint, #8f8f8f);
-  --ui-tcl-line: var(--jk-line-strong, #2e2e31);
-  --ui-tcl-wash: var(--jk-fill, #1d1d20);
-  --ui-tcl-wash-big: var(--jk-fill, #1d1d20);
-  --ui-tcl-code: var(--jk-fill, #1d1d20);
-  --ui-tcl-accent: var(--jk-blue, #5eabff);
-  --ui-tcl-red: var(--jk-red-text, #ff8a7a);
-  --ui-tcl-red-bg: color-mix(in srgb, var(--jk-red, #ff6b5f) 7%, transparent);
-  --ui-tcl-red-line: color-mix(in srgb, var(--jk-red, #ff6b5f) 18%, transparent);
-  --ui-tcl-key: var(--jk-ink, #ededed);
-  --ui-tcl-str: var(--jk-blue, #5eabff);
-  --ui-tcl-num: var(--jk-warm-text, #f2a15c);
-  --ui-tcl-lit: var(--jk-pink, #cfaef5);
-  --ui-tcl-shadow: 0 0 0 1px var(--ui-tcl-line), var(--jk-shadow-control, 0 1px 2px rgb(0 0 0 / .3));
+  --ui-tcl-strong: #ffffff;
+  --ui-tcl-ink: rgba(255, 255, 255, 0.9);
+  --ui-tcl-text: rgba(255, 255, 255, 0.62);
+  --ui-tcl-muted: rgba(255, 255, 255, 0.46);
+  --ui-tcl-faint: rgba(255, 255, 255, 0.3);
+  --ui-tcl-icon: rgba(255, 255, 255, 0.5);
+  --ui-tcl-line: rgba(255, 255, 255, 0.08);
+  --ui-tcl-wash: rgba(255, 255, 255, 0.04);
+  --ui-tcl-wash-big: rgba(255, 255, 255, 0.025);
+  --ui-tcl-code: #212123;
+  --ui-tcl-accent: #4fb0fe;
+  --ui-tcl-red: #ff8a7a;
+  --ui-tcl-red-bg: color-mix(in srgb, #ff6b5f 7%, transparent);
+  --ui-tcl-red-line: color-mix(in srgb, #ff6b5f 18%, transparent);
+  --ui-tcl-key: rgba(255, 255, 255, 0.9);
+  --ui-tcl-str: #5cc6ee;
+  --ui-tcl-num: #f2a15c;
+  --ui-tcl-lit: #cfaff5;
+  --ui-tcl-shine: #ffffff;
+  --ui-tcl-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
   --ui-tcl-focus: var(--jk-focus, #4d8dff);
 }
 `;

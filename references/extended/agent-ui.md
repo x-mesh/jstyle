@@ -69,6 +69,23 @@ AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 �
 | `deep-research-progress` | 여러 출처를 읽고 보고서를 쓰는 과정을 보일 때 | 짧은 검색 한 번. `thinking-state`를 씁니다 |
 | `away-summary` | 돌아온 사람에게 그동안의 일을 요약할 때 | 답을 기다리는 결정만 모을 때. `decision-inbox`를 씁니다 |
 
+모델과 비용, 에이전트가 읽고 기억하는 내용을 보일 때는 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `model-router` | 모델별 요청 비율과 대체 모델을 정해 배포할 때 | 대화에서 모델 하나를 고를 때 |
+| `model-cascade` | 작은 모델부터 차례로 넘긴 효과를 비교할 때 | 요청 한 건의 실패 과정. `fallback-chain`을 씁니다 |
+| `fallback-chain` | 요청 한 건이 어떤 모델을 거쳤는지 보일 때 | 여러 요청의 통계. `model-cascade`를 씁니다 |
+| `model-usage` | 제공처와 모델별 사용량을 비교할 때 | 실행 한 번의 비용. `cost-waterfall`을 씁니다 |
+| `token-budget` | 실행마다 쓴 토큰을 한도와 비교할 때 | 지금 대화가 쓴 양. `context-window`를 씁니다 |
+| `cost-waterfall` | 실행 한 번에서 비용이 늘어난 단계를 찾을 때 | 시간이 오래 걸린 단계. `trace-waterfall`을 씁니다 |
+| `cache-flow` | 캐시가 줄인 모델 호출을 보일 때 | 캐시 항목의 관리 |
+| `context-compaction` | 압축할 때가 됐는지, 무엇을 요약했는지 목록으로 보일 때 | 크기 비교. `context-map`을 씁니다 |
+| `context-map` | 무엇이 자리를 많이 차지하는지 견줄 때 | 항목을 직접 빼게 할 때. `context-window`를 씁니다 |
+| `memory-panel` | 사용자가 기억을 고치고 지우게 할 때 | 의견에서 만든 규칙의 확인. `feedback-memory`를 씁니다 |
+| `feedback-memory` | 의견과 거기서 만든 규칙을 함께 보일 때 | 의견과 관계없는 기억. `memory-panel`을 씁니다 |
+| `tool-activity` | 날짜별로 많이 쓴 도구를 볼 때 | 호출 한 건의 내용. `tool-call-card`를 씁니다 |
+
 ## 붙이는 방법
 
 ```text
@@ -112,5 +129,10 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `message-actions`의 다시 답하기와 소리 내어 읽기는 `onRegenerate`와 `onSpeak`를 넣어야 나옵니다. 읽는 중인지는 `speaking`으로 알려 줍니다.
 - `agent-steering`과 `reasoning-summary`의 시간은 밀리초이고, `deep-research-progress`의 `elapsed`는 초입니다.
 - `voice-session`은 소리를 녹음하거나 재생하지 않습니다. 소리 크기는 앱이 0에서 1 사이의 `levels`로 넣습니다.
+- `model-router`는 `live`와 다를 때만 배포할 수 있습니다. 배포가 끝나면 새 정책을 `live`에 다시 넣습니다. 실패는 `onDeploy`가 돌려준 Promise를 거부해 알립니다.
+- `model-router`의 `p95`는 초이고, `model-cascade`의 `latencyMs`는 밀리초입니다. `costPer1k`는 사람도 1,000건 기준입니다.
+- `model-usage`의 `previous`는 기준별로 넣습니다. 숫자 하나만 넣으면 처음 보이는 기준에서만 비교합니다.
+- `context-compaction`과 `context-map`은 압축하지 않습니다. 압축이 끝나면 앱이 줄어든 내용을 다시 넣습니다.
+- `memory-panel`에 `onChange`를 넣으면 앱이 넣은 목록만 보입니다. 넣지 않으면 바뀐 내용이 화면에만 남고 저장되지 않습니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

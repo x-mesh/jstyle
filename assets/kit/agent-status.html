@@ -39,6 +39,9 @@
     <li><a href="#agent-task-card">작업 카드</a></li>
     <li><a href="#agent-task-queue">에이전트의 다음 작업</a></li>
     <li><a href="#agent-queue">작업 대기열</a></li>
+    <li><a href="#agent-fleet">에이전트 전체 현황</a></li>
+    <li><a href="#agent-graph">에이전트 연결도</a></li>
+    <li><a href="#agent-board">에이전트와 프로젝트</a></li>
   </ol>
 </nav>
 
@@ -137,6 +140,33 @@
     <p>여러 작업자가 나눠 처리하는 대기열입니다. 위쪽 막대는 시간에 따라 기다리던 작업 수이고, 점선은 밀림 기준입니다.</p>
     <div class="doc-example" data-agent-demo="agent-queue">
       <h3><code>jstyle add agent-queue</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-fleet" aria-labelledby="agent-fleet-title">
+    <h2 id="agent-fleet-title">에이전트 전체 현황</h2>
+    <p>주 에이전트의 카드를 누르면 하위 에이전트가 펼쳐집니다. 비용은 가지별로 합산하고, 확인이 필요한 일은 창에서 답합니다.</p>
+    <div class="doc-example" data-agent-demo="agent-fleet">
+      <h3><code>jstyle add agent-fleet</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-graph" aria-labelledby="agent-graph-title">
+    <h2 id="agent-graph-title">에이전트 연결도</h2>
+    <p>누가 누구를 호출하는지 보여 줍니다. 최근에 호출이 많을수록 선이 굵고, 새 호출은 점이 되어 움직입니다.</p>
+    <div class="doc-example" data-agent-demo="agent-graph">
+      <h3><code>jstyle add agent-graph</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-board" aria-labelledby="agent-board-title">
+    <h2 id="agent-board-title">에이전트와 프로젝트</h2>
+    <p>에이전트가 어느 프로젝트에서 무엇을 만들어 어디로 보냈는지 이어 줍니다. 카드에 마우스를 올리면 이어진 것만 남습니다.</p>
+    <div class="doc-example" data-agent-demo="agent-board">
+      <h3><code>jstyle add agent-board</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>

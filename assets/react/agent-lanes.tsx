@@ -281,7 +281,7 @@ export function AgentLanes({
         <span />
         <div className="ui-aln__ticks" aria-hidden>
           {ticks.map((tick) => (
-            <span key={tick} className="ui-aln__tick" style={{ left: xOf(tick) }}>
+            <span key={tick} className="ui-aln__tick" style={{ left: `min(${xOf(tick)}, calc(100% - 15px))` }}>
               {clock(tick)}
             </span>
           ))}

@@ -97,6 +97,16 @@
     "agent-consensus": "여러 에이전트의 투표와 합의",
     "conflict-radar": "여러 에이전트가 고친 파일의 겹침",
     "blocked-on-you": "사람의 답을 기다린 시간",
-    "review-center": "에이전트 결과를 차례로 검토"
+    "review-center": "에이전트 결과를 차례로 검토",
+    "agent-org-chart": "사람과 에이전트의 보고 관계와 질문",
+    "agent-roadmap": "에이전트별 일정, 진행, 지연",
+    "agent-metro-map": "에이전트가 지나는 단계를 노선도로 표시",
+    "agent-trail": "에이전트 한 개의 단계별 기록과 허락",
+    "agent-workbench": "요청, 에이전트, 파일, 도구를 한 화면에",
+    "agent-recap": "부재중에 생긴 일과 처리",
+    "agent-findings": "점검 진행과 찾은 문제",
+    "agent-issue-stack": "고칠 문제를 한 장씩 표시",
+    "agent-overlap-map": "사람별 에이전트 작업의 겹침",
+    "agent-island": "현재 상태를 한 줄로 표시"
   }
 }

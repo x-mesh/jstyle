@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jstyle kit · 조직과 진행</title>
+<meta name="description" content="에이전트가 누구 밑에서 무엇을 얼마나 했는지 보여 주는 React 컴포넌트입니다.">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Set the scheme before the stylesheets paint so a dark visitor never sees a light flash.
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem("jk-doc-scheme"); } catch { /* Storage may be blocked; fall back to the system setting. */ }
+    const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.jkScheme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="stylesheet" href="kit.css?v=green-default">
+<link rel="stylesheet" href="doc.css?v=global-theme">
+<script src="agent-react.js" defer></script>
+<script src="agent-progress.js" defer></script>
+<script src="doc.js?v=global-theme" defer></script>
+<script src="kit.js" defer></script>
+</head>
+<body class="jk">
+<div class="doc">
+<nav class="doc-nav" aria-label="에이전트 컴포넌트">
+  <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
+  <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
+  <p class="doc-switch doc-pages"><a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <a href="agent-decision.html">판단과 승인</a> · <a href="agent-answer.html">대화와 답변</a> · <a href="agent-resource.html">모델, 비용, 기억</a> · <a href="agent-usage.html">모델 선택과 한도</a> · <a href="agent-flow.html">흐름도</a> · <a href="agent-trace.html">추적</a> · <a href="agent-team.html">협업</a> · <b aria-current="page">조직과 진행</b></p>
+  <ol>
+    <li><a href="#agent-org-chart">누가 누구에게 보고하나</a></li>
+    <li><a href="#agent-roadmap">일정이 늦어지지 않나</a></li>
+    <li><a href="#agent-metro-map">노선도로 보는 진행</a></li>
+    <li><a href="#agent-trail">한 단계씩 진행한 기록</a></li>
+    <li><a href="#agent-workbench">무엇을 가지고 일하나</a></li>
+    <li><a href="#agent-recap">자리를 비운 동안</a></li>
+    <li><a href="#agent-findings">점검하며 찾은 문제</a></li>
+    <li><a href="#agent-issue-stack">한 장씩 넘겨 보는 문제</a></li>
+    <li><a href="#agent-overlap-map">누구의 작업이 겹치나</a></li>
+    <li><a href="#agent-island">화면 한쪽의 작은 상태 표시</a></li>
+  </ol>
+</nav>
+
+<main class="doc-main" id="kit-main">
+  <header class="doc-intro">
+    <h1>조직과 진행</h1>
+    <p>에이전트가 누구 밑에서 무엇을 얼마나 했는지 보여 주는 React 컴포넌트입니다. React 19 이상이 필요하고 다른 패키지는 쓰지 않습니다. React를 쓰지 않는 화면에는 <a href="index.html#layout">업무 화면 컴포넌트</a>를 씁니다.</p>
+    <p>묶음: <a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <a href="agent-decision.html">판단과 승인</a> · <a href="agent-answer.html">대화와 답변</a> · <a href="agent-resource.html">모델, 비용, 기억</a> · <a href="agent-usage.html">모델 선택과 한도</a> · <a href="agent-flow.html">흐름도</a> · <a href="agent-trace.html">추적</a> · <a href="agent-team.html">협업</a> · <b aria-current="page">조직과 진행</b></p>
+    <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
+    <div class="jk-segment" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main">
+      <button type="button" aria-pressed="true" value="">Green (Default)</button>
+      <button type="button" aria-pressed="false" value="graphite">Graphite</button>
+      <button type="button" aria-pressed="false" value="indigo">Indigo</button>
+      <button type="button" aria-pressed="false" value="blue">Blue</button>
+      <button type="button" aria-pressed="false" value="purple">Purple</button>
+      <button type="button" aria-pressed="false" value="lime">Lime</button>
+      <button type="button" aria-pressed="false" value="yellow">Yellow</button>
+      <button type="button" aria-pressed="false" value="orange">Orange</button>
+    </div>
+  </header>
+
+  <section class="doc-section" id="agent-org-chart" aria-labelledby="agent-org-chart-title">
+    <h2 id="agent-org-chart-title">누가 누구에게 보고하나</h2>
+    <p>사람과 에이전트의 보고 관계를 보여 줍니다. 물어볼 것이 생기면 담당자까지 이어지는 길이 노랗게 바뀌고, 담당자 카드에 질문이 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="agent-org-chart">
+      <h3><code>jstyle add agent-org-chart</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-roadmap" aria-labelledby="agent-roadmap-title">
+    <h2 id="agent-roadmap-title">일정이 늦어지지 않나</h2>
+    <p>일마다 진행한 만큼 막대를 채우고, 늦어질 날짜를 점선으로 보여 줍니다. 줄을 누르면 상태와 중간 목표가 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="agent-roadmap">
+      <h3><code>jstyle add agent-roadmap</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-metro-map" aria-labelledby="agent-metro-map-title">
+    <h2 id="agent-metro-map-title">노선도로 보는 진행</h2>
+    <p>에이전트마다 지나는 단계를 노선으로 그립니다. 역이나 에이전트를 누르면 자세한 내용이 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="agent-metro-map">
+      <h3><code>jstyle add agent-metro-map</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-trail" aria-labelledby="agent-trail-title">
+    <h2 id="agent-trail-title">한 단계씩 진행한 기록</h2>
+    <p>끝난 단계는 접어 두고, 진행 중인 단계와 허락할 일을 보여 줍니다.</p>
+    <div class="doc-example" data-agent-demo="agent-trail">
+      <h3><code>jstyle add agent-trail</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-workbench" aria-labelledby="agent-workbench-title">
+    <h2 id="agent-workbench-title">무엇을 가지고 일하나</h2>
+    <p>요청한 사람, 에이전트, 파일, 도구를 한 화면에 모읍니다. 누르면 이 요청에서 한 일이 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="agent-workbench">
+      <h3><code>jstyle add agent-workbench</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-recap" aria-labelledby="agent-recap-title">
+    <h2 id="agent-recap-title">자리를 비운 동안</h2>
+    <p>그동안 생긴 일을 확인 필요, 실패, 완료로 나눕니다. 카드에서 바로 허락하거나 되돌립니다.</p>
+    <div class="doc-example" data-agent-demo="agent-recap">
+      <h3><code>jstyle add agent-recap</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-findings" aria-labelledby="agent-findings-title">
+    <h2 id="agent-findings-title">점검하며 찾은 문제</h2>
+    <p>에이전트마다 점검한 만큼 막대를 채우고, 찾은 문제를 최근 것부터 보여 줍니다.</p>
+    <div class="doc-example" data-agent-demo="agent-findings">
+      <h3><code>jstyle add agent-findings</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-issue-stack" aria-labelledby="agent-issue-stack-title">
+    <h2 id="agent-issue-stack-title">한 장씩 넘겨 보는 문제</h2>
+    <p>고칠 문제를 카드로 겹쳐 두고 차례로 보여 줍니다. 마우스를 올리거나 초점을 두면 멈춥니다.</p>
+    <div class="doc-example" data-agent-demo="agent-issue-stack">
+      <h3><code>jstyle add agent-issue-stack</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-overlap-map" aria-labelledby="agent-overlap-map-title">
+    <h2 id="agent-overlap-map-title">누구의 작업이 겹치나</h2>
+    <p>사람마다 돌리는 에이전트 가운데 같은 곳을 고치는 쪽을 선으로 잇습니다. 이름표를 누르면 이유가 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="agent-overlap-map">
+      <h3><code>jstyle add agent-overlap-map</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-island" aria-labelledby="agent-island-title">
+    <h2 id="agent-island-title">화면 한쪽의 작은 상태 표시</h2>
+    <p>지금 하는 일을 한 줄로 보여 주고, 누르면 단계와 멈춤 단추가 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="agent-island">
+      <h3><code>jstyle add agent-island</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

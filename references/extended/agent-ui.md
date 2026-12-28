@@ -146,6 +146,21 @@ AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 �
 | `blocked-on-you` | 사람의 답을 기다리느라 멈춘 시간을 보일 때 | 바로 답할 질문 목록. `decision-inbox`를 씁니다 |
 | `review-center` | 쌓인 결과를 차례로 승인하고, 고치고, 거절할 때 | 도구 실행 한 건의 허락. `approval-card`를 씁니다 |
 
+조직과 진행 상황을 보여 주는 화면은 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `agent-org-chart` | 사람과 에이전트의 보고 관계와 질문을 받을 담당자를 보일 때 | 실행 중인 하위 작업만 볼 때. `agent-tree`를 씁니다 |
+| `agent-roadmap` | 날짜로 정한 일정과 지연을 볼 때 | 몇 분 안에 끝나는 실행. `workflow-run-timeline`을 씁니다 |
+| `agent-metro-map` | 여러 에이전트가 같은 단계를 나눠 지나갈 때 | 단계가 한 줄로만 이어질 때. `agent-trail`을 씁니다 |
+| `agent-trail` | 에이전트 한 개의 단계를 순서대로 보이고 허락을 받을 때 | 순서를 바꾸거나 고칠 계획. `agent-plan`을 씁니다 |
+| `agent-workbench` | 요청 하나에 쓰인 파일과 도구를 함께 보일 때 | 여러 요청을 한꺼번에 볼 때. `agent-board`를 씁니다 |
+| `agent-recap` | 돌아온 사람이 그동안 생긴 일을 바로 처리할 때 | 글로 된 짧은 요약. `away-summary`를 씁니다 |
+| `agent-findings` | 여러 에이전트가 점검하면서 찾은 문제를 모을 때 | 결과를 승인하거나 고칠 때. `review-center`를 씁니다 |
+| `agent-issue-stack` | 좁은 자리에 문제를 한 장씩 보일 때 | 문제를 비교하거나 찾아야 할 때. 표를 씁니다 |
+| `agent-overlap-map` | 사람마다 돌리는 에이전트의 작업이 겹치는지 볼 때 | 파일별로 어느 쪽을 쓸지 고를 때. `conflict-radar`를 씁니다 |
+| `agent-island` | 다른 일을 하는 동안 상태를 작게 띄울 때 | 자세한 상태를 늘 보여야 할 때. `agent-monitor`를 씁니다 |
+
 ## 붙이는 방법
 
 ```text
@@ -217,5 +232,12 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `delegate-board`는 배정을 저장하지 않습니다. `onAssign`에서 `tasks`를 바꿉니다. 자동으로 나누기 스위치도 `onModeChange`만 부르고, 나누는 일은 앱이 합니다.
 - `conflict-radar`는 줄이 겹치지 않아도 두 에이전트가 같은 파일을 고치면 겹침으로 봅니다.
 - `review-center`의 단축키는 컴포넌트 안에 초점이 있을 때만 동작합니다. 고친 내용은 `onDecide`의 `text`와 `fields`로 옵니다.
+- `agent-org-chart`는 `escalations`의 `to`가 없으면 가장 가까운 사람에게 질문을 보냅니다. 답한 질문은 앱이 목록에서 뺍니다.
+- `agent-roadmap`의 날짜는 `YYYY-MM-DD`이고 `progress`는 0~1입니다. 한국어 화면에서는 `labels.day`와 `labels.month`도 넣습니다.
+- `agent-metro-map`의 `at`에는 시각이 아니라 역의 `id`를 넣습니다. `duration`은 초입니다.
+- `agent-trail`의 `duration`은 밀리초입니다. 허락과 거절 단추는 `onApprove`, `onDecline`을 넣어야 나옵니다.
+- `agent-recap`은 `onAction`이 돌려준 Promise가 실패하면 카드를 되돌리고 알립니다. `action`이 없는 확인 카드는 `review`로 부르고 상태를 바꾸지 않습니다.
+- `agent-issue-stack`은 `autoPlay`가 기본으로 켜져 있습니다. 동작 줄이기를 켠 사람에게는 자동으로 넘기지 않습니다.
+- `agent-island`의 `Escape`는 컴포넌트 안에 초점이 있을 때만 동작합니다. `elapsed`는 초입니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

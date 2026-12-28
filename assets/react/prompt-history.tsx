@@ -224,7 +224,7 @@ export function PromptHistory({
     const lane = lanes.get(t.id) ?? 0;
     const parentLane = t.parent == null ? undefined : lanes.get(t.parent);
     (spans[lane] ??= { from: i, to: i }).to = i;
-    if (parentLane != null) spans[parentLane].to = i;
+    if (parentLane != null && spans[parentLane]) spans[parentLane].to = i;
   });
   const total = turns.reduce((s, t) => s + (t.cost ?? 0), 0);
   const headId = head ?? turns[turns.length - 1]?.id;
@@ -271,7 +271,7 @@ export function PromptHistory({
                   <i key={l} className="ui-ph__guide" aria-hidden="true"
                     style={{ left: l * PH_INDENT + 5, top: i === from ? 19 : 0, ...(i === to ? { height: 19 - (i === from ? 19 : 0) } : { bottom: 0 }) }} />
                 ))}
-                {parentLane !== lane && (
+                {parentLane !== lane && spans[parentLane] && (
                   <i className="ui-ph__branch" aria-hidden="true" style={{ left: parentLane * PH_INDENT + 6, width: (lane - parentLane) * PH_INDENT }} />
                 )}
                 <span className={cn(

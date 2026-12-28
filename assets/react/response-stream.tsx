@@ -238,7 +238,7 @@ const RST_CSS = `
 `;
 
 function rspTrimHalf(s: string): string {
-  return s.replace(/\S+$/, "");
+  return s.replace(/(?<!\S)\S{1,20}$/, "");
 }
 
 function rspProse(s: string): ReactNode[] {

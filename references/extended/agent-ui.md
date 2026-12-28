@@ -102,7 +102,7 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `agent-monitor`의 `pausedFor`에는 지금까지 멈춰 있던 시간을 넣습니다. 넣지 않으면 재개한 뒤 멈춘 시간까지 실행 시간에 더해집니다.
 - `agent-queue`의 밀림 추이는 `jobs`의 `enqueuedAt`과 `startedAt`으로 계산하므로, 최근에 끝난 작업도 함께 넣습니다.
 - 판단과 승인 컴포넌트의 답, 기준, 권한, 되돌리기는 요청만 알립니다. 실제 권한 확인과 실행 여부는 서버가 다시 확인합니다.
-- `autonomy-dial`은 `risk: "destructive"`인 작업을 모두 맡기기 단계에서도 항상 묻습니다. 되돌릴 수 없는 작업에는 이 값을 넣습니다.
+- `autonomy-dial`은 `risk: "destructive"`인 작업을 모두 맡기기 단계에서도 항상 묻습니다. 되돌릴 수 없는 작업에는 이 값을 넣습니다. 화면은 단계와 잠근 작업만 알리므로, 실행하는 쪽에서도 같은 규칙을 지켜야 합니다.
 - `decision-tree`의 `onChoose`가 Promise를 돌려주면 끝날 때까지 기다리고, 실패하면 결정을 열어 둡니다. 실패한 이유는 앱이 따로 알립니다.
 - `agent-ledger`의 `dependsOn`을 빠뜨리면 그 작업에 기댄 변경이 남은 채 되돌려집니다.
 - `agent-handoff`의 인계는 끌어 놓기로만 할 수 있습니다. 키보드로도 넘겨야 하는 화면에는 담당자를 고르는 메뉴를 함께 둡니다.

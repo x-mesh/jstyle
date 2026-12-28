@@ -15,7 +15,6 @@ export default function Demo() {
         { id: "push", label: "작업 브랜치에 올리기", risk: "risky" },
         { id: "drop", label: "데이터베이스 표 삭제", risk: "destructive" },
       ]}
-      defaultPinned={["push"]}
       labels={labels}
     />
   );

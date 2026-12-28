@@ -16,10 +16,10 @@
   })();
 </script>
 <link rel="stylesheet" href="kit.css?v=green-default">
-<link rel="stylesheet" href="doc.css?v=global-theme">
+<link rel="stylesheet" href="doc.css?v=nested-nav">
 <script src="agent-react.js" defer></script>
 <script src="agent-change.js" defer></script>
-<script src="doc.js?v=global-theme" defer></script>
+<script src="doc.js?v=nested-nav" defer></script>
 <script src="kit.js" defer></script>
 </head>
 <body class="jk">
@@ -28,19 +28,34 @@
   <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
   <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
   <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
-  <p class="doc-switch doc-pages"><a href="agent.html">기본 구성</a><a href="agent-status.html">실행 현황</a><a href="agent-decision.html">판단과 승인</a><a href="agent-answer.html">대화와 답변</a><a href="agent-resource.html">모델, 비용, 기억</a><a href="agent-usage.html">모델 선택과 한도</a><a href="agent-flow.html">흐름도</a><a href="agent-trace.html">추적</a><a href="agent-team.html">협업</a><a href="agent-progress.html">조직과 진행</a><a href="agent-change.html" aria-current="true">변경과 비교</a><a href="agent-runtime.html">실행 환경과 도구</a><a href="agent-assist.html">글쓰기와 자료 찾기</a></p>
-  <ol>
-    <li><a href="#inline-diff">고친 글을 하나씩 확인</a></li>
-    <li><a href="#diff-timeline">언제 무엇을 고쳤나</a></li>
-    <li><a href="#commit-trail">커밋 기록</a></li>
-    <li><a href="#repo-map">누가 어느 파일에 있나</a></li>
-    <li><a href="#change-summary">기간별로 달라진 점</a></li>
-    <li><a href="#parallel-attempts">같은 일을 여러 방법으로</a></li>
-    <li><a href="#judge-bracket">둘씩 견줘 고르기</a></li>
-    <li><a href="#experiment-card">두 안의 실험 결과</a></li>
-    <li><a href="#extraction-review">뽑아낸 값 확인</a></li>
-    <li><a href="#fan-out-grid">한꺼번에 나눠 하는 일</a></li>
-  </ol>
+  <ul class="doc-groups">
+    <li><a href="agent.html">기본 구성 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-status.html">실행 현황 <small aria-label="12개">12</small></a></li>
+    <li><a href="agent-decision.html">판단과 승인 <small aria-label="12개">12</small></a></li>
+    <li><a href="agent-answer.html">대화와 답변 <small aria-label="11개">11</small></a></li>
+    <li><a href="agent-resource.html">모델, 비용, 기억 <small aria-label="14개">14</small></a></li>
+    <li><a href="agent-usage.html">모델 선택과 한도 <small aria-label="8개">8</small></a></li>
+    <li><a href="agent-flow.html">흐름도 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-trace.html">추적 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-team.html">협업 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-progress.html">조직과 진행 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-change.html" aria-current="page">변경과 비교 <small aria-label="10개">10</small></a>
+      <ol>
+        <li><a href="#inline-diff">고친 글을 하나씩 확인</a></li>
+        <li><a href="#diff-timeline">언제 무엇을 고쳤나</a></li>
+        <li><a href="#commit-trail">커밋 기록</a></li>
+        <li><a href="#repo-map">누가 어느 파일에 있나</a></li>
+        <li><a href="#change-summary">기간별로 달라진 점</a></li>
+        <li><a href="#parallel-attempts">같은 일을 여러 방법으로</a></li>
+        <li><a href="#judge-bracket">둘씩 견줘 고르기</a></li>
+        <li><a href="#experiment-card">두 안의 실험 결과</a></li>
+        <li><a href="#extraction-review">뽑아낸 값 확인</a></li>
+        <li><a href="#fan-out-grid">한꺼번에 나눠 하는 일</a></li>
+      </ol>
+    </li>
+    <li><a href="agent-runtime.html">실행 환경과 도구 <small aria-label="7개">7</small></a></li>
+    <li><a href="agent-assist.html">글쓰기와 자료 찾기 <small aria-label="7개">7</small></a></li>
+  </ul>
 </nav>
 
 <main class="doc-main" id="kit-main">

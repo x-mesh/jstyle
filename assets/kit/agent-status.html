@@ -16,10 +16,10 @@
   })();
 </script>
 <link rel="stylesheet" href="kit.css?v=green-default">
-<link rel="stylesheet" href="doc.css?v=global-theme">
+<link rel="stylesheet" href="doc.css?v=nested-nav">
 <script src="agent-react.js" defer></script>
 <script src="agent-status.js" defer></script>
-<script src="doc.js?v=global-theme" defer></script>
+<script src="doc.js?v=nested-nav" defer></script>
 <script src="kit.js" defer></script>
 </head>
 <body class="jk">
@@ -28,21 +28,36 @@
   <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
   <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
   <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
-  <p class="doc-switch doc-pages"><a href="agent.html">기본 구성</a><a href="agent-status.html" aria-current="true">실행 현황</a><a href="agent-decision.html">판단과 승인</a><a href="agent-answer.html">대화와 답변</a><a href="agent-resource.html">모델, 비용, 기억</a><a href="agent-usage.html">모델 선택과 한도</a><a href="agent-flow.html">흐름도</a><a href="agent-trace.html">추적</a><a href="agent-team.html">협업</a><a href="agent-progress.html">조직과 진행</a><a href="agent-change.html">변경과 비교</a><a href="agent-runtime.html">실행 환경과 도구</a><a href="agent-assist.html">글쓰기와 자료 찾기</a></p>
-  <ol>
-    <li><a href="#agent-monitor">에이전트 현황</a></li>
-    <li><a href="#running-now">실행 중인 작업</a></li>
-    <li><a href="#agent-tree">에이전트 계층</a></li>
-    <li><a href="#agent-lanes">에이전트별 시간표</a></li>
-    <li><a href="#workflow-run-timeline">워크플로 실행 시간표</a></li>
-    <li><a href="#agent-checkpoints">체크포인트</a></li>
-    <li><a href="#agent-task-card">작업 카드</a></li>
-    <li><a href="#agent-task-queue">에이전트의 다음 작업</a></li>
-    <li><a href="#agent-queue">작업 대기열</a></li>
-    <li><a href="#agent-fleet">에이전트 전체 현황</a></li>
-    <li><a href="#agent-graph">에이전트 연결도</a></li>
-    <li><a href="#agent-board">에이전트와 프로젝트</a></li>
-  </ol>
+  <ul class="doc-groups">
+    <li><a href="agent.html">기본 구성 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-status.html" aria-current="page">실행 현황 <small aria-label="12개">12</small></a>
+      <ol>
+        <li><a href="#agent-monitor">에이전트 현황</a></li>
+        <li><a href="#running-now">실행 중인 작업</a></li>
+        <li><a href="#agent-tree">에이전트 계층</a></li>
+        <li><a href="#agent-lanes">에이전트별 시간표</a></li>
+        <li><a href="#workflow-run-timeline">워크플로 실행 시간표</a></li>
+        <li><a href="#agent-checkpoints">체크포인트</a></li>
+        <li><a href="#agent-task-card">작업 카드</a></li>
+        <li><a href="#agent-task-queue">에이전트의 다음 작업</a></li>
+        <li><a href="#agent-queue">작업 대기열</a></li>
+        <li><a href="#agent-fleet">에이전트 전체 현황</a></li>
+        <li><a href="#agent-graph">에이전트 연결도</a></li>
+        <li><a href="#agent-board">에이전트와 프로젝트</a></li>
+      </ol>
+    </li>
+    <li><a href="agent-decision.html">판단과 승인 <small aria-label="12개">12</small></a></li>
+    <li><a href="agent-answer.html">대화와 답변 <small aria-label="11개">11</small></a></li>
+    <li><a href="agent-resource.html">모델, 비용, 기억 <small aria-label="14개">14</small></a></li>
+    <li><a href="agent-usage.html">모델 선택과 한도 <small aria-label="8개">8</small></a></li>
+    <li><a href="agent-flow.html">흐름도 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-trace.html">추적 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-team.html">협업 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-progress.html">조직과 진행 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-change.html">변경과 비교 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-runtime.html">실행 환경과 도구 <small aria-label="7개">7</small></a></li>
+    <li><a href="agent-assist.html">글쓰기와 자료 찾기 <small aria-label="7개">7</small></a></li>
+  </ul>
 </nav>
 
 <main class="doc-main" id="kit-main">

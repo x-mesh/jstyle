@@ -35,8 +35,11 @@ export function html(page) {
     title: page.title,
     lead: page.lead,
     pages: pages.map((other) => (other === page ? `<b aria-current="page">${other.nav}</b>` : `<a href="${other.file}.html">${other.nav}</a>`)).join(" · "),
-    nav: pages.map((other) => `<a href="${other.file}.html"${other === page ? ' aria-current="true"' : ""}>${other.nav}</a>`).join(""),
-    links: page.items.map(({ name, title }) => `    <li><a href="#${name}">${plain(title)}</a></li>`).join("\n"),
+    nav: pages.map((other) => {
+      const group = `<a href="${other.file}.html"${other === page ? ' aria-current="page"' : ""}>${other.nav} <small aria-label="${other.items.length}개">${other.items.length}</small></a>`;
+      if (other !== page) return `    <li>${group}</li>`;
+      return `    <li>${group}\n      <ol>\n${page.items.map(({ name, title }) => `        <li><a href="#${name}">${plain(title)}</a></li>`).join("\n")}\n      </ol>\n    </li>`;
+    }).join("\n"),
     sections: page.items.map(({ name, title, text }) => `  <section class="doc-section" id="${name}" aria-labelledby="${name}-title">
     <h2 id="${name}-title">${title}</h2>
     <p>${text}</p>

@@ -331,6 +331,7 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       await waitFor("document.readyState === 'complete' && window.jk && document.querySelectorAll('.doc-code').length === document.querySelectorAll('.doc-section').length");
       assert.equal(await evaluate("document.querySelectorAll('.doc-nav ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
       await waitFor("[...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
+      assert.equal(await evaluate("document.querySelector('.doc-groups [aria-current=page]').parentElement.querySelectorAll('ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
       if (file === "agent") {
         assert.match(await text("#approval-card .doc-code code"), /from "@\/components\/ui\/approval-card"/);
         await click("#approval-card .ui-apc__btn--primary");

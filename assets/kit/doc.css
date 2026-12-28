@@ -18,6 +18,12 @@ body { margin: 0; background: var(--jk-p-f4f4f5); }
 .doc-nav a { display: block; padding: 7px 10px; border-radius: var(--jk-radius-s); color: var(--jk-sub); font-size: 13.5px; font-weight: 500; text-decoration: none; }
 .doc-nav a:hover { background: var(--jk-fill); color: var(--jk-ink); }
 .doc-nav a[aria-current=true] { background: var(--jk-fill-2); color: var(--jk-ink); font-weight: 700; }
+.doc-groups { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.doc-groups > li > a { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.doc-groups small { color: var(--jk-hint); font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.doc-groups > li > a[aria-current=page] { color: var(--jk-ink); font-weight: 700; }
+.doc-groups ol { margin: 2px 0 10px 14px; padding-left: 8px; border-left: 1px solid var(--jk-line); }
+.doc-groups ol a { padding-block: 5px; font-size: 13px; }
 .doc-main { max-width: 1160px; padding: 40px 40px 120px; }
 .doc-intro { display: grid; gap: 10px; margin-bottom: 44px; }
 .doc-intro h1 { color: var(--jk-ink); font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
@@ -111,6 +117,9 @@ body { margin: 0; background: var(--jk-p-f4f4f5); }
   .doc-scheme { order: 2; flex-shrink: 0; margin: 0; }
   .doc-nav ol { flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
   .doc-nav a { white-space: nowrap; }
+  .doc-groups { flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .doc-groups > li:not(:has(ol)), .doc-groups > li > a { display: none; }
+  .doc-groups ol { margin: 0; padding-left: 0; border-left: 0; }
   .doc-main { padding: 28px 16px 80px; }
   .doc-section { scroll-margin-top: 64px; }
   .doc-example { --doc-inset: 16px; }

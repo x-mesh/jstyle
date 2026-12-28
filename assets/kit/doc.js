@@ -76,9 +76,25 @@
 
   const links = [...document.querySelectorAll(".doc-nav ol a")];
   const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  const nav = document.querySelector(".doc-nav");
+  // Scrolls only the sidebar; scrollIntoView would also move the page.
+  const reveal = (link) => {
+    const box = nav.getBoundingClientRect();
+    const row = link.getBoundingClientRect();
+    if (row.top < box.top) nav.scrollTop += row.top - box.top - 16;
+    else if (row.bottom > box.bottom) nav.scrollTop += row.bottom - box.bottom + 16;
+  };
+  const group = document.querySelector(".doc-groups [aria-current=page]")?.parentElement;
+  if (group) {
+    reveal(group.lastElementChild);
+    reveal(group.firstElementChild);
+  }
   const observer = new IntersectionObserver((entries) => {
     entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
-      links.forEach((link, index) => link.setAttribute("aria-current", String(sections[index] === entry.target)));
+      links.forEach((link, index) => {
+        link.setAttribute("aria-current", String(sections[index] === entry.target));
+        if (sections[index] === entry.target) reveal(link);
+      });
     });
   }, { rootMargin: "0px 0px -70% 0px" });
   sections.forEach((section) => observer.observe(section));

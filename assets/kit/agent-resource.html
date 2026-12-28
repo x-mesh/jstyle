@@ -16,10 +16,10 @@
   })();
 </script>
 <link rel="stylesheet" href="kit.css?v=green-default">
-<link rel="stylesheet" href="doc.css?v=global-theme">
+<link rel="stylesheet" href="doc.css?v=nested-nav">
 <script src="agent-react.js" defer></script>
 <script src="agent-resource.js" defer></script>
-<script src="doc.js?v=global-theme" defer></script>
+<script src="doc.js?v=nested-nav" defer></script>
 <script src="kit.js" defer></script>
 </head>
 <body class="jk">
@@ -28,23 +28,38 @@
   <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
   <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
   <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
-  <p class="doc-switch doc-pages"><a href="agent.html">기본 구성</a><a href="agent-status.html">실행 현황</a><a href="agent-decision.html">판단과 승인</a><a href="agent-answer.html">대화와 답변</a><a href="agent-resource.html" aria-current="true">모델, 비용, 기억</a><a href="agent-usage.html">모델 선택과 한도</a><a href="agent-flow.html">흐름도</a><a href="agent-trace.html">추적</a><a href="agent-team.html">협업</a><a href="agent-progress.html">조직과 진행</a><a href="agent-change.html">변경과 비교</a><a href="agent-runtime.html">실행 환경과 도구</a><a href="agent-assist.html">글쓰기와 자료 찾기</a></p>
-  <ol>
-    <li><a href="#model-router">모델 배분</a></li>
-    <li><a href="#model-cascade">단계별 모델 처리</a></li>
-    <li><a href="#fallback-chain">대체 모델 연결</a></li>
-    <li><a href="#model-usage">모델 사용량</a></li>
-    <li><a href="#token-budget">토큰 한도</a></li>
-    <li><a href="#cost-waterfall">비용이 쌓인 과정</a></li>
-    <li><a href="#cache-flow">캐시 효과</a></li>
-    <li><a href="#context-compaction">컨텍스트 압축</a></li>
-    <li><a href="#context-map">컨텍스트 구성</a></li>
-    <li><a href="#memory-panel">에이전트의 기억</a></li>
-    <li><a href="#feedback-memory">의견에서 배운 규칙</a></li>
-    <li><a href="#tool-activity">도구 사용</a></li>
-    <li><a href="#context-relay">에이전트 이어받기</a></li>
-    <li><a href="#memory-graph">기억과 도구</a></li>
-  </ol>
+  <ul class="doc-groups">
+    <li><a href="agent.html">기본 구성 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-status.html">실행 현황 <small aria-label="12개">12</small></a></li>
+    <li><a href="agent-decision.html">판단과 승인 <small aria-label="12개">12</small></a></li>
+    <li><a href="agent-answer.html">대화와 답변 <small aria-label="11개">11</small></a></li>
+    <li><a href="agent-resource.html" aria-current="page">모델, 비용, 기억 <small aria-label="14개">14</small></a>
+      <ol>
+        <li><a href="#model-router">모델 배분</a></li>
+        <li><a href="#model-cascade">단계별 모델 처리</a></li>
+        <li><a href="#fallback-chain">대체 모델 연결</a></li>
+        <li><a href="#model-usage">모델 사용량</a></li>
+        <li><a href="#token-budget">토큰 한도</a></li>
+        <li><a href="#cost-waterfall">비용이 쌓인 과정</a></li>
+        <li><a href="#cache-flow">캐시 효과</a></li>
+        <li><a href="#context-compaction">컨텍스트 압축</a></li>
+        <li><a href="#context-map">컨텍스트 구성</a></li>
+        <li><a href="#memory-panel">에이전트의 기억</a></li>
+        <li><a href="#feedback-memory">의견에서 배운 규칙</a></li>
+        <li><a href="#tool-activity">도구 사용</a></li>
+        <li><a href="#context-relay">에이전트 이어받기</a></li>
+        <li><a href="#memory-graph">기억과 도구</a></li>
+      </ol>
+    </li>
+    <li><a href="agent-usage.html">모델 선택과 한도 <small aria-label="8개">8</small></a></li>
+    <li><a href="agent-flow.html">흐름도 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-trace.html">추적 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-team.html">협업 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-progress.html">조직과 진행 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-change.html">변경과 비교 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-runtime.html">실행 환경과 도구 <small aria-label="7개">7</small></a></li>
+    <li><a href="agent-assist.html">글쓰기와 자료 찾기 <small aria-label="7개">7</small></a></li>
+  </ul>
 </nav>
 
 <main class="doc-main" id="kit-main">

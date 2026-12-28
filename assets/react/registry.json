@@ -22,6 +22,18 @@
     "agent-queue": "작업 대기열: 작업자별 진행, 밀림 추이, 호출 한도, 앞으로 옮기기",
     "agent-fleet": "주 에이전트와 하위 에이전트의 상태, 비용, 확인 요청",
     "agent-graph": "에이전트와 도구 사이의 호출 관계",
-    "agent-board": "에이전트, 프로젝트, 결과물의 연결"
+    "agent-board": "에이전트, 프로젝트, 결과물의 연결",
+    "decision-card": "에이전트의 질문에 보기를 고르거나 직접 답하는 카드",
+    "approval-gates": "여러 에이전트의 승인 요청을 하나씩 처리하는 목록",
+    "decision-inbox": "단추 두 개로 답하는 짧은 결정 목록",
+    "decision-tree": "선택지별 결과 비교와 에이전트 추천",
+    "agent-handoff": "에이전트 사이의 작업 인계와 빠진 내용",
+    "autonomy-dial": "묻지 않고 실행할 작업의 범위 설정",
+    "confidence-gate": "자동 처리와 사람 확인을 나누는 점수 기준",
+    "decision-loop": "요청이 점수, 기준, 규칙을 거쳐 처리되는 과정",
+    "decision-pipeline": "이어지는 판단 단계의 값, 점수, 시간, 비용",
+    "decision-table": "조건별 결과 규칙표와 맞은 규칙",
+    "agent-ledger": "에이전트가 바꾼 내역과 되돌리기",
+    "guardrail-funnel": "안전 검사 단계별 통과, 수정, 차단 수"
   }
 }

@@ -36,6 +36,23 @@ AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 �
 | `agent-board` | 에이전트의 일이 어느 프로젝트와 결과물로 이어졌는지 볼 때 | 진행 상태만 볼 때. `agent-task-card`를 씁니다 |
 | `agent-queue` | 운영자가 여러 작업자의 진행, 밀림, 호출 한도를 볼 때 | 일반 사용자에게 보이는 할 일 목록 |
 
+사람에게 묻거나 에이전트가 스스로 판단하는 과정을 보여 줄 때는 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `decision-card` | 에이전트의 질문에 보기를 고르거나 직접 답할 때 | 도구 실행을 허락할 때. `approval-card`를 씁니다 |
+| `approval-gates` | 여러 에이전트의 승인 요청을 한곳에서 차례로 처리하고 입력을 고쳐 승인할 때 | 요청이 하나일 때. `approval-card`를 씁니다 |
+| `decision-inbox` | 단추 두 개로 끝나는 짧은 결정을 모아 둘 때 | 선택지가 셋 이상일 때. `decision-card`를 씁니다 |
+| `decision-tree` | 선택지마다 따라오는 결과를 비교해야 할 때 | 결과 설명이 필요 없는 질문. `decision-card`를 씁니다 |
+| `agent-handoff` | 에이전트 사이에 넘어간 자료와 빠진 자료를 확인할 때 | 하위 에이전트의 계층. `agent-tree`를 씁니다 |
+| `autonomy-dial` | 묻지 않고 실행할 작업의 범위를 설정할 때 | 한 번의 권한 요청. `permission-request`를 씁니다 |
+| `confidence-gate` | 자동 처리 기준을 옮기며 오답이 얼마나 걸러지는지 볼 때 | 요청 하나의 판단 과정. `decision-loop`를 씁니다 |
+| `decision-loop` | 요청 하나가 점수, 기준, 규칙을 거쳐 어디로 가는지 보일 때 | 판단이 여러 단계로 이어질 때. `decision-pipeline`을 씁니다 |
+| `decision-pipeline` | 이어지는 판단 단계의 값, 점수, 시간, 비용을 보일 때 | 모델과 도구 호출의 분석. `trace-waterfall`을 씁니다 |
+| `decision-table` | 정해 둔 규칙과 요청에 맞은 규칙을 보일 때 | 모델이 점수로 판단할 때. `decision-loop`를 씁니다 |
+| `agent-ledger` | 에이전트가 바꾼 것을 골라 되돌리게 할 때 | 실행 과정의 기록. `agent-activity-log`를 씁니다 |
+| `guardrail-funnel` | 운영자가 검사 단계별 차단 수와 사례를 볼 때 | 사용자에게 보이는 거절 안내 |
+
 ## 붙이는 방법
 
 ```text
@@ -68,5 +85,11 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - 실행 현황 컴포넌트의 멈춤, 취소, 승인, 되돌리기, 순서 변경은 요청만 알립니다. 서버가 처리한 뒤 바뀐 상태를 다시 넣습니다.
 - `agent-monitor`의 `pausedFor`에는 지금까지 멈춰 있던 시간을 넣습니다. 넣지 않으면 재개한 뒤 멈춘 시간까지 실행 시간에 더해집니다.
 - `agent-queue`의 밀림 추이는 `jobs`의 `enqueuedAt`과 `startedAt`으로 계산하므로, 최근에 끝난 작업도 함께 넣습니다.
-- 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다.
+- 판단과 승인 컴포넌트의 답, 기준, 권한, 되돌리기는 요청만 알립니다. 실제 권한 확인과 실행 여부는 서버가 다시 확인합니다.
+- `autonomy-dial`의 모두 맡기기 단계는 되돌릴 수 없는 작업도 묻지 않습니다. 그런 작업은 `defaultPinned`나 `pinned`에 넣어 항상 묻게 합니다.
+- `decision-tree`의 `onChoose`가 Promise를 돌려주면 끝날 때까지 기다리고, 실패하면 결정을 열어 둡니다. 실패한 이유는 앱이 따로 알립니다.
+- `agent-ledger`의 `dependsOn`을 빠뜨리면 그 작업에 기댄 변경이 남은 채 되돌려집니다.
+- `agent-handoff`의 인계는 끌어 놓기로만 할 수 있습니다. 키보드로도 넘겨야 하는 화면에는 담당자를 고르는 메뉴를 함께 둡니다.
+- `decision-pipeline`의 `ms`는 밀리초입니다. 전체 시간은 단계별 시간을 더한 값입니다.
+- 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

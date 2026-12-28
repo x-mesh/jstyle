@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 import { AgentLoop, type AgentLoopLabels, type LoopArtifact, type LoopBack, type LoopStep } from "../../react/agent-loop";
 
 const labels: Partial<AgentLoopLabels> = {
@@ -34,7 +36,7 @@ const logos = {
 const steps: LoopStep[] = [
   { id: "plan", label: "계획", status: "done", logo: logos.burst, summary: "작업을 4개로 나눔", time: 180_000, tokens: 15_000, tools: [{ name: "이슈" }, { name: "문서" }] },
   { id: "build", label: "구현", status: "done", logo: logos.hex, summary: "오류 화면을 추가함", time: 1_260_000, tokens: 130_000, tools: [{ name: "저장소", logo: logos.branch }, { name: "배포", logo: logos.deploy }] },
-  { id: "review", label: "검토", status: "running", logo: logos.spark, summary: "변경을 읽는 중", time: 95_000, tokens: 15_000, progress: 0.37, tools: [{ name: "저장소", logo: logos.branch }, { name: "브라우저", logo: logos.browser }] },
+  { id: "review", label: "검토", status: "running", logo: logos.spark, summary: "변경을 읽는 중", time: 95_000, tokens: 15_000, tools: [{ name: "저장소", logo: logos.branch }, { name: "브라우저", logo: logos.browser }] },
   { id: "security", label: "보안", status: "queued", logo: logos.burst, summary: "차례를 기다림", tools: [{ name: "저장소", logo: logos.branch }] },
 ];
 const loops: LoopBack[] = [
@@ -49,6 +51,18 @@ const artifacts: LoopArtifact[] = [
   { id: "scan", title: "보안 점검 결과", kind: "log", step: "security", logo: logos.branch },
 ];
 
+/** Stands in for a run that reports its progress. */
+function useProgress() {
+  const [progress, setProgress] = useState(0.37);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => setProgress((p) => (p >= 0.95 ? 0.1 : p + 0.05)), 1200);
+    return () => clearInterval(timer);
+  }, []);
+  return progress;
+}
+
 export default function Demo() {
-  return <AgentLoop title="쿠폰 기능 만들기" iteration={4} steps={steps} loops={loops} artifacts={artifacts} labels={labels} />;
+  const progress = useProgress();
+  return <AgentLoop title="쿠폰 기능 만들기" iteration={4} steps={steps.map((step) => (step.status === "running" ? { ...step, progress } : step))} loops={loops} artifacts={artifacts} labels={labels} />;
 }

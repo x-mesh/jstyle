@@ -33,7 +33,7 @@ function trailAt(t: number, begin: number, answer: { at: number; ok: boolean } |
     },
     { id: "note", title: "변경 안내 쓰기", tool: trailTools.notes, ...step(18, 22) },
     {
-      id: "open", title: "변경 요청 올리기", tool: trailTools.code, gate: true, ask: "검사를 통과했습니다. 검토를 요청할까요?",
+      id: "open", title: "변경 요청 올리기", tool: trailTools.code, gate: true, ask: "“빈 장바구니 오류 수정” 요청을 올릴까요? 파일 3개를 고쳤고 검사 214개를 모두 통과했습니다.",
       ...(answer ? (answer.ok ? step(answer.at, answer.at + 3) : { state: "declined" as const }) : { state: t < 22 ? ("pending" as const) : ("waiting" as const) }),
     },
   ];

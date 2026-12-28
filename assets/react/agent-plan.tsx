@@ -111,7 +111,7 @@ const APL_CSS = `
   --ui-apl-primary: var(--jk-primary, #18181b);
   --ui-apl-primary-hover: var(--jk-primary-hover, #3f3f46);
   --ui-apl-on-primary: var(--jk-on-primary, #ffffff);
-  --ui-apl-run: var(--jk-blue, #2563eb);
+  --ui-apl-run: #018cf8;
   --ui-apl-soft: color-mix(in srgb, var(--ui-apl-ink) 5%, var(--ui-apl-surface));
   --ui-apl-bad: var(--jk-red-text, #c81e1e);
   width: 100%;
@@ -218,7 +218,7 @@ const APL_CSS = `
   --ui-apl-primary: var(--jk-primary, #fafafa);
   --ui-apl-primary-hover: var(--jk-primary-hover, #d4d4d8);
   --ui-apl-on-primary: var(--jk-on-primary, #18181b);
-  --ui-apl-run: var(--jk-blue, #60a5fa);
+  --ui-apl-run: #3ba7ff;
   --ui-apl-bad: var(--jk-red-text, #f87171);
 }
 @media (hover: none) { .ui-apl .ui-apl__grip, .ui-apl__ops { opacity: 1; } }

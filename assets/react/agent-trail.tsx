@@ -103,6 +103,7 @@ const MARKS: Partial<Record<TrailStepState, ReactNode>> = {
   done: icon("m5.5 12.5 4.5 4.5 8.5-9.5"),
   failed: icon("M7 7l10 10M17 7 7 17"),
   declined: icon("M6.5 12h11"),
+  waiting: icon("M8.5 7v10M15.5 7v10"),
 };
 const CHEVRON = icon("m6 9 6 6 6-6");
 
@@ -113,6 +114,7 @@ export function AgentTrail({ steps, title, agent, expanded, onExpandedChange, on
   useTick(steps.some((s) => s.state === "running" && s.startedAt !== undefined));
   const [choice, setChoice] = useState<Record<string, boolean>>({});
   const [folded, setFolded] = useState(true);
+  const [shut, setShut] = useState<Record<string, boolean>>({});
   const isOpen = (step: TrailStep) => expanded?.includes(step.id) ?? choice[step.id] ?? step.state === "running";
   const toggle = (step: TrailStep) => {
     const next = !isOpen(step);
@@ -152,14 +154,15 @@ export function AgentTrail({ steps, title, agent, expanded, onExpandedChange, on
           const last = i === visible.length - 1;
           const before = visible[i - 1];
           const asks = state === "waiting" && (step.ask !== undefined || onApprove !== undefined || onDecline !== undefined);
+          const asking = asks && !shut[step.id];
           const pill = state === "waiting" ? L.waiting : state === "failed" ? L.failed : state === "declined" ? L.declined : step.gate && state === "pending" ? L.approval : null;
           const status = step.status ?? (state === "running" ? L.running : undefined);
           const time = state === "running" ? (step.startedAt === undefined ? undefined : L.time(Date.now() - step.startedAt)) : typeof step.duration === "number" ? L.time(step.duration) : step.duration;
           return (
             <div key={step.id} className="ui-atr__step" data-state={state} data-gate={(step.gate && state === "pending") || undefined}>
               <div className="ui-atr__top">
-                {before ? <i className="ui-atr__rail ui-atr__rail--in" data-done={before.state === "done" || undefined} /> : null}
-                {last && !open ? null : <i className="ui-atr__rail" data-done={state === "done" || undefined} />}
+                {before && !((before.substeps?.length ?? 0) > 0 && isOpen(before)) ? <i className="ui-atr__rail ui-atr__rail--in" data-done={before.state === "done" || undefined} /> : null}
+                {(last || open) && !(open && asking) ? null : <i className="ui-atr__rail" data-done={state === "done" || undefined} />}
                 <div className="ui-atr__row">
                   <span className="ui-atr__mark" role="img" aria-label={stateNames[state]}>{MARKS[state]}</span>
                   {step.tool ? <span className="ui-atr__tool" title={step.tool.name}>{step.tool.logo}</span> : null}
@@ -169,25 +172,27 @@ export function AgentTrail({ steps, title, agent, expanded, onExpandedChange, on
                   ) : null}
                   <span className="ui-atr__meta">
                     {status !== undefined ? <span className="ui-atr__status">{status}</span> : null}
-                    {pill ? <span className="ui-atr__pill">{pill}</span> : null}
+                    {asks ? (
+                      <button type="button" className="ui-atr__needs" aria-expanded={asking} onClick={() => setShut((all) => ({ ...all, [step.id]: asking }))}>{L.waiting}{CHEVRON}</button>
+                    ) : pill ? <span className="ui-atr__pill">{pill}</span> : null}
                     {time !== undefined && (state === "done" || state === "running" || state === "failed") ? <span className="ui-atr__time">{time}</span> : null}
                   </span>
                 </div>
-                {asks ? (
+                {asking ? (
                   <div className="ui-atr__askbox">
                     {step.ask !== undefined ? <div>{step.ask}</div> : null}
                     {onApprove || onDecline ? (
                       <div className="ui-atr__askbtns">
-                        {onApprove ? <button type="button" className="ui-atr__ans ui-atr__ans--approve" onClick={() => onApprove(step)}>{L.approve}</button> : null}
                         {onDecline ? <button type="button" className="ui-atr__ans" onClick={() => onDecline(step)}>{L.decline}</button> : null}
+                        {onApprove ? <button type="button" className="ui-atr__ans ui-atr__ans--approve" onClick={() => onApprove(step)}>{L.approve}</button> : null}
                       </div>
                     ) : null}
                   </div>
                 ) : null}
               </div>
               {open ? (
-                <div className="ui-atr__subs" data-last={last || undefined}>
-                  <svg className="ui-atr__bend" viewBox="0 0 28 16" aria-hidden="true"><path d="M8 0C8 9 20 6 20 16" /></svg>
+                <div className="ui-atr__subs" data-last={last || undefined} data-under={asking || undefined}>
+                  <svg className="ui-atr__bend" viewBox="0 0 28 12" aria-hidden="true"><path d="M8 0C8 7 20 4 20 12" /></svg>
                   {subs.map((sub, n) => {
                     const live = sub.state ?? (state === "running" && n === subs.length - 1 ? "running" : "done");
                     return (
@@ -198,7 +203,7 @@ export function AgentTrail({ steps, title, agent, expanded, onExpandedChange, on
                       </div>
                     );
                   })}
-                  {last ? null : <svg className="ui-atr__bend" viewBox="0 0 28 16" aria-hidden="true"><path d="M20 0C20 10 8 7 8 16" /></svg>}
+                  {last ? null : <svg className="ui-atr__bend" viewBox="0 0 28 12" aria-hidden="true"><path d="M20 0C20 8 8 5 8 12" /></svg>}
                 </div>
               ) : null}
             </div>
@@ -217,7 +222,9 @@ const css = `
   --ui-atr-muted: var(--jk-sub, #74747c);
   --ui-atr-blue: var(--jk-blue, #0b80ea);
   --ui-atr-line: #018cf8;
-  --ui-atr-amber: var(--jk-warm-text, #b45309);
+  --ui-atr-amber: #b4611d;
+  --ui-atr-dash: #f48e40;
+  --ui-atr-peach: #fef1e8;
   --ui-atr-red: var(--jk-red-text, #dc2626);
   width: 100%; max-width: 480px; padding: 14px 16px; border: 1px solid var(--ui-atr-border); border-radius: var(--jk-radius-xl, 16px); background: var(--ui-atr-surface);
   color: var(--ui-atr-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: 13.5px; line-height: 20px;
@@ -229,7 +236,9 @@ const css = `
   --ui-atr-muted: var(--jk-sub, #a1a1aa);
   --ui-atr-blue: var(--jk-blue, #60a5fa);
   --ui-atr-line: #3ba7ff;
-  --ui-atr-amber: var(--jk-warm-text, #fbbf24);
+  --ui-atr-amber: #fba65c;
+  --ui-atr-dash: #d9803a;
+  --ui-atr-peach: #3d2a1c;
   --ui-atr-red: var(--jk-red-text, #f87171);
 }
 .ui-atr *, .ui-atr *::before, .ui-atr *::after { box-sizing: border-box; }
@@ -240,25 +249,25 @@ const css = `
 .ui-atr__logo { flex: none; display: grid; width: 14px; height: 14px; }
 .ui-atr__logo svg, .ui-atr__tool svg { width: 100%; height: 100%; }
 .ui-atr__count, .ui-atr__time, .ui-atr__subdetail { flex: none; color: var(--ui-atr-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ui-atr__time, .ui-atr__subdetail { color: color-mix(in srgb, var(--ui-atr-muted) 72%, var(--ui-atr-surface)); }
 .ui-atr__empty { color: var(--ui-atr-muted); }
 .ui-atr__top { position: relative; }
-.ui-atr__row { display: flex; align-items: flex-start; gap: 9px; padding: 7px 0; }
-.ui-atr__rail { position: absolute; z-index: 0; top: 25px; bottom: 0; left: 7.25px; width: 1.5px; background: var(--ui-atr-border); }
-.ui-atr__rail--in { top: 0; bottom: auto; height: 9px; }
+.ui-atr__row { display: flex; align-items: flex-start; gap: 6px; padding: 6px 0; }
+.ui-atr__rail { position: absolute; z-index: 0; top: 24px; bottom: 0; left: 7.25px; width: 1.5px; background: var(--ui-atr-border); }
+.ui-atr__rail--in { top: 0; bottom: auto; height: 8px; }
 .ui-atr__rail::after { content: ""; position: absolute; inset: 0; background: var(--ui-atr-line); transform: scaleY(0); transform-origin: top; transition: transform 260ms ease-out; }
 .ui-atr__rail[data-done]::after { transform: scaleY(1); }
 .ui-atr__rail--in[data-done]::after { transition-delay: 240ms; }
-.ui-atr__mark { position: relative; flex: none; display: grid; place-items: center; width: 16px; height: 16px; margin: 2px 4px 2px 0; border: 1.5px solid var(--ui-atr-border); border-radius: 50%; color: var(--ui-atr-muted); }
+.ui-atr__mark { position: relative; flex: none; display: grid; place-items: center; width: 16px; height: 16px; margin: 2px 9px 2px 0; border: 1.5px solid var(--ui-atr-border); border-radius: 50%; color: var(--ui-atr-muted); }
 .ui-atr__mark svg { width: 13px; height: 13px; stroke-width: 3.4; animation: ui-atr-pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
 [data-state="done"] > .ui-atr__top .ui-atr__mark { border-color: transparent; background: color-mix(in srgb, var(--ui-atr-line) 12%, var(--ui-atr-surface)); color: var(--ui-atr-line); }
 [data-state="failed"] > .ui-atr__top .ui-atr__mark { border-color: transparent; background: color-mix(in srgb, var(--ui-atr-red) 13%, var(--ui-atr-surface)); color: var(--ui-atr-red); }
 [data-state="declined"] > .ui-atr__top .ui-atr__mark { border-color: transparent; background: color-mix(in srgb, var(--ui-atr-ink) 8%, var(--ui-atr-surface)); }
 [data-state="running"] > .ui-atr__top .ui-atr__mark { border-color: color-mix(in srgb, var(--ui-atr-line) 20%, var(--ui-atr-surface)); }
 [data-state="running"] > .ui-atr__top .ui-atr__mark::after { content: ""; position: absolute; inset: -1.5px; border: 1.5px solid transparent; border-top-color: var(--ui-atr-line); border-radius: 50%; animation: ui-atr-spin 1s linear infinite; }
-[data-gate] > .ui-atr__top .ui-atr__mark, [data-state="waiting"] > .ui-atr__top .ui-atr__mark { border: 1.5px dashed color-mix(in srgb, var(--ui-atr-amber) 72%, var(--ui-atr-surface)); }
-[data-state="waiting"] > .ui-atr__top .ui-atr__mark { animation: ui-atr-spin 9s linear infinite; }
-[data-state="waiting"] > .ui-atr__top .ui-atr__mark::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--ui-atr-amber); animation: ui-atr-pulse 1.5s ease-in-out infinite; }
-.ui-atr__tool { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin: -1px 0; padding: 4px; overflow: hidden; border: 1px solid var(--ui-atr-border); border-radius: 50%; background: var(--ui-atr-surface); box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-atr-ink) 6%, transparent); }
+[data-gate] > .ui-atr__top .ui-atr__mark { border: 1.5px dashed var(--ui-atr-dash); }
+[data-state="waiting"] > .ui-atr__top .ui-atr__mark { border-color: transparent; background: var(--ui-atr-peach); color: var(--ui-atr-amber); animation: ui-atr-call 1.8s ease-out infinite; }
+.ui-atr__tool { flex: none; display: grid; place-items: center; width: 20px; height: 20px; padding: 3.5px; overflow: hidden; border: 1px solid var(--ui-atr-border); border-radius: 50%; background: var(--ui-atr-surface); box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-atr-ink) 6%, transparent); }
 .ui-atr__title { min-width: 0; overflow-wrap: anywhere; color: color-mix(in srgb, var(--ui-atr-ink) 72%, var(--ui-atr-surface)); transition: color 300ms; }
 [data-state="running"] > .ui-atr__top .ui-atr__title, [data-state="waiting"] > .ui-atr__top .ui-atr__title, [data-state="failed"] > .ui-atr__top .ui-atr__title { color: var(--ui-atr-ink); }
 [data-state="pending"] > .ui-atr__top .ui-atr__title, [data-state="declined"] > .ui-atr__top .ui-atr__title { color: var(--ui-atr-muted); }
@@ -270,19 +279,24 @@ const css = `
 @media (hover: hover) { .ui-atr .ui-atr__subbtn[aria-expanded="true"]:not(:focus-visible) { opacity: 0; } .ui-atr .ui-atr__row:hover .ui-atr__subbtn { opacity: 1; } }
 .ui-atr__meta { flex: none; display: flex; align-items: center; gap: 8px; max-width: 48%; margin-left: auto; padding-left: 6px; }
 .ui-atr__status { min-width: 0; overflow: hidden; color: var(--ui-atr-muted); text-overflow: ellipsis; white-space: nowrap; }
-[data-state="running"] > .ui-atr__top .ui-atr__status { background: linear-gradient(90deg, var(--ui-atr-blue) 40%, color-mix(in srgb, var(--ui-atr-blue) 35%, var(--ui-atr-surface)) 50%, var(--ui-atr-blue) 60%) 100% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ui-atr-shine 1.9s linear infinite; }
-.ui-atr__pill { padding: 0 7px; border-radius: var(--jk-radius-xs, 6px); background: color-mix(in srgb, var(--ui-atr-amber) 12%, var(--ui-atr-surface)); color: var(--ui-atr-amber); font-size: 12.5px; white-space: nowrap; }
+[data-state="running"] > .ui-atr__top .ui-atr__status { background: linear-gradient(90deg, var(--ui-atr-line) 40%, color-mix(in srgb, var(--ui-atr-line) 35%, var(--ui-atr-surface)) 50%, var(--ui-atr-line) 60%) 100% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ui-atr-shine 1.9s linear infinite; }
+.ui-atr__pill { padding: 0 7px; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-atr-peach); color: var(--ui-atr-amber); font-size: 13px; white-space: nowrap; }
+.ui-atr .ui-atr__needs { display: inline-flex; align-items: center; gap: 4px; height: 20px; margin: 0; padding: 0 7px; border: 1px solid color-mix(in srgb, var(--ui-atr-amber) 35%, var(--ui-atr-peach)); border-radius: var(--jk-radius-xs, 6px); background: var(--ui-atr-peach); color: var(--ui-atr-amber); font: inherit; font-size: 13px; line-height: 18px; white-space: nowrap; cursor: pointer; }
+.ui-atr .ui-atr__needs svg { width: 11px; height: 11px; transition: transform 160ms; }
+.ui-atr .ui-atr__needs[aria-expanded="true"] svg { transform: rotate(180deg); }
 [data-state="failed"] > .ui-atr__top .ui-atr__pill { background: color-mix(in srgb, var(--ui-atr-red) 11%, var(--ui-atr-surface)); color: var(--ui-atr-red); }
 [data-state="declined"] > .ui-atr__top .ui-atr__pill { background: color-mix(in srgb, var(--ui-atr-ink) 6%, var(--ui-atr-surface)); color: var(--ui-atr-muted); }
-.ui-atr__askbox { margin: 0 0 9px 29px; padding: 9px 11px; border: 1px solid color-mix(in srgb, var(--ui-atr-amber) 28%, var(--ui-atr-border)); border-radius: var(--jk-radius-s, 9px); background: color-mix(in srgb, var(--ui-atr-amber) 5%, var(--ui-atr-surface)); font-size: 13px; animation: ui-atr-in 260ms ease-out backwards; }
-.ui-atr__askbtns { display: flex; gap: 6px; margin-top: 8px; }
-.ui-atr .ui-atr__ans { margin: 0; padding: 3px 12px; border: 1px solid var(--ui-atr-border); border-radius: var(--jk-radius-xs, 7px); background: var(--ui-atr-surface); color: var(--ui-atr-ink); font: inherit; font-size: 12.5px; cursor: pointer; }
+.ui-atr__askbox { margin: 3px 0 0 31px; padding-bottom: 6px; color: color-mix(in srgb, var(--ui-atr-ink) 68%, var(--ui-atr-surface)); font-size: 13px; line-height: 18px; animation: ui-atr-in 260ms ease-out backwards; }
+.ui-atr__askbtns { display: flex; justify-content: flex-end; gap: 6px; margin-top: 9px; }
+.ui-atr .ui-atr__ans { height: 28px; margin: 0; padding: 0 11px; border: 1px solid var(--ui-atr-border); border-radius: var(--jk-radius-s, 8px); background: var(--ui-atr-surface); color: var(--ui-atr-ink); font: inherit; font-size: 13px; cursor: pointer; }
 .ui-atr .ui-atr__ans--approve { border-color: transparent; background: var(--ui-atr-ink); color: var(--ui-atr-surface); }
 .ui-atr .ui-atr__ans:hover { opacity: 0.85; }
 .ui-atr__subs { position: relative; animation: ui-atr-in 260ms ease-out backwards; }
-.ui-atr__bend { display: block; width: 28px; height: 16px; overflow: visible; }
+.ui-atr__subs:not([data-under]) { margin-top: -8px; }
+.ui-atr__subs:not([data-last]) { margin-bottom: -8px; }
+.ui-atr__bend { display: block; width: 28px; height: 12px; overflow: visible; }
 .ui-atr__bend path { fill: none; stroke: var(--ui-atr-border); stroke-width: 1.5; transition: stroke 300ms; }
-.ui-atr__sub { position: relative; display: flex; align-items: center; gap: 12px; min-height: 28px; padding-left: 38px; font-size: 13px; animation: ui-atr-in 300ms ease-out backwards; }
+.ui-atr__sub { position: relative; display: flex; align-items: center; gap: 12px; min-height: 24px; padding-left: 37px; font-size: 13px; animation: ui-atr-in 300ms ease-out backwards; }
 .ui-atr__sub::before { content: ""; position: absolute; top: 0; bottom: 0; left: 19.25px; width: 1.5px; background: var(--ui-atr-border); transition: background 300ms; }
 [data-last] > .ui-atr__sub:last-child::before { bottom: 50%; }
 .ui-atr__sub--running::before { background: linear-gradient(var(--ui-atr-border), var(--ui-atr-line) 50%, var(--ui-atr-border) 50%); }
@@ -295,14 +309,14 @@ const css = `
 .ui-atr__subtitle { min-width: 0; overflow: hidden; color: var(--ui-atr-muted); text-overflow: ellipsis; white-space: nowrap; }
 .ui-atr__sub--running .ui-atr__subtitle { color: color-mix(in srgb, var(--ui-atr-ink) 78%, var(--ui-atr-surface)); }
 .ui-atr__subdetail { max-width: 50%; margin-left: auto; overflow: hidden; font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
-.ui-atr .ui-atr__foldbtn { margin: 0 0 2px 29px; padding: 2px 0; border: 0; background: none; color: var(--ui-atr-muted); font: inherit; font-size: 12.5px; cursor: pointer; }
+.ui-atr .ui-atr__foldbtn { margin: 0 0 2px 31px; padding: 2px 0; border: 0; background: none; color: var(--ui-atr-muted); font: inherit; font-size: 12.5px; cursor: pointer; }
 .ui-atr .ui-atr__foldbtn:hover, .ui-atr .ui-atr__subbtn:hover { color: var(--ui-atr-ink); }
-.ui-atr .ui-atr__foldbtn:focus-visible, .ui-atr .ui-atr__subbtn:focus-visible, .ui-atr .ui-atr__ans:focus-visible { outline: 2px solid var(--ui-atr-blue); outline-offset: 1px; }
+.ui-atr .ui-atr__foldbtn:focus-visible, .ui-atr .ui-atr__needs:focus-visible, .ui-atr .ui-atr__subbtn:focus-visible, .ui-atr .ui-atr__ans:focus-visible { outline: 2px solid var(--ui-atr-blue); outline-offset: 1px; }
 @keyframes ui-atr-spin { to { transform: rotate(360deg); } }
 @keyframes ui-atr-shine { to { background-position: 0 0; } }
 @keyframes ui-atr-pop { from { opacity: 0; transform: scale(0.4); } }
 @keyframes ui-atr-in { from { opacity: 0; transform: translateY(-4px); } }
-@keyframes ui-atr-pulse { 50% { opacity: 0.35; } }
+@keyframes ui-atr-call { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-atr-dash) 45%, transparent); } 70%, to { box-shadow: 0 0 0 6px transparent; } }
 @keyframes ui-atr-ring { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
 @media (prefers-reduced-motion: reduce) {
   .ui-atr *, .ui-atr *::before, .ui-atr *::after { animation: none !important; transition: none !important; }

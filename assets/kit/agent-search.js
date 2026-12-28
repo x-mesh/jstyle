@@ -130,7 +130,7 @@ window.jstyleSearch = [
   {"title":"답을 기다리는 동안","note":"글쓰기와 자료 찾기 · thinking-loader","href":"agent-assist.html#thinking-loader","words":"지금 하는 일을 한 줄로 보여 주고, 끝나면 걸린 시간으로 바뀝니다."},
   {"title":"찾은 문서 순서 바꾸기","note":"글쓰기와 자료 찾기 · rerank-list","href":"agent-assist.html#rerank-list","words":"검색한 순서와 질문에 맞춰 다시 매긴 순서를 비교하고, 답에 쓰는 문서를 구분합니다."},
   {"title":"에이전트와 파일 둘러보기","note":"글쓰기와 자료 찾기 · agent-finder","href":"agent-assist.html#agent-finder","words":"에이전트를 폴더처럼 열어 하위 에이전트와 파일을 봅니다. 두 번 누르거나 키보드로 Enter를 누르면 열립니다."},
-  {"title":"처리할 건이 흐르는 길","note":"글쓰기와 자료 찾기 · petri-net","href":"agent-assist.html#petri-net","words":"처리할 건이 어디에 몇 개 있는지 보여 줍니다. 필요한 것이 모두 모여야 다음 일을 시작합니다."},
+  {"title":"처리할 건이 흐르는 길","note":"글쓰기와 자료 찾기 · petri-net","href":"agent-assist.html#petri-net","words":"처리할 건이 선을 따라 다음 단계로 넘어갑니다. 필요한 것이 모두 모여야 다음 일을 시작하고, 진행 중인 카드는 푸른 빛이 움직입니다."},
   {"title":"기초","note":"업무 화면","href":"index.html#foundations","words":"바탕과 글자 단계 강조색 14종 제품 UI 회색과 상태 테마별 색 3단계 글자 크기 간격 모서리와 그림자 움직임 아이콘 테마 적용 미리보기"},
   {"title":"레이아웃","note":"업무 화면","href":"index.html#layout","words":"앱 틀 (jk-shell)"},
   {"title":"꾸미기","note":"업무 화면","href":"index.html#decor","words":"01 강조 테두리 · 중요한 카드 하나에 시선 모으기 02 점 파동 · 기다리는 화면의 잔잔한 움직임 03 부드러운 그라데이션 · 넓은 면에 온도 더하기 04 스포트라이트 · 핵심 수치 하나 강조 05 동심원 · 새 알림과 연결 신호 06 흐름선 · 도구 사이를 오가는 데이터 07 순차 등장 · 읽는 순서 만들기 08 커튼 열기 · 새 공간의 시작 09 문장 드러내기 · 첫 메시지에 순서 부여 10 프롬프트 히어로 · 질문으로 시작하는 첫 화면 11 서비스 히어로 · 테마 색 12 사이트 헤더와 메가 메뉴 13 문제 제기 카드 14 스크롤 따라 밝아지는 문단 15 기능 소개와 제품 화면 틀 16 겹쳐 놓은 답변 카드 17 FAQ 18 칩 필터와 마커 썸네일 19 고객 인용 20 고객사 로고 띠 21 세 기둥 카드와 결론 문장 22 마무리 CTA와 푸터 23 가입 카드"},

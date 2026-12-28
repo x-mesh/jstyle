@@ -299,7 +299,7 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `agent-finder`는 열기, 미리 보기와 복사를 스스로 합니다. 멈춤, 다시 시도, 삭제 같은 일은 `onAction`을 넣어야 메뉴에 나옵니다.
 - `writing-assistant`는 `respond`가 반드시 필요합니다. 말로 입력하는 버튼은 브라우저가 음성 인식을 지원할 때만 나옵니다.
 - `thinking-loader`는 `phase`를 넣지 않으면 시간에 따라 문구를 넘깁니다. 실제 상태를 보이려면 `phase`를 바꿉니다.
-- `petri-net`의 `run`은 실행할 순서입니다. 앞에 처리할 건이 없으면 멈추고 이유를 보입니다. `person`이 있는 일은 승인을 기다립니다.
+- `petri-net`의 `run`은 실행할 순서입니다. 앞에 처리할 건이 없으면 멈추고 이유를 보입니다. `person`이 있는 일은 승인을 기다립니다. `places`와 `transitions`는 서로 다른 열에 번갈아 놓습니다. 화면에 나오자마자 시작하려면 `autoPlay`를 넣습니다.
 - `rerank-list`의 `similarity`와 `relevance`는 0~1입니다. 질문의 `topK`가 컴포넌트의 `topK`보다 먼저입니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

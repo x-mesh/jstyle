@@ -147,7 +147,7 @@ export function BeliefTrail({
   className,
 }: BeliefTrailProps) {
   const words = { ...LABELS, ...labels };
-  const a: BeliefAgent = agent ?? { id: "researcher", name: "Researcher" };
+  const a: BeliefAgent = agent ?? { id: "researcher", name: "" };
   const cells = markCells(a.id);
 
   const pending = Math.max(0, (expected ?? sources.length) - sources.length);
@@ -203,7 +203,7 @@ export function BeliefTrail({
             <span>{words.yes}</span>
             <span>{words.no}</span>
           </div>
-          <svg className="ui-bt__line" viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`${words.title}: ${question ?? a.name}`}>
+          <svg className="ui-bt__line" viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={[words.title, question ?? a.name].filter(Boolean).join(": ")}>
             <line x1={PADX} x2={W - PADX} y1={py(50)} y2={py(50)} stroke="var(--ui-bt-border)" strokeDasharray="3 3" />
             <path d={path} fill="none" stroke="var(--ui-bt-muted)" strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" opacity={0.7} />
             {pts.map((p, i) => (
@@ -272,7 +272,7 @@ export function BeliefTrail({
                 />
               </span>
               <span className="ui-bt__vpct">{sure}%</span>
-              <span className="ui-bt__vsub">{a.name}</span>
+              {a.name && <span className="ui-bt__vsub">{a.name}</span>}
             </>
           ) : (
             <span className="ui-bt__vpending">

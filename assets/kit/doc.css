@@ -28,6 +28,7 @@ body { margin: 0; background: var(--jk-p-f4f4f5); }
 .doc-groups small { color: var(--jk-hint); font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .doc-groups > li > a[aria-current=page] { color: var(--jk-ink); font-weight: 700; }
 .doc-groups ol { margin: 2px 0 10px 14px; padding-left: 8px; border-left: 1px solid var(--jk-line); }
+.doc-groups ol[hidden] { display: none; }
 .doc-groups ol a { padding-block: 5px; font-size: 13px; }
 .doc-nav > :is(ol, ul) { flex: 1; min-height: 0; align-content: start; overflow-y: auto; padding-bottom: 28px; }
 .doc-search { margin: 0 0 12px; }
@@ -41,7 +42,8 @@ body { margin: 0; background: var(--jk-p-f4f4f5); }
 .doc-nav.is-searching > :is(ol, ul, .doc-switch) { display: none; }
 .doc-main { max-width: 1160px; padding: 40px 40px 120px; }
 .doc-intro { display: grid; gap: 10px; margin-bottom: 44px; }
-.doc-intro h1 { color: var(--jk-ink); font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+.doc-intro :is(h1, h2) { color: var(--jk-ink); font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+.doc-intro-next { margin: 96px 0 0; padding-top: 48px; border-top: 1px solid var(--jk-line-strong); scroll-margin-top: 0; }
 .doc-intro p { color: var(--jk-sub); font-size: 14.5px; line-height: 1.7; }
 .doc-intro a { color: var(--jk-primary-text); font-weight: 600; }
 /* The agent demos bring their own code styles. */
@@ -138,7 +140,7 @@ body { margin: 0; background: var(--jk-p-f4f4f5); }
   .doc-nav.is-searching .doc-results { flex: none; max-height: 50vh; padding-bottom: 0; }
   .doc-results a { white-space: normal; }
   .doc-nav > .doc-groups { flex: 1 0 100%; min-width: 0; overflow: visible; grid-template-columns: minmax(0, 1fr); }
-  .doc-groups > li:not(:has(ol)), .doc-groups > li > a { display: none; }
+  .doc-groups > li:not(:has(ol:not([hidden]))), .doc-groups > li > a { display: none; }
   .doc-groups ol { margin: 0; padding-left: 0; border-left: 0; }
   .doc-main { padding: 28px 16px 80px; }
   .doc-section { scroll-margin-top: 140px; }

@@ -21,5 +21,5 @@ const first: FlowStep[] = [
 export default function Demo() {
   const [steps, setSteps] = useState(first);
   const [running, setRunning] = useState(false);
-  return <FlowEditor name="문의 답장" height={520} steps={steps} onStepsChange={setSteps} triggers={triggers} templates={templates} status={running && steps[0] ? { [steps[0].id]: "running" } : undefined} onRun={() => setRunning(true)} onStop={() => setRunning(false)} labels={labels} />;
+  return <FlowEditor name="문의 답장" height={568} steps={steps} onStepsChange={setSteps} triggers={triggers} templates={templates} status={running && steps[0] ? { [steps[0].id]: "running" } : undefined} onRun={() => setRunning(true)} onStop={() => setRunning(false)} labels={labels} />;
 }

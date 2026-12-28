@@ -351,6 +351,21 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       }
     }
 
+    // Scrolling past the end of a group adds the next one, up to the last, and the sidebar follows.
+    await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await cdp("Page.navigate", { url: pageUrl.replace("index.html", `${agentPages.at(-3).file}.html`) });
+    await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0");
+    for (const page of agentPages.slice(-2)) {
+      const added = `document.querySelector('[data-agent-demo="${page.items.at(-1).name}"]')`;
+      assert.equal(await evaluate(`${added} === null`), true);
+      await evaluate("scrollTo(0, document.documentElement.scrollHeight)");
+      await waitFor(`${added}?.querySelector('.doc-stack').childElementCount > 0 && ${added}.querySelector('.doc-code') !== null`);
+      await evaluate(`document.getElementById("${page.items[0].name}").scrollIntoView()`);
+      await waitFor(`document.querySelector('.doc-groups [aria-current=page]').getAttribute('href') === '${page.file}.html' && document.querySelectorAll('.doc-groups ol:not([hidden]) a').length === ${page.items.length}`);
+    }
+    await click(`.doc-groups a[href="${agentPages.at(-3).file}.html"]`);
+    await waitFor("scrollY < 100 && document.querySelectorAll('[data-doc-group]').length === 2");
+
     // The sidebar search covers the kit page and every agent page from either side.
     const find = (value) => evaluate(`(() => { const input = document.querySelector('.doc-search input'); input.value = ${JSON.stringify(value)}; input.dispatchEvent(new InputEvent('input', { bubbles: true })); return [...document.querySelectorAll('.doc-results a')].map((link) => link.getAttribute('href')); })()`);
     await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });

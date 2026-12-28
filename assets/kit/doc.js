@@ -6,12 +6,13 @@
     const indent = Math.min(...lines.filter((line) => line.trim()).map((line) => line.match(/^ */)[0].length));
     return lines.map((line) => line.slice(indent)).join("\n");
   };
-  document.querySelectorAll(".doc-example:not([data-doc-nocode])").forEach((example, index) => {
+  let codes = 0;
+  const addCode = (example) => {
     const demo = example.querySelector(".doc-demo");
     const code = example.dataset.docSource ?? dedent(demo.innerHTML).replace(/ data-doc-[a-z-]+="[^"]*"/g, "");
     const details = document.createElement("details");
     details.className = "doc-code";
-    details.innerHTML = `<summary>코드 보기</summary><div class="doc-code-body"><button type="button" class="jk-btn doc-copy">복사</button><pre><code id="doc-code-${index}"></code></pre></div>`;
+    details.innerHTML = `<summary>코드 보기</summary><div class="doc-code-body"><button type="button" class="jk-btn doc-copy">복사</button><pre><code id="doc-code-${codes++}"></code></pre></div>`;
     details.querySelector("code").textContent = code;
     details.querySelector(".doc-copy").addEventListener("click", async (event) => {
       const button = event.currentTarget;
@@ -24,7 +25,8 @@
       setTimeout(() => { button.textContent = "복사"; }, 1600);
     });
     example.append(details);
-  });
+  };
+  document.querySelectorAll(".doc-example:not([data-doc-nocode])").forEach(addCode);
 
   // Foundation boards print the live token values so the table cannot drift from kit.css.
   const luminance = (hex) => {
@@ -75,7 +77,7 @@
   applyScheme(savedScheme());
 
   const links = [...document.querySelectorAll(".doc-nav ol a")];
-  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  const sections = links.map((link) => document.querySelector(link.hash));
   const nav = document.querySelector(".doc-nav > :is(ol, ul)");
   // Scrolls only the list; scrollIntoView would also move the page.
   const reveal = (link) => {
@@ -84,13 +86,16 @@
     if (row.top < box.top) nav.scrollTop += row.top - box.top - 16;
     else if (row.bottom > box.bottom) nav.scrollTop += row.bottom - box.bottom + 16;
   };
-  const group = document.querySelector(".doc-groups [aria-current=page]")?.parentElement;
-  if (group) {
+  const revealGroup = (group) => {
     reveal(group.lastElementChild);
     reveal(group.firstElementChild);
-  }
+  };
+  const group = document.querySelector(".doc-groups [aria-current=page]")?.parentElement;
+  if (group) revealGroup(group);
+  let enterGroup = () => {};
   const observer = new IntersectionObserver((entries) => {
     entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+      enterGroup(entry.target);
       links.forEach((link, index) => {
         link.setAttribute("aria-current", String(sections[index] === entry.target));
         if (sections[index] === entry.target) reveal(link);
@@ -98,6 +103,74 @@
     });
   }, { rootMargin: "0px 0px -70% 0px" });
   sections.forEach((section) => observer.observe(section));
+
+  // Agent pages: near the end of a group the next group is added below, so scrolling never stops between groups.
+  if (group) {
+    const fileOf = (link) => link.pathname.split("/").pop().replace(/\.html$/, "");
+    const loaded = [{ file: fileOf(group.firstElementChild), item: group, title: document.title, start: document.querySelector(".doc-intro"), sections: [...sections] }];
+    let current = loaded[0];
+    let loading = false;
+    const setUrl = (page, hash = "") => {
+      // A page opened from file:// cannot change its address; the scroll position still works.
+      try { history.replaceState(history.state, "", `${page.file}.html${hash}`); } catch { /* Keep the first group's address. */ }
+    };
+    enterGroup = (section) => {
+      const page = loaded.find((entry) => entry.sections.includes(section));
+      setUrl(page, section === loaded[0].sections[0] ? "" : `#${section.id}`);
+      if (page === current) return;
+      current.item.firstElementChild.removeAttribute("aria-current");
+      current.item.querySelector("ol").hidden = true;
+      current = page;
+      page.item.firstElementChild.setAttribute("aria-current", "page");
+      page.item.querySelector("ol").hidden = false;
+      document.title = page.title;
+      revealGroup(page.item);
+    };
+    document.addEventListener("doc:added", ({ detail }) => {
+      const item = loaded.at(-1).item.nextElementSibling;
+      const start = document.querySelector(`[data-doc-group="${detail.file}"]`);
+      const page = { file: detail.file, item, title: `jstyle kit · ${detail.title}`, start, sections: [] };
+      const list = document.createElement("ol");
+      list.hidden = true;
+      for (let section = start.nextElementSibling; section; section = section.nextElementSibling) {
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `${detail.file}.html#${section.id}`;
+        link.textContent = section.querySelector("h2").textContent;
+        row.append(link);
+        list.append(row);
+        links.push(link);
+        sections.push(section);
+        page.sections.push(section);
+        addCode(section.querySelector(".doc-example"));
+      }
+      item.append(list);
+      loaded.push(page);
+      loading = false;
+      page.sections.forEach((section) => observer.observe(section));
+    });
+    addEventListener("scroll", () => {
+      const next = loaded.at(-1).item.nextElementSibling;
+      if (loading || !next || document.documentElement.scrollHeight - innerHeight - scrollY > 1500) return;
+      loading = true;
+      const script = document.createElement("script");
+      script.src = `${fileOf(next.firstElementChild)}.js`;
+      script.addEventListener("error", () => { script.remove(); loading = false; });
+      document.head.append(script);
+    }, { passive: true });
+    // A link to a group that is already on the page scrolls there instead of loading it again.
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("a[href]");
+      if (!link || link.closest(".doc-demo") || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const place = link.hash && document.getElementById(link.hash.slice(1));
+      const page = loaded.find((entry) => (link.hash ? entry.sections.includes(place) : entry.file === fileOf(link)));
+      if (!page) return;
+      event.preventDefault();
+      (place || page.start).scrollIntoView();
+      enterGroup(page.sections[0]);
+      setUrl(page, link.hash);
+    });
+  }
 
   // The agent demos render after the browser has scrolled to the hash and push the section down.
   const target = document.getElementById(location.hash.slice(1));

@@ -117,6 +117,13 @@
     "judge-bracket": "답변을 둘씩 비교해 최종 답 고르기",
     "experiment-card": "실험한 안의 지표를 비교해 적용",
     "extraction-review": "문서에서 뽑은 값과 근거를 확인하고 틀린 사례 저장",
-    "fan-out-grid": "동시에 처리하는 많은 작업의 상태"
+    "fan-out-grid": "동시에 처리하는 많은 작업의 상태",
+    "computer-use": "에이전트가 조작하는 화면과 단계, 사람에게 넘기기",
+    "tool-access-map": "에이전트별 도구 권한과 호출 기록",
+    "scheduled-runs": "요일과 시간별 한도에 맞춰 실행 배치",
+    "run-window": "하루 중 실행할 시간대 조절",
+    "run-transit": "한 작업의 출발지, 도착지와 진행률",
+    "taint-flow": "외부 자료가 퍼진 경로와 막힌 곳",
+    "source-map": "문서에서 뽑은 값과 본문 근거 연결"
   }
 }

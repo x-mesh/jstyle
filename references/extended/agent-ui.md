@@ -176,6 +176,18 @@ AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 �
 | `extraction-review` | 문서에서 뽑은 값을 근거와 대조할 때 | 글을 고칠 때. `inline-diff`를 씁니다 |
 | `fan-out-grid` | 같은 종류의 일을 수십 개 넘게 동시에 할 때 | 일이 몇 개뿐일 때. `agent-task-queue`를 씁니다 |
 
+에이전트가 일하는 환경과 도구를 보여 주는 화면은 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `computer-use` | 에이전트가 화면을 직접 조작하고 사람이 이어받을 때 | 화면 없이 도구만 부를 때. `tool-call-card`를 씁니다 |
+| `tool-access-map` | 에이전트마다 가진 도구와 호출을 함께 볼 때 | 호출의 시간 순서를 볼 때. `tool-calls-network`를 씁니다 |
+| `scheduled-runs` | 한 주의 일을 시간별 한도에 맞춰 놓을 때 | 실행 하나의 시간만 정할 때. `run-window`를 씁니다 |
+| `run-window` | 하루 중 실행할 시간대를 고를 때 | 여러 날에 나눠 놓을 때. `scheduled-runs`를 씁니다 |
+| `run-transit` | 작업 하나가 어디까지 왔는지 짧게 보일 때 | 단계가 여럿일 때. `agent-plan`을 씁니다 |
+| `taint-flow` | 외부 자료가 답에 섞인 경로를 설명할 때 | 단순한 호출 순서를 볼 때. `agent-sequence`를 씁니다 |
+| `source-map` | 문서에서 뽑은 값의 근거를 찾을 때 | 틀린 값을 사례로 저장할 때. `extraction-review`를 씁니다 |
+
 ## 붙이는 방법
 
 ```text
@@ -264,5 +276,12 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `experiment-card`의 `confidence`는 0~100입니다. `winner`만 넣고 `onWinnerChange`를 빼면 고를 수 없습니다.
 - `extraction-review`의 깃발은 `onSaveCase`를 넣어야 나옵니다. `right`는 사람이 올바른 값을 적었을 때만 들어옵니다.
 - `fan-out-grid`는 `now`가 없으면 진행 중인 일의 시간을 계산하지 않습니다. `start`, `end`, `now`는 같은 기준의 밀리초입니다.
+- `computer-use`의 `cursor`는 화면 크기에 대한 백분율입니다. 에이전트가 조작하는 동안 `children`은 누를 수 없습니다. `click` 숫자를 바꾸면 누른 표시가 나옵니다.
+- `tool-access-map`의 다시 실행 버튼은 `onReplay`를 넣어야 나옵니다. 입력이 객체면 고친 JSON을 객체로 바꿔 줍니다.
+- `scheduled-runs`는 놓을 때 `onPlace`, 이미 놓은 일을 옮길 때 `onMove`를 부릅니다. 앱이 `at`을 바꾸면 그 자리를 따릅니다.
+- `run-window`의 `range`, `start`, `end`, `now`는 자정부터 센 분입니다. 자정을 넘으면 1440보다 큰 값을 넣습니다.
+- `run-transit`의 `progress`는 0~1이고 `eta`와 `took`은 밀리초입니다.
+- `taint-flow`는 `untrusted`인 곳에서 온 글을 섞인 것으로 봅니다. 걸러 낸 답에는 `tainted: false`를 넣습니다.
+- `source-map`은 값을 하나씩 채우며 다음 문서로 넘어갑니다. 바로 모두 보이려면 `autoPlay={false}`를 넣습니다. 선택을 풀면 `onSelect`에 `null`이 들어옵니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

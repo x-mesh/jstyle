@@ -2,7 +2,7 @@
 window.jstyleSearch = [
   {"title":"실행 기록","note":"기본 구성 · agent-activity-log","href":"agent.html#agent-activity-log","words":"에이전트가 한 일을 시간 순서로 보여 줍니다. 하위 에이전트의 작업은 선이 갈라졌다가 결과를 합칠 때 다시 모입니다. 새 기록은 entries에 더하고, 여기서 쓴 replay는 시연에만 씁니다."},
   {"title":"실행 계획","note":"기본 구성 · agent-plan","href":"agent.html#agent-plan","words":"실행하기 전에 단계를 끌어 순서를 바꾸고, 두 번 눌러 이름을 고칩니다. 실행하면 단계가 차례로 채워지고, 실패하면 이유를 보여 준 뒤 그 단계부터 다시 시작할 수 있습니다."},
-  {"title":"도구 호출","note":"기본 구성 · tool-call-card","href":"agent.html#tool-call-card","words":"도구 호출 한 건의 인자, 결과, 오류를 펼쳐 봅니다. 여러 건은 ToolCallGroup으로 묶습니다."},
+  {"title":"도구 호출","note":"기본 구성 · tool-call-card","href":"agent.html#tool-call-card","words":"도구 호출 한 건의 진행 상태와 시간을 한 줄로 보여 주고, 펼치면 인자, 결과, 오류가 나옵니다. 실패하면 저절로 펼쳐지며, 예시에서는 다시 시도를 누르면 이어서 실행됩니다. 여러 건은 ToolCallGroup으로 묶습니다."},
   {"title":"실행 추적","note":"기본 구성 · trace-waterfall","href":"agent.html#trace-waterfall","words":"모델과 도구 호출의 시간, 비용, 가장 느린 구간을 비교합니다. 실행 중인 막대는 오른쪽으로 늘어나며 빛이 흐릅니다. 개발자용 화면에 맞습니다. 구간의 시작과 끝은 추적을 시작한 뒤 흐른 ms로 넣습니다."},
   {"title":"실행 조작","note":"기본 구성 · run-controls","href":"agent.html#run-controls","words":"실행 중에 지시를 더하고, 다음 작업을 대기열에 넣고, 중지합니다."},
   {"title":"실행 승인","note":"기본 구성 · approval-card","href":"agent.html#approval-card","words":"에이전트가 도구를 실행하기 전에 허락을 받습니다. 단축키는 초점이 있는 카드에서만 동작하고, 시간이 지나면 거절로 처리합니다."},

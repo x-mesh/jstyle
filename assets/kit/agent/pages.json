@@ -18,7 +18,7 @@
       {
         "name": "tool-call-card",
         "title": "도구 호출",
-        "text": "도구 호출 한 건의 인자, 결과, 오류를 펼쳐 봅니다. 여러 건은 <code>ToolCallGroup</code>으로 묶습니다."
+        "text": "도구 호출 한 건의 진행 상태와 시간을 한 줄로 보여 주고, 펼치면 인자, 결과, 오류가 나옵니다. 실패하면 저절로 펼쳐지며, 예시에서는 다시 시도를 누르면 이어서 실행됩니다. 여러 건은 <code>ToolCallGroup</code>으로 묶습니다."
       },
       {
         "name": "trace-waterfall",

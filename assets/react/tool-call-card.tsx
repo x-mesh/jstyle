@@ -14,11 +14,12 @@ import {
 
 /*
  * Tool Call Card – one tool call of an AI agent, in a single self-contained file.
- * A header with the tool's icon, its name in mono, a short summary and the status:
- * a spinner with a live timer, a check with the duration, or "Failed". Click it open to
- * see the arguments and the result as highlighted JSON, each with a copy button; long
- * blocks are capped with a fade and "Show all". Errors show the message and a Retry button.
- * ToolCallGroup folds several cards into one line: "Used 3 tools · 2.4s".
+ * One white card with hairline shadows, no tile and no tray. The header row holds the
+ * tool's icon, its name in mono, a short summary and the status: a blue spinner with a live timer,
+ * a blue check with the duration, or a red "Failed". Click it open to see the arguments and the
+ * result as highlighted JSON on a faint panel, each with a small white copy button; long blocks are
+ * capped with a fade and "Show all". Errors show the message and a white Retry button.
+ * ToolCallGroup folds several cards into one quiet line: "Used 3 tools · 2.4s".
  * The styles are injected below, so no extra files are needed.
  */
 
@@ -219,7 +220,8 @@ export function ToolCallCard({
           {status === "running" && <Spinner />}
           {status === "success" && (
             <svg className="ui-tcl__ok" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3.5 8.4 6.6 11.3 12.5 4.9" pathLength={1} />
+              <circle cx="8" cy="8" r="7" />
+              <path d="M5.1 8.2 7.1 10.1 10.9 6" pathLength={1} />
             </svg>
           )}
           {status === "error" && <ErrorIcon />}
@@ -424,8 +426,8 @@ function CopyButton({ text, label, copiedLabel }: { text: string; label: string;
       onClick={() => copyText(text).then((ok) => ok && setCopied(true))}
     >
       <svg className="ui-tcl__copy-icon" viewBox="0 0 16 16" aria-hidden="true">
-        <rect x="5.25" y="5.25" width="8" height="8" rx="2" />
-        <path d="M10.75 5.25v-1a1.5 1.5 0 0 0-1.5-1.5h-4.5a2 2 0 0 0-2 2v4.5a1.5 1.5 0 0 0 1.5 1.5h1" />
+        <rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" />
+        <path d="M10.5 3.75v-.25A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h.25" />
       </svg>
       <svg className="ui-tcl__copy-done" viewBox="0 0 16 16" aria-hidden="true">
         <path d="M3.5 8.4 6.6 11.3 12.5 4.9" pathLength={1} />
@@ -437,8 +439,8 @@ function CopyButton({ text, label, copiedLabel }: { text: string; label: string;
 function Spinner() {
   return (
     <svg className="ui-tcl__spinner" viewBox="0 0 16 16" aria-hidden="true">
-      <circle cx="8" cy="8" r="5.75" />
-      <path d="M8 2.25a5.75 5.75 0 0 1 5.75 5.75" />
+      <circle cx="8" cy="8" r="6" />
+      <path d="M8 2a6 6 0 0 1 6 6" />
     </svg>
   );
 }
@@ -446,16 +448,16 @@ function Spinner() {
 function ErrorIcon() {
   return (
     <svg className="ui-tcl__err" viewBox="0 0 16 16" aria-hidden="true">
-      <circle cx="8" cy="8" r="6" />
-      <path d="M8 5v3.4M8 10.9v.1" />
+      <circle cx="8" cy="8" r="7" />
+      <path d="M8 4.9v3.5M8 10.9v.1" />
     </svg>
   );
 }
 
 function Chevron() {
   return (
-    <svg className="ui-tcl__chevron" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M4.5 6.25 8 9.75l3.5-3.5" />
+    <svg className="ui-tcl__chevron" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M3.5 5.25 6 7.75l2.5-2.5" />
     </svg>
   );
 }
@@ -575,35 +577,41 @@ async function copyText(text: string) {
 
 const css = `
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
+/* Colors and motion as variables – override them on .ui-tcl / .ui-tcl-group */
 .ui-tcl,
 .ui-tcl-group {
+  --ui-tcl-card: var(--jk-surface, #ffffff);
+  --ui-tcl-strong: var(--jk-ink, #171717);
   --ui-tcl-ink: var(--jk-ink, #171717);
   --ui-tcl-text: var(--jk-sub, #6b6b6b);
   --ui-tcl-muted: var(--jk-hint, #737373);
-  --ui-tcl-bg: var(--jk-surface, #ffffff);
+  --ui-tcl-icon: var(--jk-hint, #737373);
   --ui-tcl-line: var(--jk-line-strong, #e7e7e7);
-  --ui-tcl-hover: var(--jk-fill, #fafafa);
-  --ui-tcl-tile: var(--jk-fill, #f5f5f5);
-  --ui-tcl-code: var(--jk-fill, #fafafa);
-  --ui-tcl-ring: var(--jk-surface, #ffffff);
+  --ui-tcl-wash: var(--jk-fill, #f5f5f5);
+  --ui-tcl-wash-big: var(--jk-fill, #fafafa);
+  /* The code panel: kept opaque so the fade of capped blocks can end on it */
+  --ui-tcl-code: var(--jk-canvas, #fafafa);
+  --ui-tcl-accent: var(--jk-blue, #1a6cbd);
   --ui-tcl-red: var(--jk-red-text, #c4320a);
-  --ui-tcl-red-bg: color-mix(in srgb, var(--jk-red, #f04438) 6%, transparent);
-  --ui-tcl-red-line: color-mix(in srgb, var(--jk-red, #f04438) 16%, transparent);
+  --ui-tcl-red-bg: color-mix(in srgb, var(--jk-red, #f04438) 4%, transparent);
+  --ui-tcl-red-line: color-mix(in srgb, var(--jk-red, #f04438) 14%, transparent);
   --ui-tcl-key: var(--jk-ink, #171717);
-  --ui-tcl-str: var(--jk-green-text, #0a7265);
+  --ui-tcl-str: var(--jk-blue, #0a6f9c);
   --ui-tcl-num: var(--jk-warm-text, #a35500);
   --ui-tcl-lit: var(--jk-pink, #8a35d6);
-  --ui-tcl-shine: color-mix(in srgb, var(--ui-tcl-bg) 82%, transparent);
+  --ui-tcl-shine: color-mix(in srgb, var(--ui-tcl-card) 82%, transparent);
+  /* Strokes are shadows: a hairline plus a soft lift */
+  --ui-tcl-shadow: 0 0 0 1px var(--ui-tcl-line), var(--jk-shadow-control, 0 1px 2px rgb(0 0 0 / .04));
   --ui-tcl-focus: var(--jk-focus, #0060e2);
   --ui-tcl-ease: var(--jk-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
   --ui-tcl-mono: ui-monospace, "SF Mono", Menlo, monospace;
   box-sizing: border-box;
   min-width: 0;
-  color: var(--ui-tcl-text);
-  font-family: var(--jk-font, "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
-  font-size: 13.5px;
-  line-height: 1.4;
-  letter-spacing: -0.006em;
+  color: var(--ui-tcl-ink);
+  font-family: var(--jk-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 .ui-tcl *,
@@ -612,8 +620,8 @@ const css = `
 .ui-tcl {
   position: relative;
   border-radius: var(--jk-radius-l, 12px);
-  background: var(--ui-tcl-bg);
-  box-shadow: inset 0 0 0 1px var(--ui-tcl-line);
+  background: var(--ui-tcl-card);
+  box-shadow: var(--ui-tcl-shadow);
 }
 .ui-tcl-sr {
   position: absolute;
@@ -624,7 +632,7 @@ const css = `
   white-space: nowrap;
 }
 
-/* Header: icon, name + summary, status, chevron – everything truncates before it overflows */
+/* Header row: icon, name + summary, status, chevron – everything truncates before it overflows */
 .ui-tcl .ui-tcl__head {
   all: unset;
   box-sizing: border-box;
@@ -633,12 +641,15 @@ const css = `
   gap: 10px;
   width: 100%;
   min-height: 44px;
-  padding: 8px 10px 8px 9px;
+  padding: 0 14px;
   border-radius: var(--jk-radius-l, 12px);
   cursor: pointer;
+  transition: background-color 160ms ease, border-radius 0ms linear 380ms;
+}
+.ui-tcl[data-open] .ui-tcl__head {
+  border-radius: var(--jk-radius-l, 12px) var(--jk-radius-l, 12px) 0 0;
   transition: background-color 160ms ease;
 }
-.ui-tcl[data-open] .ui-tcl__head { border-radius: var(--jk-radius-l, 12px) var(--jk-radius-l, 12px) 0 0; }
 .ui-tcl .ui-tcl__head:focus-visible,
 .ui-tcl-group .ui-tcl-group__head:focus-visible,
 .ui-tcl .ui-tcl__copy:focus-visible,
@@ -648,25 +659,24 @@ const css = `
   outline-offset: 2px;
 }
 @media (hover: hover) {
-  .ui-tcl .ui-tcl__head:hover { background: var(--ui-tcl-hover); }
-  .ui-tcl-group .ui-tcl-group__head:hover { background: var(--ui-tcl-hover); color: var(--ui-tcl-ink); }
-  .ui-tcl .ui-tcl__copy:hover { background: var(--ui-tcl-hover); color: var(--ui-tcl-ink); }
+  .ui-tcl .ui-tcl__head:hover { background: var(--ui-tcl-wash-big); }
+  .ui-tcl .ui-tcl__head:hover .ui-tcl__chevron { stroke: var(--ui-tcl-ink); }
+  .ui-tcl-group .ui-tcl-group__head:hover { background: var(--ui-tcl-wash); color: var(--ui-tcl-ink); }
+  .ui-tcl .ui-tcl__copy:hover { background: var(--ui-tcl-wash-big); color: var(--ui-tcl-ink); }
   .ui-tcl .ui-tcl__more:hover { color: var(--ui-tcl-ink); }
-  .ui-tcl .ui-tcl__retry:hover { background: var(--ui-tcl-hover); }
+  .ui-tcl .ui-tcl__retry:hover { background: var(--ui-tcl-wash-big); }
 }
 
+/* The tool's icon: a plain 16px glyph, no tile */
 .ui-tcl__icon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--jk-radius-xs, 7px);
-  background: var(--ui-tcl-tile);
-  box-shadow: inset 0 0 0 1px var(--ui-tcl-line);
-  color: var(--ui-tcl-ink);
+  width: 16px;
+  height: 16px;
+  color: var(--ui-tcl-icon);
 }
-.ui-tcl__icon > svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ui-tcl__icon > svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
 .ui-tcl__main {
   display: flex;
@@ -679,9 +689,9 @@ const css = `
   flex: 0 1 auto;
   max-width: 55%;
   overflow: hidden;
-  color: var(--ui-tcl-ink);
+  color: var(--ui-tcl-strong);
   font-family: var(--ui-tcl-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0;
   text-overflow: ellipsis;
@@ -702,30 +712,34 @@ const css = `
   gap: 6px;
   flex: none;
   color: var(--ui-tcl-muted);
-  font-size: 12.5px;
+  font-size: 12px;
+  line-height: 16px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   animation: ui-tcl-in 360ms var(--ui-tcl-ease) backwards;
 }
-.ui-tcl[data-status="error"] .ui-tcl__status { color: var(--ui-tcl-red); }
+.ui-tcl[data-status="error"] .ui-tcl__status { color: var(--ui-tcl-red); font-weight: 500; }
 .ui-tcl__status > svg { width: 14px; height: 14px; flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.ui-tcl__spinner circle { stroke: currentColor; stroke-width: 1.6; opacity: 0.22; }
-.ui-tcl__spinner path { stroke: var(--ui-tcl-ink); stroke-width: 1.6; }
+.ui-tcl__spinner circle { stroke: var(--ui-tcl-line); stroke-width: 1.6; }
+.ui-tcl__spinner path { stroke: var(--ui-tcl-accent); stroke-width: 1.6; }
 .ui-tcl__spinner { animation: ui-tcl-spin 800ms linear infinite; }
-.ui-tcl__ok { stroke: var(--ui-tcl-ink); stroke-width: 1.8; }
-.ui-tcl__ok path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ui-tcl-draw 360ms var(--ui-tcl-ease) 80ms forwards; }
-.ui-tcl__err { stroke: var(--ui-tcl-red); stroke-width: 1.5; }
+/* Done: a solid blue dot whose check draws itself */
+.ui-tcl__ok { animation: ui-tcl-pop 460ms var(--jk-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both; }
+.ui-tcl__ok circle { fill: var(--ui-tcl-accent); }
+.ui-tcl__ok path { stroke: var(--ui-tcl-card); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ui-tcl-draw 360ms var(--ui-tcl-ease) 160ms forwards; }
+.ui-tcl__err circle { fill: var(--ui-tcl-red); }
+.ui-tcl__err path { stroke: var(--ui-tcl-card); stroke-width: 1.6; stroke-linecap: round; }
 
 .ui-tcl__chevron {
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   fill: none;
-  stroke: var(--ui-tcl-muted);
-  stroke-width: 1.5;
+  stroke: var(--ui-tcl-icon);
+  stroke-width: 1.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 360ms var(--ui-tcl-ease);
+  transition: transform 360ms var(--ui-tcl-ease), stroke 160ms ease;
 }
 .ui-tcl[data-open] > .ui-tcl__head .ui-tcl__chevron,
 .ui-tcl-group[data-open] > .ui-tcl-group__head .ui-tcl__chevron { transform: rotate(180deg); }
@@ -745,8 +759,8 @@ const css = `
 .ui-tcl__clip { min-height: 0; overflow: hidden; }
 .ui-tcl__sections {
   display: grid;
-  gap: 12px;
-  padding: 12px;
+  gap: 14px;
+  padding: 12px 14px 14px;
   border-top: 1px solid var(--ui-tcl-line);
 }
 
@@ -756,27 +770,38 @@ const css = `
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 24px;
+  min-height: 28px;
 }
-.ui-tcl__label { color: var(--ui-tcl-muted); font-size: 12px; font-weight: 500; }
-.ui-tcl__pending { margin: 0; color: var(--ui-tcl-muted); font-size: 12.5px; }
+/* Tiny uppercase labels: "ARGUMENTS", "RESULT" */
+.ui-tcl__label {
+  color: var(--ui-tcl-muted);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.ui-tcl__pending { margin: 0; color: var(--ui-tcl-muted); font-size: 12px; line-height: 16px; }
 
+/* Copy: a small white icon button with the card's hairline */
 .ui-tcl .ui-tcl__copy {
   all: unset;
   position: relative;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--jk-radius-xs, 6px);
-  color: var(--ui-tcl-muted);
+  background: var(--ui-tcl-card);
+  box-shadow: var(--ui-tcl-shadow);
+  color: var(--ui-tcl-icon);
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease;
 }
 .ui-tcl .ui-tcl__copy svg {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.4;
@@ -784,12 +809,13 @@ const css = `
   stroke-linejoin: round;
   transition: opacity 200ms ease, transform 320ms var(--ui-tcl-ease), filter 200ms ease;
 }
-.ui-tcl__copy-done { opacity: 0; transform: scale(0.6); filter: blur(2px); stroke-width: 1.7; }
-.ui-tcl .ui-tcl__copy[data-copied] { color: var(--ui-tcl-ink); }
+.ui-tcl .ui-tcl__copy-icon rect { fill: currentColor; stroke: none; }
+.ui-tcl .ui-tcl__copy-done { opacity: 0; transform: scale(0.6); filter: blur(2px); stroke-width: 1.7; }
+.ui-tcl .ui-tcl__copy[data-copied] { color: var(--ui-tcl-accent); }
 .ui-tcl .ui-tcl__copy[data-copied] .ui-tcl__copy-icon { opacity: 0; transform: scale(0.6); filter: blur(2px); }
 .ui-tcl .ui-tcl__copy[data-copied] .ui-tcl__copy-done { opacity: 1; transform: none; filter: none; }
 
-/* Code: wraps instead of scrolling sideways; capped blocks fade out at the bottom */
+/* Code: a faint panel with a hairline frame; wraps instead of scrolling sideways, capped blocks fade out */
 .ui-tcl__code {
   position: relative;
   margin: 0;
@@ -801,7 +827,7 @@ const css = `
   color: var(--ui-tcl-muted);
   font-family: var(--ui-tcl-mono);
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 20px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   tab-size: 2;
@@ -833,28 +859,31 @@ const css = `
   justify-self: start;
   padding: 2px 4px;
   margin-left: -4px;
-  border-radius: var(--jk-radius-xs, 5px);
+  border-radius: var(--jk-radius-xs, 6px);
   color: var(--ui-tcl-text);
-  font-size: 12.5px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 500;
   cursor: pointer;
   transition: color 160ms ease;
 }
 
-/* Error: the message and an optional retry */
+/* Error: the message on a faint red panel and an optional white Retry button */
 .ui-tcl__error {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
-  padding: 9px 10px 9px 11px;
+  min-height: 44px;
+  padding: 8px 8px 8px 12px;
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-tcl-red-bg);
   box-shadow: inset 0 0 0 1px var(--ui-tcl-red-line);
 }
-.ui-tcl__error > .ui-tcl__err { flex: none; width: 14px; height: 14px; margin-top: 2px; fill: none; stroke-linecap: round; }
+.ui-tcl__error > .ui-tcl__err { flex: none; align-self: flex-start; width: 16px; height: 16px; margin-top: 6px; }
 .ui-tcl__error-text {
   flex: 1;
   min-width: 0;
+  /* A stack trace stops at 10 lines and scrolls, so Retry and the arguments stay close */
   max-height: 200px;
   margin: 0;
   overflow-y: auto;
@@ -862,61 +891,64 @@ const css = `
   white-space: pre-line;
   color: var(--ui-tcl-red);
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 20px;
   overflow-wrap: anywhere;
 }
 .ui-tcl .ui-tcl__retry {
   all: unset;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex: none;
-  height: 26px;
-  margin: -3px 0;
-  padding: 0 10px 0 8px;
-  border-radius: var(--jk-radius-s, 7px);
-  background: var(--ui-tcl-bg);
-  box-shadow: inset 0 0 0 1px var(--ui-tcl-line);
-  color: var(--ui-tcl-ink);
-  font-size: 12.5px;
+  height: 28px;
+  padding: 0 10px 0 6px;
+  border-radius: var(--jk-radius-xs, 6px);
+  background: var(--ui-tcl-card);
+  box-shadow: var(--ui-tcl-shadow);
+  color: var(--ui-tcl-strong);
+  font-size: 13px;
+  line-height: 20px;
   font-weight: 500;
   cursor: pointer;
   transition: background-color 160ms ease;
 }
-.ui-tcl .ui-tcl__retry svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ui-tcl .ui-tcl__retry svg { width: 16px; height: 16px; fill: none; stroke: var(--ui-tcl-icon); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .ui-tcl .ui-tcl__retry:active svg { transform: rotate(-60deg); transition: transform 200ms var(--ui-tcl-ease); }
 
-/* Group: one quiet line with the tool icons stacked, the cards below */
+/* Group: one quiet line with the tool icons stacked on small white tiles, the cards below */
 .ui-tcl-group { display: grid; }
 .ui-tcl-group .ui-tcl-group__head {
   all: unset;
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   justify-self: start;
   max-width: 100%;
-  min-height: 36px;
-  padding: 4px 10px 4px 5px;
-  border-radius: var(--jk-radius, 10px);
-  color: var(--ui-tcl-text);
+  min-height: 32px;
+  margin-left: -6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: var(--jk-radius-s, 8px);
+  color: var(--ui-tcl-ink);
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease;
 }
-.ui-tcl-group__stack { display: flex; flex: none; }
+.ui-tcl-group__stack { display: flex; flex: none; padding: 1px; }
 .ui-tcl-group__stack .ui-tcl__icon {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--jk-radius-xs, 7px);
-  box-shadow: inset 0 0 0 1px var(--ui-tcl-line), 0 0 0 2px var(--ui-tcl-ring);
+  width: 22px;
+  height: 22px;
+  border-radius: var(--jk-radius-xs, 6px);
+  background: var(--ui-tcl-card);
+  box-shadow: var(--ui-tcl-shadow);
   animation: ui-tcl-pop 420ms var(--ui-tcl-ease) both;
 }
-.ui-tcl-group__stack .ui-tcl__icon + .ui-tcl__icon { margin-left: -5px; }
-.ui-tcl-group__stack .ui-tcl__icon > svg { width: 13px; height: 13px; }
+.ui-tcl-group__stack .ui-tcl__icon + .ui-tcl__icon { margin-left: -4px; }
+.ui-tcl-group__stack .ui-tcl__icon > svg { width: 12px; height: 12px; stroke-width: 1.5; }
 .ui-tcl-group__title {
   display: flex;
   align-items: baseline;
-  gap: 5px;
+  gap: 6px;
   min-width: 0;
   white-space: nowrap;
   animation: ui-tcl-in 360ms var(--ui-tcl-ease) backwards;
@@ -929,9 +961,11 @@ const css = `
   color: inherit;
   font-weight: 500;
 }
+.ui-tcl-group__label.ui-tcl__shine { color: var(--ui-tcl-muted); }
 .ui-tcl-group__failed { flex: none; color: var(--ui-tcl-red); }
 .ui-tcl-group__time { flex: none; color: var(--ui-tcl-muted); font-variant-numeric: tabular-nums; }
-.ui-tcl-group__list { display: grid; gap: 8px; padding-top: 8px; }
+.ui-tcl-group__list { display: grid; gap: 8px; padding: 6px 4px 4px; }
+.ui-tcl-group > .ui-tcl__body > .ui-tcl__clip { margin-inline: -4px; }
 
 /* A soft light sweeping over "Using tools…" */
 .ui-tcl__shine::after {
@@ -963,6 +997,10 @@ const css = `
   to { background-position: 0% 0; }
 }
 
+/* Touch screens: bigger tap targets */
+@media (pointer: coarse) {
+  .ui-tcl .ui-tcl__head { min-height: 52px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .ui-tcl *,
   .ui-tcl-group *,
@@ -980,22 +1018,25 @@ const css = `
 /* Dark mode: follows .dark, data-theme="dark" or the kit's data-jk-scheme="dark" on any ancestor */
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-tcl,
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-tcl-group {
+  --ui-tcl-card: var(--jk-surface, #161618);
+  --ui-tcl-strong: var(--jk-ink, #ededed);
   --ui-tcl-ink: var(--jk-ink, #ededed);
   --ui-tcl-text: var(--jk-sub, #a1a1a1);
   --ui-tcl-muted: var(--jk-hint, #8f8f8f);
-  --ui-tcl-bg: var(--jk-surface, #161618);
+  --ui-tcl-icon: var(--jk-hint, #8f8f8f);
   --ui-tcl-line: var(--jk-line-strong, #2e2e31);
-  --ui-tcl-hover: var(--jk-fill, #1d1d20);
-  --ui-tcl-tile: var(--jk-fill, #1d1d20);
+  --ui-tcl-wash: var(--jk-fill, #1d1d20);
+  --ui-tcl-wash-big: var(--jk-fill, #1d1d20);
   --ui-tcl-code: var(--jk-fill, #1d1d20);
-  --ui-tcl-ring: var(--jk-surface, #161618);
+  --ui-tcl-accent: var(--jk-blue, #5eabff);
   --ui-tcl-red: var(--jk-red-text, #ff8a7a);
-  --ui-tcl-red-bg: color-mix(in srgb, var(--jk-red, #ff6b5f) 8%, transparent);
-  --ui-tcl-red-line: color-mix(in srgb, var(--jk-red, #ff6b5f) 20%, transparent);
+  --ui-tcl-red-bg: color-mix(in srgb, var(--jk-red, #ff6b5f) 7%, transparent);
+  --ui-tcl-red-line: color-mix(in srgb, var(--jk-red, #ff6b5f) 18%, transparent);
   --ui-tcl-key: var(--jk-ink, #ededed);
-  --ui-tcl-str: var(--jk-green-text, #4fc3b4);
+  --ui-tcl-str: var(--jk-blue, #5eabff);
   --ui-tcl-num: var(--jk-warm-text, #f2a15c);
   --ui-tcl-lit: var(--jk-pink, #cfaef5);
+  --ui-tcl-shadow: 0 0 0 1px var(--ui-tcl-line), var(--jk-shadow-control, 0 1px 2px rgb(0 0 0 / .3));
   --ui-tcl-focus: var(--jk-focus, #4d8dff);
 }
 `;

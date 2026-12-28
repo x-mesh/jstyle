@@ -118,7 +118,7 @@ const DGB_CSS = `
   border-bottom: 1px solid var(--ui-dgb-border);
 }
 .ui-dgb__title { font-size: 12.5px; font-weight: 600; }
-.ui-dgb .ui-dgb__switch { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ui-dgb-muted); cursor: pointer; background: none; border: none; padding: 0; font: inherit; }
+.ui-dgb .ui-dgb__switch { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; color: var(--ui-dgb-muted); cursor: pointer; background: none; border: none; padding: 0; font: inherit; font-size: 11.5px; }
 .ui-dgb__track {
   width: 30px; height: 17px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-dgb-border);
   position: relative; transition: background .15s; flex: none;
@@ -168,7 +168,7 @@ const DGB_CSS = `
 }
 .ui-dgb .ui-dgb__more {
   align-self: flex-start; border: 1px dashed var(--ui-dgb-border); border-radius: var(--jk-radius-pill, 999px);
-  padding: 1.5px 8px; font-size: 10.5px; color: var(--ui-dgb-muted); background: transparent; cursor: pointer; font: inherit;
+  padding: 1.5px 8px; color: var(--ui-dgb-muted); background: transparent; cursor: pointer; font: inherit; font-size: 10.5px;
 
 }
 .ui-dgb__empty { font-size: 11px; color: var(--ui-dgb-muted); padding: 4px 2px; }

@@ -891,7 +891,9 @@ export function AgentCrew({
   const seenRef = useRef<Set<string>>(new Set(handoffs.map((h) => h.id)));
   const nodes = useMemo(() => flatten(root), [root]);
   const tree = useRef(new Map<string, CrewNode>());
-  tree.current = new Map(nodes.map((n) => [n.agent.id, n]));
+  useEffect(() => {
+    tree.current = new Map(nodes.map((n) => [n.agent.id, n]));
+  }, [nodes]);
 
   useEffect(() => {
     const fresh = handoffs.filter((h) => !seenRef.current.has(h.id));

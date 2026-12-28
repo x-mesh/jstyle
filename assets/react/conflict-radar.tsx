@@ -149,8 +149,8 @@ const CR_CSS = `
 }
 .ui-cdr__pix { display: grid; grid-template-columns: repeat(4, 3px); grid-auto-rows: 3px; gap: 1px; flex: none; }
 .ui-cdr__pix i { border-radius: 0.5px; }
-.ui-cdr__hname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-cdr__hsub { font-size: 9.5px; font-weight: 500; color: var(--ui-cdr-muted); flex: none; }
+.ui-cdr__hname { flex: none; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-cdr__hsub { font-size: 9.5px; font-weight: 500; color: var(--ui-cdr-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-cdr__hdot { width: 6px; height: 6px; border-radius: var(--jk-radius-pill, 999px); flex: none; background: var(--ui-cdr-muted); }
 .ui-cdr__hdot--running { background: var(--ui-cdr-blue); animation: ui-cdr-pulse 1.4s ease-in-out infinite; }
 @keyframes ui-cdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -237,7 +237,7 @@ export function ConflictRadar({
   const allDone = agents.every((a) => (a.status ?? "done") === "done");
   const canMerge = onMerge !== undefined && unsettled.length === 0 && allDone;
 
-  const gridCols = `minmax(150px, 1.3fr) repeat(${agents.length}, minmax(96px, 1fr))`;
+  const gridCols = `minmax(150px, 1.3fr) repeat(${agents.length}, minmax(136px, 1fr))`;
 
   const pick = (path: string, agentId: string) => {
     setResolvedInner((r) => ({ ...r, [path]: agentId }));

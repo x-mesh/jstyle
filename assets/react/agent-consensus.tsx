@@ -143,7 +143,8 @@ const CSS = `
 .ui-cns__agent{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--ui-cns-border);border-radius:var(--jk-radius-s, 8px);background:var(--ui-cns-surface)}
 .ui-cns__dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
 .ui-cns__agent-name{font-size:12px;font-weight:500;color:var(--ui-cns-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ui-cns__agent-state{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--ui-cns-muted);flex-shrink:0;font-variant-numeric:tabular-nums}
+.ui-cns__agent-state{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--ui-cns-muted);min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ui-cns__agent-state svg{flex:none}
 .ui-cns__agent--thinking .ui-cns__dot{animation:ui-cns-pulse 1.4s ease-out infinite}
 .ui-cns__agent--dissent{border-style:dashed}
 .ui-cns__agent--dissent .ui-cns__agent-state{color:var(--ui-cns-ink)}

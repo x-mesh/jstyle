@@ -6,6 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { OUTPUT, sourceHash } from "../scripts/build_agent_page.mjs";
 import { checkSource, loadKitTokens } from "../scripts/check.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -27,6 +28,13 @@ const add = (cwd, ...args) => spawnSync(process.execPath, [CLI, "add", ...args],
 test("the registry lists every component file", () => {
   const files = fs.readdirSync(REACT).filter((name) => name.endsWith(".tsx")).map((name) => name.slice(0, -4));
   assert.deepEqual(files.sort(), [...names].sort());
+});
+
+test("the kit's agent page shows every component with a current bundle", () => {
+  const page = fs.readFileSync(path.join(ROOT, "assets", "kit", "agent.html"), "utf8");
+  assert.deepEqual([...page.matchAll(/data-agent-demo="([^"]+)"/g)].map((m) => m[1]).sort(), [...names].sort());
+  const built = /source:(\w+)/.exec(fs.readFileSync(OUTPUT, "utf8"))?.[1];
+  assert.equal(built, sourceHash(), "assets/kit/agent.js is out of date. Run: node scripts/build_agent_page.mjs");
 });
 
 test("components import only react", () => {

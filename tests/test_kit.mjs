@@ -73,7 +73,7 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });
     await cdp("Page.navigate", { url: pageUrl });
     await waitFor("document.readyState === 'complete' && window.jk && document.querySelectorAll('.doc-code').length > 0");
-    assert.equal(await evaluate("document.querySelectorAll('.doc-nav a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
+    assert.equal(await evaluate("document.querySelectorAll('.doc-nav ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
     assert.ok(await evaluate("document.querySelectorAll('#doc-icon-grid figure').length") > 40);
     assert.equal(await evaluate("[...document.querySelectorAll('.doc-code code')].some((code) => /data-doc-|doc-result/.test(code.textContent))"), false);
 
@@ -322,6 +322,25 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
         assert.equal(await evaluate("document.documentElement.scrollWidth"), width);
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.doc-main *')].filter((element) => element.getBoundingClientRect().right > innerWidth + 1 && !element.closest('.jk-table-wrap, .jk-grid-wrap, .jk-org-wrap, .jk-shell-nav ul, .jk-fx, .jk-lp-marquee, .jk-lp-app, .doc-code pre, .jk-tabs')).map((element) => element.className)"), [], `Overflow at ${width}px in ${scheme}`);
       }
+    }
+
+    await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await cdp("Page.navigate", { url: pageUrl.replace("index.html", "agent.html") });
+    await waitFor("document.readyState === 'complete' && window.jk && document.querySelectorAll('.doc-code').length === document.querySelectorAll('.doc-section').length");
+    assert.equal(await evaluate("document.querySelectorAll('.doc-nav ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
+    await waitFor("[...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
+    assert.match(await text("#approval-card .doc-code code"), /from "@\/components\/ui\/approval-card"/);
+    await click("#approval-card .ui-apc__btn--primary");
+    await waitFor("document.querySelector('#approval-card').textContent.includes('승인함')");
+    await click('[data-doc-theme-switch] [value="indigo"]');
+    await waitFor("getComputedStyle(document.querySelector('#approval-card .ui-apc__btn--primary')).backgroundColor === 'rgb(77, 72, 167)'");
+    for (const scheme of ["dark", "light"]) {
+      await evaluate(`localStorage.setItem("jk-doc-scheme", "${scheme}")`);
+      await cdp("Emulation.setDeviceMetricsOverride", { width: 340, height: 844, deviceScaleFactor: 2, mobile: true });
+      await cdp("Page.reload");
+      await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0 && document.querySelector('.ui-cwn') !== null");
+      assert.equal(await evaluate("document.documentElement.dataset.jkScheme"), scheme);
+      assert.equal(await evaluate("document.documentElement.scrollWidth"), 340, `agent page overflow in ${scheme}`);
     }
 
     assert.deepEqual(exceptions, []);

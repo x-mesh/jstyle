@@ -501,7 +501,7 @@ const css = `
 }
 .ui-aal .ui-aal__replay:hover { color: var(--ui-aal-ink); background: var(--ui-aal-fill); }
 .ui-aal .ui-aal__replay:focus-visible { outline: 2px solid var(--ui-aal-focus); outline-offset: 1px; }
-.ui-aal__scroll { box-sizing: border-box; padding: 6px 16px 0; overscroll-behavior: contain; }
+.ui-aal__scroll { box-sizing: border-box; padding: 6px 16px 0; }
 .ui-aal__scroll:focus-visible { outline: 2px solid var(--ui-aal-focus); outline-offset: -2px; }
 .ui-aal__scroll[data-above] { mask-image: linear-gradient(transparent, black 16px); }
 .ui-aal__scroll[data-below] { mask-image: linear-gradient(black calc(100% - 16px), transparent); }

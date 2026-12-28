@@ -851,7 +851,7 @@ const css = `
   pointer-events: none;
 }
 .ui-tcl__code[data-capped]::after { opacity: 1; }
-.ui-tcl__code[data-scroll] { overflow-y: auto; overscroll-behavior: contain; }
+.ui-tcl__code[data-scroll] { overflow-y: auto; }
 .ui-tcl__t-key { color: var(--ui-tcl-key); }
 .ui-tcl__t-str { color: var(--ui-tcl-str); }
 .ui-tcl__t-num { color: var(--ui-tcl-num); }
@@ -890,7 +890,6 @@ const css = `
   max-height: 200px;
   margin: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
   white-space: pre-line;
   color: var(--ui-tcl-red);
   font-size: 13px;

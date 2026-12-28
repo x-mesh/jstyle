@@ -213,7 +213,7 @@ const DLP_CSS = `
   width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px;
 }
 .ui-dlp .ui-dlp__thr-btn:hover { color: var(--ui-dlp-ink); }
-.ui-dlp__thr-val { font-variant-numeric: tabular-nums; font-weight: 650; min-width: 30px; text-align: center; }
+.ui-dlp__thr-val { font-variant-numeric: tabular-nums; font-weight: 650; min-width: 30px; text-align: center; outline: none; }
 .ui-dlp__thr-ok { margin-left: auto; font-size: 10px; font-weight: 600; border-radius: var(--jk-radius-pill, 999px); padding: 1px 8px; }
 .ui-dlp__thr-ok--pass { color: var(--ui-dlp-green); background: color-mix(in srgb, var(--ui-dlp-green) 10%, transparent); }
 .ui-dlp__thr-ok--fail { color: var(--ui-dlp-amber); background: color-mix(in srgb, var(--ui-dlp-amber) 12%, transparent); }
@@ -397,13 +397,13 @@ export function DecisionLoop({
           </div>
           <div className="ui-dlp__thr">
             <span className="ui-dlp__thr-label">{text.threshold}</span>
-            <span className="ui-dlp__thr-ctl" tabIndex={0} role="spinbutton" aria-label={text.threshold} aria-valuemin={0.5} aria-valuemax={0.95} aria-valuenow={t}
+            <span className="ui-dlp__thr-ctl"
               onKeyDown={(ev) => {
                 if (ev.key === "ArrowUp" || ev.key === "ArrowRight") { ev.preventDefault(); setT(t + 0.01); }
                 if (ev.key === "ArrowDown" || ev.key === "ArrowLeft") { ev.preventDefault(); setT(t - 0.01); }
               }}>
               <button type="button" className="ui-dlp__thr-btn" aria-label={text.lower} onClick={() => setT(t - 0.01)}>−</button>
-              <span className="ui-dlp__thr-val">{t.toFixed(2)}</span>
+              <span className="ui-dlp__thr-val" tabIndex={0} role="spinbutton" aria-label={text.threshold} aria-valuemin={0.5} aria-valuemax={0.95} aria-valuenow={t}>{t.toFixed(2)}</span>
               <button type="button" className="ui-dlp__thr-btn" aria-label={text.raise} onClick={() => setT(t + 0.01)}>+</button>
             </span>
             <span className={cn("ui-dlp__thr-ok", route.score >= t ? "ui-dlp__thr-ok--pass" : "ui-dlp__thr-ok--fail")}>

@@ -300,7 +300,7 @@ export function AgentLedger({
   // A change can come back only on top of what it builds on
   const base = new Map(entries.map((e) => [e.id, e.dependsOn ?? []]));
   const redoOf = (entry: LedgerEntry) =>
-    closure(closure([entry.id], base, (id) => undoneSet.has(id)), dep, (id) => undoneSet.has(id));
+    closure(closure([entry.id], dep, (id) => undoneSet.has(id)), base, (id) => undoneSet.has(id));
 
   const undoneCount = sorted.filter((e) => undoneSet.has(e.id)).length;
 

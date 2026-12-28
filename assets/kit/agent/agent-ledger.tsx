@@ -8,7 +8,7 @@ const labels: Partial<AgentLedgerLabels> = {
 };
 const now = Date.now();
 const entries: LedgerEntry[] = [
-  { id: "mail", action: "안내 메일 보냄", target: "고객 12명", system: "메일", at: now - 120_000, reversible: false },
+  { id: "mail", action: "안내 메일 보냄", target: "고객 12명", system: "메일", at: now - 120_000, reversible: false, dependsOn: ["page"] },
   { id: "price", action: "요금 수정", system: "결제", at: now - 480_000, change: ["월 29,000원", "월 25,000원"], dependsOn: ["plan"] },
   { id: "plan", action: "요금제 추가", target: "팀", system: "결제", at: now - 900_000 },
   { id: "page", action: "소개 글 수정", system: "사내 문서", at: now - 5_400_000, detail: "첫 문단의 표현을 바꿨습니다" },

@@ -430,7 +430,7 @@ export function AgentSequence({
                 width={width - 20}
                 height={(f.end - f.start + 1) * ROW_H - 4}
               />
-              <text className="ui-aseq__frametag" textAnchor="end" x={width - 18} y={TOP + f.start * ROW_H + 15}>
+              <text className="ui-aseq__frametag" x={GUT - 4} y={TOP + f.start * ROW_H + 15}>
                 {f.tag}
               </text>
             </g>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jstyle kit · 에이전트 컴포넌트</title>
+<meta name="description" content="AI 에이전트의 실행 과정, 승인, 대화 화면에 쓰는 React 컴포넌트">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Set the scheme before the stylesheets paint so a dark visitor never sees a light flash.
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem("jk-doc-scheme"); } catch { /* Storage may be blocked; fall back to the system setting. */ }
+    const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.jkScheme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="stylesheet" href="kit.css?v=green-default">
+<link rel="stylesheet" href="doc.css?v=global-theme">
+<script src="agent.js" defer></script>
+<script src="doc.js?v=global-theme" defer></script>
+<script src="kit.js" defer></script>
+</head>
+<body class="jk">
+<div class="doc">
+<nav class="doc-nav" aria-label="에이전트 컴포넌트">
+  <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
+  <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
+  <ol>
+    <li><a href="#agent-activity-log">실행 기록</a></li>
+    <li><a href="#agent-plan">실행 계획</a></li>
+    <li><a href="#tool-call-card">도구 호출</a></li>
+    <li><a href="#trace-waterfall">실행 추적</a></li>
+    <li><a href="#run-controls">실행 조작</a></li>
+    <li><a href="#approval-card">실행 승인</a></li>
+    <li><a href="#permission-request">권한 요청</a></li>
+    <li><a href="#chat-composer">대화 입력</a></li>
+    <li><a href="#cited-answer">출처 있는 답변</a></li>
+    <li><a href="#context-window">컨텍스트 사용량</a></li>
+  </ol>
+</nav>
+
+<main class="doc-main" id="kit-main">
+  <header class="doc-intro">
+    <h1>에이전트 컴포넌트</h1>
+    <p>AI 에이전트의 실행 과정, 승인, 대화를 보여 주는 React 컴포넌트 10개입니다. React 19 이상이 필요하고 다른 패키지는 쓰지 않습니다. React를 쓰지 않는 화면에는 <a href="index.html#layout">업무 화면 컴포넌트</a>를 씁니다.</p>
+    <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
+    <div class="jk-segment" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main">
+      <button type="button" aria-pressed="true" value="">Green (Default)</button>
+      <button type="button" aria-pressed="false" value="graphite">Graphite</button>
+      <button type="button" aria-pressed="false" value="indigo">Indigo</button>
+      <button type="button" aria-pressed="false" value="blue">Blue</button>
+      <button type="button" aria-pressed="false" value="purple">Purple</button>
+      <button type="button" aria-pressed="false" value="lime">Lime</button>
+      <button type="button" aria-pressed="false" value="yellow">Yellow</button>
+      <button type="button" aria-pressed="false" value="orange">Orange</button>
+    </div>
+  </header>
+
+  <section class="doc-section" id="agent-activity-log" aria-labelledby="agent-activity-log-title">
+    <h2 id="agent-activity-log-title">실행 기록</h2>
+    <p>에이전트가 한 일을 시간 순서로 보여 줍니다. 하위 에이전트의 작업은 선이 갈라졌다가 결과를 합칠 때 다시 모입니다. 새 기록은 <code>entries</code>에 더하고, 여기서 쓴 <code>replay</code>는 시연에만 씁니다.</p>
+    <div class="doc-example" data-agent-demo="agent-activity-log">
+      <h3><code>jstyle add agent-activity-log</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-plan" aria-labelledby="agent-plan-title">
+    <h2 id="agent-plan-title">실행 계획</h2>
+    <p>실행하기 전에 단계를 고치고 순서를 바꿉니다. 실행 중에는 단계별 상태와 걸린 시간, 실패한 이유를 보여 줍니다.</p>
+    <div class="doc-example" data-agent-demo="agent-plan">
+      <h3><code>jstyle add agent-plan</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="tool-call-card" aria-labelledby="tool-call-card-title">
+    <h2 id="tool-call-card-title">도구 호출</h2>
+    <p>도구 호출 한 건의 인자, 결과, 오류를 펼쳐 봅니다. 여러 건은 <code>ToolCallGroup</code>으로 묶습니다.</p>
+    <div class="doc-example" data-agent-demo="tool-call-card">
+      <h3><code>jstyle add tool-call-card</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="trace-waterfall" aria-labelledby="trace-waterfall-title">
+    <h2 id="trace-waterfall-title">실행 추적</h2>
+    <p>모델과 도구 호출의 시간, 비용, 가장 느린 구간을 비교합니다. 개발자용 화면에 맞습니다. 구간의 시작과 끝은 추적을 시작한 뒤 흐른 ms로 넣습니다.</p>
+    <div class="doc-example" data-agent-demo="trace-waterfall">
+      <h3><code>jstyle add trace-waterfall</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="run-controls" aria-labelledby="run-controls-title">
+    <h2 id="run-controls-title">실행 조작</h2>
+    <p>실행 중에 지시를 더하고, 다음 작업을 대기열에 넣고, 중지합니다.</p>
+    <div class="doc-example" data-agent-demo="run-controls">
+      <h3><code>jstyle add run-controls</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="approval-card" aria-labelledby="approval-card-title">
+    <h2 id="approval-card-title">실행 승인</h2>
+    <p>에이전트가 도구를 실행하기 전에 허락을 받습니다. 단축키는 초점이 있는 카드에서만 동작하고, 시간이 지나면 거절로 처리합니다.</p>
+    <div class="doc-example" data-agent-demo="approval-card">
+      <h3><code>jstyle add approval-card</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="permission-request" aria-labelledby="permission-request-title">
+    <h2 id="permission-request-title">권한 요청</h2>
+    <p>권한을 한 번, 일정 시간, 항상 가운데 골라 줍니다. 위험한 작업에는 항상 허용이 나오지 않습니다.</p>
+    <div class="doc-example" data-agent-demo="permission-request">
+      <h3><code>jstyle add permission-request</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="chat-composer" aria-labelledby="chat-composer-title">
+    <h2 id="chat-composer-title">대화 입력</h2>
+    <p>모델, 폴더, 앱을 고르고 첨부나 음성으로 입력합니다. 승인 상태와 음성 인식 결과는 앱이 넣습니다. 이 예제는 서버 응답을 흉내 냅니다.</p>
+    <div class="doc-example" data-agent-demo="chat-composer">
+      <h3><code>jstyle add chat-composer</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="cited-answer" aria-labelledby="cited-answer-title">
+    <h2 id="cited-answer-title">출처 있는 답변</h2>
+    <p>답변의 문장마다 번호를 달고, 누르면 근거가 된 인용문을 보여 줍니다.</p>
+    <div class="doc-example" data-agent-demo="cited-answer">
+      <h3><code>jstyle add cited-answer</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="context-window" aria-labelledby="context-window-title">
+    <h2 id="context-window-title">컨텍스트 사용량</h2>
+    <p>컨텍스트에 무엇이 얼마나 들어 있는지 보여 줍니다. 압축과 제거는 요청만 알리므로, 끝나면 줄어든 <code>parts</code>를 다시 넣습니다.</p>
+    <div class="doc-example" data-agent-demo="context-window">
+      <h3><code>jstyle add context-window</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

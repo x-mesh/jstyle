@@ -112,6 +112,7 @@
 <nav class="doc-nav" aria-label="컴포넌트">
   <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">업무 화면 컴포넌트</span></div>
   <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <p class="doc-switch"><a href="agent.html">에이전트 컴포넌트 →</a></p>
   <ol>
     <li><a href="#foundations">기초</a></li>
     <li><a href="#layout">레이아웃</a></li>
@@ -158,6 +159,7 @@
     <p>서비스 상태, 운영 지표, 이벤트, 설정을 다루는 시스템 대시보드용 컴포넌트입니다. 빌드 없이 <code>kit.css</code>와 <code>kit.js</code>를 붙이고, 컴포넌트를 담는 요소에 <code>class="jk"</code>를 줍니다. 아이콘은 이 페이지의 SVG 스프라이트를 문서 안에 그대로 옮겨 씁니다.</p>
     <p>동작은 <code>data-jk</code> 속성으로 켭니다. 값은 <code>tabs</code>, <code>disclosure</code>, <code>pressed</code>, <code>tokens</code>, <code>listbox</code>, <code>count</code>, <code>dialog</code>이고, 전체 선택은 <code>data-jk-checkall</code>, 선택한 행 수에 따라 나타나는 막대는 <code>data-jk-bulk</code>입니다. 상태가 바뀌면 <code>jk:change</code> 이벤트가 올라오고, 나중에 넣은 마크업은 <code>jk.init(요소)</code>로 연결합니다.</p>
     <p><code>&lt;html&gt;</code>이나 <code>class="jk"</code> 요소에 <code>data-jk-scheme="dark"</code>를 주면 다크 모드가 됩니다. 메뉴 위의 자동·밝게·어둡게 스위치로 이 페이지에서 바로 확인할 수 있습니다.</p>
+    <p>AI 에이전트의 실행 기록, 승인, 대화 화면에 쓰는 React 컴포넌트는 <a href="agent.html">에이전트 컴포넌트</a>에 있습니다.</p>
   </header>
 
   <section class="doc-section" id="foundations" aria-labelledby="foundations-title">

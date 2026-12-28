@@ -8,7 +8,7 @@
   };
   document.querySelectorAll(".doc-example:not([data-doc-nocode])").forEach((example, index) => {
     const demo = example.querySelector(".doc-demo");
-    const code = dedent(demo.innerHTML).replace(/ data-doc-[a-z-]+="[^"]*"/g, "");
+    const code = example.dataset.docSource ?? dedent(demo.innerHTML).replace(/ data-doc-[a-z-]+="[^"]*"/g, "");
     const details = document.createElement("details");
     details.className = "doc-code";
     details.innerHTML = `<summary>코드 보기</summary><div class="doc-code-body"><button type="button" class="jk-btn doc-copy">복사</button><pre><code id="doc-code-${index}"></code></pre></div>`;
@@ -74,7 +74,7 @@
   systemDark.addEventListener("change", () => { if (savedScheme() === "system") applyScheme("system"); });
   applyScheme(savedScheme());
 
-  const links = [...document.querySelectorAll(".doc-nav a")];
+  const links = [...document.querySelectorAll(".doc-nav ol a")];
   const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
   const observer = new IntersectionObserver((entries) => {
     entries.filter((entry) => entry.isIntersecting).forEach((entry) => {

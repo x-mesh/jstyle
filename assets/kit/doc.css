@@ -33,14 +33,14 @@ body { margin: 0; background: var(--jk-p-f4f4f5); }
 .doc-main { max-width: 1160px; padding: 40px 40px 120px; }
 .doc-intro { display: grid; gap: 10px; margin-bottom: 44px; }
 .doc-intro h1 { color: var(--jk-ink); font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
-.doc-intro p { max-width: 62ch; color: var(--jk-sub); font-size: 14.5px; line-height: 1.7; }
+.doc-intro p { color: var(--jk-sub); font-size: 14.5px; line-height: 1.7; }
 .doc-intro a { color: var(--jk-primary-text); font-weight: 600; }
 /* The agent demos bring their own code styles. */
 .doc-intro code, .doc-section code:not(:where([data-agent-demo] .doc-demo *)) { padding: 1px 5px; border-radius: 5px; background: var(--jk-fill-2); color: var(--jk-ink); font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .doc-section { display: grid; gap: 14px; padding-top: 40px; scroll-margin-top: 8px; }
 .doc-section + .doc-section { margin-top: 32px; border-top: 1px solid var(--jk-p-e6e6e8); }
 .doc-section > h2 { color: var(--jk-ink); font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
-.doc-section > p { max-width: 68ch; color: var(--jk-sub); font-size: 14px; line-height: 1.7; }
+.doc-section > p { color: var(--jk-sub); font-size: 14px; line-height: 1.7; }
 .doc-example { overflow: hidden; border: 1px solid var(--jk-p-e3e4e6); border-radius: 14px; background: var(--jk-surface); }
 .doc-example[data-agent-demo]:has([aria-haspopup][aria-expanded="true"]) { overflow: visible; }
 .doc-example { --doc-inset: 32px; }

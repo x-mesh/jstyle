@@ -161,6 +161,21 @@ AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 �
 | `agent-overlap-map` | 사람마다 돌리는 에이전트의 작업이 겹치는지 볼 때 | 파일별로 어느 쪽을 쓸지 고를 때. `conflict-radar`를 씁니다 |
 | `agent-island` | 다른 일을 하는 동안 상태를 작게 띄울 때 | 자세한 상태를 늘 보여야 할 때. `agent-monitor`를 씁니다 |
 
+바뀐 내용을 확인하거나 결과를 비교하는 화면은 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `inline-diff` | 고친 글을 읽으면서 한 곳씩 반영할 때 | 여러 파일의 코드를 검토할 때. `review-center`를 씁니다 |
+| `diff-timeline` | 실행 하나에서 파일을 고친 순서와 양을 볼 때 | 저장한 커밋의 기록. `commit-trail`을 씁니다 |
+| `commit-trail` | 사람과 에이전트의 커밋을 이어서 볼 때 | 아직 저장하지 않은 수정. `diff-timeline`을 씁니다 |
+| `repo-map` | 여러 에이전트가 지금 있는 파일을 볼 때 | 겹친 수정을 정리할 때. `conflict-radar`를 씁니다 |
+| `change-summary` | 기간 사이에 달라진 지표를 짧게 알릴 때 | 값의 흐름을 봐야 할 때. 차트를 씁니다 |
+| `parallel-attempts` | 같은 일을 여러 방법으로 하고 점수로 고를 때 | 답을 둘씩 견줄 때. `judge-bracket`을 씁니다 |
+| `judge-bracket` | 심사 모델이 답을 둘씩 견줘 하나를 남길 때 | 점수가 이미 있을 때. `parallel-attempts`를 씁니다 |
+| `experiment-card` | 사용자에게 나눠 보인 안의 지표를 비교할 때 | 에이전트의 시도를 비교할 때. `parallel-attempts`를 씁니다 |
+| `extraction-review` | 문서에서 뽑은 값을 근거와 대조할 때 | 글을 고칠 때. `inline-diff`를 씁니다 |
+| `fan-out-grid` | 같은 종류의 일을 수십 개 넘게 동시에 할 때 | 일이 몇 개뿐일 때. `agent-task-queue`를 씁니다 |
+
 ## 붙이는 방법
 
 ```text
@@ -239,5 +254,15 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `agent-recap`은 `onAction`이 돌려준 Promise가 실패하면 카드를 되돌리고 알립니다. `action`이 없는 확인 카드는 `review`로 부르고 상태를 바꾸지 않습니다.
 - `agent-issue-stack`은 `autoPlay`가 기본으로 켜져 있습니다. 동작 줄이기를 켠 사람에게는 자동으로 넘기지 않습니다.
 - `agent-island`의 `Escape`는 컴포넌트 안에 초점이 있을 때만 동작합니다. `elapsed`는 초입니다.
+- `inline-diff`는 결정할 때마다 `onChange`로 전체 글을, 모두 결정하면 `onDone`으로 최종 글을 줍니다. 되돌리면 `onChange`만 다시 부릅니다.
+- `diff-timeline`의 `at`, `elapsed`, `duration`은 초입니다.
+- `commit-trail`은 `time`이 없으면 시간을 표시하지 않습니다. 한국어 화면에서는 `labels.ago`도 넣습니다.
+- `repo-map`에서 지금 고치거나 읽는 파일은 `agents`의 `file`과 `action`으로 정합니다. `edits`는 지금까지 고친 기록입니다.
+- `change-summary`의 `tone`은 색만 정합니다. 화살표는 `direction`을 넣어야 나옵니다.
+- `parallel-attempts`는 `picked`에 `null`을 넣으면 아무것도 고르지 않은 상태로 둡니다. 넣지 않으면 점수가 가장 높은 것을 고릅니다.
+- `judge-bracket`의 `verdicts`는 `"회전:경기"` 형식의 키를 0부터 셉니다. 답이 2, 4, 8, 16개가 아니면 뒤쪽 답이 한 회전을 건너뜁니다.
+- `experiment-card`의 `confidence`는 0~100입니다. `winner`만 넣고 `onWinnerChange`를 빼면 고를 수 없습니다.
+- `extraction-review`의 깃발은 `onSaveCase`를 넣어야 나옵니다. `right`는 사람이 올바른 값을 적었을 때만 들어옵니다.
+- `fan-out-grid`는 `now`가 없으면 진행 중인 일의 시간을 계산하지 않습니다. `start`, `end`, `now`는 같은 기준의 밀리초입니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

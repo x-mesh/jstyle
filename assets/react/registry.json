@@ -107,6 +107,16 @@
     "agent-findings": "점검 진행과 찾은 문제",
     "agent-issue-stack": "고칠 문제를 한 장씩 표시",
     "agent-overlap-map": "사람별 에이전트 작업의 겹침",
-    "agent-island": "현재 상태를 한 줄로 표시"
+    "agent-island": "현재 상태를 한 줄로 표시",
+    "inline-diff": "글에서 바뀐 곳을 하나씩 반영하거나 그대로 두기",
+    "diff-timeline": "파일을 고친 시점과 양을 시간 순서로 표시",
+    "commit-trail": "사람과 에이전트의 커밋 기록",
+    "repo-map": "저장소 파일과 에이전트의 작업 위치",
+    "change-summary": "기간 사이에 달라진 지표 요약",
+    "parallel-attempts": "여러 시도를 점수로 비교해 하나 고르기",
+    "judge-bracket": "답변을 둘씩 비교해 최종 답 고르기",
+    "experiment-card": "실험한 안의 지표를 비교해 적용",
+    "extraction-review": "문서에서 뽑은 값과 근거를 확인하고 틀린 사례 저장",
+    "fan-out-grid": "동시에 처리하는 많은 작업의 상태"
   }
 }

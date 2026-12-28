@@ -188,6 +188,18 @@ AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 �
 | `taint-flow` | 외부 자료가 답에 섞인 경로를 설명할 때 | 단순한 호출 순서를 볼 때. `agent-sequence`를 씁니다 |
 | `source-map` | 문서에서 뽑은 값의 근거를 찾을 때 | 틀린 값을 사례로 저장할 때. `extraction-review`를 씁니다 |
 
+글을 함께 쓰거나 자료를 찾아보는 화면은 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `agent-cursors` | 여러 에이전트가 한 문서를 고칠 때 | 끝난 변경을 검토할 때. `change-summary`를 씁니다 |
+| `writing-assistant` | 글 하나를 짧은 대화로 다듬을 때 | 모델과 도구를 고르는 대화 창일 때. `chat-composer`를 씁니다 |
+| `smart-recommendation` | 추천 하나에 이유와 대안을 붙일 때 | 사람의 답을 기다리는 질문일 때. `decision-card`를 씁니다 |
+| `thinking-loader` | 기다리는 동안 한 줄만 보일 때 | 단계와 출처까지 보일 때. `thinking-state`를 씁니다 |
+| `rerank-list` | 검색 결과의 순서가 바뀐 이유를 보일 때 | 답에 붙은 출처를 보일 때. `cited-answer`를 씁니다 |
+| `agent-finder` | 에이전트와 파일을 폴더처럼 찾아볼 때 | 실행 상태를 한눈에 볼 때. `agent-tree`를 씁니다 |
+| `petri-net` | 여러 건이 모이고 갈라지는 흐름을 설명할 때 | 단계가 한 줄로 이어질 때. `agent-plan`을 씁니다 |
+
 ## 붙이는 방법
 
 ```text
@@ -283,5 +295,11 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `run-transit`의 `progress`는 0~1이고 `eta`와 `took`은 밀리초입니다.
 - `taint-flow`는 `untrusted`인 곳에서 온 글을 섞인 것으로 봅니다. 걸러 낸 답에는 `tainted: false`를 넣습니다.
 - `source-map`은 값을 하나씩 채우며 다음 문서로 넘어갑니다. 바로 모두 보이려면 `autoPlay={false}`를 넣습니다. 선택을 풀면 `onSelect`에 `null`이 들어옵니다.
+- `agent-cursors`는 문서를 바꾸지 않습니다. `onAccept`에서 `acceptSuggestion`으로 새 글과 남은 제안을 만들어 넣습니다. 그사이 글이 바뀐 제안은 반영되지 않습니다.
+- `agent-finder`는 열기, 미리 보기와 복사를 스스로 합니다. 멈춤, 다시 시도, 삭제 같은 일은 `onAction`을 넣어야 메뉴에 나옵니다.
+- `writing-assistant`는 `respond`가 반드시 필요합니다. 말로 입력하는 버튼은 브라우저가 음성 인식을 지원할 때만 나옵니다.
+- `thinking-loader`는 `phase`를 넣지 않으면 시간에 따라 문구를 넘깁니다. 실제 상태를 보이려면 `phase`를 바꿉니다.
+- `petri-net`의 `run`은 실행할 순서입니다. 앞에 처리할 건이 없으면 멈추고 이유를 보입니다. `person`이 있는 일은 승인을 기다립니다.
+- `rerank-list`의 `similarity`와 `relevance`는 0~1입니다. 질문의 `topK`가 컴포넌트의 `topK`보다 먼저입니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

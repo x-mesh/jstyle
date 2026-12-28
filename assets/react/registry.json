@@ -124,6 +124,13 @@
     "run-window": "하루 중 실행할 시간대 조절",
     "run-transit": "한 작업의 출발지, 도착지와 진행률",
     "taint-flow": "외부 자료가 퍼진 경로와 막힌 곳",
-    "source-map": "문서에서 뽑은 값과 본문 근거 연결"
+    "source-map": "문서에서 뽑은 값과 본문 근거 연결",
+    "agent-cursors": "문서 안의 에이전트 위치, 수정 제안과 댓글",
+    "writing-assistant": "글을 다듬는 작은 대화 창",
+    "smart-recommendation": "이유가 있는 추천과 대안 선택",
+    "thinking-loader": "진행 중인 일을 알리는 한 줄 표시",
+    "rerank-list": "검색 결과를 다시 매긴 순서와 점수",
+    "agent-finder": "에이전트와 파일을 폴더로 탐색",
+    "petri-net": "대기 중인 건이 단계 사이를 옮겨 가는 흐름"
   }
 }

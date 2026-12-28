@@ -131,6 +131,21 @@ AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 �
 | `belief-trail` | 자료를 읽으며 예, 아니요 판단이 바뀐 과정을 보일 때 | 답이 셋 이상인 질문 |
 | `rewind-branches` | 저장한 시점으로 돌아가 다시 시도한 과정을 보일 때 | 동시에 돌린 하위 에이전트. `agent-branches`를 씁니다 |
 
+여러 에이전트와 사람이 함께 일하는 화면은 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `agent-crew` | 팀의 구조를 보면서 한 명씩 지시할 때 | 비용을 가지별로 합산할 때. `agent-tree`를 씁니다 |
+| `agent-group` | 좁은 자리에 여러 에이전트를 접어 둘 때 | 팀 구조가 두 단계를 넘을 때. `agent-crew`를 씁니다 |
+| `agent-inbox` | 맡긴 일을 상태별로 모아 허락하고 다시 시도할 때 | 결과 내용을 읽고 고쳐야 할 때. `review-center`를 씁니다 |
+| `agent-mailroom` | 들어온 요청을 분류해 담당에게 전달하는 과정을 보일 때 | 분류 규칙과 확신하는 정도를 볼 때. `agent-router`를 씁니다 |
+| `delegate-board` | 사람이 작업을 에이전트에게 나눠 맡길 때 | 이미 진행 중인 일을 넘길 때. `agent-handoff`를 씁니다 |
+| `collaboration-stream` | 에이전트끼리 나눈 대화를 읽고 끼어들 때 | 사람과 에이전트의 일대일 대화 |
+| `agent-consensus` | 여러 에이전트가 고른 답과 합의 여부를 보일 때 | 점수로 순위를 매길 때 |
+| `conflict-radar` | 여러 에이전트가 같은 파일을 고쳤는지 볼 때 | 줄 단위의 병합. 코드 편집기를 씁니다 |
+| `blocked-on-you` | 사람의 답을 기다리느라 멈춘 시간을 보일 때 | 바로 답할 질문 목록. `decision-inbox`를 씁니다 |
+| `review-center` | 쌓인 결과를 차례로 승인하고, 고치고, 거절할 때 | 도구 실행 한 건의 허락. `approval-card`를 씁니다 |
+
 ## 붙이는 방법
 
 ```text
@@ -196,5 +211,11 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `tool-call-lens`의 `range`를 넣으면 앱이 기간을 정합니다. `onRangeChange`에서 `range`를 바꿔야 기간 단추가 동작합니다. 날짜 표기는 `labels.locale`을 따릅니다.
 - `plan-vs-actual`의 `steps`에는 먼저 끝나야 하는 단계를 앞에 넣습니다. 예상 완료 시각은 서로 기다리지 않는 단계가 동시에 진행된다고 보고 계산합니다.
 - `belief-trail`의 `belief`는 확신하는 정도가 아니라 "예"일 가능성(0~100)입니다.
+- `agent-crew`의 지시 단추는 `onSteer`를 넣어야 나옵니다. 인계 움직임은 `handoffs`에 새 항목을 더할 때만 나옵니다.
+- `agent-consensus`의 `quorum`은 사람 수가 아니라 비율(0~1)입니다. 이 비율을 넘어야 합의입니다.
+- `agent-inbox`에 `onApprove` 같은 함수를 넣지 않으면 바뀐 상태가 화면에만 남습니다.
+- `delegate-board`는 배정을 저장하지 않습니다. `onAssign`에서 `tasks`를 바꿉니다. 자동으로 나누기 스위치도 `onModeChange`만 부르고, 나누는 일은 앱이 합니다.
+- `conflict-radar`는 줄이 겹치지 않아도 두 에이전트가 같은 파일을 고치면 겹침으로 봅니다.
+- `review-center`의 단축키는 컴포넌트 안에 초점이 있을 때만 동작합니다. 고친 내용은 `onDecide`의 `text`와 `fields`로 옵니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

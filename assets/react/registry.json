@@ -87,6 +87,16 @@
     "tool-call-lens": "도구 응답 시간에서 느린 구간 찾기",
     "root-cause-tree": "실패 원인 후보와 근거",
     "belief-trail": "자료를 읽으며 바뀐 판단",
-    "rewind-branches": "되돌아가 다시 시도한 과정"
+    "rewind-branches": "되돌아가 다시 시도한 과정",
+    "agent-crew": "에이전트 팀의 구조와 인계, 지시",
+    "agent-group": "접었다 펴는 에이전트 묶음",
+    "agent-inbox": "맡긴 일의 상태와 허락, 다시 시도",
+    "agent-mailroom": "들어온 요청을 분류해 담당에게 전달",
+    "delegate-board": "작업을 에이전트에게 나눠 맡기기",
+    "collaboration-stream": "에이전트 사이의 대화와 답장",
+    "agent-consensus": "여러 에이전트의 투표와 합의",
+    "conflict-radar": "여러 에이전트가 고친 파일의 겹침",
+    "blocked-on-you": "사람의 답을 기다린 시간",
+    "review-center": "에이전트 결과를 차례로 검토"
   }
 }

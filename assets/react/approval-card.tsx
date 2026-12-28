@@ -102,7 +102,7 @@ const APC_CSS = `
   --ui-apc-border: var(--jk-line-strong, #2f2a27);
 }
 .ui-apc__label { font-size: 10.5px; font-weight: 700; color: var(--ui-apc-muted); padding: 0 2px 6px; }
-.ui-apc__card { border: 1px solid var(--ui-apc-border); border-radius: var(--ui-apc-radius); background: var(--ui-apc-surface); overflow: hidden; }
+.ui-apc__card { position: relative; border: 1px solid var(--ui-apc-border); border-radius: var(--ui-apc-radius); background: var(--ui-apc-surface); overflow: hidden; }
 .ui-apc__head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
 .ui-apc__tile { width: 32px; height: 32px; border-radius: var(--jk-radius-s, 9px); border: 1px solid var(--ui-apc-border); background: var(--ui-apc-soft); display: grid; place-items: center; flex: none; }
 .ui-apc__tile svg { width: 16px; height: 16px; stroke-width: 1.6; color: var(--ui-apc-muted); }
@@ -118,7 +118,7 @@ const APC_CSS = `
 .ui-apc__row { display: flex; gap: 10px; font-size: 11.5px; }
 .ui-apc__rowlabel { color: var(--ui-apc-muted); flex: none; min-width: 72px; }
 .ui-apc__rowval { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
-.ui-apc__tray { display: flex; align-items: center; gap: 8px; border: 1px solid var(--ui-apc-border); border-top: 0; border-radius: 0 0 var(--ui-apc-radius) var(--ui-apc-radius); background: var(--ui-apc-tray); padding: 9px 12px; margin: -1px 0 0; }
+.ui-apc__tray { display: flex; align-items: center; gap: 8px; border: 1px solid var(--ui-apc-border); border-top: 0; border-radius: 0 0 var(--ui-apc-radius) var(--ui-apc-radius); background: var(--ui-apc-tray); padding: calc(var(--ui-apc-radius) + 9px) 12px 9px; margin: calc(-1 * var(--ui-apc-radius)) 0 0; }
 .ui-apc__tray--in { border: 0; border-radius: 0; background: none; margin: 0; padding: 10px 14px 12px; border-top: 1px solid var(--ui-apc-border); }
 .ui-apc__always { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--ui-apc-muted); cursor: pointer; user-select: none; }
 .ui-apc__always input { width: 12px; height: 12px; accent-color: var(--ui-apc-primary); margin: 0; }

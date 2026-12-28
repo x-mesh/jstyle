@@ -19,6 +19,7 @@ export type AgentAction = {
   id: string;
   label: string;
   detail?: string;
+  /** Destructive actions ask at every level. */
   risk: ActionRisk;
   icon?: string;
 };
@@ -49,7 +50,7 @@ export type AutonomyDialLabels = {
 const LABELS: AutonomyDialLabels = {
   title: "Agent permissions",
   subtitle: "What it may do without asking you",
-  stops: [["Always ask", "Every action waits for you"], ["If risky", "Safe actions run, risky ones ask"], ["Full auto", "Runs on its own"]],
+  stops: [["Always ask", "Every action waits for you"], ["If risky", "Safe actions run, risky ones ask"], ["Full auto", "Everything runs but destructive actions"]],
   risks: { safe: "Safe", risky: "Risky", destructive: "Destructive" },
   runs: "Runs on its own",
   asks: "Asks you first",
@@ -126,6 +127,7 @@ const ADIAL_CSS = `
 .ui-adial .ui-adial__alock { border: 0; background: none; padding: 4px; border-radius: var(--jk-radius-xs, 6px); cursor: pointer; color: var(--ui-adial-muted); display: grid; place-items: center; flex: none; }
 .ui-adial .ui-adial__alock:hover { background: var(--ui-adial-soft); color: var(--ui-adial-ink); }
 .ui-adial__alock svg { width: 13px; height: 13px; }
+.ui-adial .ui-adial__alock:disabled { cursor: default; background: none; }
 .ui-adial .ui-adial__alock--on { color: var(--ui-adial-amber); }
 .ui-adial__riskdot { width: 6px; height: 6px; border-radius: var(--jk-radius-pill, 999px); flex: none; }
 .ui-adial__riskdot--safe { background: var(--ui-adial-green); }
@@ -167,7 +169,7 @@ export function AutonomyDial({
   };
 
   const runs = (a: AgentAction) => {
-    if (pins.includes(a.id)) return false;
+    if (a.risk === "destructive" || pins.includes(a.id)) return false;
     if (cur === 2) return true;
     if (cur === 1) return a.risk === "safe";
     return false;
@@ -200,7 +202,8 @@ export function AutonomyDial({
         <div className="ui-adial__actions">
           {actions.map((a) => {
             const run = runs(a);
-            const locked = pins.includes(a.id);
+            const fixed = a.risk === "destructive";
+            const locked = fixed || pins.includes(a.id);
             return (
               <div key={a.id} className="ui-adial__action">
                 <span className="ui-adial__aicon">{a.icon ?? "◆"}</span>
@@ -219,6 +222,7 @@ export function AutonomyDial({
                   onClick={() => togglePin(a.id)}
                   aria-label={text.lock(a.label)}
                   aria-pressed={locked}
+                  disabled={fixed}
                   title={text.lock(a.label)}
                 >
                   {locked ? <Lock /> : <LockOpen />}

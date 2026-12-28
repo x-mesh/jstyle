@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createChrome } from "../scripts/chrome.mjs";
+import { pages as agentPages } from "../scripts/build_agent_page.mjs";
 
 const pageUrl = new URL("../assets/kit/index.html", import.meta.url).href;
 
@@ -324,23 +325,27 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       }
     }
 
-    await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
-    await cdp("Page.navigate", { url: pageUrl.replace("index.html", "agent.html") });
-    await waitFor("document.readyState === 'complete' && window.jk && document.querySelectorAll('.doc-code').length === document.querySelectorAll('.doc-section').length");
-    assert.equal(await evaluate("document.querySelectorAll('.doc-nav ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
-    await waitFor("[...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
-    assert.match(await text("#approval-card .doc-code code"), /from "@\/components\/ui\/approval-card"/);
-    await click("#approval-card .ui-apc__btn--primary");
-    await waitFor("document.querySelector('#approval-card').textContent.includes('승인함')");
-    await click('[data-doc-theme-switch] [value="indigo"]');
-    await waitFor("getComputedStyle(document.querySelector('#approval-card .ui-apc__btn--primary')).backgroundColor === 'rgb(77, 72, 167)'");
-    for (const scheme of ["dark", "light"]) {
-      await evaluate(`localStorage.setItem("jk-doc-scheme", "${scheme}")`);
-      await cdp("Emulation.setDeviceMetricsOverride", { width: 340, height: 844, deviceScaleFactor: 2, mobile: true });
-      await cdp("Page.reload");
-      await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0 && document.querySelector('.ui-cwn') !== null");
-      assert.equal(await evaluate("document.documentElement.dataset.jkScheme"), scheme);
-      assert.equal(await evaluate("document.documentElement.scrollWidth"), 340, `agent page overflow in ${scheme}`);
+    for (const { file } of agentPages) {
+      await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+      await cdp("Page.navigate", { url: pageUrl.replace("index.html", `${file}.html`) });
+      await waitFor("document.readyState === 'complete' && window.jk && document.querySelectorAll('.doc-code').length === document.querySelectorAll('.doc-section').length");
+      assert.equal(await evaluate("document.querySelectorAll('.doc-nav ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
+      await waitFor("[...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
+      if (file === "agent") {
+        assert.match(await text("#approval-card .doc-code code"), /from "@\/components\/ui\/approval-card"/);
+        await click("#approval-card .ui-apc__btn--primary");
+        await waitFor("document.querySelector('#approval-card').textContent.includes('승인함')");
+        await click('[data-doc-theme-switch] [value="indigo"]');
+        await waitFor("getComputedStyle(document.querySelector('#approval-card .ui-apc__btn--primary')).backgroundColor === 'rgb(77, 72, 167)'");
+      }
+      for (const scheme of ["dark", "light"]) {
+        await evaluate(`localStorage.setItem("jk-doc-scheme", "${scheme}")`);
+        await cdp("Emulation.setDeviceMetricsOverride", { width: 340, height: 844, deviceScaleFactor: 2, mobile: true });
+        await cdp("Page.reload");
+        await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0 && [...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
+        assert.equal(await evaluate("document.documentElement.dataset.jkScheme"), scheme);
+        assert.equal(await evaluate("document.documentElement.scrollWidth"), 340, `${file}.html overflow in ${scheme}`);
+      }
     }
 
     assert.deepEqual(exceptions, []);

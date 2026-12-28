@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jstyle kit · {{title}}</title>
+<meta name="description" content="{{lead}}">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Set the scheme before the stylesheets paint so a dark visitor never sees a light flash.
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem("jk-doc-scheme"); } catch { /* Storage may be blocked; fall back to the system setting. */ }
+    const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.jkScheme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="stylesheet" href="kit.css?v=green-default">
+<link rel="stylesheet" href="doc.css?v=global-theme">
+<script src="agent-react.js" defer></script>
+<script src="{{file}}.js" defer></script>
+<script src="doc.js?v=global-theme" defer></script>
+<script src="kit.js" defer></script>
+</head>
+<body class="jk">
+<div class="doc">
+<nav class="doc-nav" aria-label="에이전트 컴포넌트">
+  <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
+  <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
+  <p class="doc-switch doc-pages">{{pages}}</p>
+  <ol>
+{{links}}
+  </ol>
+</nav>
+
+<main class="doc-main" id="kit-main">
+  <header class="doc-intro">
+    <h1>{{title}}</h1>
+    <p>{{lead}} React 19 이상이 필요하고 다른 패키지는 쓰지 않습니다. React를 쓰지 않는 화면에는 <a href="index.html#layout">업무 화면 컴포넌트</a>를 씁니다.</p>
+    <p>묶음: {{pages}}</p>
+    <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
+    <div class="jk-segment" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main">
+      <button type="button" aria-pressed="true" value="">Green (Default)</button>
+      <button type="button" aria-pressed="false" value="graphite">Graphite</button>
+      <button type="button" aria-pressed="false" value="indigo">Indigo</button>
+      <button type="button" aria-pressed="false" value="blue">Blue</button>
+      <button type="button" aria-pressed="false" value="purple">Purple</button>
+      <button type="button" aria-pressed="false" value="lime">Lime</button>
+      <button type="button" aria-pressed="false" value="yellow">Yellow</button>
+      <button type="button" aria-pressed="false" value="orange">Orange</button>
+    </div>
+  </header>
+
+{{sections}}
+</main>
+</div>
+</body>
+</html>

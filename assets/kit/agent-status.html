@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jstyle kit · 실행 현황</title>
+<meta name="description" content="여러 에이전트와 작업이 지금 어디까지 왔는지 보여 주는 React 컴포넌트입니다.">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Set the scheme before the stylesheets paint so a dark visitor never sees a light flash.
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem("jk-doc-scheme"); } catch { /* Storage may be blocked; fall back to the system setting. */ }
+    const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.jkScheme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="stylesheet" href="kit.css?v=green-default">
+<link rel="stylesheet" href="doc.css?v=global-theme">
+<script src="agent-react.js" defer></script>
+<script src="agent-status.js" defer></script>
+<script src="doc.js?v=global-theme" defer></script>
+<script src="kit.js" defer></script>
+</head>
+<body class="jk">
+<div class="doc">
+<nav class="doc-nav" aria-label="에이전트 컴포넌트">
+  <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
+  <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
+  <p class="doc-switch doc-pages"><a href="agent.html">기본 구성</a> · <b aria-current="page">실행 현황</b></p>
+  <ol>
+    <li><a href="#agent-monitor">에이전트 현황</a></li>
+    <li><a href="#running-now">실행 중인 작업</a></li>
+    <li><a href="#agent-tree">에이전트 계층</a></li>
+    <li><a href="#agent-lanes">에이전트별 시간표</a></li>
+    <li><a href="#workflow-run-timeline">워크플로 실행 시간표</a></li>
+    <li><a href="#agent-checkpoints">체크포인트</a></li>
+    <li><a href="#agent-task-card">작업 카드</a></li>
+    <li><a href="#agent-task-queue">에이전트의 다음 작업</a></li>
+    <li><a href="#agent-queue">작업 대기열</a></li>
+  </ol>
+</nav>
+
+<main class="doc-main" id="kit-main">
+  <header class="doc-intro">
+    <h1>실행 현황</h1>
+    <p>여러 에이전트와 작업이 지금 어디까지 왔는지 보여 주는 React 컴포넌트입니다. React 19 이상이 필요하고 다른 패키지는 쓰지 않습니다. React를 쓰지 않는 화면에는 <a href="index.html#layout">업무 화면 컴포넌트</a>를 씁니다.</p>
+    <p>묶음: <a href="agent.html">기본 구성</a> · <b aria-current="page">실행 현황</b></p>
+    <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
+    <div class="jk-segment" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main">
+      <button type="button" aria-pressed="true" value="">Green (Default)</button>
+      <button type="button" aria-pressed="false" value="graphite">Graphite</button>
+      <button type="button" aria-pressed="false" value="indigo">Indigo</button>
+      <button type="button" aria-pressed="false" value="blue">Blue</button>
+      <button type="button" aria-pressed="false" value="purple">Purple</button>
+      <button type="button" aria-pressed="false" value="lime">Lime</button>
+      <button type="button" aria-pressed="false" value="yellow">Yellow</button>
+      <button type="button" aria-pressed="false" value="orange">Orange</button>
+    </div>
+  </header>
+
+  <section class="doc-section" id="agent-monitor" aria-labelledby="agent-monitor-title">
+    <h2 id="agent-monitor-title">에이전트 현황</h2>
+    <p>에이전트 하나가 지금 하는 일, 지난 단계, 비용을 카드 한 장에 보여 줍니다. 허락을 기다릴 때는 카드 안에서 바로 답합니다.</p>
+    <div class="doc-example" data-agent-demo="agent-monitor">
+      <h3><code>jstyle add agent-monitor</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="running-now" aria-labelledby="running-now-title">
+    <h2 id="running-now-title">실행 중인 작업</h2>
+    <p>화면 위쪽에 두는 작은 단추입니다. 누르면 실행 중, 멈춤, 확인이 필요한 작업이 펼쳐집니다.</p>
+    <div class="doc-example" data-agent-demo="running-now">
+      <h3><code>jstyle add running-now</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-tree" aria-labelledby="agent-tree-title">
+    <h2 id="agent-tree-title">에이전트 계층</h2>
+    <p>하위 에이전트를 가지로 묶어 상태와 합산 비용을 보여 줍니다. 끝난 가지는 접힌 채로 시작합니다.</p>
+    <div class="doc-example" data-agent-demo="agent-tree">
+      <h3><code>jstyle add agent-tree</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-lanes" aria-labelledby="agent-lanes-title">
+    <h2 id="agent-lanes-title">에이전트별 시간표</h2>
+    <p>에이전트마다 한 줄씩, 최근에 한 일과 지금 하는 일을 시간 막대로 보여 줍니다.</p>
+    <div class="doc-example" data-agent-demo="agent-lanes">
+      <h3><code>jstyle add agent-lanes</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="workflow-run-timeline" aria-labelledby="workflow-run-timeline-title">
+    <h2 id="workflow-run-timeline-title">워크플로 실행 시간표</h2>
+    <p>여러 실행을 하루나 며칠 범위에 겹쳐 봅니다. 막대 색은 단계의 종류이고, 점선 테두리는 사람을 기다리는 단계입니다.</p>
+    <div class="doc-example" data-agent-demo="workflow-run-timeline">
+      <h3><code>jstyle add workflow-run-timeline</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-checkpoints" aria-labelledby="agent-checkpoints-title">
+    <h2 id="agent-checkpoints-title">체크포인트</h2>
+    <p>실행 도중 저장한 지점을 이어 보여 주고, 되돌린 뒤 새로 시도한 흐름은 아래 줄로 갈라집니다. 되돌리기는 요청만 알립니다.</p>
+    <div class="doc-example" data-agent-demo="agent-checkpoints">
+      <h3><code>jstyle add agent-checkpoints</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-task-card" aria-labelledby="agent-task-card-title">
+    <h2 id="agent-task-card-title">작업 카드</h2>
+    <p>보드나 목록에 놓는 작업 한 건입니다. 접으면 진행 수와 걸린 시간만, 펼치면 하위 작업과 담당 에이전트를 보여 줍니다.</p>
+    <div class="doc-example" data-agent-demo="agent-task-card">
+      <h3><code>jstyle add agent-task-card</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-task-queue" aria-labelledby="agent-task-queue-title">
+    <h2 id="agent-task-queue-title">에이전트의 다음 작업</h2>
+    <p>에이전트 한 명이 이어서 할 일을 보여 주고 순서를 바꾸거나 뺍니다. 목록을 보는 동안에는 <code>onHoldChange</code>로 새 작업을 멈출 수 있습니다.</p>
+    <div class="doc-example" data-agent-demo="agent-task-queue">
+      <h3><code>jstyle add agent-task-queue</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-queue" aria-labelledby="agent-queue-title">
+    <h2 id="agent-queue-title">작업 대기열</h2>
+    <p>여러 작업자가 나눠 처리하는 대기열입니다. 위쪽 막대는 시간에 따라 기다리던 작업 수이고, 점선은 밀림 기준입니다.</p>
+    <div class="doc-example" data-agent-demo="agent-queue">
+      <h3><code>jstyle add agent-queue</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

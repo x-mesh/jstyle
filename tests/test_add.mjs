@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { OUTPUT, sourceHash } from "../scripts/build_agent_page.mjs";
+import { html, pages, sourceHash } from "../scripts/build_agent_page.mjs";
 import { checkSource, loadKitTokens } from "../scripts/check.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -30,11 +30,39 @@ test("the registry lists every component file", () => {
   assert.deepEqual(files.sort(), [...names].sort());
 });
 
-test("the kit's agent page shows every component with a current bundle", () => {
-  const page = fs.readFileSync(path.join(ROOT, "assets", "kit", "agent.html"), "utf8");
-  assert.deepEqual([...page.matchAll(/data-agent-demo="([^"]+)"/g)].map((m) => m[1]).sort(), [...names].sort());
-  const built = /source:(\w+)/.exec(fs.readFileSync(OUTPUT, "utf8"))?.[1];
-  assert.equal(built, sourceHash(), "assets/kit/agent.js is out of date. Run: node scripts/build_agent_page.mjs");
+test("the kit's agent pages show every component once with current scripts", () => {
+  assert.deepEqual(pages.flatMap((page) => page.items.map(({ name }) => name)).sort(), [...names].sort());
+  const kit = path.join(ROOT, "assets", "kit");
+  const stale = "is out of date. Run: node scripts/build_agent_page.mjs";
+  for (const name of ["agent-react", ...pages.map(({ file }) => file)]) {
+    const built = /source:(\w+)/.exec(fs.readFileSync(path.join(kit, `${name}.js`), "utf8"))?.[1];
+    assert.equal(built, sourceHash(), `assets/kit/${name}.js ${stale}`);
+  }
+  for (const page of pages) assert.equal(fs.readFileSync(path.join(kit, `${page.file}.html`), "utf8").replaceAll("\r\n", "\n"), html(page), `assets/kit/${page.file}.html ${stale}`);
+});
+
+test("components stand alone and follow the kit in both schemes", () => {
+  const roots = new Map();
+  for (const name of names) {
+    const code = source(name).replaceAll("\r\n", "\n");
+    const root = /<style href="([\w-]+)"/.exec(code)?.[1];
+    assert.ok(root, `${name}: style href`);
+    assert.equal(roots.get(root), undefined, `${name} and ${roots.get(root)} share the style href ${root}`);
+    roots.set(root, name);
+    for (const [, variable] of code.matchAll(/var\((--[\w-]+)\)/g)) {
+      assert.match(code, new RegExp(`${variable}(?:"(?: as string)?\\]?)?\\s*:`), `${name}: ${variable} has no fallback and is not set here`);
+    }
+    for (const [rule] of code.matchAll(/:where\([^)]*\.dark[^{]*/g)) assert.ok(rule.includes('[data-jk-scheme="dark"]'), `${name}: ${rule}`);
+    const css = /const \w*css\w* = (?:\/\* css \*\/ )?`([\s\S]*?)`;/i.exec(code)[1].replace(/\/\*[\s\S]*?\*\//g, "");
+    const controls = new Set([...code.matchAll(/<(?:button|input|textarea|select)\b[^>]*?className="([\w-]+__[\w-]+)/g)].map((m) => m[1]));
+    for (const [, prelude] of css.matchAll(/([^{}]+)\{/g)) {
+      if (prelude.includes("@")) continue;
+      for (const selector of prelude.split(",").map((part) => part.trim())) {
+        const control = /^\.([\w-]+?)(?:--[\w-]+)?(?=[:.[]|$)/.exec(selector)?.[1];
+        assert.ok(!controls.has(control), `${name}: ${selector} loses to the kit's button reset; write .${root} ${selector}`);
+      }
+    }
+  }
 });
 
 test("components import only react", () => {

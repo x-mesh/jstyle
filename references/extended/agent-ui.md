@@ -1,8 +1,8 @@
 # 에이전트 화면 컴포넌트 (React)
 
-AI 에이전트의 실행 과정, 승인, 대화처럼 [컴포넌트 키트](kit.md)에 없는 화면을 React로 만들 때 씁니다. React를 쓰지 않는 프로젝트에는 해당하지 않습니다.
+AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 키트](kit.md)에 없는 화면을 React로 만들 때 씁니다. React를 쓰지 않는 프로젝트에는 해당하지 않습니다.
 
-실제로 움직이는 예제와 코드는 [에이전트 컴포넌트 페이지](../../assets/kit/agent.html)에 있습니다. `jstyle kit`으로 키트를 연 뒤 왼쪽 메뉴의 **에이전트 컴포넌트**를 누릅니다. 이 페이지의 컴포넌트나 예제(`assets/kit/agent/`)를 고치면 `node scripts/build_agent_page.mjs`로 묶음을 다시 만듭니다.
+실제로 움직이는 예제와 코드는 [에이전트 컴포넌트 페이지](../../assets/kit/agent.html)에 있습니다. `jstyle kit`으로 키트를 연 뒤 왼쪽 메뉴의 **에이전트 컴포넌트**를 누릅니다. 페이지는 기본 구성과 [실행 현황](../../assets/kit/agent-status.html)으로 나뉩니다. 컴포넌트나 예제(`assets/kit/agent/`)를 고치면 `node scripts/build_agent_page.mjs`로 페이지를 다시 만들고, 새 컴포넌트는 `assets/kit/agent/pages.json`에도 넣습니다.
 
 ## 고르는 기준
 
@@ -18,6 +18,20 @@ AI 에이전트의 실행 과정, 승인, 대화처럼 [컴포넌트 키트](kit
 | `chat-composer` | 대화 입력란에서 모델, 폴더, 앱을 고르고 첨부나 음성 입력을 받을 때 | 한 줄 검색이나 일반 폼. 키트의 입력란을 씁니다 |
 | `cited-answer` | 답변의 문장마다 출처를 달고 인용문을 확인하게 할 때 | 출처가 없는 답변 |
 | `context-window` | 컨텍스트에 무엇이 얼마나 들어 있는지 보이고 줄이게 할 때 | 요금제 사용량처럼 구성 항목이 없는 값 |
+
+여러 에이전트와 작업의 현황을 보일 때는 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `agent-monitor` | 에이전트 한 명이 지금 하는 일과 비용을 보이고, 허락·멈춤·재개를 받을 때 | 끝난 일의 자세한 기록. `agent-activity-log`를 씁니다 |
+| `running-now` | 다른 화면을 보는 동안에도 실행 중인 작업 수와 확인 요청을 보일 때 | 작업이 주된 내용인 화면. `agent-task-card`나 `agent-queue`를 씁니다 |
+| `agent-tree` | 하위 에이전트가 여러 단계로 나뉘고 비용을 가지별로 합산할 때 | 에이전트 사이의 시간 관계. `agent-lanes`를 씁니다 |
+| `agent-lanes` | 최근 몇 분에서 한두 시간 동안 에이전트들이 동시에 한 일을 볼 때 | 하루가 넘는 범위. `workflow-run-timeline`을 씁니다 |
+| `workflow-run-timeline` | 같은 워크플로의 여러 실행을 하루나 며칠 범위로 겹쳐 볼 때 | 호출 단위의 분석. `trace-waterfall`을 씁니다 |
+| `agent-checkpoints` | 저장한 지점으로 되돌리고 다시 시도한 흐름을 보일 때 | 되돌릴 수 없는 기록 |
+| `agent-task-card` | 보드나 목록에서 작업 한 건의 하위 작업과 담당을 보일 때 | 사람만 맡는 업무. 키트의 카드를 씁니다 |
+| `agent-task-queue` | 에이전트 한 명이 이어서 할 일의 순서를 바꾸게 할 때 | 여러 작업자가 나눠 처리하는 대기열 |
+| `agent-queue` | 운영자가 여러 작업자의 진행, 밀림, 호출 한도를 볼 때 | 일반 사용자에게 보이는 할 일 목록 |
 
 ## 붙이는 방법
 
@@ -48,4 +62,7 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `context-window`의 압축과 제거는 요청만 알립니다. 압축이 끝나면 줄어든 `parts`를 다시 넣습니다.
 - `trace-waterfall`의 `start`, `end`, `now`는 추적을 시작한 뒤 흐른 ms이고, `startedAt`만 실제 시각입니다.
 - `agent-activity-log`의 `replay`는 소개나 시연에만 씁니다. 실제 실행 화면에서는 새 기록을 `entries`에 더합니다.
+- 실행 현황 컴포넌트의 멈춤, 취소, 승인, 되돌리기, 순서 변경은 요청만 알립니다. 서버가 처리한 뒤 바뀐 상태를 다시 넣습니다.
+- `agent-monitor`의 `pausedFor`에는 지금까지 멈춰 있던 시간을 넣습니다. 넣지 않으면 재개한 뒤 멈춘 시간까지 실행 시간에 더해집니다.
+- `agent-queue`의 밀림 추이는 `jobs`의 `enqueuedAt`과 `startedAt`으로 계산하므로, 최근에 끝난 작업도 함께 넣습니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

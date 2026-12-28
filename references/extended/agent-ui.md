@@ -68,4 +68,5 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - 실행 현황 컴포넌트의 멈춤, 취소, 승인, 되돌리기, 순서 변경은 요청만 알립니다. 서버가 처리한 뒤 바뀐 상태를 다시 넣습니다.
 - `agent-monitor`의 `pausedFor`에는 지금까지 멈춰 있던 시간을 넣습니다. 넣지 않으면 재개한 뒤 멈춘 시간까지 실행 시간에 더해집니다.
 - `agent-queue`의 밀림 추이는 `jobs`의 `enqueuedAt`과 `startedAt`으로 계산하므로, 최근에 끝난 작업도 함께 넣습니다.
+- 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

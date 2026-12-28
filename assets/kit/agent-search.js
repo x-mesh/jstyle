@@ -30,7 +30,7 @@ window.jstyleSearch = [
   {"title":"자율 실행 범위","note":"판단과 승인 · autonomy-dial","href":"agent-decision.html#autonomy-dial","words":"묻지 않고 해도 되는 일의 범위를 세 단계로 정합니다. 자물쇠를 잠근 작업과 되돌릴 수 없는 작업은 단계와 관계없이 항상 묻습니다."},
   {"title":"자동 처리 기준","note":"판단과 승인 · confidence-gate","href":"agent-decision.html#confidence-gate","words":"점수가 기준 이상이면 자동으로 처리하고, 낮으면 사람이 확인합니다. 기준을 옮기면 걸러 낸 오답과 놓친 오답이 함께 바뀝니다."},
   {"title":"자동 판단 과정","note":"판단과 승인 · decision-loop","href":"agent-decision.html#decision-loop","words":"요청 하나가 모델의 점수, 기준, 규칙을 거쳐 어디로 가는지 보여 줍니다. 요청을 직접 넘기거나 기준을 바꾸면 자동 넘김이 멈춥니다."},
-  {"title":"판단 단계","note":"판단과 승인 · decision-pipeline","href":"agent-decision.html#decision-pipeline","words":"추출, 추정, 확인, 배정처럼 이어지는 판단의 값, 점수, 시간, 비용을 단계별로 보여 줍니다."},
+  {"title":"판단 단계","note":"판단과 승인 · decision-pipeline","href":"agent-decision.html#decision-pipeline","words":"이어지는 판단의 질문, 답, 점수, 시간, 비용을 카드로 보여 주고, 다음 단계로 넘긴 값을 선 위에 적습니다. 진행 중인 카드는 푸른 빛이 움직입니다."},
   {"title":"판단 규칙표","note":"판단과 승인 · decision-table","href":"agent-decision.html#decision-table","words":"어떤 조건에서 어떤 결과가 나오는지 표로 보여 주고, 요청이 어느 규칙에 맞았는지 표시합니다."},
   {"title":"변경 내역과 되돌리기","note":"판단과 승인 · agent-ledger","href":"agent-decision.html#agent-ledger","words":"에이전트가 바꾼 것을 되돌립니다. 그 변경에 기댄 작업도 함께 되돌리고, 되돌릴 수 없는 작업이 걸려 있으면 막습니다."},
   {"title":"안전 검사 현황","note":"판단과 승인 · guardrail-funnel","href":"agent-decision.html#guardrail-funnel","words":"검사 단계마다 통과, 수정, 차단한 요청 수를 보여 줍니다. 단계를 누르면 걸린 사례가 나옵니다."},

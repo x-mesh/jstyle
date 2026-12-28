@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jstyle kit · 추적</title>
+<meta name="description" content="에이전트가 시간과 비용을 어디에 썼고 왜 실패했는지 따져 보는 React 컴포넌트입니다.">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Set the scheme before the stylesheets paint so a dark visitor never sees a light flash.
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem("jk-doc-scheme"); } catch { /* Storage may be blocked; fall back to the system setting. */ }
+    const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.jkScheme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="stylesheet" href="kit.css?v=green-default">
+<link rel="stylesheet" href="doc.css?v=global-theme">
+<script src="agent-react.js" defer></script>
+<script src="agent-trace.js" defer></script>
+<script src="doc.js?v=global-theme" defer></script>
+<script src="kit.js" defer></script>
+</head>
+<body class="jk">
+<div class="doc">
+<nav class="doc-nav" aria-label="에이전트 컴포넌트">
+  <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
+  <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
+  <p class="doc-switch doc-pages"><a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <a href="agent-decision.html">판단과 승인</a> · <a href="agent-answer.html">대화와 답변</a> · <a href="agent-resource.html">모델, 비용, 기억</a> · <a href="agent-usage.html">모델 선택과 한도</a> · <a href="agent-flow.html">흐름도</a> · <b aria-current="page">추적</b></p>
+  <ol>
+    <li><a href="#agent-flame-graph">어디에 시간과 비용을 썼나</a></li>
+    <li><a href="#plan-vs-actual">계획과 실제 비교</a></li>
+    <li><a href="#agent-timing">누가 언제 일하고 기다렸나</a></li>
+    <li><a href="#agent-time-split">시간을 어디에 썼나</a></li>
+    <li><a href="#inference-trace">모델이 답하기까지</a></li>
+    <li><a href="#tool-calls-network">호출 하나하나 살피기</a></li>
+    <li><a href="#tool-call-lens">느려진 시간대 찾기</a></li>
+    <li><a href="#root-cause-tree">실패 원인 좁히기</a></li>
+    <li><a href="#belief-trail">판단이 바뀐 과정</a></li>
+    <li><a href="#rewind-branches">되돌아가 다시 시도한 과정</a></li>
+  </ol>
+</nav>
+
+<main class="doc-main" id="kit-main">
+  <header class="doc-intro">
+    <h1>추적</h1>
+    <p>에이전트가 시간과 비용을 어디에 썼고 왜 실패했는지 따져 보는 React 컴포넌트입니다. React 19 이상이 필요하고 다른 패키지는 쓰지 않습니다. React를 쓰지 않는 화면에는 <a href="index.html#layout">업무 화면 컴포넌트</a>를 씁니다.</p>
+    <p>묶음: <a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <a href="agent-decision.html">판단과 승인</a> · <a href="agent-answer.html">대화와 답변</a> · <a href="agent-resource.html">모델, 비용, 기억</a> · <a href="agent-usage.html">모델 선택과 한도</a> · <a href="agent-flow.html">흐름도</a> · <b aria-current="page">추적</b></p>
+    <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
+    <div class="jk-segment" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main">
+      <button type="button" aria-pressed="true" value="">Green (Default)</button>
+      <button type="button" aria-pressed="false" value="graphite">Graphite</button>
+      <button type="button" aria-pressed="false" value="indigo">Indigo</button>
+      <button type="button" aria-pressed="false" value="blue">Blue</button>
+      <button type="button" aria-pressed="false" value="purple">Purple</button>
+      <button type="button" aria-pressed="false" value="lime">Lime</button>
+      <button type="button" aria-pressed="false" value="yellow">Yellow</button>
+      <button type="button" aria-pressed="false" value="orange">Orange</button>
+    </div>
+  </header>
+
+  <section class="doc-section" id="agent-flame-graph" aria-labelledby="agent-flame-graph-title">
+    <h2 id="agent-flame-graph-title">어디에 시간과 비용을 썼나</h2>
+    <p>실행 구간을 걸린 시간, 토큰, 비용에 비례한 너비로 보여 줍니다. 구간을 누르면 내용이 나오고 확대할 수 있습니다.</p>
+    <div class="doc-example" data-agent-demo="agent-flame-graph">
+      <h3><code>jstyle add agent-flame-graph</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="plan-vs-actual" aria-labelledby="plan-vs-actual-title">
+    <h2 id="plan-vs-actual-title">계획과 실제 비교</h2>
+    <p>점선은 계획, 막대는 실제입니다. 계획보다 늦게 끝난 단계는 주황색이고, 세로 점선은 예상 완료 시각입니다.</p>
+    <div class="doc-example" data-agent-demo="plan-vs-actual">
+      <h3><code>jstyle add plan-vs-actual</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-timing" aria-labelledby="agent-timing-title">
+    <h2 id="agent-timing-title">누가 언제 일하고 기다렸나</h2>
+    <p>사람과 에이전트가 생각하고, 도구를 쓰고, 기다린 시간을 줄로 나눠 보여 줍니다. 화살표는 일을 넘긴 시점입니다.</p>
+    <div class="doc-example" data-agent-demo="agent-timing">
+      <h3><code>jstyle add agent-timing</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="agent-time-split" aria-labelledby="agent-time-split-title">
+    <h2 id="agent-time-split-title">시간을 어디에 썼나</h2>
+    <p>하루나 한 작업에 쓴 시간을 종류별로 나눕니다. 줄에 마우스를 올리면 해당 부분만 진하게 보입니다.</p>
+    <div class="doc-example" data-agent-demo="agent-time-split">
+      <h3><code>jstyle add agent-time-split</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="inference-trace" aria-labelledby="inference-trace-title">
+    <h2 id="inference-trace-title">모델이 답하기까지</h2>
+    <p>모델을 불러와 첫 글자를 내보내고 답을 마칠 때까지의 구간을 보여 줍니다. 세로 점선이 첫 글자가 나온 시점입니다.</p>
+    <div class="doc-example" data-agent-demo="inference-trace">
+      <h3><code>jstyle add inference-trace</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="tool-calls-network" aria-labelledby="tool-calls-network-title">
+    <h2 id="tool-calls-network-title">호출 하나하나 살피기</h2>
+    <p>모델과 도구 호출을 시간 순서로 늘어놓습니다. 종류와 상태로 거르고, 줄을 누르면 요청과 응답이 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="tool-calls-network">
+      <h3><code>jstyle add tool-calls-network</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="tool-call-lens" aria-labelledby="tool-call-lens-title">
+    <h2 id="tool-call-lens-title">느려진 시간대 찾기</h2>
+    <p>도구 호출의 응답 시간을 보여 줍니다. 그래프를 끌거나 방향키를 눌러 구간을 고르면 평소와 비교합니다.</p>
+    <div class="doc-example" data-agent-demo="tool-call-lens">
+      <h3><code>jstyle add tool-call-lens</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="root-cause-tree" aria-labelledby="root-cause-tree-title">
+    <h2 id="root-cause-tree-title">실패 원인 좁히기</h2>
+    <p>가능한 원인을 나무 모양으로 펼치고 확인한 근거를 붙입니다. 원인으로 확인된 항목에서 바로 고칠 수 있습니다.</p>
+    <div class="doc-example" data-agent-demo="root-cause-tree">
+      <h3><code>jstyle add root-cause-tree</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="belief-trail" aria-labelledby="belief-trail-title">
+    <h2 id="belief-trail-title">판단이 바뀐 과정</h2>
+    <p>자료를 하나 읽을 때마다 판단이 얼마나 바뀌었는지 보여 줍니다. 마지막 줄이 결론과 확신하는 정도입니다.</p>
+    <div class="doc-example" data-agent-demo="belief-trail">
+      <h3><code>jstyle add belief-trail</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="rewind-branches" aria-labelledby="rewind-branches-title">
+    <h2 id="rewind-branches-title">되돌아가 다시 시도한 과정</h2>
+    <p>저장한 시점으로 돌아가 다른 방법을 시도한 과정을 재생합니다. 버린 작업은 점선으로 남습니다.</p>
+    <div class="doc-example" data-agent-demo="rewind-branches">
+      <h3><code>jstyle add rewind-branches</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

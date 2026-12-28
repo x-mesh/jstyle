@@ -77,6 +77,16 @@
     "handoff-swimlanes": "담당별 줄로 나눈 작업 순서",
     "agent-branches": "갈라졌다 합쳐지는 하위 에이전트",
     "critical-path": "전체 시간을 정하는 작업과 가정",
-    "flow-builder": "자동 실행 흐름 만들기"
+    "flow-builder": "자동 실행 흐름 만들기",
+    "agent-flame-graph": "실행 구간별 시간, 토큰, 비용",
+    "plan-vs-actual": "계획한 시간과 실제 시간 비교",
+    "agent-timing": "참여자별 생각, 도구 사용, 대기 시간",
+    "agent-time-split": "종류별로 나눈 사용 시간",
+    "inference-trace": "모델이 답하기까지의 구간",
+    "tool-calls-network": "모델과 도구 호출 목록과 요청 내용",
+    "tool-call-lens": "도구 응답 시간에서 느린 구간 찾기",
+    "root-cause-tree": "실패 원인 후보와 근거",
+    "belief-trail": "자료를 읽으며 바뀐 판단",
+    "rewind-branches": "되돌아가 다시 시도한 과정"
   }
 }

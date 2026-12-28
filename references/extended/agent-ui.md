@@ -86,6 +86,21 @@ AI 에이전트의 실행 과정과 현황, 승인, 대화처럼 [컴포넌트 �
 | `feedback-memory` | 의견과 거기서 만든 규칙을 함께 보일 때 | 의견과 관계없는 기억. `memory-panel`을 씁니다 |
 | `tool-activity` | 날짜별로 많이 쓴 도구를 볼 때 | 호출 한 건의 내용. `tool-call-card`를 씁니다 |
 
+모델을 고르고 사용량과 한도를 살피는 화면은 다음에서 고릅니다.
+
+| 이름 | 쓰는 곳 | 쓰지 않는 곳 |
+| --- | --- | --- |
+| `model-picker` | 대화에서 모델 하나를 고르게 할 때 | 요청을 여러 모델에 나눌 때. `model-router`를 씁니다 |
+| `model-fit` | 사용자의 컴퓨터에서 모델을 돌리는 앱에서 메모리를 견줄 때 | 서버에서만 도는 모델 |
+| `model-pull` | 모델 파일을 내려받는 과정을 보일 때 | 일반 파일 올리기와 내려받기 |
+| `usage-meter` | 요금제에서 쓴 양과 남은 한도를 보일 때 | 실행마다 쓴 양. `token-budget`을 씁니다 |
+| `token-forecast` | 지난 사용량에 이어 예측을 보일 때 | 예측값이 없는 추이 |
+| `token-flow` | 토큰이 어디서 와서 어떤 결과가 됐는지 보일 때 | 단계별 비용. `cost-waterfall`을 씁니다 |
+| `latency-range` | 시간대별 답변 시간을 목표와 비교할 때 | 요청 한 건의 구간별 시간. `trace-waterfall`을 씁니다 |
+| `rate-limit-planner` | 예약 작업이 분당 한도를 넘지 않게 시각을 나눌 때 | 지금 실행 중인 작업의 상태 |
+| `context-relay` | 컨텍스트가 찬 에이전트가 다음 에이전트에 넘기는 과정을 보일 때 | 역할이 다른 에이전트 사이의 인계. `agent-handoff`를 씁니다 |
+| `memory-graph` | 기억과 도구가 많지 않고 관계를 함께 보일 때 | 기억을 고치거나 많이 늘어놓을 때. `memory-panel`을 씁니다 |
+
 ## 붙이는 방법
 
 ```text
@@ -134,5 +149,9 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `model-usage`의 `previous`는 기준별로 넣습니다. 숫자 하나만 넣으면 처음 보이는 기준에서만 비교합니다.
 - `context-compaction`과 `context-map`은 압축하지 않습니다. 압축이 끝나면 앱이 줄어든 내용을 다시 넣습니다.
 - `memory-panel`에 `onChange`를 넣으면 앱이 넣은 목록만 보입니다. 넣지 않으면 바뀐 내용이 화면에만 남고 저장되지 않습니다.
+- `context-relay`와 `model-pull`은 넣은 상태만 그립니다. 진행 상황이 바뀔 때마다 앱이 새 값을 넣습니다. `context-relay`의 인계 메모는 넘기는 쪽이 `handing-off`나 `retired`일 때 받는 쪽에 나옵니다.
+- `rate-limit-planner`의 시각은 자정부터 센 분입니다. `today`를 넣으면 그날 돌지 않는 작업은 계산에서 빠집니다. 그래프는 예상값이므로 실제 한도는 서버에서 지켜야 합니다.
+- `usage-meter`의 단추는 `onUpgrade`를, 기간 단추는 `onPeriodChange`를 넣어야 나옵니다.
+- `model-pull`의 `eta`는 초입니다.
 - 걸린 시간은 기본값이 `24m 0s`처럼 영어 단위입니다. 한국어 화면에서는 `labels.time`에 `(ms) => "24분"`처럼 바꾸는 함수를 넣습니다. `agent-ledger`는 `labels.ago`입니다.
 - `jstyle check`는 `.tsx` 안의 스타일을 읽지 않으므로 색을 고친 뒤에는 밝은 화면과 다크 모드를 캡처로 확인합니다.

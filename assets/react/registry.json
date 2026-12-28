@@ -57,6 +57,16 @@
     "context-map": "컨텍스트를 차지한 내용의 크기 비교",
     "memory-panel": "에이전트 기억의 수정, 중지, 삭제",
     "feedback-memory": "사람의 의견과 거기서 만든 규칙",
-    "tool-activity": "날짜별 도구 호출 횟수"
+    "tool-activity": "날짜별 도구 호출 횟수",
+    "model-picker": "대화에 쓸 모델과 생각 정도 고르기",
+    "model-fit": "남은 메모리로 돌릴 수 있는 모델",
+    "model-pull": "모델 파일 내려받기와 검사",
+    "usage-meter": "요금제 사용량과 한도",
+    "token-forecast": "토큰 사용량 예측과 범위",
+    "token-flow": "입력에서 결과까지 토큰 흐름",
+    "latency-range": "시간대별 답변 시간과 목표",
+    "rate-limit-planner": "분당 한도에 맞춘 실행 시간 계획",
+    "context-relay": "컨텍스트가 찬 에이전트의 인계",
+    "memory-graph": "에이전트의 기억과 도구 관계"
   }
 }

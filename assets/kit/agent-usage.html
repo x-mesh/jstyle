@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jstyle kit · 모델 선택과 한도</title>
+<meta name="description" content="어떤 모델을 쓸지 고르고, 사용량과 답변 시간이 한도 안에 있는지 살피는 React 컴포넌트입니다.">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Set the scheme before the stylesheets paint so a dark visitor never sees a light flash.
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem("jk-doc-scheme"); } catch { /* Storage may be blocked; fall back to the system setting. */ }
+    const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.jkScheme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="stylesheet" href="kit.css?v=green-default">
+<link rel="stylesheet" href="doc.css?v=global-theme">
+<script src="agent-react.js" defer></script>
+<script src="agent-usage.js" defer></script>
+<script src="doc.js?v=global-theme" defer></script>
+<script src="kit.js" defer></script>
+</head>
+<body class="jk">
+<div class="doc">
+<nav class="doc-nav" aria-label="에이전트 컴포넌트">
+  <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
+  <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
+  <p class="doc-switch doc-pages"><a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <a href="agent-decision.html">판단과 승인</a> · <a href="agent-answer.html">대화와 답변</a> · <a href="agent-resource.html">모델, 비용, 기억</a> · <b aria-current="page">모델 선택과 한도</b></p>
+  <ol>
+    <li><a href="#model-picker">모델 고르기</a></li>
+    <li><a href="#model-fit">모델과 메모리</a></li>
+    <li><a href="#model-pull">모델 내려받기</a></li>
+    <li><a href="#usage-meter">요금제 사용량</a></li>
+    <li><a href="#token-forecast">사용량 예측</a></li>
+    <li><a href="#token-flow">토큰이 쓰인 곳</a></li>
+    <li><a href="#latency-range">답변 시간</a></li>
+    <li><a href="#rate-limit-planner">실행 시간 계획</a></li>
+  </ol>
+</nav>
+
+<main class="doc-main" id="kit-main">
+  <header class="doc-intro">
+    <h1>모델 선택과 한도</h1>
+    <p>어떤 모델을 쓸지 고르고, 사용량과 답변 시간이 한도 안에 있는지 살피는 React 컴포넌트입니다. React 19 이상이 필요하고 다른 패키지는 쓰지 않습니다. React를 쓰지 않는 화면에는 <a href="index.html#layout">업무 화면 컴포넌트</a>를 씁니다.</p>
+    <p>묶음: <a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <a href="agent-decision.html">판단과 승인</a> · <a href="agent-answer.html">대화와 답변</a> · <a href="agent-resource.html">모델, 비용, 기억</a> · <b aria-current="page">모델 선택과 한도</b></p>
+    <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
+    <div class="jk-segment" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main">
+      <button type="button" aria-pressed="true" value="">Green (Default)</button>
+      <button type="button" aria-pressed="false" value="graphite">Graphite</button>
+      <button type="button" aria-pressed="false" value="indigo">Indigo</button>
+      <button type="button" aria-pressed="false" value="blue">Blue</button>
+      <button type="button" aria-pressed="false" value="purple">Purple</button>
+      <button type="button" aria-pressed="false" value="lime">Lime</button>
+      <button type="button" aria-pressed="false" value="yellow">Yellow</button>
+      <button type="button" aria-pressed="false" value="orange">Orange</button>
+    </div>
+  </header>
+
+  <section class="doc-section" id="model-picker" aria-labelledby="model-picker-title">
+    <h2 id="model-picker-title">모델 고르기</h2>
+    <p>대화에 쓸 모델을 고릅니다. 모델에 초점을 두면 첫 글자까지 걸리는 시간과 가격이 아래에 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="model-picker">
+      <h3><code>jstyle add model-picker</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="model-fit" aria-labelledby="model-fit-title">
+    <h2 id="model-fit-title">모델과 메모리</h2>
+    <p>내 컴퓨터의 남은 메모리로 어떤 모델을 돌릴 수 있는지 보여 줍니다. 세로 표시가 남은 메모리의 끝입니다.</p>
+    <div class="doc-example" data-agent-demo="model-fit">
+      <h3><code>jstyle add model-fit</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="model-pull" aria-labelledby="model-pull-title">
+    <h2 id="model-pull-title">모델 내려받기</h2>
+    <p>모델 파일을 받고 검사해 메모리에 올리는 과정을 보여 줍니다. 실패한 단계에서 다시 시도할 수 있습니다.</p>
+    <div class="doc-example" data-agent-demo="model-pull">
+      <h3><code>jstyle add model-pull</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="usage-meter" aria-labelledby="usage-meter-title">
+    <h2 id="usage-meter-title">요금제 사용량</h2>
+    <p>이번 달에 쓴 양과 남은 한도를 보여 줍니다. 한도에 가까워지면 단추가 크레딧 추가로 바뀝니다.</p>
+    <div class="doc-example" data-agent-demo="usage-meter">
+      <h3><code>jstyle add usage-meter</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="token-forecast" aria-labelledby="token-forecast-title">
+    <h2 id="token-forecast-title">사용량 예측</h2>
+    <p>지금까지 쓴 양에 이어 앞으로 쓸 양을 예상 범위와 함께 보여 줍니다. 사용량이 바뀐 계기도 표시합니다.</p>
+    <div class="doc-example" data-agent-demo="token-forecast">
+      <h3><code>jstyle add token-forecast</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="token-flow" aria-labelledby="token-flow-title">
+    <h2 id="token-flow-title">토큰이 쓰인 곳</h2>
+    <p>어디서 온 글이 어떤 모델을 거쳐 어떤 결과가 됐는지 선의 굵기로 보여 줍니다. 카드를 누르면 연결된 양이 목록으로 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="token-flow">
+      <h3><code>jstyle add token-flow</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="latency-range" aria-labelledby="latency-range-title">
+    <h2 id="latency-range-title">답변 시간</h2>
+    <p>평소에 걸리는 시간과 느린 답변의 시간을 막대 하나로 보여 줍니다. 목표를 넘은 부분만 빨간색입니다.</p>
+    <div class="doc-example" data-agent-demo="latency-range">
+      <h3><code>jstyle add latency-range</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="rate-limit-planner" aria-labelledby="rate-limit-planner-title">
+    <h2 id="rate-limit-planner-title">실행 시간 계획</h2>
+    <p>여러 작업이 겹쳐 분당 한도를 넘지 않게 시작 시각을 나눕니다. 줄을 끌거나 손잡이에서 방향키로 옮깁니다.</p>
+    <div class="doc-example" data-agent-demo="rate-limit-planner">
+      <h3><code>jstyle add rate-limit-planner</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

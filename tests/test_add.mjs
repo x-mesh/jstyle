@@ -91,36 +91,36 @@ test("add without a name lists the components", (t) => {
 
 test("add copies into src/components/ui and is safe to repeat", (t) => {
   const folder = project(t);
-  const target = path.join(folder, "src", "components", "ui", "approval-card.tsx");
-  const first = add(folder, "approval-card");
+  const target = path.join(folder, "src", "components", "ui", "run-approval.tsx");
+  const first = add(folder, "run-approval");
   assert.equal(first.status, 0);
   assert.equal(first.stdout.trim(), path.relative(folder, target));
   assert.equal(first.stderr, "");
-  assert.equal(fs.readFileSync(target, "utf8"), source("approval-card"));
-  const again = add(folder, "approval-card");
+  assert.equal(fs.readFileSync(target, "utf8"), source("run-approval"));
+  const again = add(folder, "run-approval");
   assert.equal(again.status, 0);
   assert.equal(again.stdout, "");
 });
 
 test("add writes nothing when one file was edited, unless forced", (t) => {
   const folder = project(t);
-  const edited = path.join(folder, "ui", "approval-card.tsx");
+  const edited = path.join(folder, "ui", "run-approval.tsx");
   fs.mkdirSync(path.dirname(edited));
   fs.writeFileSync(edited, "mine");
   const refused = add(folder, ...names, "--to", "ui");
   assert.equal(refused.status, 1);
-  assert.deepEqual(fs.readdirSync(path.dirname(edited)), ["approval-card.tsx"]);
+  assert.deepEqual(fs.readdirSync(path.dirname(edited)), ["run-approval.tsx"]);
   assert.equal(fs.readFileSync(edited, "utf8"), "mine");
   assert.equal(add(folder, ...names, "--to=ui", "--force").status, 0);
-  assert.equal(fs.readFileSync(edited, "utf8"), source("approval-card"));
+  assert.equal(fs.readFileSync(edited, "utf8"), source("run-approval"));
 });
 
 test("add rejects names outside the registry and warns about an older React", (t) => {
   const folder = project(t, "~18.3.1");
   for (const bad of ["nope", "../registry", "toString"]) assert.equal(add(folder, bad).status, 2, bad);
-  assert.equal(add(folder, "approval-card", "--to").status, 2);
+  assert.equal(add(folder, "run-approval", "--to").status, 2);
   assert.ok(!fs.existsSync(path.join(folder, "src", "components")));
-  const old = add(folder, "approval-card");
+  const old = add(folder, "run-approval");
   assert.equal(old.status, 0);
   assert.match(old.stderr, /React는 18/);
 });

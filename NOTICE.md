@@ -35,7 +35,7 @@ Portions of `references/eval/visual.md`, `references/eval/responsive.md`, `refer
 
 ## React, React DOM and Scheduler (MIT)
 
-`assets/kit/agent.js`, the prebuilt script of the kit's agent component page, contains React, React DOM and Scheduler.
+`assets/kit/agent-react.js`, the prebuilt script that the kit's agent component pages share, contains React, React DOM and Scheduler.
 
     MIT License
 

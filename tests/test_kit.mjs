@@ -335,11 +335,11 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       await waitFor("[...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
       assert.equal(await evaluate("document.querySelector('.doc-groups [aria-current=page]').parentElement.querySelectorAll('ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
       if (file === "agent") {
-        assert.match(await text("#approval-card .doc-code code"), /from "@\/components\/ui\/approval-card"/);
-        await click("#approval-card .ui-apc__btn--primary");
-        await waitFor("document.querySelector('#approval-card').textContent.includes('승인함')");
+        assert.match(await text("#run-approval .doc-code code"), /from "@\/components\/ui\/run-approval"/);
+        await click("#run-approval .ui-apc__btn--primary");
+        await waitFor("document.querySelector('#run-approval').textContent.includes('승인함')");
         await click('[data-doc-theme-switch] [value="indigo"]');
-        await waitFor("getComputedStyle(document.querySelector('#approval-card .ui-apc__btn--primary')).backgroundColor === 'rgb(77, 72, 167)'");
+        await waitFor("getComputedStyle(document.querySelector('#run-approval .ui-apc__btn--primary')).backgroundColor === 'rgb(77, 72, 167)'");
       }
       for (const scheme of ["dark", "light"]) {
         await evaluate(`localStorage.setItem("jk-doc-scheme", "${scheme}")`);
@@ -356,15 +356,15 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     await cdp("Page.navigate", { url: pageUrl });
     await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0 && location.pathname.endsWith('index.html')");
-    assert.equal((await find("approval card"))[0], "agent.html#approval-card");
+    assert.equal((await find("run approval"))[0], "agent.html#run-approval");
     assert.equal((await find("버튼"))[0], "index.html#buttons");
     assert.deepEqual(await find("없는컴포넌트"), []);
     assert.equal(await text(".doc-results p"), "맞는 컴포넌트가 없습니다.");
-    await find("belief trail");
+    await find("confidence trail");
     await click(".doc-search input");
     await key("Enter");
-    await waitFor("location.pathname.endsWith('agent-trace.html') && location.hash === '#belief-trail'");
-    await waitFor("document.readyState === 'complete' && Math.abs(document.querySelector('#belief-trail').getBoundingClientRect().top) < 40");
+    await waitFor("location.pathname.endsWith('agent-trace.html') && location.hash === '#confidence-trail'");
+    await waitFor("document.readyState === 'complete' && Math.abs(document.querySelector('#confidence-trail').getBoundingClientRect().top) < 40");
 
     assert.deepEqual(exceptions, []);
   } finally {

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Copies React components of the kit into a project; the project owns the copies from then on.
 //
-//     node scripts/add.mjs agent-activity-log --to src/components/ui
+//     node scripts/add.mjs run-history --to src/components/ui
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

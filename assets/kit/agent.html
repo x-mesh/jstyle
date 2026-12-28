@@ -40,16 +40,16 @@
   <ul class="doc-groups">
     <li><a href="agent.html" aria-current="page">기본 구성 <small aria-label="10개">10</small></a>
       <ol>
-        <li><a href="#agent-activity-log">실행 기록</a></li>
-        <li><a href="#agent-plan">실행 계획</a></li>
-        <li><a href="#tool-call-card">도구 호출</a></li>
-        <li><a href="#trace-waterfall">실행 추적</a></li>
-        <li><a href="#run-controls">실행 조작</a></li>
-        <li><a href="#approval-card">실행 승인</a></li>
-        <li><a href="#permission-request">권한 요청</a></li>
-        <li><a href="#chat-composer">대화 입력</a></li>
-        <li><a href="#cited-answer">출처 있는 답변</a></li>
-        <li><a href="#context-window">컨텍스트 사용량</a></li>
+        <li><a href="#run-history">실행 기록</a></li>
+        <li><a href="#step-plan">실행 계획</a></li>
+        <li><a href="#tool-step">도구 호출</a></li>
+        <li><a href="#span-chart">실행 추적</a></li>
+        <li><a href="#run-dock">실행 조작</a></li>
+        <li><a href="#run-approval">실행 승인</a></li>
+        <li><a href="#access-request">권한 요청</a></li>
+        <li><a href="#message-composer">대화 입력</a></li>
+        <li><a href="#footnoted-answer">출처 있는 답변</a></li>
+        <li><a href="#context-gauge">컨텍스트 사용량</a></li>
       </ol>
     </li>
     <li><a href="agent-status.html">실행 현황 <small aria-label="12개">12</small></a></li>
@@ -75,92 +75,92 @@
     <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
   </header>
 
-  <section class="doc-section" id="agent-activity-log" aria-labelledby="agent-activity-log-title">
-    <h2 id="agent-activity-log-title">실행 기록</h2>
+  <section class="doc-section" id="run-history" aria-labelledby="run-history-title">
+    <h2 id="run-history-title">실행 기록</h2>
     <p>에이전트가 한 일을 시간 순서로 보여 줍니다. 하위 에이전트의 작업은 선이 갈라졌다가 결과를 합칠 때 다시 모입니다. 새 기록은 <code>entries</code>에 더하고, 여기서 쓴 <code>replay</code>는 시연에만 씁니다.</p>
-    <div class="doc-example" data-agent-demo="agent-activity-log">
-      <h3><code>jstyle add agent-activity-log</code></h3>
+    <div class="doc-example" data-agent-demo="run-history">
+      <h3><code>jstyle add run-history</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-plan" aria-labelledby="agent-plan-title">
-    <h2 id="agent-plan-title">실행 계획</h2>
+  <section class="doc-section" id="step-plan" aria-labelledby="step-plan-title">
+    <h2 id="step-plan-title">실행 계획</h2>
     <p>실행하기 전에 단계를 끌어 순서를 바꾸고, 두 번 눌러 이름을 고칩니다. 실행하면 단계가 차례로 채워지고, 실패하면 이유를 보여 준 뒤 그 단계부터 다시 시작할 수 있습니다.</p>
-    <div class="doc-example" data-agent-demo="agent-plan">
-      <h3><code>jstyle add agent-plan</code></h3>
+    <div class="doc-example" data-agent-demo="step-plan">
+      <h3><code>jstyle add step-plan</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="tool-call-card" aria-labelledby="tool-call-card-title">
-    <h2 id="tool-call-card-title">도구 호출</h2>
-    <p>도구 호출 한 건의 진행 상태와 시간을 한 줄로 보여 주고, 펼치면 인자, 결과, 오류가 나옵니다. 실패하면 저절로 펼쳐지며, 예시에서는 다시 시도를 누르면 이어서 실행됩니다. 여러 건은 <code>ToolCallGroup</code>으로 묶습니다.</p>
-    <div class="doc-example" data-agent-demo="tool-call-card">
-      <h3><code>jstyle add tool-call-card</code></h3>
+  <section class="doc-section" id="tool-step" aria-labelledby="tool-step-title">
+    <h2 id="tool-step-title">도구 호출</h2>
+    <p>도구 호출 한 건의 진행 상태와 시간을 한 줄로 보여 주고, 펼치면 인자, 결과, 오류가 나옵니다. 실패하면 저절로 펼쳐지며, 예시에서는 다시 시도를 누르면 이어서 실행됩니다. 여러 건은 <code>ToolStepGroup</code>으로 묶습니다.</p>
+    <div class="doc-example" data-agent-demo="tool-step">
+      <h3><code>jstyle add tool-step</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="trace-waterfall" aria-labelledby="trace-waterfall-title">
-    <h2 id="trace-waterfall-title">실행 추적</h2>
+  <section class="doc-section" id="span-chart" aria-labelledby="span-chart-title">
+    <h2 id="span-chart-title">실행 추적</h2>
     <p>모델과 도구 호출의 시간, 비용, 가장 느린 구간을 비교합니다. 실행 중인 막대는 오른쪽으로 늘어나며 빛이 흐릅니다. 개발자용 화면에 맞습니다. 구간의 시작과 끝은 추적을 시작한 뒤 흐른 ms로 넣습니다.</p>
-    <div class="doc-example" data-agent-demo="trace-waterfall">
-      <h3><code>jstyle add trace-waterfall</code></h3>
+    <div class="doc-example" data-agent-demo="span-chart">
+      <h3><code>jstyle add span-chart</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="run-controls" aria-labelledby="run-controls-title">
-    <h2 id="run-controls-title">실행 조작</h2>
+  <section class="doc-section" id="run-dock" aria-labelledby="run-dock-title">
+    <h2 id="run-dock-title">실행 조작</h2>
     <p>실행 중에 지시를 더하고, 다음 작업을 대기열에 넣고, 중지합니다.</p>
-    <div class="doc-example" data-agent-demo="run-controls">
-      <h3><code>jstyle add run-controls</code></h3>
+    <div class="doc-example" data-agent-demo="run-dock">
+      <h3><code>jstyle add run-dock</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="approval-card" aria-labelledby="approval-card-title">
-    <h2 id="approval-card-title">실행 승인</h2>
+  <section class="doc-section" id="run-approval" aria-labelledby="run-approval-title">
+    <h2 id="run-approval-title">실행 승인</h2>
     <p>에이전트가 도구를 실행하기 전에 허락을 받습니다. 단축키는 초점이 있는 카드에서만 동작하고, 시간이 지나면 거절로 처리합니다.</p>
-    <div class="doc-example" data-agent-demo="approval-card">
-      <h3><code>jstyle add approval-card</code></h3>
+    <div class="doc-example" data-agent-demo="run-approval">
+      <h3><code>jstyle add run-approval</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="permission-request" aria-labelledby="permission-request-title">
-    <h2 id="permission-request-title">권한 요청</h2>
+  <section class="doc-section" id="access-request" aria-labelledby="access-request-title">
+    <h2 id="access-request-title">권한 요청</h2>
     <p>권한을 한 번, 일정 시간, 항상 가운데 골라 줍니다. 위험한 작업에는 항상 허용이 나오지 않습니다.</p>
-    <div class="doc-example" data-agent-demo="permission-request">
-      <h3><code>jstyle add permission-request</code></h3>
+    <div class="doc-example" data-agent-demo="access-request">
+      <h3><code>jstyle add access-request</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="chat-composer" aria-labelledby="chat-composer-title">
-    <h2 id="chat-composer-title">대화 입력</h2>
+  <section class="doc-section" id="message-composer" aria-labelledby="message-composer-title">
+    <h2 id="message-composer-title">대화 입력</h2>
     <p>작업을 승인하는 방식, 모델, 폴더, 앱을 고르고 첨부나 음성으로 입력합니다. 이 예제의 음성 인식 결과는 시연용입니다.</p>
-    <div class="doc-example" data-agent-demo="chat-composer">
-      <h3><code>jstyle add chat-composer</code></h3>
+    <div class="doc-example" data-agent-demo="message-composer">
+      <h3><code>jstyle add message-composer</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="cited-answer" aria-labelledby="cited-answer-title">
-    <h2 id="cited-answer-title">출처 있는 답변</h2>
+  <section class="doc-section" id="footnoted-answer" aria-labelledby="footnoted-answer-title">
+    <h2 id="footnoted-answer-title">출처 있는 답변</h2>
     <p>답변의 문장마다 번호를 달고, 누르면 근거가 된 인용문을 보여 줍니다.</p>
-    <div class="doc-example" data-agent-demo="cited-answer">
-      <h3><code>jstyle add cited-answer</code></h3>
+    <div class="doc-example" data-agent-demo="footnoted-answer">
+      <h3><code>jstyle add footnoted-answer</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="context-window" aria-labelledby="context-window-title">
-    <h2 id="context-window-title">컨텍스트 사용량</h2>
+  <section class="doc-section" id="context-gauge" aria-labelledby="context-gauge-title">
+    <h2 id="context-gauge-title">컨텍스트 사용량</h2>
     <p>컨텍스트에 무엇이 얼마나 들어 있는지 보여 줍니다. 압축과 제거는 요청만 알리므로, 끝나면 줄어든 <code>parts</code>를 다시 넣습니다.</p>
-    <div class="doc-example" data-agent-demo="context-window">
-      <h3><code>jstyle add context-window</code></h3>
+    <div class="doc-example" data-agent-demo="context-gauge">
+      <h3><code>jstyle add context-gauge</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>

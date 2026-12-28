@@ -48,16 +48,16 @@
     <li><a href="agent-trace.html">추적 <small aria-label="10개">10</small></a></li>
     <li><a href="agent-team.html" aria-current="page">협업 <small aria-label="10개">10</small></a>
       <ol>
-        <li><a href="#agent-crew">팀 전체 보기</a></li>
-        <li><a href="#agent-group">함께 일하는 묶음</a></li>
-        <li><a href="#agent-inbox">맡긴 일 모아 보기</a></li>
-        <li><a href="#agent-mailroom">들어온 요청 나누기</a></li>
-        <li><a href="#delegate-board">누구에게 맡길까</a></li>
-        <li><a href="#collaboration-stream">에이전트끼리 나눈 대화</a></li>
-        <li><a href="#agent-consensus">의견이 모였나</a></li>
-        <li><a href="#conflict-radar">같은 파일을 고칠 때</a></li>
-        <li><a href="#blocked-on-you">나를 기다리는 일</a></li>
-        <li><a href="#review-center">결과 검토하기</a></li>
+        <li><a href="#team-stage">팀 전체 보기</a></li>
+        <li><a href="#agent-stack">함께 일하는 묶음</a></li>
+        <li><a href="#request-inbox">맡긴 일 모아 보기</a></li>
+        <li><a href="#mail-sorting">들어온 요청 나누기</a></li>
+        <li><a href="#assignment-board">누구에게 맡길까</a></li>
+        <li><a href="#team-talk">에이전트끼리 나눈 대화</a></li>
+        <li><a href="#vote-result">의견이 모였나</a></li>
+        <li><a href="#edit-overlap">같은 파일을 고칠 때</a></li>
+        <li><a href="#waiting-for-you">나를 기다리는 일</a></li>
+        <li><a href="#review-desk">결과 검토하기</a></li>
       </ol>
     </li>
     <li><a href="agent-progress.html">조직과 진행 <small aria-label="10개">10</small></a></li>
@@ -75,92 +75,92 @@
     <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
   </header>
 
-  <section class="doc-section" id="agent-crew" aria-labelledby="agent-crew-title">
-    <h2 id="agent-crew-title">팀 전체 보기</h2>
+  <section class="doc-section" id="team-stage" aria-labelledby="team-stage-title">
+    <h2 id="team-stage-title">팀 전체 보기</h2>
     <p>총괄과 하위 에이전트를 나무 모양으로 보여 줍니다. 일을 넘기면 선을 따라 빛이 흐르고, 카드를 누르면 자세한 내용과 지시 단추가 나옵니다.</p>
-    <div class="doc-example" data-agent-demo="agent-crew">
-      <h3><code>jstyle add agent-crew</code></h3>
+    <div class="doc-example" data-agent-demo="team-stage">
+      <h3><code>jstyle add team-stage</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-group" aria-labelledby="agent-group-title">
-    <h2 id="agent-group-title">함께 일하는 묶음</h2>
+  <section class="doc-section" id="agent-stack" aria-labelledby="agent-stack-title">
+    <h2 id="agent-stack-title">함께 일하는 묶음</h2>
     <p>여러 에이전트를 단추 하나로 접어 두었다가 누르면 맡은 일과 마지막 대화를 펼칩니다.</p>
-    <div class="doc-example" data-agent-demo="agent-group">
-      <h3><code>jstyle add agent-group</code></h3>
+    <div class="doc-example" data-agent-demo="agent-stack">
+      <h3><code>jstyle add agent-stack</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-inbox" aria-labelledby="agent-inbox-title">
-    <h2 id="agent-inbox-title">맡긴 일 모아 보기</h2>
+  <section class="doc-section" id="request-inbox" aria-labelledby="request-inbox-title">
+    <h2 id="request-inbox-title">맡긴 일 모아 보기</h2>
     <p>맡긴 일을 상태별로 거르고, 허락이 필요한 일과 실패한 일을 바로 처리합니다.</p>
-    <div class="doc-example" data-agent-demo="agent-inbox">
-      <h3><code>jstyle add agent-inbox</code></h3>
+    <div class="doc-example" data-agent-demo="request-inbox">
+      <h3><code>jstyle add request-inbox</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-mailroom" aria-labelledby="agent-mailroom-title">
-    <h2 id="agent-mailroom-title">들어온 요청 나누기</h2>
+  <section class="doc-section" id="mail-sorting" aria-labelledby="mail-sorting-title">
+    <h2 id="mail-sorting-title">들어온 요청 나누기</h2>
     <p>요청이 접수되고, 분류되고, 담당에게 전달되는 과정을 보여 줍니다. 요청을 누르면 내용과 배정한 이유가 나옵니다.</p>
-    <div class="doc-example" data-agent-demo="agent-mailroom">
-      <h3><code>jstyle add agent-mailroom</code></h3>
+    <div class="doc-example" data-agent-demo="mail-sorting">
+      <h3><code>jstyle add mail-sorting</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="delegate-board" aria-labelledby="delegate-board-title">
-    <h2 id="delegate-board-title">누구에게 맡길까</h2>
+  <section class="doc-section" id="assignment-board" aria-labelledby="assignment-board-title">
+    <h2 id="assignment-board-title">누구에게 맡길까</h2>
     <p>작업을 끌어 담당에게 놓거나, 작업을 누른 뒤 옮길 곳을 고릅니다. 담당마다 끝나는 시각과 비용이 바뀝니다.</p>
-    <div class="doc-example" data-agent-demo="delegate-board">
-      <h3><code>jstyle add delegate-board</code></h3>
+    <div class="doc-example" data-agent-demo="assignment-board">
+      <h3><code>jstyle add assignment-board</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="collaboration-stream" aria-labelledby="collaboration-stream-title">
-    <h2 id="collaboration-stream-title">에이전트끼리 나눈 대화</h2>
+  <section class="doc-section" id="team-talk" aria-labelledby="team-talk-title">
+    <h2 id="team-talk-title">에이전트끼리 나눈 대화</h2>
     <p>누가 누구에게 무엇을 부탁했는지 보여 줍니다. 말을 누르면 답장할 수 있고, <code>@이름</code>으로 한 명에게만 보냅니다.</p>
-    <div class="doc-example" data-agent-demo="collaboration-stream">
-      <h3><code>jstyle add collaboration-stream</code></h3>
+    <div class="doc-example" data-agent-demo="team-talk">
+      <h3><code>jstyle add team-talk</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-consensus" aria-labelledby="agent-consensus-title">
-    <h2 id="agent-consensus-title">의견이 모였나</h2>
+  <section class="doc-section" id="vote-result" aria-labelledby="vote-result-title">
+    <h2 id="vote-result-title">의견이 모였나</h2>
     <p>에이전트마다 고른 답을 선으로 잇습니다. 절반을 넘으면 합의로 표시하고, 표가 같으면 합의로 보지 않습니다.</p>
-    <div class="doc-example" data-agent-demo="agent-consensus">
-      <h3><code>jstyle add agent-consensus</code></h3>
+    <div class="doc-example" data-agent-demo="vote-result">
+      <h3><code>jstyle add vote-result</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="conflict-radar" aria-labelledby="conflict-radar-title">
-    <h2 id="conflict-radar-title">같은 파일을 고칠 때</h2>
+  <section class="doc-section" id="edit-overlap" aria-labelledby="edit-overlap-title">
+    <h2 id="edit-overlap-title">같은 파일을 고칠 때</h2>
     <p>두 에이전트가 같은 파일을 고치면 겹침으로 표시합니다. 어느 쪽을 쓸지 모두 고르면 합칠 수 있습니다.</p>
-    <div class="doc-example" data-agent-demo="conflict-radar">
-      <h3><code>jstyle add conflict-radar</code></h3>
+    <div class="doc-example" data-agent-demo="edit-overlap">
+      <h3><code>jstyle add edit-overlap</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="blocked-on-you" aria-labelledby="blocked-on-you-title">
-    <h2 id="blocked-on-you-title">나를 기다리는 일</h2>
+  <section class="doc-section" id="waiting-for-you" aria-labelledby="waiting-for-you-title">
+    <h2 id="waiting-for-you-title">나를 기다리는 일</h2>
     <p>에이전트가 일한 시간과 내 답을 기다린 시간을 나눠 보여 줍니다. 분홍색 막대를 누르면 질문이 나옵니다.</p>
-    <div class="doc-example" data-agent-demo="blocked-on-you">
-      <h3><code>jstyle add blocked-on-you</code></h3>
+    <div class="doc-example" data-agent-demo="waiting-for-you">
+      <h3><code>jstyle add waiting-for-you</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="review-center" aria-labelledby="review-center-title">
-    <h2 id="review-center-title">결과 검토하기</h2>
+  <section class="doc-section" id="review-desk" aria-labelledby="review-desk-title">
+    <h2 id="review-desk-title">결과 검토하기</h2>
     <p>위험한 일부터 차례로 승인하거나, 고치거나, 거절합니다. 확인할 곳에는 밑줄과 이유가 붙습니다.</p>
-    <div class="doc-example" data-agent-demo="review-center">
-      <h3><code>jstyle add review-center</code></h3>
+    <div class="doc-example" data-agent-demo="review-desk">
+      <h3><code>jstyle add review-desk</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>

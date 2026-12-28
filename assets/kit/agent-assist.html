@@ -52,13 +52,13 @@
     <li><a href="agent-runtime.html">실행 환경과 도구 <small aria-label="7개">7</small></a></li>
     <li><a href="agent-assist.html" aria-current="page">글쓰기와 자료 찾기 <small aria-label="7개">7</small></a>
       <ol>
-        <li><a href="#agent-cursors">함께 쓰는 문서</a></li>
-        <li><a href="#writing-assistant">글 다듬기</a></li>
-        <li><a href="#smart-recommendation">추천 하나와 다른 방법</a></li>
-        <li><a href="#thinking-loader">답을 기다리는 동안</a></li>
-        <li><a href="#rerank-list">찾은 문서 순서 바꾸기</a></li>
-        <li><a href="#agent-finder">에이전트와 파일 둘러보기</a></li>
-        <li><a href="#petri-net">처리할 건이 흐르는 길</a></li>
+        <li><a href="#shared-editing">함께 쓰는 문서</a></li>
+        <li><a href="#writing-helper">글 다듬기</a></li>
+        <li><a href="#suggestion-card">추천 하나와 다른 방법</a></li>
+        <li><a href="#waiting-line">답을 기다리는 동안</a></li>
+        <li><a href="#rank-changes">찾은 문서 순서 바꾸기</a></li>
+        <li><a href="#agent-search-list">에이전트와 파일 둘러보기</a></li>
+        <li><a href="#token-gates">처리할 건이 흐르는 길</a></li>
       </ol>
     </li>
   </ul>
@@ -72,65 +72,65 @@
     <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
   </header>
 
-  <section class="doc-section" id="agent-cursors" aria-labelledby="agent-cursors-title">
-    <h2 id="agent-cursors-title">함께 쓰는 문서</h2>
+  <section class="doc-section" id="shared-editing" aria-labelledby="shared-editing-title">
+    <h2 id="shared-editing-title">함께 쓰는 문서</h2>
     <p>에이전트가 문서의 어디를 보고 고치는지 보여 줍니다. 제안을 글 안에서 확인하고 반영하거나 거절합니다.</p>
-    <div class="doc-example" data-agent-demo="agent-cursors">
-      <h3><code>jstyle add agent-cursors</code></h3>
+    <div class="doc-example" data-agent-demo="shared-editing">
+      <h3><code>jstyle add shared-editing</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="writing-assistant" aria-labelledby="writing-assistant-title">
-    <h2 id="writing-assistant-title">글 다듬기</h2>
+  <section class="doc-section" id="writing-helper" aria-labelledby="writing-helper-title">
+    <h2 id="writing-helper-title">글 다듬기</h2>
     <p>글을 붙여 넣고 고쳐 달라고 합니다. 답을 받지 못하면 같은 글로 다시 시도할 수 있습니다.</p>
-    <div class="doc-example" data-agent-demo="writing-assistant">
-      <h3><code>jstyle add writing-assistant</code></h3>
+    <div class="doc-example" data-agent-demo="writing-helper">
+      <h3><code>jstyle add writing-helper</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="smart-recommendation" aria-labelledby="smart-recommendation-title">
-    <h2 id="smart-recommendation-title">추천 하나와 다른 방법</h2>
+  <section class="doc-section" id="suggestion-card" aria-labelledby="suggestion-card-title">
+    <h2 id="suggestion-card-title">추천 하나와 다른 방법</h2>
     <p>권하는 방법과 이유, 근거가 얼마나 충분한지 보여 줍니다. 다른 방법으로 바꾸거나 선택을 되돌릴 수 있습니다.</p>
-    <div class="doc-example" data-agent-demo="smart-recommendation">
-      <h3><code>jstyle add smart-recommendation</code></h3>
+    <div class="doc-example" data-agent-demo="suggestion-card">
+      <h3><code>jstyle add suggestion-card</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="thinking-loader" aria-labelledby="thinking-loader-title">
-    <h2 id="thinking-loader-title">답을 기다리는 동안</h2>
+  <section class="doc-section" id="waiting-line" aria-labelledby="waiting-line-title">
+    <h2 id="waiting-line-title">답을 기다리는 동안</h2>
     <p>지금 하는 일을 한 줄로 보여 주고, 끝나면 걸린 시간으로 바뀝니다.</p>
-    <div class="doc-example" data-agent-demo="thinking-loader">
-      <h3><code>jstyle add thinking-loader</code></h3>
+    <div class="doc-example" data-agent-demo="waiting-line">
+      <h3><code>jstyle add waiting-line</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="rerank-list" aria-labelledby="rerank-list-title">
-    <h2 id="rerank-list-title">찾은 문서 순서 바꾸기</h2>
+  <section class="doc-section" id="rank-changes" aria-labelledby="rank-changes-title">
+    <h2 id="rank-changes-title">찾은 문서 순서 바꾸기</h2>
     <p>검색한 순서와 질문에 맞춰 다시 매긴 순서를 비교하고, 답에 쓰는 문서를 구분합니다.</p>
-    <div class="doc-example" data-agent-demo="rerank-list">
-      <h3><code>jstyle add rerank-list</code></h3>
+    <div class="doc-example" data-agent-demo="rank-changes">
+      <h3><code>jstyle add rank-changes</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-finder" aria-labelledby="agent-finder-title">
-    <h2 id="agent-finder-title">에이전트와 파일 둘러보기</h2>
+  <section class="doc-section" id="agent-search-list" aria-labelledby="agent-search-list-title">
+    <h2 id="agent-search-list-title">에이전트와 파일 둘러보기</h2>
     <p>에이전트를 폴더처럼 열어 하위 에이전트와 파일을 봅니다. 두 번 누르거나 키보드로 Enter를 누르면 열립니다.</p>
-    <div class="doc-example" data-agent-demo="agent-finder">
-      <h3><code>jstyle add agent-finder</code></h3>
+    <div class="doc-example" data-agent-demo="agent-search-list">
+      <h3><code>jstyle add agent-search-list</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="petri-net" aria-labelledby="petri-net-title">
-    <h2 id="petri-net-title">처리할 건이 흐르는 길</h2>
+  <section class="doc-section" id="token-gates" aria-labelledby="token-gates-title">
+    <h2 id="token-gates-title">처리할 건이 흐르는 길</h2>
     <p>처리할 건이 선을 따라 다음 단계로 넘어갑니다. 필요한 것이 모두 모여야 다음 일을 시작하고, 진행 중인 카드는 푸른 빛이 움직입니다.</p>
-    <div class="doc-example" data-agent-demo="petri-net">
-      <h3><code>jstyle add petri-net</code></h3>
+    <div class="doc-example" data-agent-demo="token-gates">
+      <h3><code>jstyle add token-gates</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>

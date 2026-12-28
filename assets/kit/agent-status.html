@@ -41,18 +41,18 @@
     <li><a href="agent.html">기본 구성 <small aria-label="10개">10</small></a></li>
     <li><a href="agent-status.html" aria-current="page">실행 현황 <small aria-label="12개">12</small></a>
       <ol>
-        <li><a href="#agent-monitor">에이전트 현황</a></li>
-        <li><a href="#running-now">실행 중인 작업</a></li>
-        <li><a href="#agent-tree">에이전트 계층</a></li>
-        <li><a href="#agent-lanes">에이전트별 시간표</a></li>
-        <li><a href="#workflow-run-timeline">워크플로 실행 시간표</a></li>
-        <li><a href="#agent-checkpoints">체크포인트</a></li>
-        <li><a href="#agent-task-card">작업 카드</a></li>
-        <li><a href="#agent-task-queue">에이전트의 다음 작업</a></li>
-        <li><a href="#agent-queue">작업 대기열</a></li>
-        <li><a href="#agent-fleet">에이전트 전체 현황</a></li>
-        <li><a href="#agent-graph">에이전트 연결도</a></li>
-        <li><a href="#agent-board">에이전트와 프로젝트</a></li>
+        <li><a href="#live-agent">에이전트 현황</a></li>
+        <li><a href="#active-runs">실행 중인 작업</a></li>
+        <li><a href="#subagent-tree">에이전트 계층</a></li>
+        <li><a href="#parallel-lanes">에이전트별 시간표</a></li>
+        <li><a href="#run-overlay">워크플로 실행 시간표</a></li>
+        <li><a href="#save-points">체크포인트</a></li>
+        <li><a href="#work-card">작업 카드</a></li>
+        <li><a href="#next-up">에이전트의 다음 작업</a></li>
+        <li><a href="#worker-board">작업 대기열</a></li>
+        <li><a href="#agent-cards">에이전트 전체 현황</a></li>
+        <li><a href="#call-map">에이전트 연결도</a></li>
+        <li><a href="#outcome-board">에이전트와 프로젝트</a></li>
       </ol>
     </li>
     <li><a href="agent-decision.html">판단과 승인 <small aria-label="12개">12</small></a></li>
@@ -77,110 +77,110 @@
     <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
   </header>
 
-  <section class="doc-section" id="agent-monitor" aria-labelledby="agent-monitor-title">
-    <h2 id="agent-monitor-title">에이전트 현황</h2>
+  <section class="doc-section" id="live-agent" aria-labelledby="live-agent-title">
+    <h2 id="live-agent-title">에이전트 현황</h2>
     <p>에이전트 하나가 지금 하는 일, 지난 단계, 비용을 카드 한 장에 보여 줍니다. 허락을 기다릴 때는 카드 안에서 바로 답합니다.</p>
-    <div class="doc-example" data-agent-demo="agent-monitor">
-      <h3><code>jstyle add agent-monitor</code></h3>
+    <div class="doc-example" data-agent-demo="live-agent">
+      <h3><code>jstyle add live-agent</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="running-now" aria-labelledby="running-now-title">
-    <h2 id="running-now-title">실행 중인 작업</h2>
+  <section class="doc-section" id="active-runs" aria-labelledby="active-runs-title">
+    <h2 id="active-runs-title">실행 중인 작업</h2>
     <p>화면 위쪽에 두는 작은 단추입니다. 누르면 실행 중, 멈춤, 확인이 필요한 작업이 펼쳐집니다.</p>
-    <div class="doc-example" data-agent-demo="running-now">
-      <h3><code>jstyle add running-now</code></h3>
+    <div class="doc-example" data-agent-demo="active-runs">
+      <h3><code>jstyle add active-runs</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-tree" aria-labelledby="agent-tree-title">
-    <h2 id="agent-tree-title">에이전트 계층</h2>
+  <section class="doc-section" id="subagent-tree" aria-labelledby="subagent-tree-title">
+    <h2 id="subagent-tree-title">에이전트 계층</h2>
     <p>하위 에이전트를 가지로 묶어 상태와 합산 비용을 보여 줍니다. 끝난 가지는 접힌 채로 시작합니다.</p>
-    <div class="doc-example" data-agent-demo="agent-tree">
-      <h3><code>jstyle add agent-tree</code></h3>
+    <div class="doc-example" data-agent-demo="subagent-tree">
+      <h3><code>jstyle add subagent-tree</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-lanes" aria-labelledby="agent-lanes-title">
-    <h2 id="agent-lanes-title">에이전트별 시간표</h2>
+  <section class="doc-section" id="parallel-lanes" aria-labelledby="parallel-lanes-title">
+    <h2 id="parallel-lanes-title">에이전트별 시간표</h2>
     <p>에이전트마다 한 줄씩, 최근에 한 일과 지금 하는 일을 시간 막대로 보여 줍니다. 실행 중인 막대는 지금 시각까지 이어지며 빛이 흐르고, 넘긴 일은 점선으로 잇습니다.</p>
-    <div class="doc-example" data-agent-demo="agent-lanes">
-      <h3><code>jstyle add agent-lanes</code></h3>
+    <div class="doc-example" data-agent-demo="parallel-lanes">
+      <h3><code>jstyle add parallel-lanes</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="workflow-run-timeline" aria-labelledby="workflow-run-timeline-title">
-    <h2 id="workflow-run-timeline-title">워크플로 실행 시간표</h2>
+  <section class="doc-section" id="run-overlay" aria-labelledby="run-overlay-title">
+    <h2 id="run-overlay-title">워크플로 실행 시간표</h2>
     <p>여러 실행을 하루나 며칠 범위에 겹쳐 봅니다. 막대 색은 단계의 종류이고, 점선 테두리는 사람을 기다리는 단계입니다.</p>
-    <div class="doc-example" data-agent-demo="workflow-run-timeline">
-      <h3><code>jstyle add workflow-run-timeline</code></h3>
+    <div class="doc-example" data-agent-demo="run-overlay">
+      <h3><code>jstyle add run-overlay</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-checkpoints" aria-labelledby="agent-checkpoints-title">
-    <h2 id="agent-checkpoints-title">체크포인트</h2>
+  <section class="doc-section" id="save-points" aria-labelledby="save-points-title">
+    <h2 id="save-points-title">체크포인트</h2>
     <p>실행 도중 저장한 지점을 시간 순서로 잇습니다. 되돌린 뒤 새로 시도한 흐름은 선이 옆으로 갈라지고, 버린 시도는 흐려집니다. 되돌리기는 요청만 알리며, 여기서 쓴 <code>replay</code>는 시연에만 씁니다.</p>
-    <div class="doc-example" data-agent-demo="agent-checkpoints">
-      <h3><code>jstyle add agent-checkpoints</code></h3>
+    <div class="doc-example" data-agent-demo="save-points">
+      <h3><code>jstyle add save-points</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-task-card" aria-labelledby="agent-task-card-title">
-    <h2 id="agent-task-card-title">작업 카드</h2>
+  <section class="doc-section" id="work-card" aria-labelledby="work-card-title">
+    <h2 id="work-card-title">작업 카드</h2>
     <p>보드나 목록에 놓는 작업 한 건입니다. 접으면 진행 수와 걸린 시간만, 펼치면 하위 작업과 담당 에이전트를 보여 줍니다.</p>
-    <div class="doc-example" data-agent-demo="agent-task-card">
-      <h3><code>jstyle add agent-task-card</code></h3>
+    <div class="doc-example" data-agent-demo="work-card">
+      <h3><code>jstyle add work-card</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-task-queue" aria-labelledby="agent-task-queue-title">
-    <h2 id="agent-task-queue-title">에이전트의 다음 작업</h2>
+  <section class="doc-section" id="next-up" aria-labelledby="next-up-title">
+    <h2 id="next-up-title">에이전트의 다음 작업</h2>
     <p>에이전트 한 명이 이어서 할 일을 보여 주고 순서를 바꾸거나 뺍니다. 목록을 보는 동안에는 <code>onHoldChange</code>로 새 작업을 멈출 수 있습니다.</p>
-    <div class="doc-example" data-agent-demo="agent-task-queue">
-      <h3><code>jstyle add agent-task-queue</code></h3>
+    <div class="doc-example" data-agent-demo="next-up">
+      <h3><code>jstyle add next-up</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-queue" aria-labelledby="agent-queue-title">
-    <h2 id="agent-queue-title">작업 대기열</h2>
+  <section class="doc-section" id="worker-board" aria-labelledby="worker-board-title">
+    <h2 id="worker-board-title">작업 대기열</h2>
     <p>여러 작업자가 나눠 처리하는 대기열입니다. 위쪽 막대는 시간에 따라 기다리던 작업 수이고, 점선은 밀림 기준입니다.</p>
-    <div class="doc-example" data-agent-demo="agent-queue">
-      <h3><code>jstyle add agent-queue</code></h3>
+    <div class="doc-example" data-agent-demo="worker-board">
+      <h3><code>jstyle add worker-board</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-fleet" aria-labelledby="agent-fleet-title">
-    <h2 id="agent-fleet-title">에이전트 전체 현황</h2>
+  <section class="doc-section" id="agent-cards" aria-labelledby="agent-cards-title">
+    <h2 id="agent-cards-title">에이전트 전체 현황</h2>
     <p>주 에이전트의 카드를 누르면 하위 에이전트가 펼쳐집니다. 비용은 가지별로 합산하고, 확인이 필요한 일은 창에서 답합니다.</p>
-    <div class="doc-example" data-agent-demo="agent-fleet">
-      <h3><code>jstyle add agent-fleet</code></h3>
+    <div class="doc-example" data-agent-demo="agent-cards">
+      <h3><code>jstyle add agent-cards</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-graph" aria-labelledby="agent-graph-title">
-    <h2 id="agent-graph-title">에이전트 연결도</h2>
+  <section class="doc-section" id="call-map" aria-labelledby="call-map-title">
+    <h2 id="call-map-title">에이전트 연결도</h2>
     <p>누가 누구를 호출하는지 보여 줍니다. 새 호출과 응답은 빛이 되어 선을 따라 흐르고, 최근에 호출이 많을수록 선이 굵습니다. 여기서는 호출을 시연용으로 만들어 넣습니다.</p>
-    <div class="doc-example" data-agent-demo="agent-graph">
-      <h3><code>jstyle add agent-graph</code></h3>
+    <div class="doc-example" data-agent-demo="call-map">
+      <h3><code>jstyle add call-map</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="agent-board" aria-labelledby="agent-board-title">
-    <h2 id="agent-board-title">에이전트와 프로젝트</h2>
+  <section class="doc-section" id="outcome-board" aria-labelledby="outcome-board-title">
+    <h2 id="outcome-board-title">에이전트와 프로젝트</h2>
     <p>에이전트가 어느 프로젝트에서 무엇을 만들어 어디로 보냈는지 에이전트 색의 선으로 이어 줍니다. 새 소식이 오면 빛이 선을 따라 흐르고, 카드에 마우스를 올리면 이어진 것만 남습니다. 여기서는 소식을 시연용으로 하나씩 넣습니다.</p>
-    <div class="doc-example" data-agent-demo="agent-board">
-      <h3><code>jstyle add agent-board</code></h3>
+    <div class="doc-example" data-agent-demo="outcome-board">
+      <h3><code>jstyle add outcome-board</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>

@@ -44,20 +44,20 @@
     <li><a href="agent-answer.html">대화와 답변 <small aria-label="11개">11</small></a></li>
     <li><a href="agent-resource.html" aria-current="page">모델, 비용, 기억 <small aria-label="14개">14</small></a>
       <ol>
-        <li><a href="#model-router">모델 배분</a></li>
-        <li><a href="#model-cascade">단계별 모델 처리</a></li>
-        <li><a href="#fallback-chain">대체 모델 연결</a></li>
-        <li><a href="#model-usage">모델 사용량</a></li>
-        <li><a href="#token-budget">토큰 한도</a></li>
-        <li><a href="#cost-waterfall">비용이 쌓인 과정</a></li>
-        <li><a href="#cache-flow">캐시 효과</a></li>
-        <li><a href="#context-compaction">컨텍스트 압축</a></li>
-        <li><a href="#context-map">컨텍스트 구성</a></li>
-        <li><a href="#memory-panel">에이전트의 기억</a></li>
-        <li><a href="#feedback-memory">의견에서 배운 규칙</a></li>
-        <li><a href="#tool-activity">도구 사용</a></li>
-        <li><a href="#context-relay">에이전트 이어받기</a></li>
-        <li><a href="#memory-graph">기억과 도구</a></li>
+        <li><a href="#request-split">모델 배분</a></li>
+        <li><a href="#model-ladder">단계별 모델 처리</a></li>
+        <li><a href="#backup-models">대체 모델 연결</a></li>
+        <li><a href="#usage-by-model">모델 사용량</a></li>
+        <li><a href="#token-allowance">토큰 한도</a></li>
+        <li><a href="#cost-steps">비용이 쌓인 과정</a></li>
+        <li><a href="#cache-savings">캐시 효과</a></li>
+        <li><a href="#context-squeeze">컨텍스트 압축</a></li>
+        <li><a href="#context-layout">컨텍스트 구성</a></li>
+        <li><a href="#memory-list">에이전트의 기억</a></li>
+        <li><a href="#learned-feedback">의견에서 배운 규칙</a></li>
+        <li><a href="#tool-pulse">도구 사용</a></li>
+        <li><a href="#context-baton">에이전트 이어받기</a></li>
+        <li><a href="#memory-links">기억과 도구</a></li>
       </ol>
     </li>
     <li><a href="agent-usage.html">모델 선택과 한도 <small aria-label="8개">8</small></a></li>
@@ -79,128 +79,128 @@
     <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
   </header>
 
-  <section class="doc-section" id="model-router" aria-labelledby="model-router-title">
-    <h2 id="model-router-title">모델 배분</h2>
+  <section class="doc-section" id="request-split" aria-labelledby="request-split-title">
+    <h2 id="request-split-title">모델 배분</h2>
     <p>요청을 어느 모델에 얼마나 보낼지 고르고 배포합니다. 바뀐 내용이 있을 때만 배포 단추를 쓸 수 있고, 배포에 실패하면 알려 줍니다.</p>
-    <div class="doc-example" data-agent-demo="model-router">
-      <h3><code>jstyle add model-router</code></h3>
+    <div class="doc-example" data-agent-demo="request-split">
+      <h3><code>jstyle add request-split</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="model-cascade" aria-labelledby="model-cascade-title">
-    <h2 id="model-cascade-title">단계별 모델 처리</h2>
+  <section class="doc-section" id="model-ladder" aria-labelledby="model-ladder-title">
+    <h2 id="model-ladder-title">단계별 모델 처리</h2>
     <p>작은 모델이 먼저 답하고 확신이 낮은 요청만 큰 모델과 사람에게 넘깁니다. 한 모델이 모두 처리할 때와 비용, 시간을 견줍니다.</p>
-    <div class="doc-example" data-agent-demo="model-cascade">
-      <h3><code>jstyle add model-cascade</code></h3>
+    <div class="doc-example" data-agent-demo="model-ladder">
+      <h3><code>jstyle add model-ladder</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="fallback-chain" aria-labelledby="fallback-chain-title">
-    <h2 id="fallback-chain-title">대체 모델 연결</h2>
+  <section class="doc-section" id="backup-models" aria-labelledby="backup-models-title">
+    <h2 id="backup-models-title">대체 모델 연결</h2>
     <p>모델이 답하지 못했을 때 어떤 순서로 다른 모델을 불렀는지 보여 줍니다. 모든 시도가 실패하면 다시 시도할 수 있습니다.</p>
-    <div class="doc-example" data-agent-demo="fallback-chain">
-      <h3><code>jstyle add fallback-chain</code></h3>
+    <div class="doc-example" data-agent-demo="backup-models">
+      <h3><code>jstyle add backup-models</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="model-usage" aria-labelledby="model-usage-title">
-    <h2 id="model-usage-title">모델 사용량</h2>
+  <section class="doc-section" id="usage-by-model" aria-labelledby="usage-by-model-title">
+    <h2 id="usage-by-model-title">모델 사용량</h2>
     <p>제공처별 토큰, 비용, 요청 수를 같은 눈금으로 비교합니다. 막대에 마우스를 올리거나 초점을 두면 모델별 비중이 나옵니다.</p>
-    <div class="doc-example" data-agent-demo="model-usage">
-      <h3><code>jstyle add model-usage</code></h3>
+    <div class="doc-example" data-agent-demo="usage-by-model">
+      <h3><code>jstyle add usage-by-model</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="token-budget" aria-labelledby="token-budget-title">
-    <h2 id="token-budget-title">토큰 한도</h2>
+  <section class="doc-section" id="token-allowance" aria-labelledby="token-allowance-title">
+    <h2 id="token-allowance-title">토큰 한도</h2>
     <p>실행마다 쓴 토큰을 한도와 비교합니다. 한도를 넘은 부분은 빨간색으로 보입니다.</p>
-    <div class="doc-example" data-agent-demo="token-budget">
-      <h3><code>jstyle add token-budget</code></h3>
+    <div class="doc-example" data-agent-demo="token-allowance">
+      <h3><code>jstyle add token-allowance</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="cost-waterfall" aria-labelledby="cost-waterfall-title">
-    <h2 id="cost-waterfall-title">비용이 쌓인 과정</h2>
+  <section class="doc-section" id="cost-steps" aria-labelledby="cost-steps-title">
+    <h2 id="cost-steps-title">비용이 쌓인 과정</h2>
     <p>어느 단계에서 비용이 늘었는지 차례로 보여 줍니다. 하위 단계의 막대는 상위 단계 안에서 시작합니다.</p>
-    <div class="doc-example" data-agent-demo="cost-waterfall">
-      <h3><code>jstyle add cost-waterfall</code></h3>
+    <div class="doc-example" data-agent-demo="cost-steps">
+      <h3><code>jstyle add cost-steps</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="cache-flow" aria-labelledby="cache-flow-title">
-    <h2 id="cache-flow-title">캐시 효과</h2>
+  <section class="doc-section" id="cache-savings" aria-labelledby="cache-savings-title">
+    <h2 id="cache-savings-title">캐시 효과</h2>
     <p>저장한 답으로 처리한 요청과 모델까지 간 요청을 나눠 보여 줍니다. 기간을 바꾸면 앱이 넣은 값이 바뀝니다.</p>
-    <div class="doc-example" data-agent-demo="cache-flow">
-      <h3><code>jstyle add cache-flow</code></h3>
+    <div class="doc-example" data-agent-demo="cache-savings">
+      <h3><code>jstyle add cache-savings</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="context-compaction" aria-labelledby="context-compaction-title">
-    <h2 id="context-compaction-title">컨텍스트 압축</h2>
+  <section class="doc-section" id="context-squeeze" aria-labelledby="context-squeeze-title">
+    <h2 id="context-squeeze-title">컨텍스트 압축</h2>
     <p>모델이 한 번에 읽는 글이 한도에 가까워지면 오래된 내용을 요약합니다. 압축하는 동안에는 단추를 다시 누를 수 없습니다.</p>
-    <div class="doc-example" data-agent-demo="context-compaction">
-      <h3><code>jstyle add context-compaction</code></h3>
+    <div class="doc-example" data-agent-demo="context-squeeze">
+      <h3><code>jstyle add context-squeeze</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="context-map" aria-labelledby="context-map-title">
-    <h2 id="context-map-title">컨텍스트 구성</h2>
+  <section class="doc-section" id="context-layout" aria-labelledby="context-layout-title">
+    <h2 id="context-layout-title">컨텍스트 구성</h2>
     <p>무엇이 자리를 많이 차지하는지 넓이로 보여 줍니다. 압축 전후를 바꿔 보며 요약하거나 버린 내용을 확인합니다.</p>
-    <div class="doc-example" data-agent-demo="context-map">
-      <h3><code>jstyle add context-map</code></h3>
+    <div class="doc-example" data-agent-demo="context-layout">
+      <h3><code>jstyle add context-layout</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="memory-panel" aria-labelledby="memory-panel-title">
-    <h2 id="memory-panel-title">에이전트의 기억</h2>
+  <section class="doc-section" id="memory-list" aria-labelledby="memory-list-title">
+    <h2 id="memory-list-title">에이전트의 기억</h2>
     <p>에이전트가 기억한 내용을 고치고, 잠시 끄고, 지웁니다. 지운 기억은 잠깐 동안 되돌릴 수 있습니다.</p>
-    <div class="doc-example" data-agent-demo="memory-panel">
-      <h3><code>jstyle add memory-panel</code></h3>
+    <div class="doc-example" data-agent-demo="memory-list">
+      <h3><code>jstyle add memory-list</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="feedback-memory" aria-labelledby="feedback-memory-title">
-    <h2 id="feedback-memory-title">의견에서 배운 규칙</h2>
+  <section class="doc-section" id="learned-feedback" aria-labelledby="learned-feedback-title">
+    <h2 id="learned-feedback-title">의견에서 배운 규칙</h2>
     <p>사람이 준 의견과 거기서 만든 규칙을 나란히 보여 줍니다. 새 규칙을 남길지 정하고, 이미 쓰는 규칙도 지울 수 있습니다.</p>
-    <div class="doc-example" data-agent-demo="feedback-memory">
-      <h3><code>jstyle add feedback-memory</code></h3>
+    <div class="doc-example" data-agent-demo="learned-feedback">
+      <h3><code>jstyle add learned-feedback</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="tool-activity" aria-labelledby="tool-activity-title">
-    <h2 id="tool-activity-title">도구 사용</h2>
+  <section class="doc-section" id="tool-pulse" aria-labelledby="tool-pulse-title">
+    <h2 id="tool-pulse-title">도구 사용</h2>
     <p>날마다 어떤 도구를 얼마나 썼는지 색의 진하기로 보여 줍니다.</p>
-    <div class="doc-example" data-agent-demo="tool-activity">
-      <h3><code>jstyle add tool-activity</code></h3>
+    <div class="doc-example" data-agent-demo="tool-pulse">
+      <h3><code>jstyle add tool-pulse</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="context-relay" aria-labelledby="context-relay-title">
-    <h2 id="context-relay-title">에이전트 이어받기</h2>
+  <section class="doc-section" id="context-baton" aria-labelledby="context-baton-title">
+    <h2 id="context-baton-title">에이전트 이어받기</h2>
     <p>읽을 수 있는 양이 다 찬 에이전트가 다음 에이전트에게 일을 넘기는 과정을 보여 줍니다. 단추를 눌러 다음 상태를 볼 수 있습니다.</p>
-    <div class="doc-example" data-agent-demo="context-relay">
-      <h3><code>jstyle add context-relay</code></h3>
+    <div class="doc-example" data-agent-demo="context-baton">
+      <h3><code>jstyle add context-baton</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>
 
-  <section class="doc-section" id="memory-graph" aria-labelledby="memory-graph-title">
-    <h2 id="memory-graph-title">기억과 도구</h2>
+  <section class="doc-section" id="memory-links" aria-labelledby="memory-links-title">
+    <h2 id="memory-links-title">기억과 도구</h2>
     <p>에이전트가 기억한 내용과 쓸 수 있는 도구를 한눈에 보여 줍니다. 카드를 누르면 출처를 보고 끄거나 지울 수 있습니다.</p>
-    <div class="doc-example" data-agent-demo="memory-graph">
-      <h3><code>jstyle add memory-graph</code></h3>
+    <div class="doc-example" data-agent-demo="memory-links">
+      <h3><code>jstyle add memory-links</code></h3>
       <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
     </div>
   </section>

@@ -218,19 +218,19 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     assert.ok(phrases.includes(await text("#kit-prompt [data-jk-typing-text]")), "pausing shows the current phrase in full");
     const heroPrimary = "getComputedStyle(document.querySelector('#kit-service-hero')).getPropertyValue('--jk-primary').trim()";
     assert.equal(await evaluate(heroPrimary), "#0abe3a");
-    await click('#decor [data-doc-theme-switch] [value="graphite"]');
+    await click('.doc-nav [data-doc-theme-switch] [value="graphite"]');
     assert.equal(await evaluate(heroPrimary), "#454f5e");
-    await click('#decor [data-doc-theme-switch] [value="indigo"]');
+    await click('.doc-nav [data-doc-theme-switch] [value="indigo"]');
     assert.equal(await evaluate(heroPrimary), "#4d48a7");
-    await click('#decor [data-doc-theme-switch] [value=""]');
+    await click('.doc-nav [data-doc-theme-switch] [value=""]');
     assert.equal(await evaluate(heroPrimary), "#0abe3a");
-    await click('#decor [data-doc-theme-switch] [value="orange"]');
+    await click('.doc-nav [data-doc-theme-switch] [value="orange"]');
     assert.equal(await evaluate("document.documentElement.dataset.jkTheme"), "orange");
-    assert.equal(await attr('#foundations [data-doc-theme-switch] [value="orange"]', "aria-pressed"), "true");
+    assert.equal(await attr('.doc-nav [data-doc-theme-switch] [value="orange"]', "aria-pressed"), "true");
     assert.equal(await evaluate("getComputedStyle(document.querySelector('#layout .jk-shell-brand i')).backgroundColor"), "rgb(255, 100, 50)");
     await waitFor("getComputedStyle(document.querySelector('#doc-theme-preview .jk-check input:checked')).backgroundColor === 'rgb(255, 100, 50)'");
     assert.equal(await evaluate("getComputedStyle(document.querySelector('#doc-theme-preview .jk-badge-done')).backgroundColor"), "rgb(10, 190, 58)");
-    await click('#foundations [data-doc-theme-switch] [value=""]');
+    await click('.doc-nav [data-doc-theme-switch] [value=""]');
 
     await click("#lp-menu-button");
     assert.equal(await evaluate("document.getElementById('lp-menu').hidden"), false);
@@ -302,13 +302,15 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     // The default theme keeps white primary button text in both schemes.
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.jk-btn-primary')).color"), "rgb(255, 255, 255)");
     const primaryText = "getComputedStyle(document.documentElement).getPropertyValue('--jk-primary-text').trim()";
-    await click('#foundations [data-doc-theme-switch] [value="indigo"]');
+    await click('.doc-nav [data-doc-theme-switch] [value="indigo"]');
     assert.equal(await evaluate(primaryText), "#c3bdff");
-    await click('#foundations [data-doc-theme-switch] [value="graphite"]');
+    await click('.doc-nav [data-doc-theme-switch] [value="graphite"]');
     assert.equal(await evaluate(primaryText), "#c5cfdd");
-    await click('#foundations [data-doc-theme-switch] [value=""]');
     await cdp("Page.reload");
     await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0");
+    assert.equal(await evaluate(primaryText), "#c5cfdd");
+    assert.equal(await attr('.doc-nav [data-doc-theme-switch] [value="graphite"]', "aria-pressed"), "true");
+    await click('.doc-nav [data-doc-theme-switch] [value=""]');
     assert.equal(await evaluate("document.documentElement.dataset.jkScheme"), "dark");
     assert.equal(await attr('[data-doc-scheme] button[value="dark"]', "aria-pressed"), "true");
 

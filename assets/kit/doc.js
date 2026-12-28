@@ -76,8 +76,8 @@
 
   const links = [...document.querySelectorAll(".doc-nav ol a")];
   const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
-  const nav = document.querySelector(".doc-nav");
-  // Scrolls only the sidebar; scrollIntoView would also move the page.
+  const nav = document.querySelector(".doc-nav > :is(ol, ul)");
+  // Scrolls only the list; scrollIntoView would also move the page.
   const reveal = (link) => {
     const box = nav.getBoundingClientRect();
     const row = link.getBoundingClientRect();
@@ -99,15 +99,18 @@
   }, { rootMargin: "0px 0px -70% 0px" });
   sections.forEach((section) => observer.observe(section));
 
+  const themeButtons = [...document.querySelectorAll("[data-doc-theme-switch] button")];
+  const markTheme = (theme) => themeButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.value === theme)));
+  markTheme(document.documentElement.dataset.jkTheme ?? "");
+
   document.addEventListener("jk:change", (event) => {
     if (event.target.hasAttribute("data-doc-theme-switch")) {
       const theme = event.target.querySelector("[aria-pressed=true]")?.value;
       if (theme === undefined) return;
       if (theme) document.documentElement.dataset.jkTheme = theme;
       else delete document.documentElement.dataset.jkTheme;
-      document.querySelectorAll("[data-doc-theme-switch] button").forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.value === theme));
-      });
+      try { localStorage.setItem("jk-doc-theme", theme); } catch { /* Private windows can block storage; the choice still applies to this visit. */ }
+      markTheme(theme);
       printTokens();
       return;
     }

@@ -225,6 +225,7 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `approval-card`의 단축키(⌘/Ctrl+Enter 승인, Escape 거절)는 초점이 그 카드 안에 있을 때만 동작합니다. 화면 전체 단축키로 바꾸지 않습니다. 카드가 여러 개면 한 번에 모두 승인됩니다.
 - `expiresIn`이 끝나면 거절로 처리합니다. 자동 승인으로 바꾸지 않습니다.
 - `permission-request`의 `risk="destructive"`는 항상 허용을 제공하지 않습니다. 허용 기간이 끝났을 때 실제 권한을 거두는 일은 서버가 합니다.
+- `chat-composer`의 승인 방식 메뉴는 `approvalMode`나 `onApprovalModeChange`를 넣을 때 나타납니다. 한국어 화면에서는 `approvalModes`도 넣습니다. 고른 방식은 화면 표시일 뿐이므로, 작업을 실행하는 서버가 같은 규칙으로 막아야 합니다.
 - `chat-composer`의 `approval`은 서버의 승인 상태를 그대로 넣습니다. 누르자마자 승인된 것처럼 바꾸지 않습니다. 음성 인식, 첨부, 모델, 앱은 해당 속성을 넣을 때만 나타납니다.
 - `context-window`의 압축과 제거는 요청만 알립니다. 압축이 끝나면 줄어든 `parts`를 다시 넣습니다.
 - `agent-lanes`의 `handoffTo`에는 받을 에이전트의 `id`나 이름을 넣습니다. 받은 쪽이 그 뒤에 시작한 첫 작업까지 점선으로 잇습니다. `tools`에 `{ name, icon }`을 넣으면 막대에 아이콘이 나옵니다.

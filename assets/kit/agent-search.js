@@ -7,7 +7,7 @@ window.jstyleSearch = [
   {"title":"실행 조작","note":"기본 구성 · run-controls","href":"agent.html#run-controls","words":"실행 중에 지시를 더하고, 다음 작업을 대기열에 넣고, 중지합니다."},
   {"title":"실행 승인","note":"기본 구성 · approval-card","href":"agent.html#approval-card","words":"에이전트가 도구를 실행하기 전에 허락을 받습니다. 단축키는 초점이 있는 카드에서만 동작하고, 시간이 지나면 거절로 처리합니다."},
   {"title":"권한 요청","note":"기본 구성 · permission-request","href":"agent.html#permission-request","words":"권한을 한 번, 일정 시간, 항상 가운데 골라 줍니다. 위험한 작업에는 항상 허용이 나오지 않습니다."},
-  {"title":"대화 입력","note":"기본 구성 · chat-composer","href":"agent.html#chat-composer","words":"모델, 폴더, 앱을 고르고 첨부나 음성으로 입력합니다. 승인 상태와 음성 인식 결과는 앱이 넣습니다. 이 예제는 서버 응답을 흉내 냅니다."},
+  {"title":"대화 입력","note":"기본 구성 · chat-composer","href":"agent.html#chat-composer","words":"작업을 승인하는 방식, 모델, 폴더, 앱을 고르고 첨부나 음성으로 입력합니다. 이 예제의 음성 인식 결과는 시연용입니다."},
   {"title":"출처 있는 답변","note":"기본 구성 · cited-answer","href":"agent.html#cited-answer","words":"답변의 문장마다 번호를 달고, 누르면 근거가 된 인용문을 보여 줍니다."},
   {"title":"컨텍스트 사용량","note":"기본 구성 · context-window","href":"agent.html#context-window","words":"컨텍스트에 무엇이 얼마나 들어 있는지 보여 줍니다. 압축과 제거는 요청만 알리므로, 끝나면 줄어든 parts를 다시 넣습니다."},
   {"title":"에이전트 현황","note":"실행 현황 · agent-monitor","href":"agent-status.html#agent-monitor","words":"에이전트 하나가 지금 하는 일, 지난 단계, 비용을 카드 한 장에 보여 줍니다. 허락을 기다릴 때는 카드 안에서 바로 답합니다."},

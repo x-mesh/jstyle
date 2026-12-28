@@ -79,7 +79,7 @@ window.jstyleSearch = [
   {"title":"자동 실행 흐름 만들기","note":"흐름도 · flow-builder","href":"agent-flow.html#flow-builder","words":"시작 조건과 단계를 이어 자동 실행 흐름을 만듭니다. 더하기 단추로 단계를 넣고, 조건에 따라 갈래를 나눕니다."},
   {"title":"어디에 시간과 비용을 썼나","note":"추적 · agent-flame-graph","href":"agent-trace.html#agent-flame-graph","words":"실행 구간을 걸린 시간, 토큰, 비용에 비례한 너비로 보여 줍니다. 구간을 누르면 내용이 나오고 확대할 수 있습니다."},
   {"title":"계획과 실제 비교","note":"추적 · plan-vs-actual","href":"agent-trace.html#plan-vs-actual","words":"점선은 계획, 막대는 실제입니다. 계획보다 늦게 끝난 단계는 주황색이고, 세로 점선은 예상 완료 시각입니다."},
-  {"title":"누가 언제 일하고 기다렸나","note":"추적 · agent-timing","href":"agent-trace.html#agent-timing","words":"사람과 에이전트가 생각하고, 도구를 쓰고, 기다린 시간을 줄로 나눠 보여 줍니다. 화살표는 일을 넘긴 시점입니다."},
+  {"title":"누가 언제 일하고 기다렸나","note":"추적 · agent-timing","href":"agent-trace.html#agent-timing","words":"사람과 에이전트가 생각하고, 도구를 쓰고, 기다린 시간을 줄로 나누고 합계를 보여 줍니다. 진행 중인 막대는 움직이고, 화살표는 일을 넘긴 시점입니다."},
   {"title":"시간을 어디에 썼나","note":"추적 · agent-time-split","href":"agent-trace.html#agent-time-split","words":"하루나 한 작업에 쓴 시간을 종류별로 나눕니다. 줄에 마우스를 올리면 해당 부분만 진하게 보입니다."},
   {"title":"모델이 답하기까지","note":"추적 · inference-trace","href":"agent-trace.html#inference-trace","words":"모델을 불러와 첫 글자를 내보내고 답을 마칠 때까지의 구간을 보여 줍니다. 세로 점선이 첫 글자가 나온 시점입니다."},
   {"title":"호출 하나하나 살피기","note":"추적 · tool-calls-network","href":"agent-trace.html#tool-calls-network","words":"모델과 도구 호출을 시간 순서로 늘어놓습니다. 종류와 상태로 거르고, 줄을 누르면 요청과 응답이 나옵니다."},

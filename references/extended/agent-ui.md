@@ -260,7 +260,7 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `handoff-swimlanes`의 승인 단추는 `kind`가 `gate`이고 상태가 `waiting`이거나 비어 있을 때만 나옵니다.
 - `critical-path`에서 바꾼 시간과 담당은 가정일 뿐입니다. 실제로 반영하려면 `onChange`로 받아 앱이 처리합니다.
 - `flow-builder`의 실행 단추는 `onRun`을, 멈춤 단추는 `onStop`을 넣어야 나옵니다. 기본 단계 이름은 영어이므로 `templates`와 `triggers`를 함께 넣습니다.
-- `agent-timing`과 `rewind-branches`의 시각은 밀리초가 아니라 초입니다. `labels.time`도 초를 받습니다.
+- `agent-timing`과 `rewind-branches`의 시각은 밀리초가 아니라 초입니다. `labels.time`도 초를 받습니다. `agent-timing`은 `now` 뒤의 구간과 전달을 숨기므로, 전체 기록을 넣고 `now`만 움직이면 실행이 재생됩니다.
 - `agent-flame-graph`의 `tokens`와 `cost`에는 그 구간이 직접 쓴 양만 넣습니다. 하위 구간의 양은 컴포넌트가 더합니다.
 - `tool-calls-network`와 `agent-flame-graph`의 `now`는 실행을 시작한 뒤 지난 밀리초이고, `startedAt`은 시작한 시각입니다. 둘 중 하나만 넣습니다.
 - `tool-call-lens`의 `range`를 넣으면 앱이 기간을 정합니다. `onRangeChange`에서 `range`를 바꿔야 기간 단추가 동작합니다. 날짜 표기는 `labels.locale`을 따릅니다.

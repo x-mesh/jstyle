@@ -99,7 +99,7 @@ window.jstyleSearch = [
   {"title":"결과 검토하기","note":"협업 · review-center","href":"agent-team.html#review-center","words":"위험한 일부터 차례로 승인하거나, 고치거나, 거절합니다. 확인할 곳에는 밑줄과 이유가 붙습니다."},
   {"title":"누가 누구에게 보고하나","note":"조직과 진행 · agent-org-chart","href":"agent-progress.html#agent-org-chart","words":"사람과 에이전트의 보고 관계를 보여 줍니다. 물어볼 것이 생기면 담당자까지 이어지는 길이 노랗게 바뀌고, 담당자 카드에 질문이 나옵니다."},
   {"title":"일정이 늦어지지 않나","note":"조직과 진행 · agent-roadmap","href":"agent-progress.html#agent-roadmap","words":"일마다 진행한 만큼 막대를 채우고, 늦어질 날짜를 점선으로 보여 줍니다. 줄을 누르면 상태와 중간 목표가 나옵니다."},
-  {"title":"노선도로 보는 진행","note":"조직과 진행 · agent-metro-map","href":"agent-progress.html#agent-metro-map","words":"에이전트마다 지나는 단계를 노선으로 그립니다. 역이나 에이전트를 누르면 자세한 내용이 나옵니다."},
+  {"title":"노선도로 보는 진행","note":"조직과 진행 · agent-metro-map","href":"agent-progress.html#agent-metro-map","words":"에이전트마다 지나는 단계를 노선으로 그립니다. 지나온 길은 진하게, 남은 길은 흐리게 보이고, 역이나 에이전트를 누르면 자세한 내용이 나옵니다."},
   {"title":"한 단계씩 진행한 기록","note":"조직과 진행 · agent-trail","href":"agent-progress.html#agent-trail","words":"끝난 단계, 진행 중인 단계와 그 하위 단계, 허락할 일을 한 줄로 잇습니다. 끝난 단계가 많으면 앞쪽을 접어 둡니다."},
   {"title":"무엇을 가지고 일하나","note":"조직과 진행 · agent-workbench","href":"agent-progress.html#agent-workbench","words":"요청한 사람, 에이전트, 파일, 도구를 한 화면에 모읍니다. 누르면 이 요청에서 한 일이 나옵니다."},
   {"title":"자리를 비운 동안","note":"조직과 진행 · agent-recap","href":"agent-progress.html#agent-recap","words":"그동안 생긴 일을 확인 필요, 실패, 완료로 나눕니다. 카드에서 바로 허락하거나 되돌립니다."},

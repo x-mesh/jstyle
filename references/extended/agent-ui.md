@@ -274,7 +274,7 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `review-center`의 단축키는 컴포넌트 안에 초점이 있을 때만 동작합니다. 고친 내용은 `onDecide`의 `text`와 `fields`로 옵니다.
 - `agent-org-chart`는 `escalations`의 `to`가 없으면 가장 가까운 사람에게 질문을 보냅니다. 답한 질문은 앱이 목록에서 뺍니다.
 - `agent-roadmap`의 날짜는 `YYYY-MM-DD`이고 `progress`는 0~1입니다. 한국어 화면에서는 `labels.day`와 `labels.month`도 넣습니다.
-- `agent-metro-map`의 `at`에는 시각이 아니라 역의 `id`를 넣습니다. `duration`은 초입니다.
+- `agent-metro-map`의 `at`에는 시각이 아니라 역의 `id`를 넣습니다. `duration`은 초입니다. 역 이름이 선과 겹치면 `labelSide`를 `above-left`나 `above-right`로 바꿉니다.
 - `agent-trail`의 `duration`은 밀리초입니다. 허락과 거절 단추는 `onApprove`, `onDecline`을 넣어야 나옵니다. 진행 중인 단계의 시간은 `startedAt`(시작 시각)부터 셉니다.
 - `agent-recap`은 `onAction`이 돌려준 Promise가 실패하면 카드를 되돌리고 알립니다. `action`이 없는 확인 카드는 `review`로 부르고 상태를 바꾸지 않습니다.
 - `agent-issue-stack`은 `autoPlay`가 기본으로 켜져 있습니다. 동작 줄이기를 켠 사람에게는 자동으로 넘기지 않습니다.

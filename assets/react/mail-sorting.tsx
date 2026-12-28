@@ -105,8 +105,11 @@ const AMR_CSS = `
   --ui-amr-muted: var(--jk-sub, #71717a);
   --ui-amr-focus: var(--jk-focus, #2563eb);
   --ui-amr-blue: var(--jk-blue, #2563eb);
+  --ui-amr-blue-tint: var(--jk-p-e0effc, #e0effc);
   --ui-amr-green: var(--jk-green-text, #15803d);
+  --ui-amr-green-tint: var(--jk-p-e1f6e3, #e1f6e3);
   --ui-amr-amber: var(--jk-warm-text, #b45309);
+  --ui-amr-amber-tint: var(--jk-warm-tint, #fff3d6);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-amr {
   --ui-amr-surface: var(--jk-surface, #18181b);
@@ -115,8 +118,11 @@ const AMR_CSS = `
   --ui-amr-muted: var(--jk-sub, #a1a1aa);
   --ui-amr-focus: var(--jk-focus, #60a5fa);
   --ui-amr-blue: var(--jk-blue, #60a5fa);
+  --ui-amr-blue-tint: var(--jk-p-e0effc, #28343d);
   --ui-amr-green: var(--jk-green-text, #4ade80);
+  --ui-amr-green-tint: var(--jk-p-e1f6e3, #243426);
   --ui-amr-amber: var(--jk-warm-text, #fbbf24);
+  --ui-amr-amber-tint: var(--jk-warm-tint, #332a12);
 }
 .ui-amr {
   display: flex;
@@ -136,7 +142,7 @@ const AMR_CSS = `
 .ui-amr__zone { flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ui-amr__zone--teams { flex: 3 1 320px; }
 .ui-amr__coltitle {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .05em;
@@ -160,12 +166,12 @@ const AMR_CSS = `
 .ui-amr .ui-amr__mail:hover { border-color: color-mix(in srgb, var(--ui-amr-ink) 32%, var(--ui-amr-border)); }
 .ui-amr .ui-amr__mail:focus-visible { outline: 2px solid var(--ui-amr-focus); outline-offset: 2px; }
 .ui-amr .ui-amr__mail--open { border-color: var(--ui-amr-ink); }
-.ui-amr__subject { font-size: 12.5px; font-weight: 550; line-height: 1.3; }
+.ui-amr__subject { font-size: 13px; font-weight: 550; line-height: 1.3; }
 .ui-amr__meta {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-amr-muted);
   min-width: 0;
   flex-wrap: wrap;
@@ -175,19 +181,19 @@ const AMR_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 550;
   padding: 1px 7px;
   border-radius: var(--jk-radius-pill, 999px);
   border: 1px solid var(--ui-amr-border);
   white-space: nowrap;
 }
-.ui-amr__badge--reading { color: var(--ui-amr-amber); border-color: color-mix(in srgb, var(--ui-amr-amber) 40%, var(--ui-amr-border)); background: color-mix(in srgb, var(--ui-amr-amber) 8%, var(--ui-amr-surface)); animation: ui-amr-shimmer 1.6s ease-in-out infinite; }
-.ui-amr__badge--routing { color: var(--ui-amr-blue); border-color: color-mix(in srgb, var(--ui-amr-blue) 40%, var(--ui-amr-border)); background: color-mix(in srgb, var(--ui-amr-blue) 8%, var(--ui-amr-surface)); }
-.ui-amr__badge--routed { color: var(--ui-amr-green); border-color: color-mix(in srgb, var(--ui-amr-green) 40%, var(--ui-amr-border)); background: color-mix(in srgb, var(--ui-amr-green) 8%, var(--ui-amr-surface)); }
+.ui-amr__badge--reading { color: var(--ui-amr-amber); border-color: transparent; background: var(--ui-amr-amber-tint); animation: ui-amr-shimmer 1.6s ease-in-out infinite; }
+.ui-amr__badge--routing { color: var(--ui-amr-blue); border-color: transparent; background: var(--ui-amr-blue-tint); }
+.ui-amr__badge--routed { color: var(--ui-amr-green); border-color: transparent; background: var(--ui-amr-green-tint); }
 @keyframes ui-amr-shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 .ui-amr .ui-amr__more--button { align-self: flex-start; border: 0; background: none; font: inherit; text-decoration: underline; cursor: pointer; }
-.ui-amr .ui-amr__more { font-size: 11px; color: var(--ui-amr-muted); padding: 2px 2px 0; }
+.ui-amr .ui-amr__more { font-size: 12px; color: var(--ui-amr-muted); padding: 2px 2px 0; }
 .ui-amr__disp {
   display: flex;
   flex-direction: column;
@@ -206,8 +212,8 @@ const AMR_CSS = `
 }
 .ui-amr__markcell { width: 5px; height: 5px; border-radius: 1px; background: color-mix(in srgb, var(--ui-amr-ink) 12%, transparent); }
 .ui-amr__markcell--on { background: var(--ui-amr-ink); }
-.ui-amr__dispname { font-size: 13px; font-weight: 600; }
-.ui-amr__disprole { font-size: 11px; color: var(--ui-amr-muted); }
+.ui-amr__dispname { font-size: 13.5px; font-weight: 600; }
+.ui-amr__disprole { font-size: 12px; color: var(--ui-amr-muted); }
 .ui-amr__board { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
 .ui-amr__team {
   flex: 1;
@@ -222,11 +228,11 @@ const AMR_CSS = `
 }
 .ui-amr__teamhead { display: flex; align-items: center; gap: 6px; }
 .ui-amr__teamdot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.ui-amr__teamname { font-size: 13px; font-weight: 600; }
-.ui-amr__teamcount { font-size: 11px; color: var(--ui-amr-muted); margin-left: auto; }
+.ui-amr__teamname { font-size: 13.5px; font-weight: 600; }
+.ui-amr__teamcount { font-size: 12px; color: var(--ui-amr-muted); margin-left: auto; }
 .ui-amr__agents { display: flex; flex-wrap: wrap; gap: 4px; }
 .ui-amr__agent {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--ui-amr-muted);
   border: 1px solid var(--ui-amr-border);
   border-radius: var(--jk-radius-pill, 999px);
@@ -242,25 +248,25 @@ const AMR_CSS = `
   background: var(--ui-amr-surface);
 }
 .ui-amr__dhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.ui-amr__dfrom { font-size: 13px; font-weight: 600; }
-.ui-amr__dsub { font-size: 12px; color: var(--ui-amr-muted); }
+.ui-amr__dfrom { font-size: 13.5px; font-weight: 600; }
+.ui-amr__dsub { font-size: 12.5px; color: var(--ui-amr-muted); }
 .ui-amr .ui-amr__dclose {
   border: 1px solid var(--ui-amr-border);
   background: transparent;
   border-radius: var(--jk-radius-s, 8px);
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   cursor: pointer;
   color: var(--ui-amr-muted);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1;
   flex: none;
 }
 .ui-amr .ui-amr__dclose:hover { color: var(--ui-amr-ink); border-color: var(--ui-amr-ink); }
-.ui-amr__dfacts { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--ui-amr-muted); }
+.ui-amr__dfacts { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--ui-amr-muted); }
 .ui-amr__dfact b { font-weight: 550; color: var(--ui-amr-ink); }
 .ui-amr__dbody {
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
   border-left: 2px solid var(--ui-amr-border);
   padding-left: 10px;

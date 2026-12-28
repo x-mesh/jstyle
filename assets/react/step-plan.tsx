@@ -128,7 +128,7 @@ const APL_CSS = `
 }
 .ui-apl svg { display: block; flex: none; }
 .ui-apl__head { padding: 18px 18px 12px; }
-.ui-apl__meta { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ui-apl-muted); }
+.ui-apl__meta { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ui-apl-muted); }
 .ui-apl__est { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .ui-apl__title { margin-top: 7px; font-size: 16px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 .ui-apl__list { list-style: none; margin: 0; padding: 0 18px 8px; transition: padding 0.25s ease; }
@@ -151,11 +151,11 @@ const APL_CSS = `
   top: 7px;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
-  border-radius: var(--jk-radius-xs, 6px);
+  border-radius: var(--jk-radius-s, 8px);
   background: none;
   color: var(--ui-apl-muted);
   cursor: inherit;
@@ -171,7 +171,7 @@ const APL_CSS = `
   height: 22px;
   border: 1px solid var(--ui-apl-border);
   border-radius: 50%;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--ui-apl-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -185,11 +185,11 @@ const APL_CSS = `
 .ui-apl__name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .ui-apl__name { font-size: 14px; font-weight: 550; line-height: 20px; overflow-wrap: anywhere; }
 .ui-apl__step--waiting .ui-apl__name { color: var(--ui-apl-muted); }
-.ui-apl__sub { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; margin-top: 2px; font-size: 12.5px; line-height: 19px; color: var(--ui-apl-muted); }
-.ui-apl__tool { padding: 0 7px; border-radius: var(--jk-radius-xs, 6px); border: 1px solid var(--ui-apl-line); background: var(--ui-apl-soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; line-height: 19px; color: var(--ui-apl-muted); overflow-wrap: anywhere; }
-.ui-apl__time { flex: none; padding-top: 1px; font-size: 13px; line-height: 20px; color: var(--ui-apl-muted); font-variant-numeric: tabular-nums; }
+.ui-apl__sub { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; margin-top: 2px; font-size: 13px; line-height: 19px; color: var(--ui-apl-muted); }
+.ui-apl__tool { padding: 0 7px; border-radius: var(--jk-radius-xs, 6px); border: 0; background: var(--ui-apl-soft); font-family: inherit; font-size: 12.5px; line-height: 19px; color: var(--ui-apl-muted); overflow-wrap: anywhere; }
+.ui-apl__time { flex: none; padding-top: 1px; font-size: 13.5px; line-height: 20px; color: var(--ui-apl-muted); font-variant-numeric: tabular-nums; }
 .ui-apl__time--live { color: var(--ui-apl-ink); }
-.ui-apl__err { margin-top: 5px; font-size: 13px; line-height: 19px; color: var(--ui-apl-bad); overflow-wrap: anywhere; }
+.ui-apl__err { margin-top: 5px; font-size: 13.5px; line-height: 19px; color: var(--ui-apl-bad); overflow-wrap: anywhere; }
 .ui-apl .ui-apl__edit {
   display: block;
   width: 100%;
@@ -227,7 +227,7 @@ const APL_CSS = `
   --ui-apl-bad-tint: var(--jk-pink-tint, #3b2c30);
 }
 @media (hover: none) { .ui-apl .ui-apl__grip, .ui-apl__ops { opacity: 1; } }
-.ui-apl .ui-apl__op { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--jk-radius-xs, 6px); background: none; color: var(--ui-apl-muted); cursor: pointer; }
+.ui-apl .ui-apl__op { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--jk-radius-s, 8px); background: none; color: var(--ui-apl-muted); cursor: pointer; }
 .ui-apl .ui-apl__op:hover { background: color-mix(in srgb, var(--ui-apl-ink) 9%, transparent); color: var(--ui-apl-ink); }
 .ui-apl__new { display: flex; align-items: center; min-height: 38px; margin: 0 10px 8px 12px; padding: 0 8px 0 28px; }
 .ui-apl__new > svg { margin-right: 11px; }

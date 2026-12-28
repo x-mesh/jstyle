@@ -140,8 +140,8 @@ flex-wrap: wrap;
 }
 .ui-tf__title {
 margin: 0;
-font-size: 14px;
-font-weight: 600;
+font-size: 15px;
+font-weight: 700;
 }
 .ui-tf__periods {
 display: inline-flex;
@@ -157,7 +157,7 @@ border-radius: var(--jk-radius-xs, 6px);
 background: transparent;
 color: var(--ui-tf-muted);
 font: inherit;
-font-size: 12px;
+font-size: 12.5px;
 padding: 3px 9px;
 cursor: pointer;
 }
@@ -176,7 +176,7 @@ display: grid;
 gap: 2px;
 }
 .ui-tf__num-label {
-font-size: 11px;
+font-size: 12px;
 color: var(--ui-tf-muted);
 }
 .ui-tf__num-value {
@@ -185,13 +185,13 @@ font-weight: 650;
 font-variant-numeric: tabular-nums;
 }
 .ui-tf__num-value small {
-font-size: 12px;
+font-size: 12.5px;
 font-weight: 400;
 color: var(--ui-tf-muted);
 margin-left: 3px;
 }
 .ui-tf__delta {
-font-size: 12px;
+font-size: 12.5px;
 font-weight: 600;
 }
 .ui-tf__delta[data-dir="up"] {
@@ -209,7 +209,7 @@ width: 100%;
 height: auto;
 }
 .ui-tf__tick {
-font-size: 10px;
+font-size: 11.5px;
 fill: var(--ui-tf-muted);
 text-anchor: middle;
 }
@@ -234,12 +234,12 @@ border-radius: var(--jk-radius-s, 8px);
 background: var(--ui-tf-surface);
 box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
 padding: 8px 10px;
-font-size: 11px;
+font-size: 12px;
 white-space: nowrap;
 z-index: 2;
 }
 .ui-tf__tip strong {
-font-size: 11px;
+font-size: 12px;
 }
 .ui-tf__tip span {
 color: var(--ui-tf-muted);
@@ -251,7 +251,7 @@ display: inline-flex;
 align-items: center;
 gap: 4px;
 color: var(--ui-tf-blue);
-font-size: 10px;
+font-size: 11.5px;
 font-weight: 600;
 white-space: nowrap;
 pointer-events: none;

@@ -123,7 +123,9 @@ const CSS = `
   --ui-um-on-primary: var(--jk-on-primary, #ffffff);
   --ui-um-blue: var(--jk-blue, #2563eb);
   --ui-um-amber: var(--jk-warm-text, #b45309);
+  --ui-um-amber-fill: var(--jk-yellow, #f9b000);
   --ui-um-red: var(--jk-red-text, #c81e1e);
+  --ui-um-red-fill: var(--jk-red, #f44712);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-um {
   --ui-um-surface: var(--jk-surface, #18181b);
@@ -134,13 +136,15 @@ const CSS = `
   --ui-um-on-primary: var(--jk-on-primary, #18181b);
   --ui-um-blue: var(--jk-blue, #60a5fa);
   --ui-um-amber: var(--jk-warm-text, #fbbf24);
+  --ui-um-amber-fill: var(--jk-yellow, #f9b000);
   --ui-um-red: var(--jk-red-text, #f87171);
+  --ui-um-red-fill: var(--jk-red, #f44712);
 }
 .ui-um {
 --ui-um-a1: color-mix(in oklch, var(--ui-um-blue) 100%, transparent);
---ui-um-a2: color-mix(in oklch, var(--ui-um-blue) 72%, var(--ui-um-muted));
---ui-um-a3: color-mix(in oklch, var(--ui-um-blue) 48%, var(--ui-um-muted));
---ui-um-a4: color-mix(in oklch, var(--ui-um-blue) 30%, var(--ui-um-muted));
+--ui-um-a2: color-mix(in srgb, var(--ui-um-blue) 58%, var(--ui-um-surface));
+--ui-um-a3: var(--jk-teal, #0e8274);
+--ui-um-a4: var(--jk-yellow, #f9b000);
 --ui-um-g1: color-mix(in srgb, var(--ui-um-muted) 50%, var(--ui-um-surface));
 --ui-um-g2: color-mix(in srgb, var(--ui-um-muted) 70%, var(--ui-um-surface));
 --ui-um-g3: color-mix(in srgb, var(--ui-um-muted) 90%, var(--ui-um-surface));
@@ -161,11 +165,11 @@ flex-wrap: wrap;
 }
 .ui-um__title {
 margin: 0;
-font-size: 14px;
-font-weight: 600;
+font-size: 15px;
+font-weight: 700;
 }
 .ui-um__plan {
-font-size: 11px;
+font-size: 12px;
 color: var(--ui-um-muted);
 }
 .ui-um__periods {
@@ -182,7 +186,7 @@ border-radius: var(--jk-radius-xs, 6px);
 background: transparent;
 color: var(--ui-um-muted);
 font: inherit;
-font-size: 12px;
+font-size: 12.5px;
 padding: 3px 9px;
 cursor: pointer;
 }
@@ -217,13 +221,13 @@ font-variant-numeric: tabular-nums;
 letter-spacing: -0.02em;
 }
 .ui-um__of {
-font-size: 12px;
+font-size: 12.5px;
 color: var(--ui-um-muted);
 font-variant-numeric: tabular-nums;
 }
 .ui-um__pct {
 margin-left: auto;
-font-size: 12px;
+font-size: 12.5px;
 font-weight: 600;
 font-variant-numeric: tabular-nums;
 color: var(--ui-um-muted);
@@ -243,7 +247,7 @@ gap: 4px 14px;
 margin: 2px 0;
 padding: 0;
 list-style: none;
-font-size: 11px;
+font-size: 12px;
 color: var(--ui-um-muted);
 }
 .ui-um__legend li {
@@ -262,7 +266,7 @@ height: 8px;
 border-radius: 2px;
 }
 .ui-um__reset {
-font-size: 11px;
+font-size: 12px;
 color: var(--ui-um-muted);
 }
 .ui-um__spark {
@@ -293,7 +297,7 @@ display: grid;
 grid-template-columns: minmax(72px, 28%) 1fr auto;
 align-items: center;
 gap: 10px;
-font-size: 12px;
+font-size: 12.5px;
 }
 .ui-um__limit-label {
 color: var(--ui-um-muted);
@@ -311,10 +315,10 @@ border-radius: inherit;
 background: var(--ui-um-blue);
 }
 .ui-um__limit[data-state="warn"] .ui-um__limit-fill {
-background: var(--ui-um-amber);
+background: var(--ui-um-amber-fill);
 }
 .ui-um__limit[data-state="limit"] .ui-um__limit-fill {
-background: var(--ui-um-red);
+background: var(--ui-um-red-fill);
 }
 .ui-um__limit[data-unlimited="true"] .ui-um__limit-track {
 background: repeating-linear-gradient(
@@ -339,9 +343,9 @@ border-radius: calc(var(--jk-radius-l, 12px) - 4px);
 background: var(--ui-um-surface);
 color: var(--ui-um-ink);
 font: inherit;
-font-size: 12px;
+font-size: 12.5px;
 font-weight: 600;
-padding: 6px 12px;
+min-height: 28px; padding: 0 12px;
 cursor: pointer;
 }
 .ui-um .ui-um__btn:hover {

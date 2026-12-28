@@ -82,6 +82,7 @@ const RPM_CSS = `
   --ui-rpm-green: var(--jk-green-text, #15803d);
   --ui-rpm-amber: var(--jk-warm-text, #b45309);
   --ui-rpm-red: var(--jk-red-text, #c81e1e);
+  --ui-rpm-amber-fill: var(--jk-yellow, #f9b000);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-rpm {
   --ui-rpm-surface: var(--jk-surface, #18181b);
@@ -92,10 +93,11 @@ const RPM_CSS = `
   --ui-rpm-green: var(--jk-green-text, #4ade80);
   --ui-rpm-amber: var(--jk-warm-text, #fbbf24);
   --ui-rpm-red: var(--jk-red-text, #f87171);
+  --ui-rpm-amber-fill: var(--jk-yellow, #f9b000);
 }
 .ui-rpm {
   --ui-rpm-height: 320px;
-  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-rpm-ink); font-size: 12.5px;
+  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-rpm-ink); font-size: 13px;
   width: 100%; max-width: 720px;
 }
 .ui-rpm__card {
@@ -106,14 +108,14 @@ const RPM_CSS = `
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 13px;
   border-bottom: 1px solid var(--ui-rpm-border);
 }
-.ui-rpm__title { font-weight: 700; font-size: 13px; }
+.ui-rpm__title { font-weight: 700; font-size: 15px; }
 .ui-rpm__branch {
-  display: inline-flex; align-items: center; gap: 4px; font-size: 11px;
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12px;
   color: var(--ui-rpm-muted); border: 1px solid var(--ui-rpm-border);
   border-radius: var(--jk-radius-pill, 999px); padding: 2px 8px;
 }
 .ui-rpm__legend { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 4px 10px; }
-.ui-rpm__leg { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--ui-rpm-muted); }
+.ui-rpm__leg { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ui-rpm-muted); }
 .ui-rpm__legdot { width: 8px; height: 8px; border-radius: 2px; }
 .ui-rpm__map {
   height: var(--ui-rpm-height); box-sizing: border-box; position: relative; padding: 6px;
@@ -121,12 +123,12 @@ const RPM_CSS = `
 }
 .ui-rpm__group { display: flex; flex-direction: column; gap: 4px; }
 .ui-rpm__glabel {
-  font-size: 10px; font-weight: 650; color: var(--ui-rpm-muted);
+  font-size: 11.5px; font-weight: 650; color: var(--ui-rpm-muted);
   padding: 1px 2px;
 }
 .ui-rpm__row { display: flex; gap: 4px; }
 .ui-rpm .ui-rpm__tile {
-  position: relative; border-radius: 4px; min-width: 34px; min-height: 0; margin: 0;
+  position: relative; border-radius: var(--jk-radius-xs, 6px); min-width: 34px; min-height: 0; margin: 0;
   background: none; color: inherit; font-family: inherit; text-align: start;
   display: flex; flex-direction: column; justify-content: flex-end; padding: 4px 6px;
   border: 1px solid var(--ui-rpm-border);
@@ -136,11 +138,11 @@ const RPM_CSS = `
 .ui-rpm .ui-rpm__tile[aria-pressed="true"] { border-color: var(--ui-rpm-ink); outline: 1px solid var(--ui-rpm-ink); }
 .ui-rpm .ui-rpm__tile:focus-visible { outline: 2px solid var(--ui-rpm-focus); outline-offset: 1px; }
 .ui-rpm__fname {
-  font-size: 10px; font-weight: 600; position: relative; z-index: 1;
+  font-size: 11.5px; font-weight: 600; position: relative; z-index: 1;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .ui-rpm__fmeta {
-  font-size: 9px; position: relative; z-index: 1; font-variant-numeric: tabular-nums;
+  font-size: 11px; position: relative; z-index: 1; font-variant-numeric: tabular-nums;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .ui-rpm__add { color: var(--ui-rpm-green); }
@@ -153,16 +155,16 @@ const RPM_CSS = `
 @keyframes ui-rpm-sheen { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
 .ui-rpm .ui-rpm__tile--read { border: 1.5px dashed var(--ui-rpm-muted); }
 .ui-rpm .ui-rpm__tile--clash { animation: ui-rpm-clash 1s ease-in-out infinite; }
-@keyframes ui-rpm-clash { 0%, 100% { box-shadow: inset 0 0 0 2px var(--ui-rpm-amber); } 50% { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ui-rpm-amber) 45%, transparent); } }
+@keyframes ui-rpm-clash { 0%, 100% { box-shadow: inset 0 0 0 2px var(--ui-rpm-amber-fill); } 50% { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ui-rpm-amber-fill) 45%, transparent); } }
 .ui-rpm__here { position: absolute; top: 3px; right: 3px; z-index: 2; display: flex; gap: 3px; }
 .ui-rpm__agent { display: grid; grid-template-columns: repeat(5, 3px); gap: 1px; }
 .ui-rpm__px { width: 3px; height: 3px; }
-.ui-rpm__detail { display: flex; flex-wrap: wrap; gap: 3px 10px; min-height: 38px; align-items: center; padding: 8px 13px; border-top: 1px solid var(--ui-rpm-border); font-size: 11px; color: var(--ui-rpm-muted); }
+.ui-rpm__detail { display: flex; flex-wrap: wrap; gap: 3px 10px; min-height: 38px; align-items: center; padding: 8px 13px; border-top: 1px solid var(--ui-rpm-border); font-size: 12px; color: var(--ui-rpm-muted); }
 .ui-rpm__path { font-weight: 650; color: var(--ui-rpm-ink); overflow-wrap: anywhere; }
 .ui-rpm__warn { color: var(--ui-rpm-amber); font-weight: 650; }
 @media (prefers-reduced-motion: reduce) {
   .ui-rpm__sheen, .ui-rpm .ui-rpm__tile--clash { animation: none; }
-  .ui-rpm .ui-rpm__tile--clash { box-shadow: inset 0 0 0 2px var(--ui-rpm-amber); }
+  .ui-rpm .ui-rpm__tile--clash { box-shadow: inset 0 0 0 2px var(--ui-rpm-amber-fill); }
 }
 `;
 
@@ -284,7 +286,7 @@ export function FileMap({
           title={f.path}
           aria-pressed={picked === f.path}
           className={cn("ui-rpm__tile", editing.length === 0 && reading.length > 0 && "ui-rpm__tile--read", editing.length > 1 && "ui-rpm__tile--clash")}
-          style={{ flex, minHeight: 34, background: owner === undefined ? undefined : `color-mix(in srgb, ${colorOf(owner)} 22%, var(--ui-rpm-surface))` }}
+          style={{ flex, minHeight: 40, background: owner === undefined ? undefined : `color-mix(in srgb, ${colorOf(owner)} 12%, var(--ui-rpm-surface))` }}
           onClick={() => setPicked(picked === f.path ? null : f.path)}
         >
           {editing.length > 0 && <span className="ui-rpm__sheen" aria-hidden="true" />}
@@ -306,7 +308,7 @@ export function FileMap({
       );
     }
     return (
-      <div key={`${node.name}/`} className="ui-rpm__group" style={{ flex, minHeight: 54 }}>
+      <div key={`${node.name}/`} className="ui-rpm__group" style={{ flex, minHeight: 64 }}>
         <span className="ui-rpm__glabel">{node.name}/</span>
         <div className="ui-rpm__row" style={{ flex: 1, minHeight: 0 }}>
           {node.children.map(renderNode)}

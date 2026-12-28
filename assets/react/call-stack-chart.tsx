@@ -56,6 +56,11 @@ const FLAME_CSS = `
   --ui-afl-muted: var(--jk-sub, #71717a);
   --ui-afl-focus: var(--jk-focus, #2563eb);
   --ui-afl-red: var(--jk-red-text, #c81e1e);
+  --ui-afl-red-fill: var(--jk-red, #f44712);
+  --ui-afl-primary: var(--jk-primary, #18181b);
+  --ui-afl-on-primary: var(--jk-on-primary, #ffffff);
+  --ui-afl-track: var(--jk-p-f2f3f4, #f2f3f4);
+  --ui-afl-chip: var(--jk-surface, #ffffff);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-afl {
   --ui-afl-surface: var(--jk-surface, #18181b);
@@ -65,6 +70,11 @@ const FLAME_CSS = `
   --ui-afl-muted: var(--jk-sub, #a1a1aa);
   --ui-afl-focus: var(--jk-focus, #60a5fa);
   --ui-afl-red: var(--jk-red-text, #f87171);
+  --ui-afl-red-fill: var(--jk-red, #f44712);
+  --ui-afl-primary: var(--jk-primary, #fafafa);
+  --ui-afl-on-primary: var(--jk-on-primary, #18181b);
+  --ui-afl-track: var(--jk-p-f2f3f4, #2b2b2c);
+  --ui-afl-chip: var(--jk-surface, #3f3f46);
 }
 .ui-afl {
   display: flex;
@@ -74,7 +84,7 @@ const FLAME_CSS = `
   background: var(--ui-afl-surface);
   color: var(--ui-afl-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  font-size: 13px;
+  font-size: 13.5px;
   overflow: hidden;
 }
 .ui-afl__bar {
@@ -85,20 +95,20 @@ const FLAME_CSS = `
   border-bottom: 1px solid var(--ui-afl-border);
   flex-wrap: wrap;
 }
-.ui-afl__title { font-size: 13px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-afl__seg { display: inline-flex; border: 1px solid var(--ui-afl-border); border-radius: var(--jk-radius-xs, 6px); overflow: hidden; flex: none; }
+.ui-afl__title { font-size: 15px; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-afl__seg { display: inline-flex; border: 0; border-radius: var(--jk-radius-s, 8px);  flex: none; gap: 2px; padding: 2px; background: var(--ui-afl-track); }
 .ui-afl .ui-afl__segbtn {
-  padding: 4px 9px;
-  border: none;
-  border-right: 1px solid var(--ui-afl-border);
-  background: none;
+  padding: 0 10px;
+  border: 0;
+  
+  background: transparent;
   font: inherit;
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--ui-afl-muted);
-  cursor: pointer;
+  cursor: pointer; min-height: 24px; border-radius: var(--jk-radius-xs, 6px); font-weight: 600;
 }
 .ui-afl .ui-afl__segbtn:last-child { border-right: none; }
-.ui-afl .ui-afl__segbtn--on { background: var(--ui-afl-soft); color: var(--ui-afl-ink); font-weight: 600; }
+.ui-afl .ui-afl__segbtn--on { background: var(--ui-afl-chip); color: var(--ui-afl-ink); font-weight: 600; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.08); border-color: transparent; }
 .ui-afl__search {
   display: inline-flex;
   align-items: center;
@@ -114,13 +124,13 @@ const FLAME_CSS = `
   border: none;
   background: none;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-afl-ink);
   outline: none;
 }
 .ui-afl__search svg { color: var(--ui-afl-muted); }
 .ui-afl .ui-afl__clear { display: inline-flex; border: none; background: none; padding: 0; color: var(--ui-afl-muted); cursor: pointer; }
-.ui-afl__crumbs { display: flex; align-items: center; gap: 4px; padding: 7px 14px; border-bottom: 1px solid var(--ui-afl-border); flex-wrap: wrap; font-size: 11px; color: var(--ui-afl-muted); }
+.ui-afl__crumbs { display: flex; align-items: center; gap: 4px; padding: 7px 14px; border-bottom: 1px solid var(--ui-afl-border); flex-wrap: wrap; font-size: 12px; color: var(--ui-afl-muted); }
 .ui-afl .ui-afl__crumb {
   display: inline-flex;
   align-items: center;
@@ -146,19 +156,19 @@ const FLAME_CSS = `
   align-items: center;
   gap: 4px;
   padding: 0 5px;
-  border: none;
+  border: 1px solid color-mix(in srgb, var(--tone) 42%, var(--ui-afl-surface));
   border-radius: 4px;
   font: inherit;
-  font-size: 10px;
-  color: white;
+  font-size: 11.5px;
+  color: var(--ui-afl-ink);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
   white-space: nowrap;
-  transition: opacity 0.15s ease, box-shadow 0.15s ease;
+  transition: opacity 0.15s ease, box-shadow 0.15s ease; background: color-mix(in srgb, var(--tone) 18%, var(--ui-afl-surface));
 }
-.ui-afl .ui-afl__block--agent { background: color-mix(in srgb, var(--ui-afl-muted) 26%, var(--ui-afl-surface)); color: var(--ui-afl-ink); }
-.ui-afl .ui-afl__block--failed { background: var(--ui-afl-red); }
+.ui-afl .ui-afl__block--agent {   }
+.ui-afl .ui-afl__block--failed {  }
 .ui-afl .ui-afl__block--dim { opacity: 0.3; }
 .ui-afl .ui-afl__block[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ui-afl-ink); }
 .ui-afl .ui-afl__block--hit { box-shadow: inset 0 0 0 1.5px var(--ui-afl-surface), 0 0 0 1px var(--ui-afl-ink); opacity: 1; }
@@ -170,32 +180,32 @@ const FLAME_CSS = `
 .ui-afl__cardbody { flex: 1 1 200px; min-width: 0; }
 .ui-afl__cardhead { display: flex; align-items: center; gap: 8px; }
 .ui-afl__cardname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-afl__cardkind { font-size: 10px; color: var(--ui-afl-muted); border: 1px solid var(--ui-afl-border); border-radius: var(--jk-radius-pill, 999px); padding: 1px 7px; flex: none; }
+.ui-afl__cardkind { font-size: 11.5px; color: var(--ui-afl-muted); border: 1px solid var(--ui-afl-border); border-radius: var(--jk-radius-pill, 999px); padding: 1px 7px; flex: none; }
 .ui-afl .ui-afl__cardclose { margin-left: auto; display: inline-flex; border: none; background: none; color: var(--ui-afl-muted); cursor: pointer; padding: 0; }
-.ui-afl__cardfields { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 11px; color: var(--ui-afl-muted); }
+.ui-afl__cardfields { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 12px; color: var(--ui-afl-muted); }
 .ui-afl__cardfield b { color: var(--ui-afl-ink); font-weight: 600; }
-.ui-afl__carddetail { margin-top: 6px; font-size: 12px; }
-.ui-afl__carderror { margin-top: 6px; display: flex; gap: 6px; align-items: flex-start; font-size: 11px; color: var(--ui-afl-red); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ui-afl__carddetail { margin-top: 6px; font-size: 12.5px; }
+.ui-afl__carderror { margin-top: 6px; display: flex; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--ui-afl-red); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace; }
 .ui-afl .ui-afl__retry {
   flex: none;
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  min-height: 28px; padding: 0 10px;
   border: 1px solid var(--ui-afl-border);
-  border-radius: var(--jk-radius-xs, 6px);
+  border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-afl-surface);
   font: inherit;
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--ui-afl-ink);
   cursor: pointer;
 }
 .ui-afl .ui-afl__retry:focus-visible, .ui-afl .ui-afl__segbtn:focus-visible, .ui-afl .ui-afl__crumb:focus-visible, .ui-afl .ui-afl__cardclose:focus-visible, .ui-afl .ui-afl__clear:focus-visible { outline: 2px solid var(--ui-afl-focus); outline-offset: -2px; }
 .ui-afl__search:focus-within { outline: 2px solid var(--ui-afl-focus); outline-offset: 1px; }
 .ui-afl__actions { flex: none; align-self: flex-start; display: flex; flex-wrap: wrap; gap: 6px; }
-.ui-afl .ui-afl__retry:hover { border-color: var(--ui-afl-focus); color: var(--ui-afl-focus); }
-.ui-afl__retry kbd { font-size: 9px; color: var(--ui-afl-muted); border: 1px solid var(--ui-afl-border); border-radius: 3px; padding: 0 3px; }
+.ui-afl .ui-afl__retry:hover { border-color: var(--ui-afl-primary); color: var(--ui-afl-focus); }
+.ui-afl__retry kbd { font-size: 11px; color: var(--ui-afl-muted); border: 1px solid var(--ui-afl-border); border-radius: 3px; padding: 0 3px; }
 @media (prefers-reduced-motion: reduce) {
   .ui-afl .ui-afl__block { transition: none; }
 }
@@ -529,7 +539,7 @@ export function CallStackChart({
                   style={{
                     left: `${item.left}%`,
                     width: `${Math.max(item.width, 0.4)}%`,
-                    background: failed ? "#b91c1c" : (item.node.color ?? KIND_FILL[item.node.kind]),
+                    ["--tone" as string]: failed ? "#f44712" : (item.node.color ?? KIND_FILL[item.node.kind] ?? "#8b949e"),
                   }}
                   title={`${item.node.name} · ${words.time(dur)}`}
                   aria-label={`${item.node.name}, ${words.time(dur)}${failed ? `, ${words.failed}` : ""}`}

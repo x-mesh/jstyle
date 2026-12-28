@@ -117,7 +117,7 @@ const APC_CSS = `
   --ui-apc-red-tint: var(--jk-pink-tint, #3b2c30);
   --ui-apc-on-danger: var(--jk-surface, #1b1c1f);
 }
-.ui-apc__label { font-size: 12px; font-weight: 600; color: var(--ui-apc-muted); padding: 0 2px 6px; }
+.ui-apc__label { font-size: 13.5px; font-weight: 600; color: var(--ui-apc-muted); padding: 0 2px 6px; }
 .ui-apc__card { position: relative; border: 1px solid var(--ui-apc-border); border-radius: var(--ui-apc-radius); background: var(--ui-apc-surface); overflow: hidden; }
 .ui-apc__head { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; }
 .ui-apc__tile { width: 34px; height: 34px; border-radius: var(--jk-radius-s, 8px); border: 1px solid var(--ui-apc-line); background: var(--ui-apc-soft); color: var(--ui-apc-muted); display: grid; place-items: center; flex: none; }
@@ -125,26 +125,26 @@ const APC_CSS = `
 .ui-apc__tile--high { background: var(--ui-apc-red-tint); border-color: transparent; color: var(--ui-apc-red); }
 .ui-apc__tile svg { width: 17px; height: 17px; stroke-width: 1.8; color: currentColor; }
 .ui-apc__titles { min-width: 0; flex: 1; }
-.ui-apc__title { font-size: 14px; font-weight: 600; line-height: 1.35; }
-.ui-apc__desc { margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--ui-apc-muted); }
-.ui-apc__risk { margin-left: auto; flex: none; font-size: 11.5px; font-weight: 600; border-radius: var(--jk-radius-pill, 999px); padding: 2px 9px; line-height: 1.5; }
+.ui-apc__title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.ui-apc__desc { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--ui-apc-muted); }
+.ui-apc__risk { margin-left: auto; flex: none; font-size: 12.5px; font-weight: 600; border-radius: var(--jk-radius-pill, 999px); padding: 2px 9px; line-height: 1.5; }
 .ui-apc__risk--low { background: var(--ui-apc-soft); color: var(--ui-apc-muted); }
 .ui-apc__risk--medium { background: var(--ui-apc-amber-tint); color: var(--ui-apc-amber); }
 .ui-apc__risk--high { background: var(--ui-apc-red-tint); color: var(--ui-apc-red); }
 .ui-apc__preview { border-top: 1px solid var(--ui-apc-line); background: var(--ui-apc-soft); padding: 10px 16px; }
 .ui-apc__rows { display: grid; gap: 6px; }
-.ui-apc__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 12.5px; }
+.ui-apc__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13px; }
 .ui-apc__rowlabel { color: var(--ui-apc-muted); flex: none; }
 .ui-apc__rowval { font-weight: 550; min-width: 0; overflow-wrap: anywhere; text-align: right; }
-.ui-apc__tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border: 1px solid var(--ui-apc-border); border-top: 0; border-radius: 0 0 var(--ui-apc-radius) var(--ui-apc-radius); background: var(--ui-apc-tray); padding: calc(var(--ui-apc-radius) + 10px) 16px 10px; margin: calc(-1 * var(--ui-apc-radius)) 0 0; }
+.ui-apc__tray { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border: 1px solid var(--ui-apc-border); border-top: 0; border-radius: 0 0 var(--ui-apc-radius) var(--ui-apc-radius); background: var(--ui-apc-tray); padding: calc(var(--ui-apc-radius) + 10px) 12px 10px; margin: calc(-1 * var(--ui-apc-radius)) 0 0; }
 .ui-apc__tray--in { border: 0; border-radius: 0; background: none; margin: 0; padding: 10px 16px 12px; border-top: 1px solid var(--ui-apc-line); }
-.ui-apc__always { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ui-apc-muted); cursor: pointer; user-select: none; min-height: 24px; }
-.ui-apc__always input { width: 14px; height: 14px; accent-color: var(--ui-apc-primary); margin: 0; }
+.ui-apc__always { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ui-apc-muted); cursor: pointer; user-select: none; min-height: 24px; }
+.ui-apc__always input { width: 18px; height: 18px;  margin: 0; appearance: none; display: inline-grid; place-items: center; flex: none; border: 1.5px solid var(--ui-apc-border); border-radius: 5px; background: var(--ui-apc-surface); cursor: pointer; }
 .ui-apc__spacer { flex: 1; }
-.ui-apc__expire { font-size: 12px; color: var(--ui-apc-muted); font-variant-numeric: tabular-nums; }
+.ui-apc__expire { font-size: 12.5px; color: var(--ui-apc-muted); font-variant-numeric: tabular-nums; }
 .ui-apc__expire--low { color: var(--ui-apc-amber); font-weight: 600; }
 /* Buttons repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
-.ui-apc .ui-apc__btn { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--jk-radius-s, 8px); border: 1px solid var(--ui-apc-border); background: var(--ui-apc-surface); font: inherit; font-size: 12.5px; font-weight: 600; min-height: 32px; padding: 0 13px; cursor: pointer; color: var(--ui-apc-ink); }
+.ui-apc .ui-apc__btn { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--jk-radius-s, 8px); border: 1px solid var(--ui-apc-border); background: var(--ui-apc-surface); font: inherit; font-size: 13px; font-weight: 600; min-height: 32px; padding: 0 13px; cursor: pointer; color: var(--ui-apc-ink); }
 .ui-apc .ui-apc__btn:hover { background: var(--ui-apc-soft); }
 .ui-apc .ui-apc__btn:focus-visible, .ui-apc__always input:focus-visible { outline: 2px solid var(--ui-apc-focus); outline-offset: 1px; }
 .ui-apc .ui-apc__btn:disabled { opacity: 0.6; cursor: default; }
@@ -153,7 +153,7 @@ const APC_CSS = `
 .ui-apc .ui-apc__btn--danger { border-color: transparent; background: var(--ui-apc-red); color: var(--ui-apc-on-danger); }
 .ui-apc .ui-apc__btn--danger:hover { opacity: 0.9; }
 .ui-apc .ui-apc__btn svg { width: 13px; height: 13px; }
-.ui-apc__kbd { font-size: 11px; font-weight: 500; padding: 0 2px; color: var(--ui-apc-muted); }
+.ui-apc__kbd { font-size: 12px; font-weight: 500; padding: 0 2px; color: var(--ui-apc-muted); }
 .ui-apc .ui-apc__btn--primary .ui-apc__kbd, .ui-apc .ui-apc__btn--danger .ui-apc__kbd { color: currentColor; }
 .ui-apc__spin { width: 12px; height: 12px; border-radius: var(--jk-radius-pill, 999px); border: 1.5px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; animation: ui-apc-rotate 0.8s linear infinite; }
 @keyframes ui-apc-rotate { to { transform: rotate(360deg); } }
@@ -162,10 +162,12 @@ const APC_CSS = `
 .ui-apc__resolvedtile svg { width: 13px; height: 13px; }
 .ui-apc__resolvedtile--approved { background: var(--ui-apc-green-tint); color: var(--ui-apc-green); }
 .ui-apc__resolvedtile--denied { background: var(--ui-apc-soft); color: var(--ui-apc-muted); }
-.ui-apc__resolvedtext { font-size: 13px; font-weight: 600; }
-.ui-apc__resolvedsub { font-size: 12px; color: var(--ui-apc-muted); font-weight: 500; }
+.ui-apc__resolvedtext { font-size: 13.5px; font-weight: 600; }
+.ui-apc__resolvedsub { font-size: 12.5px; color: var(--ui-apc-muted); font-weight: 500; }
 @keyframes ui-apc-settle { from { opacity: 0.4; } to { opacity: 1; } }
 .ui-apc__resolved { animation: ui-apc-settle 0.35s ease-out; }
+.ui-apc__always input:checked { border-color: var(--ui-apc-primary); background: var(--ui-apc-primary); }
+.ui-apc__always input:checked::before { content: ""; width: 8px; height: 5px; border-left: 2px solid var(--ui-apc-on-primary); border-bottom: 2px solid var(--ui-apc-on-primary); transform: translateY(-1px) rotate(-45deg); }
 @media (prefers-reduced-motion: reduce) {
   .ui-apc * { animation: none !important; transition: none !important; }
 }

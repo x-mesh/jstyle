@@ -158,6 +158,9 @@ const VS_CSS = `
   --ui-vs-green: var(--jk-green-text, #15803d);
   --ui-vs-amber: var(--jk-warm-text, #b45309);
   --ui-vs-red: var(--jk-red-text, #c81e1e);
+  --ui-vs-primary: var(--jk-primary, #18181b);
+  --ui-vs-on-primary: var(--jk-on-primary, #ffffff);
+  --ui-vs-amber-fill: var(--jk-yellow, #f9b000);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-vs {
   --ui-vs-surface: var(--jk-surface, #18181b);
@@ -169,6 +172,9 @@ const VS_CSS = `
   --ui-vs-green: var(--jk-green-text, #4ade80);
   --ui-vs-amber: var(--jk-warm-text, #fbbf24);
   --ui-vs-red: var(--jk-red-text, #f87171);
+  --ui-vs-primary: var(--jk-primary, #fafafa);
+  --ui-vs-on-primary: var(--jk-on-primary, #18181b);
+  --ui-vs-amber-fill: var(--jk-yellow, #f9b000);
 }
 .ui-vs {
   border: 1px solid var(--ui-vs-border);
@@ -195,7 +201,7 @@ const VS_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 650;
   background: color-mix(in srgb, var(--ui-vs-muted) 14%, transparent);
   color: var(--ui-vs-muted);
@@ -224,21 +230,21 @@ const VS_CSS = `
   margin-right: auto;
 }
 .ui-vs__title {
-  font-size: 13px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .ui-vs__sub {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--ui-vs-muted);
 }
 .ui-vs__badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: var(--jk-radius-pill, 999px);
@@ -254,9 +260,9 @@ const VS_CSS = `
   border: 1px solid var(--ui-vs-border);
   background: transparent;
   color: var(--ui-vs-muted);
-  border-radius: var(--jk-radius-xs, 6px);
-  width: 26px;
-  height: 26px;
+  border-radius: var(--jk-radius-s, 8px);
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -279,7 +285,7 @@ const VS_CSS = `
   gap: 2px;
 }
 .ui-vs__msec {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -294,7 +300,7 @@ const VS_CSS = `
   border: 0;
   background: transparent;
   color: var(--ui-vs-ink);
-  font-size: 11px;
+  font-size: 12px;
   padding: 6px 8px;
   border-radius: var(--jk-radius-xs, 6px);
   cursor: pointer;
@@ -310,7 +316,7 @@ const VS_CSS = `
   gap: 3px;
 }
 .ui-vs__twho {
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -318,14 +324,14 @@ const VS_CSS = `
 }
 .ui-vs__ttext {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
 }
 .ui-vs__cursor {
   display: inline-block;
   width: 7px;
   height: 13px;
-  background: var(--ui-vs-focus);
+  background: var(--ui-vs-primary);
   vertical-align: text-bottom;
   animation: vsblink 1s steps(1) infinite;
 }
@@ -342,9 +348,9 @@ const VS_CSS = `
   gap: 8px;
 }
 .ui-vs__lname {
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
-  width: 52px;
+  width: 68px;
   flex-shrink: 0;
   text-align: right;
   white-space: nowrap;
@@ -387,14 +393,14 @@ const VS_CSS = `
   letter-spacing: -0.02em;
 }
 .ui-vs__bigunit, .ui-vs__budget { white-space: nowrap; }
-.ui-vs__bigunit { font-size: 10px; color: var(--ui-vs-muted); }
+.ui-vs__bigunit { font-size: 11.5px; color: var(--ui-vs-muted); }
 .ui-vs__statlabel {
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--ui-vs-muted);
 }
 .ui-vs__budget {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 650;
   padding: 3px 8px;
   border-radius: var(--jk-radius-pill, 999px);
@@ -407,7 +413,7 @@ const VS_CSS = `
   border-top: 1px solid var(--ui-vs-border);
 }
 .ui-vs__time {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   margin-right: auto;
@@ -422,13 +428,13 @@ const VS_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 550;
   cursor: pointer;
 }
 .ui-vs .ui-vs__fbtn:hover { background: color-mix(in srgb, var(--ui-vs-muted) 10%, transparent); }
 .ui-vs .ui-vs__fbtn[data-barge] {
-  border-color: color-mix(in srgb, var(--ui-vs-amber) 45%, var(--ui-vs-border));
+  border-color: color-mix(in srgb, var(--ui-vs-amber-fill) 45%, var(--ui-vs-border));
   color: var(--ui-vs-amber);
 }
 @media (prefers-reduced-motion: reduce) {

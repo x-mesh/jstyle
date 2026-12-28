@@ -71,6 +71,7 @@ const TB_CSS = `
   --ui-tb-muted: var(--jk-sub, #71717a);
   --ui-tb-green: var(--jk-green-text, #15803d);
   --ui-tb-red: var(--jk-red-text, #c81e1e);
+  --ui-tb-red-fill: var(--jk-red, #f44712);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-tb {
   --ui-tb-surface: var(--jk-surface, #18181b);
@@ -79,6 +80,7 @@ const TB_CSS = `
   --ui-tb-muted: var(--jk-sub, #a1a1aa);
   --ui-tb-green: var(--jk-green-text, #4ade80);
   --ui-tb-red: var(--jk-red-text, #f87171);
+  --ui-tb-red-fill: var(--jk-red, #f44712);
 }
 .ui-tb {
   display: flex;
@@ -105,16 +107,16 @@ const TB_CSS = `
   height: 15px;
 }
 .ui-tb__title {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 .ui-tb .ui-tb__act {
   margin-left: auto;
   font: inherit;
-  font-size: 12px;
-  padding: 3px 12px;
-  border-radius: var(--jk-radius-pill, 999px);
+  font-size: 12.5px;
+  min-height: 28px; padding: 0 12px;
+  border-radius: var(--jk-radius-s, 8px);
   border: 1px solid var(--ui-tb-border);
   background: var(--ui-tb-surface);
   color: var(--ui-tb-ink);
@@ -144,7 +146,7 @@ const TB_CSS = `
   position: absolute;
   right: 0;
   bottom: 2px;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--ui-tb-red);
 }
@@ -168,7 +170,7 @@ const TB_CSS = `
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ui-tb-muted);
 }
 .ui-tb__over {
@@ -176,7 +178,7 @@ const TB_CSS = `
   top: 0;
   left: 0;
   right: 0;
-  background: var(--ui-tb-red);
+  background: var(--ui-tb-red-fill);
 }
 .ui-tb__avg {
   position: absolute;
@@ -190,7 +192,7 @@ const TB_CSS = `
   position: absolute;
   right: 0;
   bottom: 2px;
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ui-tb-muted);
 }
 .ui-tb__ticks {
@@ -206,7 +208,7 @@ const TB_CSS = `
   left: 0;
   width: 38px;
   text-align: right;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--ui-tb-muted);
   transform: translateY(-50%);
 }
@@ -215,7 +217,7 @@ const TB_CSS = `
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-tb-muted);
 }
 .ui-tb__leg {

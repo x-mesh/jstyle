@@ -102,7 +102,11 @@ const SRL_CSS = `
   --ui-srl-muted: var(--jk-sub, #71717a);
   --ui-srl-blue: var(--jk-blue, #2563eb);
   --ui-srl-green: var(--jk-green-text, #15803d);
+  --ui-srl-green-tint: var(--jk-p-e1f6e3, #e1f6e3);
   --ui-srl-amber: var(--jk-warm-text, #b45309);
+  --ui-srl-amber-tint: var(--jk-warm-tint, #fff3d6);
+  --ui-srl-amber-fill: var(--jk-yellow, #f9b000);
+  --ui-srl-green-fill: var(--jk-green, #0abe3a);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-srl {
   --ui-srl-surface: var(--jk-surface, #18181b);
@@ -111,7 +115,11 @@ const SRL_CSS = `
   --ui-srl-muted: var(--jk-sub, #a1a1aa);
   --ui-srl-blue: var(--jk-blue, #60a5fa);
   --ui-srl-green: var(--jk-green-text, #4ade80);
+  --ui-srl-green-tint: var(--jk-p-e1f6e3, #243426);
   --ui-srl-amber: var(--jk-warm-text, #fbbf24);
+  --ui-srl-amber-tint: var(--jk-warm-tint, #332a12);
+  --ui-srl-amber-fill: var(--jk-yellow, #f9b000);
+  --ui-srl-green-fill: var(--jk-green, #0abe3a);
 }
 .ui-srl {
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
@@ -129,8 +137,8 @@ const SRL_CSS = `
   border-bottom: 1px solid var(--ui-srl-border);
 }
 .ui-srl__title {
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 .ui-srl__task {
@@ -138,7 +146,7 @@ const SRL_CSS = `
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ui-srl-muted);
   background: color-mix(in srgb, var(--ui-srl-ink) 6%, transparent);
   border-radius: var(--jk-radius-pill, 999px);
@@ -149,7 +157,7 @@ const SRL_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   border-radius: var(--jk-radius-pill, 999px);
   padding: 3px 10px;
@@ -158,13 +166,13 @@ const SRL_CSS = `
 }
 .ui-srl__status--passed {
   color: var(--ui-srl-green);
-  border-color: color-mix(in srgb, var(--ui-srl-green) 40%, transparent);
-  background: color-mix(in srgb, var(--ui-srl-green) 10%, transparent);
+  border-color: color-mix(in srgb, var(--ui-srl-green-fill) 40%, transparent);
+  background: var(--ui-srl-green-tint);
 }
 .ui-srl__status--stopped {
   color: var(--ui-srl-amber);
-  border-color: color-mix(in srgb, var(--ui-srl-amber) 40%, transparent);
-  background: color-mix(in srgb, var(--ui-srl-amber) 10%, transparent);
+  border-color: color-mix(in srgb, var(--ui-srl-amber-fill) 40%, transparent);
+  background: var(--ui-srl-amber-tint);
 }
 .ui-srl__body {
   display: grid;
@@ -215,12 +223,12 @@ const SRL_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 .ui-srl__scoregoal {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--ui-srl-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -262,17 +270,17 @@ const SRL_CSS = `
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 .ui-srl__roundname {
   font-weight: 650;
 }
 .ui-srl__roundphase {
   color: var(--ui-srl-muted);
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 .ui-srl__roundcrit {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ui-srl-muted);
 }
 .ui-srl__sr {
@@ -291,7 +299,7 @@ const SRL_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   border-radius: var(--jk-radius-pill, 999px);
@@ -300,10 +308,10 @@ const SRL_CSS = `
 }
 .ui-srl__roundscore--pass {
   color: var(--ui-srl-green);
-  border-color: color-mix(in srgb, var(--ui-srl-green) 40%, transparent);
+  border-color: color-mix(in srgb, var(--ui-srl-green-fill) 40%, transparent);
 }
 .ui-srl__delta {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 650;
   color: var(--ui-srl-green);
 }
@@ -364,7 +372,7 @@ const SRL_CSS = `
   gap: 6px;
   padding: 9px 14px;
   border-top: 1px solid var(--ui-srl-border);
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--ui-srl-muted);
   font-variant-numeric: tabular-nums;
 }

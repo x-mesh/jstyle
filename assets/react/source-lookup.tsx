@@ -82,6 +82,10 @@ const SMP_CSS = `
   --ui-smap-ink: var(--jk-ink, #18181b);
   --ui-smap-muted: var(--jk-sub, #71717a);
   --ui-smap-focus: var(--jk-focus, #2563eb);
+  --ui-smap-primary: var(--jk-primary, #18181b);
+  --ui-smap-on-primary: var(--jk-on-primary, #ffffff);
+  --ui-smap-blue-tint: var(--jk-p-e0effc, #e0effc);
+  --ui-smap-blue: var(--jk-blue, #1a6cbd);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-smap {
   --ui-smap-surface: var(--jk-surface, #18181b);
@@ -89,6 +93,10 @@ const SMP_CSS = `
   --ui-smap-ink: var(--jk-ink, #fafafa);
   --ui-smap-muted: var(--jk-sub, #a1a1aa);
   --ui-smap-focus: var(--jk-focus, #60a5fa);
+  --ui-smap-primary: var(--jk-primary, #fafafa);
+  --ui-smap-on-primary: var(--jk-on-primary, #18181b);
+  --ui-smap-blue-tint: var(--jk-p-e0effc, #28343d);
+  --ui-smap-blue: var(--jk-blue, #5eabff);
 }
 .ui-smap {
   --ui-smap-hot: #fde68a;
@@ -121,28 +129,28 @@ const SMP_CSS = `
   background: color-mix(in srgb, var(--ui-smap-ink) 12%, transparent);
 }
 .ui-smap__mark i[data-on="1"] {
-  background: var(--ui-smap-focus);
+  background: var(--ui-smap-primary);
   opacity: 0.55;
 }
 .ui-smap__mark i[data-on="2"] {
-  background: var(--ui-smap-focus);
+  background: var(--ui-smap-primary);
   opacity: 0.85;
 }
 .ui-smap__mark i[data-on="3"] {
-  background: var(--ui-smap-focus);
+  background: var(--ui-smap-primary);
 }
 .ui-smap__modelname {
-  font-size: 13.5px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 .ui-smap__modelsub {
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--ui-smap-muted);
 }
 .ui-smap__count {
   margin-left: auto;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--ui-smap-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -169,7 +177,7 @@ const SMP_CSS = `
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   border-radius: var(--jk-radius-s, 8px) var(--jk-radius-s, 8px) 0 0;
   border: 1px solid transparent;
@@ -200,14 +208,14 @@ const SMP_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  color: white;
-  background: var(--ui-smap-focus);
+  color: var(--ui-smap-blue);
+  background: var(--ui-smap-blue-tint);
 }
 .ui-smap__srctitle {
   min-width: 0;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 650;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -216,13 +224,13 @@ const SMP_CSS = `
 .ui-smap__srcmeta {
   margin-left: auto;
   flex: none;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-smap-muted);
 }
 .ui-smap__text {
   position: relative;
   padding: 14px;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.75;
   white-space: pre-wrap;
   overflow-y: auto;
@@ -247,7 +255,7 @@ const SMP_CSS = `
   padding: 10px 14px;
   border-bottom: 1px solid var(--ui-smap-border);
   background: color-mix(in srgb, var(--ui-smap-ink) 3%, transparent);
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 650;
   color: var(--ui-smap-muted);
 }
@@ -278,16 +286,16 @@ const SMP_CSS = `
   background: color-mix(in srgb, var(--ui-smap-ink) 4%, transparent);
 }
 .ui-smap .ui-smap__field--sel {
-  border-color: color-mix(in srgb, var(--ui-smap-focus) 55%, transparent);
-  background: color-mix(in srgb, var(--ui-smap-focus) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ui-smap-primary) 55%, transparent);
+  background: color-mix(in srgb, var(--ui-smap-primary) 8%, transparent);
 }
 .ui-smap .ui-smap__field:focus-visible {
   outline: 2px solid var(--ui-smap-focus);
   outline-offset: 1px;
 }
 .ui-smap__flabel {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
+  font-family: inherit;
+  font-size: 13.5px;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -295,7 +303,7 @@ const SMP_CSS = `
 }
 .ui-smap__ftype {
   flex: none;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 650;
   color: var(--ui-smap-muted);
   border: 1px solid var(--ui-smap-border);
@@ -305,8 +313,8 @@ const SMP_CSS = `
 }
 .ui-smap__fval {
   min-width: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
+  font-family: inherit;
+  font-size: 13px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -325,7 +333,7 @@ const SMP_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 650;
   border-radius: var(--jk-radius-pill, 999px);
   padding: 2px 8px;
@@ -371,7 +379,7 @@ const SMP_CSS = `
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-smap-muted);
   padding: 2px 0 2px 2px;
   overflow: hidden;
@@ -384,10 +392,10 @@ const SMP_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
-  color: white;
-  background: color-mix(in srgb, var(--ui-smap-ink) 55%, transparent);
+  color: var(--ui-smap-surface);
+  background: var(--ui-smap-muted);
 }
 .ui-smap__originname {
   flex: none;
@@ -399,7 +407,7 @@ const SMP_CSS = `
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
 }
 .ui-smap__foot {
   display: flex;
@@ -407,7 +415,7 @@ const SMP_CSS = `
   gap: 6px;
   padding: 9px 14px;
   border-top: 1px solid var(--ui-smap-border);
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--ui-smap-muted);
   font-variant-numeric: tabular-nums;
 }

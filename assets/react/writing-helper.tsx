@@ -95,6 +95,9 @@ const WA_CSS = `
   --ui-wa-muted: var(--jk-sub, #71717a);
   --ui-wa-focus: var(--jk-focus, #2563eb);
   --ui-wa-red: var(--jk-red-text, #c81e1e);
+  --ui-wa-primary: var(--jk-primary, #18181b);
+  --ui-wa-on-primary: var(--jk-on-primary, #ffffff);
+  --ui-wa-red-fill: var(--jk-red, #f44712);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-wa {
   --ui-wa-surface: var(--jk-surface, #18181b);
@@ -103,6 +106,9 @@ const WA_CSS = `
   --ui-wa-muted: var(--jk-sub, #a1a1aa);
   --ui-wa-focus: var(--jk-focus, #60a5fa);
   --ui-wa-red: var(--jk-red-text, #f87171);
+  --ui-wa-primary: var(--jk-primary, #fafafa);
+  --ui-wa-on-primary: var(--jk-on-primary, #18181b);
+  --ui-wa-red-fill: var(--jk-red, #f44712);
 }
 .ui-wa {
   max-width: 420px;
@@ -146,13 +152,13 @@ const WA_CSS = `
 }
 
 .ui-wa__name {
-  font-size: 13.5px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .ui-wa__tagline {
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--ui-wa-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -198,15 +204,15 @@ const WA_CSS = `
   background: var(--ui-wa-surface);
   color: var(--ui-wa-ink);
   font: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   padding: 6px 12px;
   cursor: pointer;
   transition: border-color 140ms ease, background 140ms ease;
 }
 
 .ui-wa .ui-wa__chip:hover {
-  border-color: var(--ui-wa-focus);
-  background: color-mix(in srgb, var(--ui-wa-focus) 7%, var(--ui-wa-surface));
+  border-color: var(--ui-wa-primary);
+  background: color-mix(in srgb, var(--ui-wa-primary) 7%, var(--ui-wa-surface));
 }
 
 .ui-wa__msg {
@@ -242,7 +248,7 @@ const WA_CSS = `
   margin: 0;
   border-radius: var(--jk-radius-l, 12px);
   padding: 8px 12px;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -318,7 +324,7 @@ const WA_CSS = `
   background: var(--ui-wa-surface);
   color: inherit;
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   padding: 8px 10px;
   max-height: 96px;
@@ -353,17 +359,17 @@ const WA_CSS = `
 .ui-wa .ui-wa__mic:hover,
 .ui-wa .ui-wa__send:hover:not(:disabled) {
   color: var(--ui-wa-ink);
-  border-color: var(--ui-wa-focus);
+  border-color: var(--ui-wa-primary);
 }
 
 .ui-wa .ui-wa__mic--on {
   color: var(--ui-wa-red);
-  border-color: var(--ui-wa-red);
+  border-color: var(--ui-wa-red-fill);
   animation: ui-wa-mic 1.4s ease-in-out infinite;
 }
 
 @keyframes ui-wa-mic {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-wa-red) 28%, transparent); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-wa-red-fill) 28%, transparent); }
   50% { box-shadow: 0 0 0 4px transparent; }
 }
 
@@ -395,7 +401,7 @@ const WA_CSS = `
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ui-wa-red);
 }
 

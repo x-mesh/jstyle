@@ -115,8 +115,15 @@ const AOC_CSS = `
   --ui-aoc-muted: var(--jk-sub, #71717a);
   --ui-aoc-focus: var(--jk-focus, #2563eb);
   --ui-aoc-blue: var(--jk-blue, #2563eb);
+  --ui-aoc-blue-tint: var(--jk-p-e0effc, #e0effc);
   --ui-aoc-green: var(--jk-green-text, #15803d);
+  --ui-aoc-green-fill: var(--jk-green, #0abe3a);
   --ui-aoc-amber: var(--jk-warm-text, #b45309);
+  --ui-aoc-amber-tint: var(--jk-warm-tint, #fff3d6);
+  --ui-aoc-amber-fill: var(--jk-yellow, #f9b000);
+  --ui-aoc-hot: var(--jk-p-fffcf2, #fffcf2);
+  --ui-aoc-primary: var(--jk-primary, #18181b);
+  --ui-aoc-on-primary: var(--jk-on-primary, #ffffff);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-aoc {
   --ui-aoc-surface: var(--jk-surface, #18181b);
@@ -125,8 +132,15 @@ const AOC_CSS = `
   --ui-aoc-muted: var(--jk-sub, #a1a1aa);
   --ui-aoc-focus: var(--jk-focus, #60a5fa);
   --ui-aoc-blue: var(--jk-blue, #60a5fa);
+  --ui-aoc-blue-tint: var(--jk-p-e0effc, #28343d);
   --ui-aoc-green: var(--jk-green-text, #4ade80);
+  --ui-aoc-green-fill: var(--jk-green, #0abe3a);
   --ui-aoc-amber: var(--jk-warm-text, #fbbf24);
+  --ui-aoc-amber-tint: var(--jk-warm-tint, #332a12);
+  --ui-aoc-amber-fill: var(--jk-yellow, #f9b000);
+  --ui-aoc-hot: var(--jk-p-fffcf2, #23211a);
+  --ui-aoc-primary: var(--jk-primary, #fafafa);
+  --ui-aoc-on-primary: var(--jk-on-primary, #18181b);
 }
 .ui-aoc {
   border: 1px solid var(--ui-aoc-border);
@@ -144,13 +158,13 @@ const AOC_CSS = `
   gap: 8px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--ui-aoc-border);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
 }
 .ui-aoc__titlebar svg { color: var(--ui-aoc-muted); }
 .ui-aoc__count {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--ui-aoc-muted);
 }
@@ -229,18 +243,11 @@ const AOC_CSS = `
   font-family: inherit;
   color: inherit;
 }
-.ui-aoc__card--person { border-left: 3px solid var(--ui-aoc-ink); }
-.ui-aoc__card--agent { border-left: 3px solid var(--ui-aoc-blue); }
+.ui-aoc__card--person {  }
+.ui-aoc__card--agent {  }
 .ui-aoc__card--hot {
-  border-color: var(--ui-aoc-amber);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-aoc-amber) 16%, var(--ui-aoc-surface));
-}
-.ui-aoc__card--hot .ui-aoc__strip {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  border-radius: var(--jk-radius-l, 12px) var(--jk-radius-l, 12px) 0 0;
-  background: var(--ui-aoc-amber);
+  border-color: var(--ui-aoc-amber-fill);
+  box-shadow: none; background: var(--ui-aoc-hot);
 }
 .ui-aoc__top { display: flex; align-items: center; gap: 8px; }
 .ui-aoc__av {
@@ -252,23 +259,23 @@ const AOC_CSS = `
   flex: none;
   overflow: hidden;
   border-radius: var(--jk-radius-pill, 999px);
-  background: color-mix(in srgb, var(--ui-aoc-blue) 12%, var(--ui-aoc-surface));
+  background: var(--ui-aoc-blue-tint);
   color: var(--ui-aoc-blue);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 .ui-aoc__av img { width: 100%; height: 100%; object-fit: cover; }
 .ui-aoc__av--agent { border-radius: var(--jk-radius-s, 8px); }
 .ui-aoc__id { display: flex; flex-direction: column; min-width: 0; }
 .ui-aoc__name {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .ui-aoc__role {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--ui-aoc-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -278,7 +285,7 @@ const AOC_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ui-aoc-muted);
 }
 .ui-aoc__modelmark {
@@ -288,13 +295,13 @@ const AOC_CSS = `
   width: 14px;
   height: 14px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--ui-aoc-blue) 12%, var(--ui-aoc-surface));
+  background: var(--ui-aoc-blue-tint);
   color: var(--ui-aoc-blue);
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
 }
 .ui-aoc__task {
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.4;
   color: var(--ui-aoc-muted);
   display: -webkit-box;
@@ -317,7 +324,7 @@ const AOC_CSS = `
   border: 1px solid var(--ui-aoc-border);
   border-radius: 5px;
   background: var(--ui-aoc-surface);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ui-aoc-muted);
 }
@@ -326,7 +333,7 @@ const AOC_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ui-aoc-muted);
 }
@@ -338,11 +345,11 @@ const AOC_CSS = `
 }
 .ui-aoc__status--working { color: var(--ui-aoc-green); }
 .ui-aoc__status--working .ui-aoc__dot {
-  background: var(--ui-aoc-green);
+  background: var(--ui-aoc-green-fill);
   animation: ui-aoc-pulse 1.6s ease-in-out infinite;
 }
 .ui-aoc__status--waiting { color: var(--ui-aoc-amber); }
-.ui-aoc__status--waiting .ui-aoc__dot { background: var(--ui-aoc-amber); }
+.ui-aoc__status--waiting .ui-aoc__dot { background: var(--ui-aoc-amber-fill); }
 @keyframes ui-aoc-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
@@ -350,25 +357,25 @@ const AOC_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .ui-aoc__status--working .ui-aoc__dot { animation: none; }
 }
-.ui-aoc__ask { font-size: 10.5px; line-height: 1.4; padding-top: 6px; border-top: 1px solid var(--ui-aoc-border); overflow-wrap: anywhere; }
+.ui-aoc__ask { font-size: 12px; line-height: 1.4; padding-top: 6px; border-top: 1px solid var(--ui-aoc-border); overflow-wrap: anywhere; }
 .ui-aoc__askfrom { font-weight: 600; }
 .ui-aoc__acts { display: flex; gap: 6px; }
 .ui-aoc .ui-aoc__act {
   flex: 1;
-  padding: 4px 8px;
+  min-height: 28px; padding: 0 10px;
   border: 1px solid var(--ui-aoc-border);
-  border-radius: var(--jk-radius-xs, 6px);
+  border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-aoc-surface);
   font-family: inherit;
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ui-aoc-ink);
   cursor: pointer;
 }
 .ui-aoc .ui-aoc__act--approve {
-  border-color: var(--ui-aoc-amber);
-  background: color-mix(in srgb, var(--ui-aoc-amber) 16%, var(--ui-aoc-surface));
-  color: var(--ui-aoc-amber);
+  border-color: var(--ui-aoc-primary);
+  background: var(--ui-aoc-primary);
+  color: var(--ui-aoc-on-primary);
 }
 .ui-aoc__scroll:focus-visible { outline: 2px solid var(--ui-aoc-focus); outline-offset: -2px; }
 .ui-aoc .ui-aoc__act:focus-visible {

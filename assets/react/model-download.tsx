@@ -284,9 +284,15 @@ const MPU_CSS = `
   --ui-mpu-primary: var(--jk-primary, #18181b);
   --ui-mpu-on-primary: var(--jk-on-primary, #ffffff);
   --ui-mpu-blue: var(--jk-blue, #2563eb);
+  --ui-mpu-blue-tint: var(--jk-p-e0effc, #e0effc);
   --ui-mpu-green: var(--jk-green-text, #15803d);
+  --ui-mpu-green-fill: var(--jk-green, #0abe3a);
+  --ui-mpu-green-tint: var(--jk-p-e1f6e3, #e1f6e3);
   --ui-mpu-amber: var(--jk-warm-text, #b45309);
+  --ui-mpu-amber-tint: var(--jk-warm-tint, #fff3d6);
   --ui-mpu-red: var(--jk-red-text, #c81e1e);
+  --ui-mpu-red-fill: var(--jk-red, #f44712);
+  --ui-mpu-red-tint: var(--jk-pink-tint, #fde8ee);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-mpu {
   --ui-mpu-surface: var(--jk-surface, #18181b);
@@ -297,9 +303,15 @@ const MPU_CSS = `
   --ui-mpu-primary: var(--jk-primary, #fafafa);
   --ui-mpu-on-primary: var(--jk-on-primary, #18181b);
   --ui-mpu-blue: var(--jk-blue, #60a5fa);
+  --ui-mpu-blue-tint: var(--jk-p-e0effc, #28343d);
   --ui-mpu-green: var(--jk-green-text, #4ade80);
+  --ui-mpu-green-fill: var(--jk-green, #0abe3a);
+  --ui-mpu-green-tint: var(--jk-p-e1f6e3, #243426);
   --ui-mpu-amber: var(--jk-warm-text, #fbbf24);
+  --ui-mpu-amber-tint: var(--jk-warm-tint, #332a12);
   --ui-mpu-red: var(--jk-red-text, #f87171);
+  --ui-mpu-red-fill: var(--jk-red, #f44712);
+  --ui-mpu-red-tint: var(--jk-pink-tint, #3b2c30);
 }
 .ui-mpu {
   display: flex;
@@ -312,7 +324,7 @@ const MPU_CSS = `
   background: var(--ui-mpu-surface);
   color: var(--ui-mpu-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .ui-mpu__head {
@@ -336,24 +348,23 @@ const MPU_CSS = `
 
 .ui-mpu__name {
   overflow: hidden;
-  font-weight: 600;
+  font-weight: 700;
   text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  white-space: nowrap; font-size: 15px; }
 
 .ui-mpu__sub {
   display: flex;
   align-items: baseline;
   gap: 6px;
   color: var(--ui-mpu-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .ui-mpu__detail {
   padding: 0 5px;
   border: 1px solid var(--ui-mpu-border);
   border-radius: var(--jk-radius-pill, 999px);
-  font-size: 10px;
+  font-size: 11.5px;
 }
 
 .ui-mpu__badge {
@@ -362,32 +373,32 @@ const MPU_CSS = `
   border-radius: var(--jk-radius-pill, 999px);
   background: color-mix(in srgb, var(--ui-mpu-muted) 12%, transparent);
   color: var(--ui-mpu-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .ui-mpu__badge--pulling {
-  background: color-mix(in srgb, var(--ui-mpu-blue) 14%, transparent);
+  background: var(--ui-mpu-blue-tint);
   color: var(--ui-mpu-blue);
 }
 
 .ui-mpu__badge--verifying {
-  background: color-mix(in srgb, var(--ui-mpu-amber) 14%, transparent);
+  background: var(--ui-mpu-amber-tint);
   color: var(--ui-mpu-amber);
 }
 
 .ui-mpu__badge--loading {
-  background: color-mix(in srgb, var(--ui-mpu-blue) 14%, transparent);
+  background: var(--ui-mpu-blue-tint);
   color: var(--ui-mpu-blue);
 }
 
 .ui-mpu__badge--ready {
-  background: color-mix(in srgb, var(--ui-mpu-green) 14%, transparent);
+  background: var(--ui-mpu-green-tint);
   color: var(--ui-mpu-green);
 }
 
 .ui-mpu__badge--failed {
-  background: color-mix(in srgb, var(--ui-mpu-red) 14%, transparent);
+  background: var(--ui-mpu-red-tint);
   color: var(--ui-mpu-red);
 }
 
@@ -405,7 +416,7 @@ const MPU_CSS = `
   gap: 5px;
   flex: 1;
   color: var(--ui-mpu-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .ui-mpu__step-dot {
@@ -420,8 +431,8 @@ const MPU_CSS = `
 }
 
 .ui-mpu__step--done .ui-mpu__step-dot {
-  background: var(--ui-mpu-green);
-  border-color: var(--ui-mpu-green);
+  background: var(--ui-mpu-green-fill);
+  border-color: var(--ui-mpu-green-fill);
 }
 
 .ui-mpu__step--now,
@@ -440,8 +451,8 @@ const MPU_CSS = `
 }
 
 .ui-mpu__step--failed .ui-mpu__step-dot {
-  border-color: var(--ui-mpu-red);
-  background: var(--ui-mpu-red);
+  border-color: var(--ui-mpu-red-fill);
+  background: var(--ui-mpu-red-fill);
 }
 
 .ui-mpu__layers {
@@ -496,21 +507,21 @@ const MPU_CSS = `
   border: 1px solid var(--ui-mpu-border);
   border-radius: var(--jk-radius-pill, 999px);
   color: var(--ui-mpu-muted);
-  font-size: 10px;
+  font-size: 11.5px;
 }
 
 .ui-mpu__layer-digest {
   overflow: hidden;
   color: var(--ui-mpu-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
+  font-size: 11.5px;
   text-overflow: ellipsis;
 }
 
 .ui-mpu__layer-size {
   flex-shrink: 0;
   color: var(--ui-mpu-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -530,7 +541,7 @@ const MPU_CSS = `
 }
 
 .ui-mpu__layer--done .ui-mpu__bar-fill {
-  background: var(--ui-mpu-green);
+  background: var(--ui-mpu-green-fill);
 }
 
 .ui-mpu__layer--pending .ui-mpu__bar-fill,
@@ -571,7 +582,7 @@ const MPU_CSS = `
   align-items: center;
   gap: 5px;
   color: var(--ui-mpu-muted);
-  font-size: 12px;
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -586,7 +597,7 @@ const MPU_CSS = `
   gap: 8px;
   flex: 1;
   color: var(--ui-mpu-muted);
-  font-size: 12px;
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -602,18 +613,18 @@ const MPU_CSS = `
   flex: 1;
   min-width: 0;
   color: var(--ui-mpu-red);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .ui-mpu .ui-mpu__btn {
   flex-shrink: 0;
-  padding: 4px 14px;
+  min-height: 28px; padding: 0 14px;
   border: 0;
-  border-radius: var(--jk-radius-pill, 999px);
+  border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-mpu-primary);
   color: var(--ui-mpu-on-primary);
   font: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   transition: opacity 150ms ease;

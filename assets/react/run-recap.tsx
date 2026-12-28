@@ -115,7 +115,14 @@ const AGR_CSS = `
   --ui-arcp-focus: var(--jk-focus, #2563eb);
   --ui-arcp-blue: var(--jk-blue, #2563eb);
   --ui-arcp-green: var(--jk-green-text, #15803d);
+  --ui-arcp-green-fill: var(--jk-green, #0abe3a);
   --ui-arcp-red: var(--jk-red-text, #c81e1e);
+  --ui-arcp-red-fill: var(--jk-red, #f44712);
+  --ui-arcp-primary: var(--jk-primary, #18181b);
+  --ui-arcp-on-primary: var(--jk-on-primary, #ffffff);
+  --ui-arcp-tray: var(--jk-fill, #f6f6f7);
+  --ui-arcp-red-tint: var(--jk-pink-tint, #fde8ee);
+  --ui-arcp-blue-tint: var(--jk-p-e0effc, #e0effc);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-arcp {
   --ui-arcp-surface: var(--jk-surface, #18181b);
@@ -125,7 +132,14 @@ const AGR_CSS = `
   --ui-arcp-focus: var(--jk-focus, #60a5fa);
   --ui-arcp-blue: var(--jk-blue, #60a5fa);
   --ui-arcp-green: var(--jk-green-text, #4ade80);
+  --ui-arcp-green-fill: var(--jk-green, #0abe3a);
   --ui-arcp-red: var(--jk-red-text, #f87171);
+  --ui-arcp-red-fill: var(--jk-red, #f44712);
+  --ui-arcp-primary: var(--jk-primary, #fafafa);
+  --ui-arcp-on-primary: var(--jk-on-primary, #18181b);
+  --ui-arcp-tray: var(--jk-fill, #282829);
+  --ui-arcp-red-tint: var(--jk-pink-tint, #3b2c30);
+  --ui-arcp-blue-tint: var(--jk-p-e0effc, #28343d);
 }
 .ui-arcp {
   border: 1px solid var(--ui-arcp-border);
@@ -141,8 +155,8 @@ const AGR_CSS = `
   gap: 10px;
   padding: 12px 16px;
 }
-.ui-arcp__title { font-size: 13px; font-weight: 600; }
-.ui-arcp__range { font-size: 11px; color: var(--ui-arcp-muted); }
+.ui-arcp__title { font-size: 15px; font-weight: 700; }
+.ui-arcp__range { font-size: 12px; color: var(--ui-arcp-muted); }
 .ui-arcp__chart {
   position: relative;
   display: flex;
@@ -159,8 +173,8 @@ const AGR_CSS = `
   transition: height 240ms ease;
 }
 .ui-arcp__bar--needs { background: var(--ui-arcp-blue); }
-.ui-arcp__bar--failed { background: var(--ui-arcp-red); }
-.ui-arcp__bar--done { background: var(--ui-arcp-green); opacity: 0.55; }
+.ui-arcp__bar--failed { background: var(--ui-arcp-red-fill); }
+.ui-arcp__bar--done { background: var(--ui-arcp-green-fill); opacity: 0.55; }
 .ui-arcp__board {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
@@ -168,31 +182,31 @@ const AGR_CSS = `
   padding: 4px 16px 16px;
 }
 .ui-arcp__lane {
-  border: 1px solid var(--ui-arcp-border);
+  border: 0;
   border-radius: var(--jk-radius, 10px);
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: hidden; background: var(--ui-arcp-tray);
 }
 .ui-arcp__lanehead {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--ui-arcp-border);
-  font-size: 11px;
+  padding: 10px 12px 2px;
+  border-bottom: 0;
+  font-size: 13px;
   font-weight: 600;
 }
 .ui-arcp__lanecount {
-  font-size: 10px;
-  font-weight: 500;
+  font-size: 11.5px;
+  font-weight: 650;
   color: var(--ui-arcp-muted);
-  border: 1px solid var(--ui-arcp-border);
+  border: 0;
   border-radius: var(--jk-radius-pill, 999px);
-  padding: 1px 6px;
+  padding: 0;
 }
-.ui-arcp__lane--needs .ui-arcp__lanecount { color: var(--ui-arcp-blue); border-color: var(--ui-arcp-blue); }
-.ui-arcp__lane--failed .ui-arcp__lanecount { color: var(--ui-arcp-red); border-color: var(--ui-arcp-red); }
+.ui-arcp__lane--needs .ui-arcp__lanecount { color: var(--ui-arcp-blue);  }
+.ui-arcp__lane--failed .ui-arcp__lanecount { color: var(--ui-arcp-red);  }
 .ui-arcp__cards {
   list-style: none;
   margin: 0;
@@ -207,7 +221,7 @@ const AGR_CSS = `
   padding: 8px 9px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 4px; background: var(--ui-arcp-surface);
 }
 .ui-arcp__card--enter { animation: ui-arcp-in 240ms ease both; }
 @keyframes ui-arcp-in {
@@ -219,23 +233,23 @@ const AGR_CSS = `
 .ui-arcp__ctitle {
   flex: 1;
   min-width: 0;
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 550;
   overflow-wrap: anywhere;
 }
 .ui-arcp__count {
   flex: none;
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ui-arcp-muted);
   font-variant-numeric: tabular-nums;
 }
-.ui-arcp__detail { font-size: 10.5px; color: var(--ui-arcp-muted); }
+.ui-arcp__detail { font-size: 12px; color: var(--ui-arcp-muted); }
 .ui-arcp__foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
-.ui-arcp__error { flex-basis: 100%; font-size: 10px; color: var(--ui-arcp-red); }
-.ui-arcp__empty { padding: 4px 2px; font-size: 10.5px; color: var(--ui-arcp-muted); }
-.ui-arcp__time { font-size: 9.5px; color: var(--ui-arcp-muted); }
+.ui-arcp__error { flex-basis: 100%; font-size: 11.5px; color: var(--ui-arcp-red); }
+.ui-arcp__empty { padding: 4px 2px; font-size: 12px; color: var(--ui-arcp-muted); }
+.ui-arcp__time { font-size: 11px; color: var(--ui-arcp-muted); }
 .ui-arcp__acted {
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ui-arcp-green);
   display: inline-flex;
   align-items: center;
@@ -245,10 +259,10 @@ const AGR_CSS = `
   margin-left: auto;
   border: 1px solid var(--ui-arcp-border);
   background: none;
-  border-radius: var(--jk-radius-xs, 6px);
-  padding: 3px 9px;
+  border-radius: var(--jk-radius-s, 8px);
+  min-height: 28px; padding: 0 10px;
   font-family: inherit;
-  font-size: 10.5px;
+  font-size: 12.5px;
   cursor: pointer;
   color: inherit;
   display: inline-flex;
@@ -257,8 +271,8 @@ const AGR_CSS = `
 }
 .ui-arcp .ui-arcp__btn:hover:not(:disabled) { border-color: var(--ui-arcp-muted); }
 .ui-arcp .ui-arcp__btn:disabled { opacity: 0.55; cursor: default; }
-.ui-arcp .ui-arcp__btn--primary { border-color: var(--ui-arcp-focus); font-weight: 600; }
-.ui-arcp .ui-arcp__btn--retry { border-color: var(--ui-arcp-red); color: var(--ui-arcp-red); }
+.ui-arcp .ui-arcp__btn--primary { border-color: var(--ui-arcp-primary); font-weight: 600; background: var(--ui-arcp-primary); color: var(--ui-arcp-on-primary); }
+.ui-arcp .ui-arcp__btn--retry {  color: var(--ui-arcp-red); }
 .ui-arcp__spin {
   width: 9px;
   height: 9px;
@@ -273,7 +287,7 @@ const AGR_CSS = `
   background: none;
   padding: 2px 4px;
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ui-arcp-muted);
   cursor: pointer;
   border-radius: 4px;
@@ -288,7 +302,7 @@ const AGR_CSS = `
   padding: 2px 4px;
   background: none;
   font-family: inherit;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--ui-arcp-muted);
   cursor: pointer;
 }

@@ -91,7 +91,7 @@ const TINT: Record<ContextBlock["kind"], string> = {
   memory: "#be185d",
   file: "#0f766e",
   chat: "#2563eb",
-  result: "#b45309",
+  result: "#e08600",
   summary: "#9333ea",
 };
 
@@ -112,6 +112,8 @@ const CM_CSS = `
   --ui-cmap-focus: var(--jk-focus, #2563eb);
   --ui-cmap-amber: var(--jk-warm-text, #b45309);
   --ui-cmap-red: var(--jk-red-text, #c81e1e);
+  --ui-cmap-track: var(--jk-p-f2f3f4, #f2f3f4);
+  --ui-cmap-chip: var(--jk-surface, #ffffff);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-cmap {
   --ui-cmap-surface: var(--jk-surface, #18181b);
@@ -122,9 +124,11 @@ const CM_CSS = `
   --ui-cmap-focus: var(--jk-focus, #60a5fa);
   --ui-cmap-amber: var(--jk-warm-text, #fbbf24);
   --ui-cmap-red: var(--jk-red-text, #f87171);
+  --ui-cmap-track: var(--jk-p-f2f3f4, #2b2b2c);
+  --ui-cmap-chip: var(--jk-surface, #3f3f46);
 }
 .ui-cmap {
-  --ui-cmap-mono: ui-monospace, "SF Mono", monospace;
+  --ui-cmap-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
   display: block;
   color: var(--ui-cmap-ink);
   font-family: ui-sans-serif, system-ui, sans-serif;
@@ -134,55 +138,55 @@ const CM_CSS = `
   overflow: hidden;
 }
 .ui-cmap__tray { display: flex; align-items: center; gap: 8px; padding: 10px 13px; border-bottom: 1px solid var(--ui-cmap-border); }
-.ui-cmap__title { font-size: 12.5px; font-weight: 650; }
-.ui-cmap__model { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 600; color: var(--ui-cmap-muted); border: 1px solid var(--ui-cmap-border); border-radius: var(--jk-radius-pill, 999px); padding: 1px 7px; }
+.ui-cmap__title { font-size: 15px; font-weight: 700; }
+.ui-cmap__model { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--ui-cmap-muted); border: 1px solid var(--ui-cmap-border); border-radius: var(--jk-radius-pill, 999px); padding: 1px 7px; }
 .ui-cmap__model svg { width: 11px; height: 11px; }
 .ui-cmap__agents {
   display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 0 0 0 8px;
   border: 1px solid var(--ui-cmap-border); border-radius: var(--jk-radius-xs, 6px); background: var(--ui-cmap-soft);
 }
 .ui-cmap__agents svg { width: 11px; height: 11px; }
-.ui-cmap__agents select { border: 0; background: none; color: inherit; font: inherit; font-size: 11px; font-weight: 600; padding: 3px 4px; cursor: pointer; }
+.ui-cmap__agents select { border: 0; background: none; color: inherit; font: inherit; font-size: 12px; font-weight: 600; padding: 3px 4px; cursor: pointer; }
 .ui-cmap__agent-dot { width: 8px; height: 8px; border-radius: 3px; flex: none; }
-.ui-cmap__status { font-size: 10px; font-weight: 650; color: var(--ui-cmap-amber); flex: none; }
-.ui-cmap__bar { display: flex; align-items: center; gap: 8px; padding: 8px 13px 0; font-size: 10.5px; font-family: var(--ui-cmap-mono); color: var(--ui-cmap-muted); }
+.ui-cmap__status { font-size: 11.5px; font-weight: 650; color: var(--ui-cmap-amber); flex: none; }
+.ui-cmap__bar { display: flex; align-items: center; gap: 8px; padding: 8px 13px 0; font-size: 12px; font-family: inherit; color: var(--ui-cmap-muted); }
 .ui-cmap__pct { margin-left: auto; font-weight: 650; color: var(--ui-cmap-ink); }
 .ui-cmap__pct--over { color: var(--ui-cmap-red); }
-.ui-cmap__switch { display: inline-flex; border: 1px solid var(--ui-cmap-border); border-radius: var(--jk-radius-xs, 6px); overflow: hidden; flex: none; }
+.ui-cmap__switch { display: inline-flex; border: 0; border-radius: var(--jk-radius-s, 8px);  flex: none; gap: 2px; padding: 2px; background: var(--ui-cmap-track); }
 .ui-cmap__switch button {
-  font-size: 9.5px; font-weight: 650; padding: 2px 8px; border: 0; cursor: pointer;
-  background: var(--ui-cmap-soft); color: var(--ui-cmap-muted);
+  font-size: 12.5px; font-weight: 600; padding: 0 10px; border: 0; cursor: pointer;
+  background: transparent; color: var(--ui-cmap-muted); min-height: 24px; border-radius: var(--jk-radius-xs, 6px); font-family: inherit;
 }
-.ui-cmap__switch button + button { border-left: 1px solid var(--ui-cmap-border); }
-.ui-cmap__switch button[aria-pressed="true"] { background: var(--ui-cmap-ink); color: var(--ui-cmap-surface); }
+.ui-cmap__switch button + button {  }
+.ui-cmap__switch button[aria-pressed="true"] { background: var(--ui-cmap-chip); color: var(--ui-cmap-ink); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.08); border-color: transparent; }
 .ui-cmap__map { position: relative; margin: 8px 13px 0; height: ${MAP_H}px;  }
 .ui-cmap .ui-cmap__tile {
   position: absolute; border-radius: var(--jk-radius-xs, 6px); padding: 5px 6px; overflow: hidden;
-  border: 1.5px solid var(--ui-cmap-surface); cursor: pointer; text-align: left;
-  display: flex; flex-direction: column; gap: 1px; color: white;
-  transition: filter 0.12s ease;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--ui-cmap-surface)); cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; gap: 1px; color: var(--ui-cmap-ink);
+  transition: filter 0.12s ease; background: color-mix(in srgb, var(--tone) 20%, var(--ui-cmap-surface));
 }
-.ui-cmap .ui-cmap__tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px white; }
-.ui-cmap .ui-cmap__tile:hover { filter: brightness(1.1); }
+.ui-cmap .ui-cmap__tile[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--tone); border-color: var(--tone); }
+.ui-cmap .ui-cmap__tile:hover { filter: brightness(0.97); }
 .ui-cmap .ui-cmap__tile:focus-visible { outline: 2px solid var(--ui-cmap-focus); outline-offset: 1px; z-index: 2; }
 .ui-cmap__tile-label {
-  font-size: 9.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   display: flex; align-items: center; gap: 3px;
 }
 .ui-cmap__tile-label svg { width: 10px; height: 10px; flex: none; }
-.ui-cmap__tile-tok { font-size: 8.5px; font-family: var(--ui-cmap-mono); opacity: 0.85; }
-.ui-cmap .ui-cmap__tile--mark { outline: 1.5px dashed rgba(255,255,255,0.7); outline-offset: -3px; }
+.ui-cmap__tile-tok { font-size: 11px; font-family: var(--ui-cmap-mono); opacity: 0.85; }
+.ui-cmap .ui-cmap__tile--mark { outline: 1.5px dashed color-mix(in srgb, var(--tone) 70%, transparent); outline-offset: -3px; }
 .ui-cmap__tip {
   position: absolute; z-index: 5; pointer-events: none; background: var(--ui-cmap-ink); color: var(--ui-cmap-surface);
-  border-radius: var(--jk-radius-xs, 6px); padding: 5px 8px; font-size: 9.5px; line-height: 1.45; max-width: 160px;
+  border-radius: var(--jk-radius-xs, 6px); padding: 5px 8px; font-size: 11px; line-height: 1.45; max-width: 160px;
   box-shadow: 0 6px 18px rgba(0,0,0,0.18);
 }
 .ui-cmap__tip-item { display: flex; align-items: center; gap: 4px; }
 .ui-cmap__tip-item svg { width: 9px; height: 9px; flex: none; }
-.ui-cmap__foot { display: flex; align-items: center; gap: 8px; padding: 9px 13px; margin-top: 8px; border-top: 1px solid var(--ui-cmap-border); font-size: 10.5px; color: var(--ui-cmap-muted); }
+.ui-cmap__foot { display: flex; align-items: center; gap: 8px; padding: 9px 13px; margin-top: 8px; border-top: 1px solid var(--ui-cmap-border); font-size: 12px; color: var(--ui-cmap-muted); }
 .ui-cmap__foot svg { width: 11px; height: 11px; flex: none; }
 .ui-cmap__foot strong { color: var(--ui-cmap-ink); font-weight: 650; }
-.ui-cmap__free { flex: none; display: inline-flex; align-items: center; gap: 4px; font-family: var(--ui-cmap-mono); font-size: 9.5px; border: 1px dashed var(--ui-cmap-border); border-radius: var(--jk-radius-xs, 6px); padding: 1px 6px; }
+.ui-cmap__free { flex: none; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; font-size: 11px; border: 1px dashed var(--ui-cmap-border); border-radius: var(--jk-radius-xs, 6px); padding: 1px 6px; }
 `;
 
 type Tile = { b: ContextBlock; x: number; y: number; w: number; h: number };
@@ -352,7 +356,7 @@ export function ContextLayout({
                 top: t.y,
                 width: `${(t.w / MAP_W) * 100}%`,
                 height: t.h,
-                background: TINT[t.b.kind],
+                ["--tone" as string]: TINT[t.b.kind],
                 opacity: isDropped ? 0.45 : 1,
               }}
               aria-pressed={picked === t.b.id}

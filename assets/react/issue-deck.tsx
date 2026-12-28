@@ -99,6 +99,7 @@ const AIS_CSS = `
   --ui-aisk-focus: var(--jk-focus, #2563eb);
   --ui-aisk-green: var(--jk-green-text, #15803d);
   --ui-aisk-amber: var(--jk-warm-text, #b45309);
+  --ui-aisk-amber-fill: var(--jk-yellow, #f9b000);
   --ui-aisk-red: var(--jk-red-text, #c81e1e);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-aisk {
@@ -109,6 +110,7 @@ const AIS_CSS = `
   --ui-aisk-focus: var(--jk-focus, #60a5fa);
   --ui-aisk-green: var(--jk-green-text, #4ade80);
   --ui-aisk-amber: var(--jk-warm-text, #fbbf24);
+  --ui-aisk-amber-fill: var(--jk-yellow, #f9b000);
   --ui-aisk-red: var(--jk-red-text, #f87171);
 }
 .ui-aisk {
@@ -143,16 +145,16 @@ const AIS_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-aisk-muted);
   border: 1px solid var(--ui-aisk-border);
   border-radius: var(--jk-radius-pill, 999px);
   padding: 1px 8px;
   white-space: nowrap;
 }
-.ui-aisk__time { font-size: 11px; color: var(--ui-aisk-muted); margin-left: auto; white-space: nowrap; }
-.ui-aisk__title { font-size: 13.5px; font-weight: 600; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
-.ui-aisk__text { font-size: 12px; line-height: 1.5; margin: 0; color: var(--ui-aisk-muted); }
+.ui-aisk__time { font-size: 12px; color: var(--ui-aisk-muted); margin-left: auto; white-space: nowrap; }
+.ui-aisk__title { font-size: 15px; font-weight: 700; line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
+.ui-aisk__text { font-size: 12.5px; line-height: 1.5; margin: 0; color: var(--ui-aisk-muted); }
 .ui-aisk__meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ui-aisk__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
 .ui-aisk__bar { width: 4px; border-radius: 1.5px; background: color-mix(in srgb, var(--ui-aisk-ink) 14%, transparent); }
@@ -160,32 +162,32 @@ const AIS_CSS = `
 .ui-aisk__bar:nth-child(2) { height: 8px; }
 .ui-aisk__bar:nth-child(3) { height: 11px; }
 .ui-aisk__bar--on { background: var(--ui-aisk-ink); }
-.ui-aisk__bar--hot { background: var(--ui-aisk-amber); }
-.ui-aisk__users { font-size: 11.5px; color: var(--ui-aisk-muted); }
+.ui-aisk__bar--hot { background: var(--ui-aisk-amber-fill); }
+.ui-aisk__users { font-size: 12.5px; color: var(--ui-aisk-muted); }
 .ui-aisk__users b { color: var(--ui-aisk-ink); font-weight: 600; }
-.ui-aisk__diff { font-size: 11.5px; font-family: ui-monospace, monospace; }
+.ui-aisk__diff { font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace; }
 .ui-aisk__add { color: var(--ui-aisk-green); }
 .ui-aisk__del { color: var(--ui-aisk-red); }
-.ui-aisk__owner { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 11.5px; }
+.ui-aisk__owner { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12.5px; }
 .ui-aisk__omark { display: grid; grid-template-columns: repeat(4, 3px); gap: 1px; }
 .ui-aisk__ocell { width: 3px; height: 3px; border-radius: 0.5px; background: color-mix(in srgb, currentColor 25%, transparent); }
 .ui-aisk__ocell--on { background: currentColor; }
 .ui-aisk__oname { color: var(--ui-aisk-muted); }
 .ui-aisk__owner--working .ui-aisk__omark { animation: ui-aisk-twinkle 1.4s ease-in-out infinite; }
 @keyframes ui-aisk-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
-.ui-aisk__pos { margin-right: 4px; font-size: 11px; color: var(--ui-aisk-muted); font-variant-numeric: tabular-nums; }
+.ui-aisk__pos { margin-right: 4px; font-size: 12px; color: var(--ui-aisk-muted); font-variant-numeric: tabular-nums; }
 .ui-aisk__nav { display: flex; align-items: center; gap: 4px; margin-top: 8px; justify-content: flex-end; }
 .ui-aisk .ui-aisk__navbtn {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border: 1px solid var(--ui-aisk-border);
-  border-radius: var(--jk-radius-xs, 6px);
+  border-radius: var(--jk-radius-s, 8px);
   background: transparent;
   color: var(--ui-aisk-muted);
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1;
 }
 .ui-aisk .ui-aisk__navbtn:hover { color: var(--ui-aisk-ink); border-color: var(--ui-aisk-ink); }
@@ -206,7 +208,7 @@ const AIS_CSS = `
   cursor: pointer;
   font: inherit;
   color: inherit;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-aisk-muted);
   overflow: hidden;
   white-space: nowrap;

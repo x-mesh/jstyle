@@ -356,6 +356,8 @@ const MU_CSS = `
   --ui-mu-focus: var(--jk-focus, #2563eb);
   --ui-mu-green: var(--jk-green-text, #15803d);
   --ui-mu-red: var(--jk-red-text, #c81e1e);
+  --ui-mu-track: var(--jk-p-f2f3f4, #f2f3f4);
+  --ui-mu-chip: var(--jk-surface, #ffffff);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-mu {
   --ui-mu-surface: var(--jk-surface, #18181b);
@@ -366,6 +368,8 @@ const MU_CSS = `
   --ui-mu-focus: var(--jk-focus, #60a5fa);
   --ui-mu-green: var(--jk-green-text, #4ade80);
   --ui-mu-red: var(--jk-red-text, #f87171);
+  --ui-mu-track: var(--jk-p-f2f3f4, #2b2b2c);
+  --ui-mu-chip: var(--jk-surface, #3f3f46);
 }
 .ui-mu {
   display: flex;
@@ -387,8 +391,8 @@ const MU_CSS = `
 }
 .ui-mu__title {
   margin: 0;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--ui-mu-muted);
 }
 .ui-mu__total-row {
@@ -406,7 +410,7 @@ const MU_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 550;
 }
 .ui-mu__delta--up { color: var(--ui-mu-green); }
@@ -414,28 +418,28 @@ const MU_CSS = `
 .ui-mu__switch {
   display: inline-flex;
   gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--ui-mu-border);
-  border-radius: var(--jk-radius-pill, 999px);
-  background: var(--ui-mu-soft);
+  padding: 2px;
+  border: 0;
+  border-radius: var(--jk-radius-s, 8px);
+  background: var(--ui-mu-track);
 }
 .ui-mu .ui-mu__switch-btn {
   appearance: none;
   border: 0;
-  border-radius: var(--jk-radius-pill, 999px);
-  padding: 5px 12px;
+  border-radius: var(--jk-radius-xs, 6px);
+  padding: 0 10px;
   font: inherit;
   font-size: 12.5px;
-  font-weight: 550;
+  font-weight: 600;
   color: var(--ui-mu-muted);
   background: transparent;
   cursor: pointer;
-  transition: background 120ms ease, color 120ms ease;
+  transition: background 120ms ease, color 120ms ease; min-height: 24px;
 }
 .ui-mu .ui-mu__switch-btn[aria-pressed="true"] {
   color: var(--ui-mu-ink);
-  background: var(--ui-mu-surface);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  background: var(--ui-mu-chip);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.08); border-color: transparent;
 }
 .ui-mu .ui-mu__switch-btn:focus-visible {
   outline: 2px solid var(--ui-mu-focus);
@@ -460,7 +464,7 @@ const MU_CSS = `
   flex-direction: column-reverse;
   width: 100%;
   max-width: 56px;
-  height: 220px;
+  height: 148px;
   padding: 0;
   border: 0;
   border-radius: var(--jk-radius-s, 8px);
@@ -482,7 +486,7 @@ const MU_CSS = `
   justify-content: center;
   width: 18px;
   height: 18px;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1;
 }
 .ui-mu__name {
@@ -490,7 +494,7 @@ const MU_CSS = `
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 550;
   color: var(--ui-mu-muted);
 }
@@ -531,7 +535,7 @@ const MU_CSS = `
   padding-bottom: 8px;
   margin-bottom: 6px;
   border-bottom: 1px solid var(--ui-mu-border);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 .ui-mu__card-total {
   margin-left: auto;
@@ -542,7 +546,7 @@ const MU_CSS = `
   align-items: center;
   gap: 7px;
   padding: 3px 0;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .ui-mu__dot {
   flex: none;
@@ -568,7 +572,7 @@ const MU_CSS = `
 .ui-mu__tasks { display: flex; flex-direction: column; gap: 8px; }
 .ui-mu__tasks-title {
   margin: 0;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 550;
   color: var(--ui-mu-muted);
 }
@@ -584,7 +588,7 @@ const MU_CSS = `
   padding: 8px 10px;
   border: 1px solid var(--ui-mu-border);
   border-radius: var(--jk-radius-s, 8px);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .ui-mu__task-icon {
   display: inline-flex;

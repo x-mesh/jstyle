@@ -75,10 +75,10 @@ const LABELS: TokenTraceLabels = {
 
 const KIND_COLOR: Record<TraceKind, string> = {
   load: "#64748b",
-  tokenize: "#b45309",
+  tokenize: "#e08600",
   prefill: "#2563eb",
   cache: "#7c3aed",
-  decode: "#15803d",
+  decode: "#0abe3a",
   stream: "#0f766e",
   other: "#6b7280",
 };
@@ -184,7 +184,7 @@ export function TokenTrace({
                   style={{
                     left: pct(step.start),
                     width: pct(width),
-                    background: KIND_COLOR[kind],
+                    ["--tone" as string]: KIND_COLOR[kind],
                   }}
                   title={`${step.label} · ${words.between(words.time(step.start), words.time(end))}`}
                 >
@@ -262,17 +262,17 @@ const TRACE_CSS = `
 .ui-it__model-text { min-width: 0; }
 .ui-it__model-name {
   margin: 0;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.ui-it__model-detail { margin: 2px 0 0; font-size: 12px; color: var(--ui-it-muted); }
+.ui-it__model-detail { margin: 2px 0 0; font-size: 12.5px; color: var(--ui-it-muted); }
 .ui-it__stats { display: flex; gap: 16px; margin: 0; flex: none; }
 .ui-it__stat { text-align: right; }
 .ui-it__stat dt {
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--ui-it-muted);
@@ -294,7 +294,7 @@ const TRACE_CSS = `
   margin-bottom: 6px;
   display: flex;
   align-items: center;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-it-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -331,7 +331,7 @@ const TRACE_CSS = `
   min-width: 3px;
   box-sizing: border-box;
   overflow: hidden;
-  transition: width 0.2s ease;
+  transition: width 0.2s ease; background: color-mix(in srgb, var(--tone) 18%, var(--ui-it-surface)); border: 1px solid color-mix(in srgb, var(--tone) 42%, var(--ui-it-surface));
 }
 .ui-it__bar[data-running] { animation: ui-it-pulse 1.4s ease-in-out infinite; }
 @keyframes ui-it-pulse {
@@ -342,9 +342,9 @@ const TRACE_CSS = `
   padding: 0 7px;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
-  color: white;
+  color: var(--ui-it-ink);
   white-space: nowrap;
 }
 .ui-it__axis { position: relative; height: 16px; margin-top: 2px; }
@@ -352,7 +352,7 @@ const TRACE_CSS = `
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ui-it-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

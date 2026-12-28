@@ -79,6 +79,8 @@ const BT_CSS = `
   --ui-bt-muted: var(--jk-sub, #71717a);
   --ui-bt-green: var(--jk-green-text, #15803d);
   --ui-bt-red: var(--jk-red-text, #c81e1e);
+  --ui-bt-green-fill: var(--jk-green, #0abe3a);
+  --ui-bt-red-fill: var(--jk-red, #f44712);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-bt {
   --ui-bt-surface: var(--jk-surface, #18181b);
@@ -88,6 +90,8 @@ const BT_CSS = `
   --ui-bt-muted: var(--jk-sub, #a1a1aa);
   --ui-bt-green: var(--jk-green-text, #4ade80);
   --ui-bt-red: var(--jk-red-text, #f87171);
+  --ui-bt-green-fill: var(--jk-green, #0abe3a);
+  --ui-bt-red-fill: var(--jk-red, #f44712);
 }
 .ui-bt {
   color: var(--ui-bt-ink);
@@ -97,25 +101,25 @@ const BT_CSS = `
 .ui-bt__head { display: flex; align-items: center; gap: 10px; }
 .ui-bt__mark { display: grid; grid-template-columns: repeat(4, 5px); grid-auto-rows: 5px; gap: 1.5px; flex: none; }
 .ui-bt__mark i { border-radius: 1px; background: var(--ui-bt-border); }
-.ui-bt__mark .i--on { background: var(--ui-bt-agent, var(--ui-bt-green)); }
+.ui-bt__mark .i--on { background: var(--ui-bt-agent, var(--ui-bt-green-fill)); }
 .ui-bt__htext { min-width: 0; flex: 1; }
-.ui-bt__title { font-size: 13.5px; font-weight: 800; }
-.ui-bt__question { font-size: 11px; color: var(--ui-bt-muted); margin-top: 1px; line-height: 1.4; }
+.ui-bt__title { font-size: 15px; font-weight: 700; }
+.ui-bt__question { font-size: 12px; color: var(--ui-bt-muted); margin-top: 1px; line-height: 1.4; }
 .ui-bt__chart { margin-top: 12px; border: 1px solid var(--ui-bt-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-bt-soft); padding: 8px 10px; display: flex; gap: 8px; }
-.ui-bt__ends { flex: none; max-width: 35%; display: flex; flex-direction: column; justify-content: space-between; font-size: 10px; font-weight: 600; color: var(--ui-bt-muted); }
+.ui-bt__ends { flex: none; max-width: 35%; display: flex; flex-direction: column; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: var(--ui-bt-muted); }
 .ui-bt__line { flex: 1; min-width: 0; }
 .ui-bt__rows { margin-top: 10px; display: grid; gap: 2px; }
 .ui-bt__row { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: var(--jk-radius, 10px); }
 .ui-bt__row:hover { background: var(--ui-bt-soft); }
-.ui-bt__sicon { width: 24px; height: 24px; border-radius: var(--jk-radius-xs, 6px); border: 1px solid var(--ui-bt-border); background: var(--ui-bt-surface); display: grid; place-items: center; font-size: 11px; flex: none; overflow: hidden; }
+.ui-bt__sicon { width: 24px; height: 24px; border-radius: var(--jk-radius-xs, 6px); border: 1px solid var(--ui-bt-border); background: var(--ui-bt-surface); display: grid; place-items: center; font-size: 12px; flex: none; overflow: hidden; }
 .ui-bt__sicon svg { width: 14px; height: 14px; }
 .ui-bt__sinfo { min-width: 0; flex: 1; }
-.ui-bt__stitle { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ui-bt__snote { font-size: 11px; color: var(--ui-bt-muted); line-height: 1.4; }
+.ui-bt__stitle { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-bt__snote { font-size: 12px; color: var(--ui-bt-muted); line-height: 1.4; }
 .ui-bt .ui-bt__stitle-link { color: inherit; text-decoration: none; }
 .ui-bt .ui-bt__stitle-link:hover { text-decoration: underline; }
-.ui-bt__sval { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }
-.ui-bt__delta { font-size: 9.5px; font-weight: 700; flex: none; font-variant-numeric: tabular-nums; }
+.ui-bt__sval { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }
+.ui-bt__delta { font-size: 11px; font-weight: 700; flex: none; font-variant-numeric: tabular-nums; }
 .ui-bt__delta--up { color: var(--ui-bt-green); }
 .ui-bt__delta--down { color: var(--ui-bt-red); }
 .ui-bt__bar { height: 8px; border-radius: var(--jk-radius-pill, 999px); background: linear-gradient(90deg, var(--ui-bt-soft) 25%, var(--ui-bt-border) 50%, var(--ui-bt-soft) 75%); background-size: 200% 100%; animation: ui-bt-shimmer 1.4s linear infinite; width: 62%; }
@@ -125,11 +129,11 @@ const BT_CSS = `
 @keyframes ui-bt-shimmer { to { background-position: -200% 0; } }
 @keyframes ui-bt-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .ui-bt__verdict { margin-top: 10px; border-top: 1px solid var(--ui-bt-border); padding-top: 10px; display: flex; align-items: center; gap: 10px; min-height: 42px; }
-.ui-bt__vlabel { font-size: 12.5px; font-weight: 800; flex: none; }
+.ui-bt__vlabel { font-size: 13.5px; font-weight: 800; flex: none; }
 .ui-bt__vtrack { flex: 1; height: 6px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-bt-soft); border: 1px solid var(--ui-bt-border); overflow: hidden; }
 .ui-bt__vfill { display: block; height: 100%; border-radius: var(--jk-radius-pill, 999px); transition: width 0.4s ease; }
-.ui-bt__vpct { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; flex: none; }
-.ui-bt__vsub { font-size: 9.5px; color: var(--ui-bt-muted); flex: none; }
+.ui-bt__vpct { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; flex: none; }
+.ui-bt__vsub { font-size: 11px; color: var(--ui-bt-muted); flex: none; }
 .ui-bt__vpending { display: flex; align-items: center; gap: 10px; width: 100%; }
 .ui-bt__vpending .ui-bt__vtrack { border-style: dashed; }
 @media (prefers-reduced-motion: reduce) {
@@ -156,7 +160,7 @@ export function ConfidenceTrail({
   const done = sources.length > 0 && pending === 0;
   const verdict = done && read.length > 0 ? clamp(read[read.length - 1].belief ?? 50) : null;
   const sure = verdict === null ? 0 : Math.round(Math.max(verdict, 100 - verdict));
-  const tone = verdict === null || verdict === 50 ? "var(--ui-bt-muted)" : verdict > 50 ? "var(--ui-bt-green)" : "var(--ui-bt-red)";
+  const tone = verdict === null || verdict === 50 ? "var(--ui-bt-muted)" : verdict > 50 ? "var(--ui-bt-green-fill)" : "var(--ui-bt-red-fill)";
 
   let lastB = prior;
   const rowsData = sources.map((s) => {

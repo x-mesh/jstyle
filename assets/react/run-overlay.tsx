@@ -118,13 +118,13 @@ const WRT_KIND_COLOR: Record<PhaseKind, string> = {
   trigger: "#475569",
   lookup: "#2563eb",
   agent: "#7c3aed",
-  approval: "#a34a06",
+  approval: "#e08600",
   action: "#0f766e",
   wait: "#6b7280",
   record: "#15803d",
 };
 
-const WRT_FAILED = "#c81e1e";
+const WRT_FAILED = "#f44712";
 
 const WRT_MIN = 60_000;
 const WRT_HOUR = 3_600_000;
@@ -200,6 +200,8 @@ const WRT_CSS = `
   --ui-wrt-muted: var(--jk-sub, #71717a);
   --ui-wrt-amber: var(--jk-warm-text, #b45309);
   --ui-wrt-red: var(--jk-red-text, #c81e1e);
+  --ui-wrt-red-fill: var(--jk-red, #f44712);
+  --ui-wrt-amber-fill: var(--jk-yellow, #f9b000);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-wrt {
   --ui-wrt-surface: var(--jk-surface, #18181b);
@@ -208,10 +210,12 @@ const WRT_CSS = `
   --ui-wrt-muted: var(--jk-sub, #a1a1aa);
   --ui-wrt-amber: var(--jk-warm-text, #fbbf24);
   --ui-wrt-red: var(--jk-red-text, #f87171);
+  --ui-wrt-red-fill: var(--jk-red, #f44712);
+  --ui-wrt-amber-fill: var(--jk-yellow, #f9b000);
 }
 .ui-wrt {
   --ui-wrt-label: 148px;
-  --ui-wrt-row: 32px;
+  --ui-wrt-row: 40px;
   container-type: inline-size;
   border: 1px solid var(--ui-wrt-border);
   border-radius: var(--jk-radius-l, 12px);
@@ -227,17 +231,17 @@ const WRT_CSS = `
   padding: 10px 14px;
   border-bottom: 1px solid var(--ui-wrt-border);
 }
-.ui-wrt__title { font-size: 12.5px; font-weight: 650; }
-.ui-wrt__sum { font-size: 11px; color: var(--ui-wrt-muted); }
+.ui-wrt__title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.ui-wrt__sum { font-size: 12px; color: var(--ui-wrt-muted); }
 .ui-wrt__sum b { font-weight: 650; color: var(--ui-wrt-ink); }
 .ui-wrt__shift { margin-left: auto; display: inline-flex; gap: 4px; }
 .ui-wrt .ui-wrt__sbtn {
   border: 1px solid var(--ui-wrt-border);
   background: transparent;
   color: var(--ui-wrt-ink);
-  border-radius: var(--jk-radius-xs, 6px);
-  width: 24px;
-  height: 24px;
+  border-radius: var(--jk-radius-s, 8px);
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -255,7 +259,7 @@ const WRT_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ui-wrt-muted);
 }
 .ui-wrt__ldot { width: 7px; height: 7px; border-radius: 2px; }
@@ -273,20 +277,20 @@ const WRT_CSS = `
 }
 .ui-wrt__lrow:last-child { border-bottom: none; }
 .ui-wrt__lname {
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .ui-wrt__lsub {
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--ui-wrt-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.ui-wrt__lrow[data-sched] .ui-wrt__lname { opacity: 0.55; }
+.ui-wrt__lrow[data-sched] .ui-wrt__lname { color: var(--ui-wrt-muted);  }
 .ui-wrt__area { position: relative; flex: 1; min-width: 0; overflow: hidden; }
 .ui-wrt__grid, .ui-wrt__nowwrap {
   position: absolute;
@@ -298,18 +302,18 @@ const WRT_CSS = `
 .ui-wrt__ticklabel {
   position: absolute;
   top: 3px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--ui-wrt-muted);
   transform: translateX(-50%);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.ui-wrt__now { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--ui-wrt-red); }
+.ui-wrt__now { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--ui-wrt-red-fill); }
 .ui-wrt__nowtag {
   position: absolute;
   top: 2px;
   transform: translateX(-50%);
-  font-size: 8.5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--ui-wrt-red);
   background: var(--ui-wrt-surface);
@@ -327,17 +331,17 @@ const WRT_CSS = `
 .ui-wrt__row[data-clickable]:hover { background: color-mix(in srgb, var(--ui-wrt-muted) 6%, transparent); }
 .ui-wrt__seg {
   position: absolute;
-  top: 7px;
-  height: 18px;
+  top: 10px;
+  height: 20px;
   border-radius: 5px;
   min-width: 3px;
   display: flex;
   align-items: center;
   padding: 0 5px;
-  overflow: hidden;
+  overflow: hidden; background: color-mix(in srgb, var(--tone) 18%, var(--ui-wrt-surface)); border: 1px solid color-mix(in srgb, var(--tone) 42%, var(--ui-wrt-surface)); color: var(--ui-wrt-ink);
 }
 .ui-wrt__segtxt {
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -346,7 +350,7 @@ const WRT_CSS = `
 .ui-wrt__seg[data-status="pending"] { opacity: 0.4; }
 .ui-wrt__seg[data-status="running"] { opacity: 0.9; }
 .ui-wrt__seg[data-status="waiting"] {
-  outline: 1.5px dashed var(--ui-wrt-amber);
+  outline: 1.5px dashed var(--ui-wrt-amber-fill);
   outline-offset: 1px;
 }
 .ui-wrt__seg[data-open] {
@@ -355,9 +359,11 @@ const WRT_CSS = `
   -webkit-mask-image: linear-gradient(90deg, black 85%, transparent);
   mask-image: linear-gradient(90deg, black 85%, transparent);
 }
-.ui-wrt__row[data-sched] .ui-wrt__seg { opacity: 0.45; }
-.ui-wrt__empty { padding: 18px 14px; font-size: 11.5px; color: var(--ui-wrt-muted); }
+.ui-wrt__row[data-sched] .ui-wrt__seg { opacity: 0.85; border-style: dashed; }
+.ui-wrt__empty { padding: 18px 14px; font-size: 12.5px; color: var(--ui-wrt-muted); }
 @container (max-width: 480px) {
+  .ui-wrt__head { flex-wrap: wrap; gap: 4px 10px; }
+  .ui-wrt__sum { order: 3; flex: 1 1 100%; }
   .ui-wrt__axis .ui-wrt__ticklabel:nth-child(even) { display: none; }
 }
 .ui-wrt__axis { position: relative; height: 16px; margin-left: var(--ui-wrt-label); }
@@ -574,8 +580,7 @@ export function RunOverlay({
                       style={{
                         left: pct(start),
                         width: `${((end - start) / span) * 100}%`,
-                        background: p.status === "failed" ? WRT_FAILED : WRT_KIND_COLOR[p.kind],
-                        color: "#fff",
+                        ["--tone" as string]: p.status === "failed" ? WRT_FAILED : WRT_KIND_COLOR[p.kind],
                       }}
                       title={`${p.title}\n${wrtFmtTime(p.start)}${
                         p.end !== undefined ? `–${wrtFmtTime(p.end)}` : ` → ${text.now}`

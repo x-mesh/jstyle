@@ -132,6 +132,8 @@ const TFL_CSS = `
   --ui-tfl-ink: var(--jk-ink, #18181b);
   --ui-tfl-muted: var(--jk-sub, #71717a);
   --ui-tfl-focus: var(--jk-focus, #2563eb);
+  --ui-tfl-primary: var(--jk-primary, #18181b);
+  --ui-tfl-on-primary: var(--jk-on-primary, #ffffff);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-tfl {
   --ui-tfl-surface: var(--jk-surface, #18181b);
@@ -139,6 +141,8 @@ const TFL_CSS = `
   --ui-tfl-ink: var(--jk-ink, #fafafa);
   --ui-tfl-muted: var(--jk-sub, #a1a1aa);
   --ui-tfl-focus: var(--jk-focus, #60a5fa);
+  --ui-tfl-primary: var(--jk-primary, #fafafa);
+  --ui-tfl-on-primary: var(--jk-on-primary, #18181b);
 }
 .ui-tfl {
   position: relative;
@@ -156,8 +160,8 @@ const TFL_CSS = `
   margin-bottom: 12px;
 }
 .ui-tfl__title {
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 700;
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -165,7 +169,7 @@ const TFL_CSS = `
   white-space: nowrap;
 }
 .ui-tfl__tot {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-tfl-muted);
 }
 .ui-tfl__scroll {
@@ -208,8 +212,8 @@ const TFL_CSS = `
   outline-offset: 1px;
 }
 .ui-tfl .ui-tfl__card[aria-pressed="true"] {
-  border-color: var(--ui-tfl-focus);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-tfl-focus) 25%, transparent);
+  border-color: var(--ui-tfl-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-tfl-primary) 25%, transparent);
 }
 .ui-tfl__tile {
   display: grid;
@@ -231,7 +235,7 @@ const TFL_CSS = `
 }
 .ui-tfl__name {
   display: block;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 550;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -239,14 +243,14 @@ const TFL_CSS = `
 }
 .ui-tfl__path {
   display: block;
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ui-tfl-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ui-tfl__val {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-tfl-muted);
   flex-shrink: 0;
 }
@@ -261,7 +265,7 @@ const TFL_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ui-tfl-muted);
   border: 1px solid var(--ui-tfl-border);
   border-radius: var(--jk-radius-pill, 999px);
@@ -309,7 +313,7 @@ const TFL_CSS = `
   border: 1px solid var(--ui-tfl-border);
   border-radius: var(--jk-radius-s, 8px);
   padding: 6px 9px;
-  font-size: 10px;
+  font-size: 11.5px;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
   pointer-events: none;
   white-space: nowrap;
@@ -334,7 +338,7 @@ const TFL_CSS = `
   background: none;
   color: var(--ui-tfl-muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   text-align: left;
 }
 .ui-tfl button.ui-tfl__link {

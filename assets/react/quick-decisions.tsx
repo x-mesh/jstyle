@@ -280,7 +280,7 @@ const CSS = `
 }
 .ui-di__detail {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 20px;
   color: var(--ui-di-muted);
   white-space: pre-line;
@@ -304,7 +304,7 @@ const CSS = `
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-di-surface);
   box-shadow: inset 0 0 0 1px var(--ui-di-border);
-  font-size: 13px !important;
+  font-size: 13.5px !important;
   font-weight: 500;
   line-height: 20px;
   color: var(--ui-di-ink);
@@ -324,7 +324,7 @@ const CSS = `
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   line-height: 20px;
   max-width: 100%;
@@ -338,7 +338,7 @@ const CSS = `
   display: none;
   margin: 0;
   padding: 18px 20px;
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 20px;
   color: var(--ui-di-muted);
 }

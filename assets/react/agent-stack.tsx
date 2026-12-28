@@ -59,7 +59,7 @@ function initials(name: string) {
 function Logo({ agent, size }: { agent: GroupAgent; size: number }) {
   if (agent.logo) {
     return (
-      <span className="ui-agr__logo" style={{ width: size, height: size, fontSize: size * 0.4 }}>
+      <span className="ui-agr__logo" style={{ width: size, height: size, fontSize: Math.max(11, size * 0.4) }}>
         {agent.logo}
       </span>
     );
@@ -69,7 +69,7 @@ function Logo({ agent, size }: { agent: GroupAgent; size: number }) {
   return (
     <span
       className="ui-agr__logo"
-      style={{ width: size, height: size, fontSize: size * 0.36, background, color }}
+      style={{ width: size, height: size, fontSize: Math.max(11, size * 0.36), background, color }}
     >
       {initials(agent.name)}
     </span>
@@ -107,8 +107,12 @@ const GROUP_CSS = `
   --ui-agr-muted: var(--jk-sub, #71717a);
   --ui-agr-focus: var(--jk-focus, #2563eb);
   --ui-agr-blue: var(--jk-blue, #2563eb);
+  --ui-agr-blue-soft: var(--jk-p-f5fbff, #f5fbff);
   --ui-agr-green: var(--jk-green-text, #15803d);
   --ui-agr-amber: var(--jk-warm-text, #b45309);
+  --ui-agr-primary: var(--jk-primary, #18181b);
+  --ui-agr-on-primary: var(--jk-on-primary, #ffffff);
+  --ui-agr-amber-fill: var(--jk-yellow, #f9b000);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-agr {
   --ui-agr-surface: var(--jk-surface, #18181b);
@@ -117,8 +121,12 @@ const GROUP_CSS = `
   --ui-agr-muted: var(--jk-sub, #a1a1aa);
   --ui-agr-focus: var(--jk-focus, #60a5fa);
   --ui-agr-blue: var(--jk-blue, #60a5fa);
+  --ui-agr-blue-soft: var(--jk-p-f5fbff, #202427);
   --ui-agr-green: var(--jk-green-text, #4ade80);
   --ui-agr-amber: var(--jk-warm-text, #fbbf24);
+  --ui-agr-primary: var(--jk-primary, #fafafa);
+  --ui-agr-on-primary: var(--jk-on-primary, #18181b);
+  --ui-agr-amber-fill: var(--jk-yellow, #f9b000);
 }
 .ui-agr {
   display: inline-flex;
@@ -153,13 +161,13 @@ const GROUP_CSS = `
   background: var(--ui-agr-surface);
   color: inherit;
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 550;
   cursor: pointer;
   box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
 }
 
-.ui-agr .ui-agr__pill:hover { border-color: color-mix(in srgb, var(--ui-agr-focus) 40%, var(--ui-agr-border)); }
+.ui-agr .ui-agr__pill:hover { border-color: color-mix(in srgb, var(--ui-agr-primary) 40%, var(--ui-agr-border)); }
 .ui-agr .ui-agr__pill:focus-visible { outline: 2px solid var(--ui-agr-focus); outline-offset: 2px; }
 
 .ui-agr__stack { display: flex; }
@@ -177,7 +185,7 @@ const GROUP_CSS = `
   border-radius: var(--jk-radius-pill, 999px);
   background: color-mix(in srgb, var(--ui-agr-muted) 14%, var(--ui-agr-surface));
   color: var(--ui-agr-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
   box-shadow: 0 0 0 2px var(--ui-agr-surface);
 }
@@ -199,15 +207,15 @@ const GROUP_CSS = `
 }
 
 .ui-agr__cardhead { display: flex; align-items: center; gap: 8px; }
-.ui-agr__cardtitle { font-size: 13px; font-weight: 650; flex: 1; }
+.ui-agr__cardtitle { font-size: 15px; font-weight: 700; flex: 1; }
 .ui-agr .ui-agr__close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border: 0;
-  border-radius: var(--jk-radius-xs, 6px);
+  border-radius: var(--jk-radius-s, 8px);
   background: transparent;
   color: var(--ui-agr-muted);
   cursor: pointer;
@@ -217,10 +225,10 @@ const GROUP_CSS = `
 
 .ui-agr__lead { display: flex; align-items: center; gap: 10px; padding: 11px 0 10px; }
 .ui-agr__leadname { display: flex; flex-direction: column; gap: 1px; }
-.ui-agr__leadname b { font-size: 13px; font-weight: 650; }
+.ui-agr__leadname b { font-size: 13.5px; font-weight: 650; }
 .ui-agr__tag {
   align-self: flex-start;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -229,11 +237,11 @@ const GROUP_CSS = `
 
 .ui-agr__rows { display: flex; flex-direction: column; }
 .ui-agr__row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--ui-agr-border) 55%, transparent); }
-.ui-agr__row--queued .ui-agr__body { opacity: 0.55; }
+.ui-agr__row--queued .ui-agr__body { color: var(--ui-agr-muted);  }
 .ui-agr__body { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
-.ui-agr__body b { font-size: 12.5px; font-weight: 600; }
+.ui-agr__body b { font-size: 13px; font-weight: 600; }
 .ui-agr__task {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ui-agr-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -257,7 +265,7 @@ const GROUP_CSS = `
 .ui-agr__state { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex-shrink: 0; }
 .ui-agr__state svg { width: 13px; height: 13px; }
 .ui-agr__state--queued { border: 1.5px dashed color-mix(in srgb, var(--ui-agr-muted) 55%, transparent); border-radius: 50%; }
-.ui-agr__state--working { border: 1.5px solid color-mix(in srgb, var(--ui-agr-amber) 25%, transparent); border-top-color: var(--ui-agr-amber); border-radius: 50%; animation: ui-agr-spin 0.9s linear infinite; }
+.ui-agr__state--working { border: 1.5px solid color-mix(in srgb, var(--ui-agr-amber-fill) 25%, transparent); border-top-color: var(--ui-agr-amber); border-radius: 50%; animation: ui-agr-spin 0.9s linear infinite; }
 .ui-agr__state--done { color: var(--ui-agr-green); }
 .ui-agr__state--done svg { width: 15px; height: 15px; }
 
@@ -270,13 +278,13 @@ const GROUP_CSS = `
   margin-top: 10px;
   padding: 8px 10px;
   border-radius: var(--jk-radius-s, 8px);
-  background: color-mix(in srgb, var(--ui-agr-blue) 7%, var(--ui-agr-surface));
+  background: var(--ui-agr-blue-soft);
   border: 1px solid color-mix(in srgb, var(--ui-agr-blue) 16%, var(--ui-agr-border));
-  font-size: 12px;
+  font-size: 12.5px;
   animation: ui-agr-in 340ms ease;
 }
 
-.ui-agr__msgwho { font-size: 10.5px; font-weight: 650; letter-spacing: 0.03em; color: color-mix(in srgb, var(--ui-agr-blue) 75%, var(--ui-agr-ink)); }
+.ui-agr__msgwho { font-size: 12px; font-weight: 650; letter-spacing: 0.03em; color: color-mix(in srgb, var(--ui-agr-blue) 75%, var(--ui-agr-ink)); }
 .ui-agr__msgtext { color: var(--ui-agr-ink); line-height: 1.45; }
 
 @keyframes ui-agr-in { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }

@@ -155,7 +155,11 @@ const RLP_CSS = `
   --ui-rlp-muted: var(--jk-sub, #71717a);
   --ui-rlp-focus: var(--jk-focus, #2563eb);
   --ui-rlp-amber: var(--jk-warm-text, #b45309);
+  --ui-rlp-amber-tint: var(--jk-warm-tint, #fff3d6);
   --ui-rlp-red: var(--jk-red-text, #c81e1e);
+  --ui-rlp-red-tint: var(--jk-pink-tint, #fde8ee);
+  --ui-rlp-primary: var(--jk-primary, #18181b);
+  --ui-rlp-on-primary: var(--jk-on-primary, #ffffff);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-rlp {
   --ui-rlp-surface: var(--jk-surface, #18181b);
@@ -164,10 +168,14 @@ const RLP_CSS = `
   --ui-rlp-muted: var(--jk-sub, #a1a1aa);
   --ui-rlp-focus: var(--jk-focus, #60a5fa);
   --ui-rlp-amber: var(--jk-warm-text, #fbbf24);
+  --ui-rlp-amber-tint: var(--jk-warm-tint, #332a12);
   --ui-rlp-red: var(--jk-red-text, #f87171);
+  --ui-rlp-red-tint: var(--jk-pink-tint, #3b2c30);
+  --ui-rlp-primary: var(--jk-primary, #fafafa);
+  --ui-rlp-on-primary: var(--jk-on-primary, #18181b);
 }
 .ui-rlp {
-  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-rlp-ink); font-size: 12.5px;
+  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-rlp-ink); font-size: 13px;
 }
 .ui-rlp__card {
   border: 1px solid var(--ui-rlp-border); border-radius: var(--jk-radius-l, 12px);
@@ -177,18 +185,18 @@ const RLP_CSS = `
   display: flex; align-items: center; gap: 8px;
   padding: 11px 16px; border-bottom: 1px solid var(--ui-rlp-border);
 }
-.ui-rlp__title { font-size: 13px; font-weight: 700; }
-.ui-rlp__limit { font-size: 11px; color: var(--ui-rlp-muted); font-variant-numeric: tabular-nums; }
+.ui-rlp__title { font-size: 15px; font-weight: 700; }
+.ui-rlp__limit { font-size: 12px; color: var(--ui-rlp-muted); font-variant-numeric: tabular-nums; }
 .ui-rlp__badge {
-  margin-left: auto; font-size: 9.5px; font-weight: 700; border-radius: var(--jk-radius-pill, 999px); padding: 1.5px 8px;
+  margin-left: auto; font-size: 11px; font-weight: 700; border-radius: var(--jk-radius-pill, 999px); padding: 1.5px 8px;
   background: color-mix(in srgb, var(--ui-rlp-muted) 14%, transparent); color: var(--ui-rlp-muted);
 }
 .ui-rlp__badge--close {
-  background: color-mix(in srgb, var(--ui-rlp-amber) 16%, transparent); color: var(--ui-rlp-amber);
+  background: var(--ui-rlp-amber-tint); color: var(--ui-rlp-amber);
 }
 .ui-rlp__row--off { opacity: 0.55; }
 .ui-rlp__badge--over {
-  background: color-mix(in srgb, var(--ui-rlp-red) 14%, transparent); color: var(--ui-rlp-red);
+  background: var(--ui-rlp-red-tint); color: var(--ui-rlp-red);
 }
 .ui-rlp__chart { margin: 12px 16px 4px; }
 .ui-rlp__svg { display: block; width: 100%; height: auto; }
@@ -198,39 +206,39 @@ const RLP_CSS = `
   border-top: 1px solid var(--ui-rlp-border); cursor: grab; touch-action: pan-y; user-select: none;
 }
 .ui-rlp__row:active { cursor: grabbing; }
-.ui-rlp__row--sel { background: color-mix(in srgb, var(--ui-rlp-focus) 6%, transparent); }
+.ui-rlp__row--sel { background: color-mix(in srgb, var(--ui-rlp-primary) 6%, transparent); }
 .ui-rlp__grip { display: inline-flex; color: var(--ui-rlp-muted); flex: none; border-radius: 4px; }
 .ui-rlp__grip:focus-visible { outline: 2px solid var(--ui-rlp-focus); outline-offset: 1px; }
 .ui-rlp__dot { width: 9px; height: 9px; border-radius: 3px; flex: none; }
 .ui-rlp__name { font-weight: 650; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-rlp__time { font-size: 11px; color: var(--ui-rlp-muted); font-variant-numeric: tabular-nums; flex: none; }
-.ui-rlp__peak { margin-left: auto; font-size: 11px; color: var(--ui-rlp-muted); font-variant-numeric: tabular-nums; flex: none; }
+.ui-rlp__time { font-size: 12px; color: var(--ui-rlp-muted); font-variant-numeric: tabular-nums; flex: none; }
+.ui-rlp__peak { margin-left: auto; font-size: 12px; color: var(--ui-rlp-muted); font-variant-numeric: tabular-nums; flex: none; }
 .ui-rlp .ui-rlp__days {
-  border: 1px solid var(--ui-rlp-border); border-radius: var(--jk-radius-xs, 6px); padding: 2px 4px;
-  font: inherit; font-size: 10.5px; background: var(--ui-rlp-surface); color: var(--ui-rlp-muted); flex: none;
+  border: 1px solid var(--ui-rlp-border); border-radius: var(--jk-radius-s, 8px); padding: 0 24px 0 8px;
+  font: inherit; font-size: 12.5px; background: var(--ui-rlp-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2377797c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 6px center / 14px; color: var(--ui-rlp-ink); flex: none; appearance: none; min-height: 28px;
 }
 .ui-rlp .ui-rlp__iconbtn {
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-  border: 1px solid var(--ui-rlp-border); border-radius: var(--jk-radius-xs, 6px); padding: 3px;
-  background: var(--ui-rlp-surface); color: var(--ui-rlp-muted); flex: none;
+  border: 1px solid var(--ui-rlp-border); border-radius: var(--jk-radius-s, 8px); padding: 3px;
+  background: var(--ui-rlp-surface); color: var(--ui-rlp-muted); flex: none; min-width: 28px; min-height: 28px;
 }
 .ui-rlp .ui-rlp__iconbtn:hover { color: var(--ui-rlp-ink); border-color: color-mix(in srgb, var(--ui-rlp-muted) 45%, var(--ui-rlp-border)); }
 .ui-rlp .ui-rlp__iconbtn:focus-visible { outline: 2px solid var(--ui-rlp-focus); outline-offset: 1px; }
 .ui-rlp .ui-rlp__input {
-  border: 1px solid var(--ui-rlp-focus); border-radius: var(--jk-radius-xs, 6px); padding: 2px 6px;
-  font: inherit; font-size: 12px; background: var(--ui-rlp-surface); color: var(--ui-rlp-ink); min-width: 0; flex: 1;
+  border: 1px solid var(--ui-rlp-primary); border-radius: var(--jk-radius-xs, 6px); padding: 2px 6px;
+  font: inherit; font-size: 12.5px; background: var(--ui-rlp-surface); color: var(--ui-rlp-ink); min-width: 0; flex: 1;
 }
 .ui-rlp .ui-rlp__input:focus-visible { outline: 2px solid var(--ui-rlp-focus); outline-offset: 1px; }
 .ui-rlp__foot {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   padding: 10px 16px; border-top: 1px solid var(--ui-rlp-border);
-  font-size: 11px; color: var(--ui-rlp-muted); font-variant-numeric: tabular-nums;
+  font-size: 12px; color: var(--ui-rlp-muted); font-variant-numeric: tabular-nums;
 }
 .ui-rlp__footlabel { font-weight: 650; color: var(--ui-rlp-ink); }
 .ui-rlp .ui-rlp__spread {
   margin-left: auto; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
-  border: 1px solid var(--ui-rlp-border); border-radius: var(--jk-radius-s, 8px); padding: 4px 10px;
-  font: inherit; font-size: 11px; font-weight: 650; background: var(--ui-rlp-surface); color: var(--ui-rlp-ink);
+  border: 1px solid var(--ui-rlp-border); border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 10px;
+  font: inherit; font-size: 12.5px; font-weight: 600; background: var(--ui-rlp-surface); color: var(--ui-rlp-ink);
 }
 .ui-rlp .ui-rlp__spread:hover { border-color: color-mix(in srgb, var(--ui-rlp-muted) 45%, var(--ui-rlp-border)); }
 .ui-rlp .ui-rlp__spread:focus-visible { outline: 2px solid var(--ui-rlp-focus); outline-offset: 1px; }
@@ -405,7 +413,7 @@ export function LimitPlanner({
                 <line x1={xOf(h * 60)} y1={padT} x2={xOf(h * 60)} y2={H - padB}
                   stroke="var(--ui-rlp-border)" strokeWidth="1" />
                 <text x={xOf(h * 60)} y={H - 6} textAnchor="middle"
-                  fontSize="10" fill="var(--ui-rlp-muted)">{rlpFmtClock(h * 60)}</text>
+                  fontSize="11.5" fill="var(--ui-rlp-muted)">{rlpFmtClock(h * 60)}</text>
               </g>
             ))}
             <path d={`${toPath(planPts)} L${xOf(winEnd)},${H - padB} L${xOf(winStart)},${H - padB} Z`}
@@ -435,7 +443,7 @@ export function LimitPlanner({
                 <line x1={xOf(checkAt)} y1={padT} x2={xOf(checkAt)} y2={H - padB}
                   stroke="var(--ui-rlp-amber)" strokeWidth="1.5" strokeDasharray="2 3" />
                 <text x={xOf(checkAt)} y={padT + 9} dx={xOf(checkAt) > W / 2 ? -5 : 5} textAnchor={xOf(checkAt) > W / 2 ? "end" : "start"}
-                  fontSize="9.5" fontWeight="700" fill="var(--ui-rlp-amber)">{checkpoint.label}</text>
+                  fontSize="11.5" fontWeight="700" fill="var(--ui-rlp-amber)">{checkpoint.label}</text>
               </g>
             )}
           </svg>

@@ -85,8 +85,13 @@ const ADIAL_CSS = `
   --ui-adial-ink: var(--jk-ink, #18181b);
   --ui-adial-muted: var(--jk-sub, #71717a);
   --ui-adial-green: var(--jk-green-text, #15803d);
+  --ui-adial-green-fill: var(--jk-green, #0abe3a);
   --ui-adial-amber: var(--jk-warm-text, #b45309);
+  --ui-adial-amber-fill: var(--jk-yellow, #f9b000);
   --ui-adial-red: var(--jk-red-text, #c81e1e);
+  --ui-adial-red-fill: var(--jk-red, #f44712);
+  --ui-adial-green-tint: var(--jk-p-e1f6e3, #e1f6e3);
+  --ui-adial-amber-tint: var(--jk-warm-tint, #fff3d6);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-adial {
   --ui-adial-surface: var(--jk-surface, #18181b);
@@ -95,8 +100,13 @@ const ADIAL_CSS = `
   --ui-adial-ink: var(--jk-ink, #fafafa);
   --ui-adial-muted: var(--jk-sub, #a1a1aa);
   --ui-adial-green: var(--jk-green-text, #4ade80);
+  --ui-adial-green-fill: var(--jk-green, #0abe3a);
   --ui-adial-amber: var(--jk-warm-text, #fbbf24);
+  --ui-adial-amber-fill: var(--jk-yellow, #f9b000);
   --ui-adial-red: var(--jk-red-text, #f87171);
+  --ui-adial-red-fill: var(--jk-red, #f44712);
+  --ui-adial-green-tint: var(--jk-p-e1f6e3, #243426);
+  --ui-adial-amber-tint: var(--jk-warm-tint, #332a12);
 }
 .ui-adial {
   color: var(--ui-adial-ink);
@@ -104,36 +114,35 @@ const ADIAL_CSS = `
   max-width: 480px;
 }
 .ui-adial__card { border: 1px solid var(--ui-adial-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-adial-surface); padding: 18px 18px 14px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
-.ui-adial__title { font-size: 15px; font-weight: 800; }
-.ui-adial__subtitle { margin-top: 2px; font-size: 11.5px; color: var(--ui-adial-muted); }
-.ui-adial__dial { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 14px; border: 1px solid var(--ui-adial-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-adial-soft); padding: 4px; }
-.ui-adial .ui-adial__stop { border: 0; border-radius: var(--jk-radius-s, 8px); background: transparent; font: inherit; padding: 8px 6px; cursor: pointer; display: grid; gap: 2px; justify-items: center; color: var(--ui-adial-muted); transition: background 0.15s ease, color 0.15s ease; }
+.ui-adial__title { font-size: 15px; font-weight: 700; }
+.ui-adial__subtitle { margin-top: 2px; font-size: 12.5px; color: var(--ui-adial-muted); }
+.ui-adial__dial { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 14px; border: 0; border-radius: var(--jk-radius, 10px); background: var(--ui-adial-soft); padding: 3px; }
+.ui-adial .ui-adial__stop { border: 0; border-radius: var(--jk-radius-s, 8px); background: transparent; font: inherit; padding: 6px 4px; cursor: pointer; display: grid; gap: 2px; justify-items: center; color: var(--ui-adial-muted); transition: background 0.15s ease, color 0.15s ease; align-content: center; }
 .ui-adial .ui-adial__stop:hover { color: var(--ui-adial-ink); }
 .ui-adial .ui-adial__stop--on { background: var(--ui-adial-surface); color: var(--ui-adial-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
-.ui-adial__stopname { font-size: 11.5px; font-weight: 700; }
-.ui-adial__stophint { font-size: 9.5px; line-height: 1.35; text-align: center; }
+.ui-adial__stopname { font-size: 13.5px; font-weight: 700; }
+.ui-adial__stophint { font-size: 11px; line-height: 1.35; text-align: center; word-break: keep-all; }
 .ui-adial__stop--on .ui-adial__stophint { color: var(--ui-adial-muted); }
 .ui-adial__actions { margin-top: 14px; display: grid; gap: 2px; }
 .ui-adial__action { display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: var(--jk-radius, 10px); }
 .ui-adial__action:hover { background: var(--ui-adial-soft); }
-.ui-adial__aicon { width: 26px; height: 26px; border-radius: var(--jk-radius-s, 8px); border: 1px solid var(--ui-adial-border); background: var(--ui-adial-soft); display: grid; place-items: center; font-size: 12px; flex: none; }
+.ui-adial__aicon { width: 26px; height: 26px; border-radius: var(--jk-radius-s, 8px); border: 0; background: var(--ui-adial-soft); display: grid; place-items: center; font-size: 12.5px; flex: none; }
 .ui-adial__ainfo { min-width: 0; flex: 1; }
-.ui-adial__alabel { font-size: 12px; font-weight: 600; }
-.ui-adial__adetail { font-size: 10px; color: var(--ui-adial-muted); margin-top: 1px; }
-.ui-adial__astatus { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; flex: none; transition: color 0.25s ease; }
-.ui-adial__adot { width: 6px; height: 6px; border-radius: var(--jk-radius-pill, 999px); flex: none; }
-.ui-adial__astatus--run { color: var(--ui-adial-green); }
-.ui-adial__astatus--ask { color: var(--ui-adial-amber); }
+.ui-adial__alabel { font-size: 13.5px; font-weight: 600; }
+.ui-adial__adetail { font-size: 11.5px; color: var(--ui-adial-muted); margin-top: 1px; }
+.ui-adial__astatus { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; flex: none; transition: color 0.25s ease; padding: 2px 8px; border-radius: var(--jk-radius-pill, 999px); }
+.ui-adial__astatus--run { color: var(--ui-adial-green); background: var(--ui-adial-green-tint); }
+.ui-adial__astatus--ask { color: var(--ui-adial-amber); background: var(--ui-adial-amber-tint); }
 .ui-adial .ui-adial__alock { border: 0; background: none; padding: 4px; border-radius: var(--jk-radius-xs, 6px); cursor: pointer; color: var(--ui-adial-muted); display: grid; place-items: center; flex: none; }
 .ui-adial .ui-adial__alock:hover { background: var(--ui-adial-soft); color: var(--ui-adial-ink); }
 .ui-adial__alock svg { width: 13px; height: 13px; }
 .ui-adial .ui-adial__alock:disabled { cursor: default; background: none; }
-.ui-adial .ui-adial__alock--on { color: var(--ui-adial-amber); }
+.ui-adial .ui-adial__alock--on { color: var(--ui-adial-ink); }
 .ui-adial__riskdot { width: 6px; height: 6px; border-radius: var(--jk-radius-pill, 999px); flex: none; }
-.ui-adial__riskdot--safe { background: var(--ui-adial-green); }
-.ui-adial__riskdot--risky { background: var(--ui-adial-amber); }
-.ui-adial__riskdot--destructive { background: var(--ui-adial-red); }
-.ui-adial__legend { display: flex; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ui-adial-border); font-size: 9.5px; color: var(--ui-adial-muted); }
+.ui-adial__riskdot--safe { background: var(--ui-adial-green-fill); }
+.ui-adial__riskdot--risky { background: var(--ui-adial-amber-fill); }
+.ui-adial__riskdot--destructive { background: var(--ui-adial-red-fill); }
+.ui-adial__legend { display: flex; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ui-adial-border); font-size: 11px; color: var(--ui-adial-muted); }
 .ui-adial__legenditem { display: inline-flex; align-items: center; gap: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .ui-adial * { animation: none !important; transition: none !important; }
@@ -213,7 +222,6 @@ export function AutonomyScale({
                 </div>
                 <span className={cn("ui-adial__riskdot", `ui-adial__riskdot--${a.risk}`)} role="img" aria-label={text.risks[a.risk]} title={text.risks[a.risk]} />
                 <span className={cn("ui-adial__astatus", run ? "ui-adial__astatus--run" : "ui-adial__astatus--ask")}>
-                  <span className="ui-adial__adot" style={{ background: "currentColor" }} />
                   {run ? text.runs : text.asks}
                 </span>
                 <button

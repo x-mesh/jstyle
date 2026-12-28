@@ -485,7 +485,7 @@ const css = `
   --ui-ab-grey: color-mix(in srgb, var(--ui-ab-ink) 34%, var(--ui-ab-surface));
   --ui-ab-fill: color-mix(in srgb, var(--ui-ab-ink) 4%, var(--ui-ab-surface));
   width: 100%; overflow-x: auto; color: var(--ui-ab-ink);
-  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: 13px; line-height: 18px;
+  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: 13.5px; line-height: 18px;
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-ab {
   --ui-ab-surface: var(--jk-surface, #1b1b1e);
@@ -511,12 +511,12 @@ const css = `
 [data-kind="project"] > .ui-ab__top { padding: 0 6px; }
 .ui-ab__mark { flex: none; display: grid; place-items: center; width: 22px; height: 22px; }
 .ui-ab__mark > svg { display: block; width: 100%; height: 100%; }
-.ui-ab__initial { display: grid; place-items: center; width: 100%; height: 100%; border-radius: var(--jk-radius-xs, 7px); background: var(--ui-ab-fill); color: var(--ui-ab-muted); font-size: 11px; font-weight: 600; line-height: 1; }
+.ui-ab__initial { display: grid; place-items: center; width: 100%; height: 100%; border-radius: var(--jk-radius-xs, 7px); background: var(--ui-ab-fill); color: var(--ui-ab-muted); font-size: 12px; font-weight: 600; line-height: 1; }
 .ui-ab__initial[style] { border-radius: 50%; background: var(--tone); color: var(--ui-ab-on-tone); }
 .ui-ab__text { flex: 1; display: grid; min-width: 0; }
 .ui-ab__name, .ui-ab__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-ab__name { font-weight: 550; }
-.ui-ab__sub { color: var(--ui-ab-muted); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
+.ui-ab__sub { color: var(--ui-ab-muted); font-size: 12.5px; line-height: 16px; font-variant-numeric: tabular-nums; }
 .ui-ab__ref { color: color-mix(in srgb, var(--ui-ab-ink) 78%, var(--ui-ab-surface)); }
 /* Buttons repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-ab .ui-ab__open { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 550; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; outline: none; }
@@ -528,10 +528,10 @@ const css = `
 .ui-ab__note { flex: 1; min-height: 76px; margin: 12px 0 10px; padding: 9px 10px; border: 1px solid var(--ui-ab-border); border-radius: var(--jk-radius-s, 9px); background: var(--ui-ab-fill); }
 .ui-ab__note--needs { display: grid; align-content: start; justify-items: start; gap: 2px; border-color: color-mix(in srgb, var(--ui-ab-danger) 26%, var(--ui-ab-border)); background: color-mix(in srgb, var(--ui-ab-danger) 6%, var(--ui-ab-surface)); }
 .ui-ab__latest { display: grid; }
-.ui-ab__who { overflow: hidden; color: color-mix(in srgb, var(--tone) 78%, var(--ui-ab-ink)); font-size: 12px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-.ui-ab__needs-who { color: var(--ui-ab-danger); font-size: 12px; font-weight: 500; }
+.ui-ab__who { overflow: hidden; color: color-mix(in srgb, var(--tone) 78%, var(--ui-ab-ink)); font-size: 12.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.ui-ab__needs-who { color: var(--ui-ab-danger); font-size: 12.5px; font-weight: 500; }
 .ui-ab__said { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
-.ui-ab .ui-ab__review { position: relative; z-index: 1; height: 24px; margin: 5px 0 0; padding: 0 9px; border: 0; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ab-danger); color: var(--ui-ab-surface); font: inherit; font-size: 12px; font-weight: 550; cursor: pointer; }
+.ui-ab .ui-ab__review { position: relative; z-index: 1; height: 24px; margin: 5px 0 0; padding: 0 9px; border: 0; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ab-danger); color: var(--ui-ab-surface); font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer; }
 .ui-ab .ui-ab__review:hover { opacity: 0.88; }
 .ui-ab .ui-ab__review:focus-visible { outline: 2px solid var(--ui-ab-focus); outline-offset: 2px; }
 .ui-ab__strip { display: flex; gap: 3px; padding: 0 6px; }
@@ -542,7 +542,7 @@ const css = `
 .ui-ab__person { display: grid; place-items: center; width: 24px; height: 24px; margin-left: -6px; border: 1px solid var(--ui-ab-border); border-radius: 50%; background: var(--ui-ab-surface); animation: ui-ab-pop 420ms backwards; }
 .ui-ab__person:first-child { margin-left: 0; }
 .ui-ab__person .ui-ab__mark { width: 14px; height: 14px; }
-.ui-ab__person .ui-ab__initial { font-size: 8px; }
+.ui-ab__person .ui-ab__initial { font-size: 11px; }
 .ui-ab__fresh { animation: ui-ab-fresh 520ms ease-out backwards; }
 .ui-ab__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .ui-ab__line { fill: none; stroke-width: 1.5; opacity: 0.5; transition: opacity 200ms; animation: ui-ab-in 500ms backwards; }

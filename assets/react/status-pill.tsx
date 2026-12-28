@@ -192,6 +192,7 @@ const ISLAND_CSS = `
   --ui-ais-green: var(--jk-green-text, #15803d);
   --ui-ais-amber: var(--jk-warm-text, #b45309);
   --ui-ais-red: var(--jk-red-text, #c81e1e);
+  --ui-ais-red-fill: var(--jk-red, #f44712);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-ais {
   --ui-ais-surface: var(--jk-surface, #18181b);
@@ -203,6 +204,7 @@ const ISLAND_CSS = `
   --ui-ais-green: var(--jk-green-text, #4ade80);
   --ui-ais-amber: var(--jk-warm-text, #fbbf24);
   --ui-ais-red: var(--jk-red-text, #f87171);
+  --ui-ais-red-fill: var(--jk-red, #f44712);
 }
 .ui-ais {
   position: relative;
@@ -230,9 +232,9 @@ const ISLAND_CSS = `
 .ui-ais .ui-ais__pill:hover { border-color: color-mix(in srgb, var(--ui-ais-blue) 45%, var(--ui-ais-border)); }
 
 .ui-ais__mark { width: 16px; height: 16px; flex-shrink: 0; border-radius: 3px; }
-.ui-ais__name { font-size: 12.5px; font-weight: 650; flex-shrink: 0; }
+.ui-ais__name { font-size: 13.5px; font-weight: 650; flex-shrink: 0; }
 .ui-ais__what {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ui-ais-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -249,7 +251,7 @@ const ISLAND_CSS = `
 .ui-ais__ring--spin { animation: ui-ais-spin 1.1s linear infinite; }
 @keyframes ui-ais-spin { to { transform: rotate(360deg); } }
 
-.ui-ais__elapsed { font-size: 11.5px; color: var(--ui-ais-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.ui-ais__elapsed { font-size: 12.5px; color: var(--ui-ais-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
 .ui-ais__panel {
   position: absolute;
@@ -265,10 +267,10 @@ const ISLAND_CSS = `
 }
 
 .ui-ais__panelhead { display: flex; align-items: center; gap: 8px; }
-.ui-ais__panelname { font-size: 13px; font-weight: 650; flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.ui-ais__empty { margin-top: 10px; font-size: 12px; color: var(--ui-ais-muted); }
+.ui-ais__panelname { font-size: 13.5px; font-weight: 650; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-ais__empty { margin-top: 10px; font-size: 12.5px; color: var(--ui-ais-muted); }
 
-.ui-ais__statusicon { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ui-ais-muted); }
+.ui-ais__statusicon { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ui-ais-muted); }
 .ui-ais__statusicon svg { width: 14px; height: 14px; }
 .ui-ais__statusicon--working { color: var(--ui-ais-blue); }
 .ui-ais__statusicon--paused { color: var(--ui-ais-amber); }
@@ -289,11 +291,11 @@ const ISLAND_CSS = `
 .ui-ais .ui-ais__close:hover { color: var(--ui-ais-ink); background: var(--ui-ais-soft); }
 
 .ui-ais__steps { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 200px; overflow-y: auto; }
-.ui-ais__step { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 5px 6px; border-radius: var(--jk-radius-s, 8px); color: var(--ui-ais-muted); }
+.ui-ais__step { display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 5px 6px; border-radius: var(--jk-radius-s, 8px); color: var(--ui-ais-muted); }
 .ui-ais__step--active { background: var(--ui-ais-soft); font-weight: 600; }
 .ui-ais__stepicon { width: 13px; height: 13px; flex-shrink: 0; }
 .ui-ais__steplabel { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ui-ais__stepdetail { flex-shrink: 0; font-size: 11px; color: var(--ui-ais-muted); font-variant-numeric: tabular-nums; }
+.ui-ais__stepdetail { flex-shrink: 0; font-size: 12px; color: var(--ui-ais-muted); font-variant-numeric: tabular-nums; }
 
 .ui-ais__foot { display: flex; gap: 7px; margin-top: 11px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--ui-ais-border) 70%, transparent); }
 
@@ -306,15 +308,15 @@ const ISLAND_CSS = `
   background: var(--ui-ais-surface);
   color: var(--ui-ais-ink);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 5px 11px;
+  min-height: 28px; padding: 0 11px;
   cursor: pointer;
 }
 .ui-ais__btn svg { width: 13px; height: 13px; }
 .ui-ais .ui-ais__btn:hover { border-color: color-mix(in srgb, var(--ui-ais-blue) 45%, var(--ui-ais-border)); }
 .ui-ais .ui-ais__btn--stop { color: var(--ui-ais-red); }
-.ui-ais .ui-ais__btn--stop:hover { border-color: color-mix(in srgb, var(--ui-ais-red) 45%, var(--ui-ais-border)); }
+.ui-ais .ui-ais__btn--stop:hover { border-color: color-mix(in srgb, var(--ui-ais-red-fill) 45%, var(--ui-ais-border)); }
 
 @media (prefers-reduced-motion: reduce) {
   .ui-ais__ring--spin { animation: none; }

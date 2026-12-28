@@ -231,11 +231,11 @@ const TS_CSS = `
 }
 .ui-ts__head-icon { color: var(--ui-ts-blue); }
 .ui-ts__head-icon--live { animation: ui-ts-pulse 1.4s ease-in-out infinite; }
-.ui-ts__title { font-size: 13px; font-weight: 600; }
+.ui-ts__title { font-size: 15px; font-weight: 700; }
 .ui-ts__done-check { color: var(--ui-ts-green); }
 .ui-ts__timer {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--ui-ts-muted);
 }
@@ -262,7 +262,7 @@ const TS_CSS = `
   background: var(--ui-ts-blue);
 }
 .ui-ts__dot--pulse { background: var(--ui-ts-muted); animation: ui-ts-pulse 1.2s ease-in-out infinite; }
-.ui-ts__label { font-size: 13px; color: var(--ui-ts-muted); }
+.ui-ts__label { font-size: 13.5px; color: var(--ui-ts-muted); }
 .ui-ts__chips { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 4px; }
 .ui-ts .ui-ts__chip {
   display: inline-flex;
@@ -271,7 +271,7 @@ const TS_CSS = `
   border-radius: var(--jk-radius-pill, 999px);
   border: 1px solid var(--ui-ts-border);
   background: var(--ui-ts-soft);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-ts-muted);
   text-decoration: none;
 }

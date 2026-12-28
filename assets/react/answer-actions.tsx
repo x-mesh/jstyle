@@ -657,7 +657,7 @@ const MA_CSS = `
   min-width: 0;
   container-type: inline-size;
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 20px;
   color: var(--ui-ma-ink);
   text-align: left;
@@ -719,7 +719,7 @@ const MA_CSS = `
 .ui-ma__eq[data-on] i:nth-child(4) { animation-delay: -140ms; animation-duration: 820ms; }
 
 /* ----- Tooltips: above the button, on hover after a beat, on keyboard focus, and briefly after Copy ----- */
-.ui-ma__tip { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 3; display: block; width: max-content; padding: 3px 7px; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ma-ink); font-size: 11.5px; font-weight: 500; line-height: 16px; color: var(--ui-ma-surface); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 3px); transition: opacity 140ms ease, transform 200ms var(--ui-ma-ease); }
+.ui-ma__tip { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 3; display: block; width: max-content; padding: 3px 7px; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ma-ink); font-size: 12.5px; font-weight: 500; line-height: 16px; color: var(--ui-ma-surface); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 3px); transition: opacity 140ms ease, transform 200ms var(--ui-ma-ease); }
 .ui-ma__btn:focus-visible + .ui-ma__tip,
 .ui-ma__item[data-flash] .ui-ma__tip { opacity: 1; transform: translate(-50%, 0); transition-delay: 0ms; }
 @media (hover: hover) {
@@ -735,7 +735,7 @@ const MA_CSS = `
 .ui-ma__step .ui-ma__glyph { width: 14px; height: 14px; }
 .ui-ma .ui-ma__step:hover:not(:disabled) { background: var(--ui-ma-soft); color: var(--ui-ma-ink); }
 .ui-ma .ui-ma__step:disabled { cursor: default; opacity: 0.4; }
-.ui-ma__count { display: inline-flex; align-items: center; gap: 2px; padding: 0 1px; font-size: 12px; color: var(--ui-ma-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ui-ma__count { display: inline-flex; align-items: center; gap: 2px; padding: 0 1px; font-size: 12.5px; color: var(--ui-ma-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-ma__count-now { color: var(--ui-ma-ink); font-weight: 500; }
 
 /* ----- Swapping text ----- */
@@ -749,21 +749,21 @@ const MA_CSS = `
 .ui-ma__clip { min-height: 0; overflow: hidden; margin: -1px; padding: 1px; }  /* the 1px keeps the card's hairline from being clipped */
 .ui-ma__panel { max-width: 440px; margin: 6px 0 0; padding: 12px 14px 14px; border-radius: var(--jk-radius-xl, 16px); background: var(--ui-ma-surface); box-shadow: 0 0 0 1px var(--ui-ma-border); }
 .ui-ma__panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
-.ui-ma__ask { font-size: 12.5px; font-weight: 500; color: var(--ui-ma-ink); }
-.ui-ma .ui-ma__close { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-right: -4px; border-radius: var(--jk-radius-xs, 6px); color: var(--ui-ma-muted); transition: background-color 160ms ease, color 160ms ease; }
+.ui-ma__ask { font-size: 13px; font-weight: 500; color: var(--ui-ma-ink); }
+.ui-ma .ui-ma__close { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin-right: -4px; border-radius: var(--jk-radius-s, 8px); color: var(--ui-ma-muted); transition: background-color 160ms ease, color 160ms ease; }
 .ui-ma__close .ui-ma__glyph { width: 14px; height: 14px; }
 .ui-ma .ui-ma__close:hover { background: var(--ui-ma-soft); color: var(--ui-ma-ink); }
 .ui-ma__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
-.ui-ma .ui-ma__chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; height: 26px; padding: 0 9px; border-radius: var(--jk-radius-s, 8px); background: var(--ui-ma-soft); font-size: 12px; color: var(--ui-ma-ink); white-space: nowrap; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, opacity 200ms ease; }
+.ui-ma .ui-ma__chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; height: 26px; padding: 0 9px; border-radius: var(--jk-radius-s, 8px); background: var(--ui-ma-soft); font-size: 12.5px; color: var(--ui-ma-ink); white-space: nowrap; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, opacity 200ms ease; }
 .ui-ma .ui-ma__chip:hover:not(:disabled) { background: var(--ui-ma-border); color: var(--ui-ma-ink); }
 .ui-ma .ui-ma__chip[aria-pressed="true"], .ui-ma .ui-ma__chip[aria-pressed="true"]:hover:not(:disabled) { background: var(--ui-ma-accent-bg); color: var(--ui-ma-blue); }
 .ui-ma .ui-ma__chip:disabled { cursor: default; }
 .ui-ma .ui-ma__chip:disabled:not([aria-pressed="true"]) { opacity: 0.45; }
-.ui-ma .ui-ma__send { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 26px; margin-left: auto; padding: 0 11px; border-radius: var(--jk-radius-s, 8px); background: var(--ui-ma-primary); font-size: 12px; font-weight: 500; color: var(--ui-ma-on-primary); white-space: nowrap; transition: background-color 220ms ease, color 220ms ease, opacity 200ms ease; }
+.ui-ma .ui-ma__send { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 26px; margin-left: auto; padding: 0 11px; border-radius: var(--jk-radius-s, 8px); background: var(--ui-ma-primary); font-size: 12.5px; font-weight: 500; color: var(--ui-ma-on-primary); white-space: nowrap; transition: background-color 220ms ease, color 220ms ease, opacity 200ms ease; }
 .ui-ma .ui-ma__send:disabled { cursor: default; opacity: 0.32; }
 .ui-ma .ui-ma__send[data-sent] { cursor: default; background: var(--ui-ma-ok-bg); color: var(--ui-ma-green); }
 .ui-ma__send .ui-ma__glyph { width: 13px; height: 13px; stroke-width: 2.2; }
-.ui-ma .ui-ma__input { display: block; width: 100%; height: 30px; margin-top: 8px; padding: 0 10px; border: 0; border-radius: var(--jk-radius-s, 8px); background: var(--ui-ma-soft); font: inherit; font-size: 12.5px; color: var(--ui-ma-ink); outline: none; }
+.ui-ma .ui-ma__input { display: block; width: 100%; height: 30px; margin-top: 8px; padding: 0 10px; border: 0; border-radius: var(--jk-radius-s, 8px); background: var(--ui-ma-soft); font: inherit; font-size: 13px; color: var(--ui-ma-ink); outline: none; }
 .ui-ma .ui-ma__input::placeholder { color: var(--ui-ma-muted); }
 
 /* ----- Message text that crossfades between versions (MessageText) ----- */

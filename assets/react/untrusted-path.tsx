@@ -50,6 +50,10 @@ const TAINT_CSS = `
   --ui-taint-muted: var(--jk-sub, #71717a);
   --ui-taint-focus: var(--jk-focus, #2563eb);
   --ui-taint-red: var(--jk-red-text, #c81e1e);
+  --ui-taint-red-tint: var(--jk-pink-tint, #fde8ee);
+  --ui-taint-primary: var(--jk-primary, #18181b);
+  --ui-taint-on-primary: var(--jk-on-primary, #ffffff);
+  --ui-taint-red-fill: var(--jk-red, #f44712);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-taint {
   --ui-taint-surface: var(--jk-surface, #18181b);
@@ -58,6 +62,10 @@ const TAINT_CSS = `
   --ui-taint-muted: var(--jk-sub, #a1a1aa);
   --ui-taint-focus: var(--jk-focus, #60a5fa);
   --ui-taint-red: var(--jk-red-text, #f87171);
+  --ui-taint-red-tint: var(--jk-pink-tint, #3b2c30);
+  --ui-taint-primary: var(--jk-primary, #fafafa);
+  --ui-taint-on-primary: var(--jk-on-primary, #18181b);
+  --ui-taint-red-fill: var(--jk-red, #f44712);
 }
 .ui-taint {
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
@@ -75,15 +83,15 @@ const TAINT_CSS = `
   border-bottom: 1px solid var(--ui-taint-border);
 }
 .ui-taint__title {
-  font-size: 13.5px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 .ui-taint__run {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
   color: var(--ui-taint-muted);
   border: 1px solid var(--ui-taint-border);
@@ -97,7 +105,7 @@ const TAINT_CSS = `
   background: var(--ui-taint-muted);
 }
 .ui-taint__run[data-on="1"] .ui-taint__rundot {
-  background: var(--ui-taint-focus);
+  background: var(--ui-taint-primary);
   animation: taint-pulse 1.4s ease-in-out infinite;
 }
 @keyframes taint-pulse {
@@ -134,18 +142,18 @@ const TAINT_CSS = `
   height: 15px;
 }
 .ui-taint__cell[data-untrusted="1"] .ui-taint__icon {
-  border-color: var(--ui-taint-red);
+  border-color: var(--ui-taint-red-fill);
   color: var(--ui-taint-red);
 }
 .ui-taint__name {
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 600;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ui-taint__tag { font-size: 9.5px; font-weight: 650; color: var(--ui-taint-red); }
+.ui-taint__tag { font-size: 11px; font-weight: 650; color: var(--ui-taint-red); }
 .ui-taint__rows { list-style: none; margin: 0; padding: 0; }
 .ui-taint__msg { position: relative; padding: 8px 0; }
 .ui-taint__life {
@@ -201,7 +209,7 @@ const TAINT_CSS = `
   align-items: center;
   gap: 3px 6px;
   padding: 0 8px 3px;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 550;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -211,18 +219,18 @@ const TAINT_CSS = `
   color: var(--ui-taint-red);
 }
 .ui-taint__chip {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ui-taint-muted);
   border: 1px solid var(--ui-taint-border);
   border-radius: var(--jk-radius-s, 8px);
   padding: 1px 6px;
 }
-.ui-taint__chip--bad { color: var(--ui-taint-red); border-color: color-mix(in srgb, var(--ui-taint-red) 40%, transparent); }
+.ui-taint__chip--bad { color: var(--ui-taint-red); border-color: color-mix(in srgb, var(--ui-taint-red-fill) 40%, transparent); }
 .ui-taint__detail {
   flex-basis: 100%;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
+  font-size: 12px;
   color: var(--ui-taint-muted);
   background: color-mix(in srgb, var(--ui-taint-border) 45%, var(--ui-taint-surface));
   border-radius: var(--jk-radius-xs, 6px);
@@ -238,11 +246,11 @@ const TAINT_CSS = `
   align-items: flex-start;
   gap: 6px;
   margin: 4px 0 0;
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.4;
   color: var(--ui-taint-red);
-  background: color-mix(in srgb, var(--ui-taint-red) 8%, var(--ui-taint-surface));
-  border: 1px solid color-mix(in srgb, var(--ui-taint-red) 35%, transparent);
+  background: var(--ui-taint-red-tint);
+  border: 1px solid color-mix(in srgb, var(--ui-taint-red-fill) 35%, transparent);
   border-radius: var(--jk-radius-s, 8px);
   padding: 5px 9px;
 }

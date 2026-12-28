@@ -83,6 +83,8 @@ const CP_CSS = `
   --ui-cpx-muted: var(--jk-sub, #71717a);
   --ui-cpx-focus: var(--jk-focus, #2563eb);
   --ui-cpx-amber: var(--jk-warm-text, #b45309);
+  --ui-cpx-primary: var(--jk-primary, #18181b);
+  --ui-cpx-on-primary: var(--jk-on-primary, #ffffff);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-cpx {
   --ui-cpx-surface: var(--jk-surface, #18181b);
@@ -92,9 +94,11 @@ const CP_CSS = `
   --ui-cpx-muted: var(--jk-sub, #a1a1aa);
   --ui-cpx-focus: var(--jk-focus, #60a5fa);
   --ui-cpx-amber: var(--jk-warm-text, #fbbf24);
+  --ui-cpx-primary: var(--jk-primary, #fafafa);
+  --ui-cpx-on-primary: var(--jk-on-primary, #18181b);
 }
 .ui-cpx {
-  --ui-cpx-mono: ui-monospace, "SF Mono", monospace;
+  --ui-cpx-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
   display: block;
   color: var(--ui-cpx-ink);
   font-family: ui-sans-serif, system-ui, sans-serif;
@@ -107,15 +111,15 @@ const CP_CSS = `
   display: flex; align-items: center; gap: 8px; padding: 10px 13px;
   border-bottom: 1px solid var(--ui-cpx-border);
 }
-.ui-cpx__title { font-size: 12.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-cpx__title { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-cpx__model {
-  font-size: 9.5px; font-weight: 600; color: var(--ui-cpx-muted);
+  font-size: 11px; font-weight: 600; color: var(--ui-cpx-muted);
   border: 1px solid var(--ui-cpx-border); border-radius: var(--jk-radius-pill, 999px); padding: 1px 7px; flex: none;
 }
-.ui-cpx__pct { margin-left: auto; font-size: 11px; font-family: var(--ui-cpx-mono); font-weight: 650; flex: none; }
+.ui-cpx__pct { margin-left: auto; font-size: 12px; font-family: var(--ui-cpx-mono); font-weight: 650; flex: none; }
 .ui-cpx__pct--hot { color: var(--ui-cpx-amber); }
-.ui-cpx__state { margin-left: auto; font-size: 10px; font-weight: 650; color: var(--ui-cpx-amber); flex: none; }
-.ui-cpx__track { position: relative; height: 10px; margin: 0 13px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-cpx-soft); overflow: hidden; }
+.ui-cpx__state { margin-left: auto; font-size: 11.5px; font-weight: 650; color: var(--ui-cpx-amber); flex: none; }
+.ui-cpx__track { position: relative; height: 10px; margin: 12px 13px 4px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-cpx-soft); overflow: hidden; }
 .ui-cpx__seg { position: absolute; top: 0; bottom: 0; }
 .ui-cpx__seg--shim {
   background-image: linear-gradient(90deg, color-mix(in srgb, currentColor 55%, transparent) 25%, color-mix(in srgb, currentColor 25%, transparent) 50%, color-mix(in srgb, currentColor 55%, transparent) 75%) !important;
@@ -136,41 +140,41 @@ const CP_CSS = `
 @keyframes ui-cpx-rowshim { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 .ui-cpx__dot { width: 8px; height: 8px; border-radius: 2.5px; flex: none; }
 .ui-cpx__label {
-  font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+  font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
 }
-.ui-cpx__label--mono { font-family: var(--ui-cpx-mono); font-size: 10.5px; }
+.ui-cpx__label--mono { font-family: inherit; font-size: 12px; }
 .ui-cpx__count {
-  font-size: 9px; font-weight: 650; color: var(--ui-cpx-muted); flex: none;
+  font-size: 11px; font-weight: 650; color: var(--ui-cpx-muted); flex: none;
   border: 1px solid var(--ui-cpx-border); border-radius: var(--jk-radius-pill, 999px); padding: 0 6px; line-height: 1.6;
 }
 .ui-cpx__before {
-  font-size: 9.5px; font-family: var(--ui-cpx-mono); color: var(--ui-cpx-muted); flex: none;
+  font-size: 11px; font-family: var(--ui-cpx-mono); color: var(--ui-cpx-muted); flex: none;
   text-decoration: line-through; text-decoration-thickness: 1px;
 }
-.ui-cpx__tok { margin-left: auto; font-size: 10px; font-family: var(--ui-cpx-mono); font-weight: 600; color: var(--ui-cpx-muted); flex: none; }
+.ui-cpx__tok { margin-left: auto; font-size: 11.5px; font-family: var(--ui-cpx-mono); font-weight: 600; color: var(--ui-cpx-muted); flex: none; }
 .ui-cpx__apps { display: flex; align-items: center; flex: none; }
 .ui-cpx__app {
   width: 18px; height: 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
-  margin-left: -5px; border: 1.5px solid var(--ui-cpx-surface); font-size: 8.5px; font-weight: 700; color: white;
+  margin-left: -5px; border: 1.5px solid var(--ui-cpx-surface); font-size: 11px; font-weight: 700; color: white;
   overflow: hidden;
 }
 .ui-cpx__app:first-child { margin-left: 0; }
 .ui-cpx__app svg { width: 12px; height: 12px; }
 .ui-cpx__more {
   width: 18px; height: 18px; border-radius: 5px; margin-left: -5px; border: 1.5px solid var(--ui-cpx-surface);
-  background: var(--ui-cpx-soft); color: var(--ui-cpx-muted); font-size: 8px; font-weight: 700;
+  background: var(--ui-cpx-soft); color: var(--ui-cpx-muted); font-size: 11px; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center;
 }
 .ui-cpx__foot {
   display: flex; align-items: center; gap: 8px; padding: 9px 13px;
-  border-top: 1px solid var(--ui-cpx-border); font-size: 10.5px; color: var(--ui-cpx-muted);
+  border-top: 1px solid var(--ui-cpx-border); font-size: 12px; color: var(--ui-cpx-muted);
 }
 .ui-cpx .ui-cpx__compact {
   margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 600; border-radius: var(--jk-radius-xs, 6px); padding: 4px 10px;
+  font-size: 12.5px; font-weight: 600; border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 10px;
   border: 1px solid var(--ui-cpx-border); background: var(--ui-cpx-soft); color: var(--ui-cpx-ink); cursor: pointer;
 }
-.ui-cpx .ui-cpx__compact:hover { border-color: color-mix(in srgb, var(--ui-cpx-focus) 45%, var(--ui-cpx-border)); }
+.ui-cpx .ui-cpx__compact:hover { border-color: color-mix(in srgb, var(--ui-cpx-primary) 45%, var(--ui-cpx-border)); }
 .ui-cpx .ui-cpx__compact:disabled { opacity: 0.5; cursor: default; }
 .ui-cpx__compact svg { width: 12px; height: 12px; }
 @media (prefers-reduced-motion: reduce) {

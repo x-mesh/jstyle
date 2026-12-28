@@ -85,10 +85,10 @@ const ATS_CSS = `
 }
 .ui-ats__icon { display: inline-flex; width: 16px; height: 16px; color: var(--ui-ats-muted); flex: none; }
 .ui-ats__icon svg { width: 100%; height: 100%; }
-.ui-ats__title { font-size: 12.5px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-ats__title { font-size: 15px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-ats .ui-ats__action {
   margin-left: auto; flex: none; border: 1px solid var(--ui-ats-border); border-radius: var(--jk-radius-s, 8px);
-  padding: 3px 10px; font: inherit; font-size: 11px; cursor: pointer;
+  min-height: 28px; padding: 0 10px; font: inherit; font-size: 12.5px; cursor: pointer;
   background: var(--ui-ats-surface); color: var(--ui-ats-ink);
 }
 .ui-ats .ui-ats__action:hover { background: color-mix(in srgb, var(--ui-ats-ink) 6%, transparent); }
@@ -100,7 +100,7 @@ const ATS_CSS = `
 .ui-ats__row {
   display: flex; align-items: center; gap: 8px; padding: 7px 14px;
   border-bottom: 1px solid color-mix(in srgb, var(--ui-ats-border) 55%, transparent);
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 .ui-ats__row:last-child { border-bottom: none; }
 .ui-ats__dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }

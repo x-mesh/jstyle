@@ -51,8 +51,10 @@ const FINDINGS_CSS = `
   --ui-afg-focus: var(--jk-focus, #2563eb);
   --ui-afg-blue: var(--jk-blue, #2563eb);
   --ui-afg-green: var(--jk-green-text, #15803d);
+  --ui-afg-green-fill: var(--jk-green, #0abe3a);
   --ui-afg-amber: var(--jk-warm-text, #b45309);
   --ui-afg-red: var(--jk-red-text, #c81e1e);
+  --ui-afg-red-fill: var(--jk-red, #f44712);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-afg {
   --ui-afg-surface: var(--jk-surface, #18181b);
@@ -63,13 +65,15 @@ const FINDINGS_CSS = `
   --ui-afg-focus: var(--jk-focus, #60a5fa);
   --ui-afg-blue: var(--jk-blue, #60a5fa);
   --ui-afg-green: var(--jk-green-text, #4ade80);
+  --ui-afg-green-fill: var(--jk-green, #0abe3a);
   --ui-afg-amber: var(--jk-warm-text, #fbbf24);
   --ui-afg-red: var(--jk-red-text, #f87171);
+  --ui-afg-red-fill: var(--jk-red, #f44712);
 }
 .ui-afg {
   color: var(--ui-afg-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  font-size: 13px;
+  font-size: 13.5px;
   border: 1px solid var(--ui-afg-border);
   border-radius: var(--jk-radius-l, 12px);
   background: var(--ui-afg-surface);
@@ -82,8 +86,8 @@ const FINDINGS_CSS = `
   padding: 10px 14px;
   border-bottom: 1px solid var(--ui-afg-border);
 }
-.ui-afg__title { font-size: 13px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-afg__count { font-size: 11px; color: var(--ui-afg-muted); flex: none; }
+.ui-afg__title { font-size: 15px; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-afg__count { font-size: 12px; color: var(--ui-afg-muted); flex: none; }
 .ui-afg__rows { display: flex; flex-direction: column; }
 .ui-afg__row {
   display: flex;
@@ -97,27 +101,27 @@ const FINDINGS_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   flex: none;
   border-radius: 50%;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   color: white;
 }
 .ui-afg__who { flex: 1; min-width: 0; }
-.ui-afg__name { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-afg__step { font-size: 11px; color: var(--ui-afg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-afg__name { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-afg__step { font-size: 12px; color: var(--ui-afg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-afg__name, .ui-afg__who > .ui-afg__step { display: block; }
 .ui-afg__prog { width: 90px; flex: 0 1 90px; min-width: 40px; }
 .ui-afg__feed { border-top: 1px solid var(--ui-afg-border); }
 .ui-afg__track, .ui-afg__fill { display: block; }
 .ui-afg__track { height: 4px; border-radius: 2px; background: var(--ui-afg-border); overflow: hidden; }
 .ui-afg__fill { height: 100%; border-radius: 2px; background: var(--ui-afg-blue); transition: width 0.3s ease; }
-.ui-afg__fill--done { background: var(--ui-afg-green); }
-.ui-afg__fill--failed { background: var(--ui-afg-red); }
+.ui-afg__fill--done { background: var(--ui-afg-green-fill); }
+.ui-afg__fill--failed { background: var(--ui-afg-red-fill); }
 .ui-afg__nums.ui-afg__nums--failed { color: var(--ui-afg-red); font-weight: 600; }
-.ui-afg__nums { flex: none; min-width: 52px; text-align: right; font-size: 11px; color: var(--ui-afg-muted); font-variant-numeric: tabular-nums; }
+.ui-afg__nums { flex: none; min-width: 52px; text-align: right; font-size: 12px; color: var(--ui-afg-muted); font-variant-numeric: tabular-nums; }
 .ui-afg__feed { display: flex; flex-direction: column; }
 .ui-afg .ui-afg__item {
   display: flex;
@@ -129,7 +133,7 @@ const FINDINGS_CSS = `
   border-bottom: 1px solid var(--ui-afg-border);
   background: none;
   font: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   color: inherit;
   text-align: left;
   animation: ui-afg-slide 0.28s ease-out;
@@ -142,7 +146,7 @@ const FINDINGS_CSS = `
   from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: none; }
 }
-.ui-afg .ui-afg__all { display: block; width: 100%; padding: 7px 14px; border: none; border-top: 1px solid var(--ui-afg-border); background: none; font: inherit; font-size: 11px; color: var(--ui-afg-muted); text-align: left; cursor: pointer; }
+.ui-afg .ui-afg__all { display: block; width: 100%; padding: 7px 14px; border: none; border-top: 1px solid var(--ui-afg-border); background: none; font: inherit; font-size: 12px; color: var(--ui-afg-muted); text-align: left; cursor: pointer; }
 .ui-afg .ui-afg__all:hover { color: var(--ui-afg-ink); }
 .ui-afg .ui-afg__all:focus-visible { outline: 2px solid var(--ui-afg-focus); outline-offset: -2px; }
 .ui-afg__sev { display: inline-flex; flex: none; }
@@ -151,9 +155,9 @@ const FINDINGS_CSS = `
 .ui-afg__sev--note { color: var(--ui-afg-muted); }
 .ui-afg__itembody { flex: 1; min-width: 0; }
 .ui-afg__itemtitle { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-afg__itemloc { font-size: 11px; color: var(--ui-afg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ui-afg__itemloc { font-size: 12px; color: var(--ui-afg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: inherit; }
 .ui-afg__itemtitle, .ui-afg__itembody > .ui-afg__itemloc { display: block; }
-.ui-afg__time { flex: none; font-size: 11px; color: var(--ui-afg-muted); font-variant-numeric: tabular-nums; }
+.ui-afg__time { flex: none; font-size: 12px; color: var(--ui-afg-muted); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   .ui-afg .ui-afg__item { animation: none; }
   .ui-afg__fill { transition: none; }
@@ -276,7 +280,7 @@ export function FoundIssues({
           const pct = agent.total > 0 ? Math.min(100, Math.round((agent.done / agent.total) * 100)) : 0;
           return (
             <div key={agent.id} className="ui-afg__row">
-              <span className="ui-afg__avatar" style={{ background: inkColor(agent.name) }}>
+              <span className="ui-afg__avatar" style={{ background: `color-mix(in srgb, ${inkColor(agent.name)} 85%, black)` }}>
                 {agent.avatar ?? initials(agent.name)}
               </span>
               <span className="ui-afg__who">

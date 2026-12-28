@@ -19,7 +19,7 @@ export default function Demo() {
   return (
     <>
       <ContextBaton instances={instances} tasks={tasks} handoffs={[{ from: "a", to: "b", summary: "업체 12곳 중 3곳이 조건에 맞습니다. 요금은 아직 비교하지 않았습니다.", tokens: 6_000 }]} labels={labels} />
-      <button type="button" className="jk-btn" onClick={() => setStep((n) => (n + 1) % steps.length)}>{step === 2 ? "처음부터 보기" : "다음 상태 보기"}</button>
+      <button type="button" className="jk-btn" style={{ justifySelf: "start" }} onClick={() => setStep((n) => (n + 1) % steps.length)}>{step === 2 ? "처음부터 보기" : "다음 상태 보기"}</button>
     </>
   );
 }

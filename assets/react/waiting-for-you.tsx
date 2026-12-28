@@ -72,6 +72,8 @@ const BOY_CSS = `
   --ui-boy-muted: var(--jk-sub, #71717a);
   --ui-boy-primary: var(--jk-primary, #18181b);
   --ui-boy-on-primary: var(--jk-on-primary, #ffffff);
+  --ui-boy-on-wait: var(--jk-p-ffffff, #ffffff);
+  --ui-boy-wait-ink: var(--jk-pink, #c22d52);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-boy {
   --ui-boy-surface: var(--jk-surface, #18181b);
@@ -81,41 +83,43 @@ const BOY_CSS = `
   --ui-boy-muted: var(--jk-sub, #a1a1aa);
   --ui-boy-primary: var(--jk-primary, #fafafa);
   --ui-boy-on-primary: var(--jk-on-primary, #18181b);
+  --ui-boy-on-wait: var(--jk-p-ffffff, #ffffff);
+  --ui-boy-wait-ink: var(--jk-pink, #ff6985);
 }
 .ui-boy {
-  --ui-boy-wait: #be185d;
+  --ui-boy-wait: #c22d52;
   --ui-boy-wait-soft: color-mix(in srgb, var(--ui-boy-wait) 12%, var(--ui-boy-surface));
   color: var(--ui-boy-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
 }
 .ui-boy__card { border: 1px solid var(--ui-boy-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-boy-surface); padding: 16px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
 .ui-boy__head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.ui-boy__title { font-size: 13.5px; font-weight: 800; flex: 1; }
-.ui-boy__chip { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-boy-wait-soft); color: color-mix(in srgb, var(--ui-boy-wait) 65%, var(--ui-boy-ink)); border: 1px solid var(--ui-boy-wait); }
+.ui-boy__title { font-size: 15px; font-weight: 700; flex: 1; }
+.ui-boy__chip { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-boy-wait-soft); color: var(--ui-boy-wait-ink); border: 0; }
 .ui-boy__lanes { display: grid; gap: 6px; }
 .ui-boy__lane { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; }
-.ui-boy__lname { font-size: 11px; font-weight: 600; color: var(--ui-boy-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-boy__lname { font-size: 12px; font-weight: 600; color: var(--ui-boy-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ui-boy__track { position: relative; height: 30px; border-radius: var(--jk-radius-s, 8px); background: var(--ui-boy-soft); overflow: hidden; }
-.ui-boy .ui-boy__span { position: absolute; top: 3px; bottom: 3px; border-radius: var(--jk-radius-xs, 6px); display: flex; align-items: center; padding: 0 7px; font-size: 10px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
-.ui-boy .ui-boy__span--work { color: white; }
-.ui-boy .ui-boy__span--wait { background: var(--ui-boy-wait); color: white; cursor: pointer; }
+.ui-boy .ui-boy__span { position: absolute; top: 3px; bottom: 3px; border-radius: var(--jk-radius-xs, 6px); display: block;  padding: 0 7px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; border: 1px solid transparent; line-height: 22px; text-align: left; }
+.ui-boy .ui-boy__span--work { color: var(--ui-boy-ink); background: color-mix(in srgb, var(--tone) 18%, var(--ui-boy-surface)); border: 1px solid color-mix(in srgb, var(--tone) 42%, var(--ui-boy-surface)); }
+.ui-boy .ui-boy__span--wait { background: var(--ui-boy-wait); color: var(--ui-boy-on-wait); cursor: pointer; }
 .ui-boy .ui-boy__span--wait:hover { filter: brightness(1.08); }
 .ui-boy .ui-boy__span--live { animation: ui-boy-grow 1.6s ease-in-out infinite; }
 .ui-boy .ui-boy__span--open { outline: 2px solid var(--ui-boy-wait); outline-offset: -2px; }
 .ui-boy__nowline { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--ui-boy-ink); opacity: 0.55; pointer-events: none; z-index: 2; }
 @keyframes ui-boy-grow { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
 .ui-boy__axis { position: relative; height: 16px; margin-top: 6px; margin-left: 120px; }
-.ui-boy__tick { position: absolute; top: 0; font-size: 9px; color: var(--ui-boy-muted); transform: translateX(-50%); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-boy__tick { position: absolute; top: 0; font-size: 11px; color: var(--ui-boy-muted); transform: translateX(-50%); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-boy__detail { margin-top: 12px; border: 1px solid var(--ui-boy-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-boy-soft); padding: 12px; display: grid; gap: 8px; }
 .ui-boy__dhead { display: flex; align-items: center; gap: 8px; }
 .ui-boy__dicon { width: 22px; height: 22px; border-radius: var(--jk-radius-xs, 6px); display: grid; place-items: center; flex: none; background: var(--ui-boy-wait); color: white; }
 .ui-boy__dicon svg { width: 13px; height: 13px; }
-.ui-boy__dtitle { font-size: 12.5px; font-weight: 700; flex: 1; min-width: 0; }
-.ui-boy__dagent { font-size: 10px; color: var(--ui-boy-muted); flex: none; }
-.ui-boy__dask { font-size: 11.5px; line-height: 1.5; }
-.ui-boy__dmeta { font-size: 10px; color: var(--ui-boy-muted); font-variant-numeric: tabular-nums; }
+.ui-boy__dtitle { font-size: 13.5px; font-weight: 700; flex: 1; min-width: 0; }
+.ui-boy__dagent { font-size: 11.5px; color: var(--ui-boy-muted); flex: none; }
+.ui-boy__dask { font-size: 12.5px; line-height: 1.5; }
+.ui-boy__dmeta { font-size: 11.5px; color: var(--ui-boy-muted); font-variant-numeric: tabular-nums; }
 .ui-boy__dbtns { display: flex; gap: 6px; }
-.ui-boy .ui-boy__dbtn { font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: var(--jk-radius-s, 8px); border: 1px solid var(--ui-boy-border); background: var(--ui-boy-surface); cursor: pointer; }
+.ui-boy .ui-boy__dbtn { font-size: 12.5px; font-weight: 600; min-height: 28px; padding: 0 12px; border-radius: var(--jk-radius-s, 8px); border: 1px solid var(--ui-boy-border); background: var(--ui-boy-surface); cursor: pointer; }
 .ui-boy .ui-boy__dbtn:hover { border-color: var(--ui-boy-muted); }
 .ui-boy .ui-boy__dbtn--primary { background: var(--ui-boy-primary); border-color: transparent; color: var(--ui-boy-on-primary); }
 .ui-boy .ui-boy__dbtn--primary:hover { filter: brightness(1.08); }
@@ -205,7 +209,7 @@ export function WaitingForYou({
                           key={s.id}
                           className="ui-boy__span ui-boy__span--work"
                           title={s.title}
-                          style={{ left: `${left}%`, width: `${width}%`, background: color }}
+                          style={{ left: `${left}%`, width: `${width}%`, ["--tone" as string]: color }}
                         >
                           {s.title}
                         </span>

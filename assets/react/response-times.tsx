@@ -90,6 +90,10 @@ const LR_CSS = `
   --ui-lr-muted: var(--jk-sub, #71717a);
   --ui-lr-focus: var(--jk-focus, #2563eb);
   --ui-lr-red: var(--jk-red-text, #c81e1e);
+  --ui-lr-red-tint: var(--jk-pink-tint, #fde8ee);
+  --ui-lr-primary: var(--jk-primary, #18181b);
+  --ui-lr-on-primary: var(--jk-on-primary, #ffffff);
+  --ui-lr-red-fill: var(--jk-red, #f44712);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-lr {
   --ui-lr-surface: var(--jk-surface, #18181b);
@@ -98,6 +102,10 @@ const LR_CSS = `
   --ui-lr-muted: var(--jk-sub, #a1a1aa);
   --ui-lr-focus: var(--jk-focus, #60a5fa);
   --ui-lr-red: var(--jk-red-text, #f87171);
+  --ui-lr-red-tint: var(--jk-pink-tint, #3b2c30);
+  --ui-lr-primary: var(--jk-primary, #fafafa);
+  --ui-lr-on-primary: var(--jk-on-primary, #18181b);
+  --ui-lr-red-fill: var(--jk-red, #f44712);
 }
 .ui-lr {
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-lr-ink);
@@ -113,22 +121,22 @@ const LR_CSS = `
 .ui-lr__icon {
   display: inline-flex; align-items: center; justify-content: center;
   width: 22px; height: 22px; border-radius: var(--jk-radius-xs, 6px); flex: 0 0 auto;
-  background: color-mix(in srgb, var(--ui-lr-red) 12%, transparent);
+  background: var(--ui-lr-red-tint);
   color: var(--ui-lr-red);
 }
-.ui-lr__title { font-size: 12.5px; font-weight: 650; }
+.ui-lr__title { font-size: 15px; font-weight: 700; }
 .ui-lr__readout {
-  margin-left: auto; font-size: 10.5px; color: var(--ui-lr-muted);
+  margin-left: auto; font-size: 12px; color: var(--ui-lr-muted);
   font-variant-numeric: tabular-nums;
 }
 .ui-lr__readout b { color: var(--ui-lr-ink); font-weight: 650; }
 .ui-lr .ui-lr__action {
-  cursor: pointer; border: 1px solid var(--ui-lr-border); border-radius: var(--jk-radius-xs, 6px);
-  padding: 2px 8px; font: inherit; font-size: 10.5px;
+  cursor: pointer; border: 1px solid var(--ui-lr-border); border-radius: var(--jk-radius-s, 8px);
+  min-height: 28px; padding: 0 10px; font: inherit; font-size: 12.5px;
   background: var(--ui-lr-surface); color: var(--ui-lr-ink);
   flex: 0 0 auto;
 }
-.ui-lr .ui-lr__action:hover { border-color: var(--ui-lr-focus); color: var(--ui-lr-focus); }
+.ui-lr .ui-lr__action:hover { border-color: var(--ui-lr-primary); color: var(--ui-lr-focus); }
 .ui-lr .ui-lr__action:focus-visible { outline: 2px solid var(--ui-lr-focus); outline-offset: 1px; }
 
 .ui-lr__scroll { overflow-x: auto; }
@@ -138,22 +146,22 @@ const LR_CSS = `
   stroke-dasharray: 4 3; opacity: 0.75;
 }
 .ui-lr__targetlabel {
-  font-size: 8px; fill: var(--ui-lr-red); font-weight: 650;
+  font-size: 11px; fill: var(--ui-lr-red); font-weight: 650;
 }
 .ui-lr__barrect { rx: 5; }
-.ui-lr__barrect--hot { fill: var(--ui-lr-red); }
-.ui-lr__barrect--calm { fill: color-mix(in srgb, var(--ui-lr-focus) 55%, transparent); }
-.ui-lr__dot { fill: var(--ui-lr-surface); stroke: var(--ui-lr-focus); stroke-width: 1.4; }
+.ui-lr__barrect--hot { fill: var(--ui-lr-red-fill); }
+.ui-lr__barrect--calm { fill: color-mix(in srgb, var(--ui-lr-primary) 55%, transparent); }
+.ui-lr__dot { fill: var(--ui-lr-surface); stroke: var(--ui-lr-primary); stroke-width: 1.4; }
 .ui-lr__dot--now { stroke-width: 2; }
 .ui-lr__hit { fill: transparent; cursor: pointer; }
 .ui-lr__lab {
-  font-size: 8px; fill: var(--ui-lr-muted);
+  font-size: 11px; fill: var(--ui-lr-muted);
   text-anchor: middle; font-variant-numeric: tabular-nums;
 }
 .ui-lr__lab--now { font-weight: 700; fill: var(--ui-lr-ink); }
 .ui-lr__nowval {
   paint-order: stroke; stroke: var(--ui-lr-surface); stroke-width: 4px;
-  font-size: 9px; font-weight: 700; text-anchor: middle;
+  font-size: 11px; font-weight: 700; text-anchor: middle;
   fill: var(--ui-lr-ink); font-variant-numeric: tabular-nums;
 }
 .ui-lr__hover .ui-lr__barrect { opacity: 0.85; }
@@ -195,6 +203,7 @@ export function ResponseTimes({
   let step = 1;
   if (points.length > 14) step = 2;
   if (points.length > 28) step = 4;
+  if (g.slot * step < 30) step *= 2;
 
   return (
     <div className={cn("ui-lr", className)}>

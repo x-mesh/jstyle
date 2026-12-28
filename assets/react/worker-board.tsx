@@ -165,7 +165,12 @@ const AQ_CSS = `
   --ui-aq-blue: var(--jk-blue, #2563eb);
   --ui-aq-green: var(--jk-green-text, #15803d);
   --ui-aq-amber: var(--jk-warm-text, #b45309);
+  --ui-aq-amber-fill: var(--jk-yellow, #f9b000);
   --ui-aq-red: var(--jk-red-text, #c81e1e);
+  --ui-aq-primary: var(--jk-primary, #18181b);
+  --ui-aq-on-primary: var(--jk-on-primary, #ffffff);
+  --ui-aq-blue-soft: var(--jk-blue-line, #96c6ea);
+  --ui-aq-amber-tint: var(--jk-warm-tint, #fff3d6);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-aq {
   --ui-aq-surface: var(--jk-surface, #18181b);
@@ -176,7 +181,12 @@ const AQ_CSS = `
   --ui-aq-blue: var(--jk-blue, #60a5fa);
   --ui-aq-green: var(--jk-green-text, #4ade80);
   --ui-aq-amber: var(--jk-warm-text, #fbbf24);
+  --ui-aq-amber-fill: var(--jk-yellow, #f9b000);
   --ui-aq-red: var(--jk-red-text, #f87171);
+  --ui-aq-primary: var(--jk-primary, #fafafa);
+  --ui-aq-on-primary: var(--jk-on-primary, #18181b);
+  --ui-aq-blue-soft: var(--jk-blue-line, #346181);
+  --ui-aq-amber-tint: var(--jk-warm-tint, #332a12);
 }
 .ui-aq {
   border: 1px solid var(--ui-aq-border);
@@ -195,11 +205,11 @@ const AQ_CSS = `
   padding: 12px 16px;
   border-bottom: 1px solid var(--ui-aq-border);
 }
-.ui-aq__title { font-size: 13px; font-weight: 600; }
-.ui-aq__name { font-size: 11.5px; color: var(--ui-aq-muted); }
+.ui-aq__title { font-size: 15px; font-weight: 700; }
+.ui-aq__name { font-size: 12.5px; color: var(--ui-aq-muted); }
 .ui-aq__count {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-aq-muted);
   display: flex;
   gap: 8px;
@@ -218,7 +228,7 @@ const AQ_CSS = `
   border-radius: 2px 2px 0 0;
   background: var(--ui-aq-border);
 }
-.ui-aq__bar--max { background: var(--ui-aq-muted); }
+.ui-aq__bar--max { background: var(--ui-aq-blue-soft); }
 .ui-aq__bp {
   position: absolute;
   left: 16px;
@@ -229,7 +239,7 @@ const AQ_CSS = `
   position: absolute;
   right: 0;
   top: 1px;
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--ui-aq-amber);
 }
 .ui-aq__workers {
@@ -247,15 +257,15 @@ const AQ_CSS = `
   flex-direction: column;
   gap: 5px;
 }
-.ui-aq__slot--free { border-style: dashed; opacity: 0.75; }
+.ui-aq__slot--free { border-style: dashed;  }
 .ui-aq__wname {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11.5px;
+  font-size: 13.5px;
   font-weight: 600;
 }
-.ui-aq__wjob { font-size: 11px; color: var(--ui-aq-muted); min-width: 0; }
+.ui-aq__wjob { font-size: 12px; color: var(--ui-aq-muted); min-width: 0; }
 .ui-aq__wjobtext {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -272,8 +282,8 @@ const AQ_CSS = `
   border-radius: var(--jk-radius-pill, 999px);
   background: var(--ui-aq-blue);
 }
-.ui-aq__slot--paused .ui-aq__progfill { background: var(--ui-aq-amber); }
-.ui-aq__cd { font-size: 10px; color: var(--ui-aq-amber); }
+.ui-aq__slot--paused .ui-aq__progfill { background: var(--ui-aq-amber-fill); }
+.ui-aq__cd { font-size: 11.5px; color: var(--ui-aq-amber); }
 .ui-aq__list {
   list-style: none;
   margin: 0;
@@ -299,11 +309,11 @@ const AQ_CSS = `
   color: inherit;
 }
 .ui-aq .ui-aq__job:hover { border-color: var(--ui-aq-muted); }
-.ui-aq .ui-aq__job--open { border-color: var(--ui-aq-focus); }
+.ui-aq .ui-aq__job--open { border-color: var(--ui-aq-primary); }
 .ui-aq__jname {
   flex: 1;
   min-width: 0;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 550;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -311,7 +321,7 @@ const AQ_CSS = `
 }
 .ui-aq__kind {
   flex: none;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -320,10 +330,11 @@ const AQ_CSS = `
   border: 1px solid var(--ui-aq-border);
   color: var(--ui-aq-muted);
 }
-.ui-aq__prio { flex: none; font-size: 10px; color: var(--ui-aq-amber); }
+.ui-aq__prio { flex: none; font-size: 11.5px; color: var(--ui-aq-amber); font-weight: 600; padding: 1px 7px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-aq-amber-tint); }
 .ui-aq__jstatus {
+  color: var(--ui-aq-muted);
   flex: none;
-  font-size: 10.5px;
+  font-size: 12px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -348,7 +359,7 @@ const AQ_CSS = `
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 .ui-aq__detrow { display: flex; gap: 14px; flex-wrap: wrap; color: var(--ui-aq-muted); }
 .ui-aq__detrow b { color: var(--ui-aq-ink); font-weight: 550; }
@@ -357,10 +368,10 @@ const AQ_CSS = `
 .ui-aq .ui-aq__act {
   border: 1px solid var(--ui-aq-border);
   background: none;
-  border-radius: var(--jk-radius-xs, 6px);
-  padding: 4px 10px;
+  border-radius: var(--jk-radius-s, 8px);
+  min-height: 28px; padding: 0 10px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--ui-aq-ink);
   cursor: pointer;
 }
@@ -375,14 +386,14 @@ const AQ_CSS = `
 .ui-aq .ui-aq__pause {
   border: 1px solid var(--ui-aq-border);
   background: none;
-  border-radius: var(--jk-radius-xs, 6px);
-  padding: 4px 11px;
+  border-radius: var(--jk-radius-s, 8px);
+  min-height: 28px; padding: 0 11px;
   font-family: inherit;
-  font-size: 11.5px;
+  font-size: 12.5px;
   cursor: pointer;
   color: inherit;
 }
-.ui-aq .ui-aq__pause--on { border-color: var(--ui-aq-amber); color: var(--ui-aq-amber); }
+.ui-aq .ui-aq__pause--on { border-color: var(--ui-aq-amber-fill); color: var(--ui-aq-amber); }
 .ui-aq__conc {
   margin-left: auto;
   display: inline-flex;
@@ -397,16 +408,17 @@ const AQ_CSS = `
   border-radius: var(--jk-radius-xs, 6px);
   cursor: pointer;
   color: var(--ui-aq-muted);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 .ui-aq__conc button:hover:not(:disabled) { color: var(--ui-aq-ink); }
 .ui-aq__conc button:disabled { opacity: 0.4; cursor: default; }
 .ui-aq__concv {
   min-width: 28px;
   text-align: center;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
 }
+.ui-aq__prio[data-level="low"] { color: var(--ui-aq-muted); background: color-mix(in srgb, var(--ui-aq-muted) 12%, transparent); }
 @media (prefers-reduced-motion: reduce) {
   .ui-aq__dot--live { animation: none; }
 }
@@ -566,8 +578,8 @@ export function WorkerBoard({
               {j.icon}
               <span className="ui-aq__jname">{j.name}</span>
               {(j.priority ?? "normal") !== "normal" && (
-                <span className="ui-aq__prio" role="img" aria-label={text.priority[j.priority!]}>
-                  {j.priority === "high" ? "▲" : "▽"}
+                <span className="ui-aq__prio" data-level={j.priority}>
+                  {text.priority[j.priority!]}
                 </span>
               )}
               <span className="ui-aq__kind">{text.kind[j.kind]}</span>

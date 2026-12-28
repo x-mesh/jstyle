@@ -271,7 +271,7 @@ const css = `
   container-type: inline-size; box-sizing: border-box; width: 100%; overflow: hidden;
   border: 1px solid var(--ui-ckp-border); border-radius: var(--jk-radius-l, 14px);
   background: var(--ui-ckp-bg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
-  color: var(--ui-ckp-ink); font-family: var(--jk-font, "Inter", ui-sans-serif, system-ui, sans-serif); font-size: 13px; line-height: 20px;
+  color: var(--ui-ckp-ink); font-family: var(--jk-font, "Inter", ui-sans-serif, system-ui, sans-serif); font-size: 13.5px; line-height: 20px;
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-ckp {
   --ui-ckp-bg: var(--jk-surface, #1b1b1e);
@@ -284,13 +284,13 @@ const css = `
 }
 .ui-ckp__head { display: flex; align-items: center; gap: 8px; padding: 12px 16px 8px; }
 .ui-ckp__mark { flex: none; color: var(--ui-ckp-muted); }
-.ui-ckp__heading { flex: none; font-weight: 500; }
+.ui-ckp__heading { flex: none; font-weight: 700; font-size: 15px; }
 .ui-ckp__task { min-width: 0; overflow: hidden; color: var(--ui-ckp-muted); text-overflow: ellipsis; white-space: nowrap; }
-.ui-ckp__total { flex: none; margin-left: auto; color: var(--ui-ckp-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ui-ckp__total { flex: none; margin-left: auto; color: var(--ui-ckp-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 /* Buttons repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-ckp .ui-ckp__replay, .ui-ckp .ui-ckp__rewind {
-  flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
-  border: 0; border-radius: var(--jk-radius-xs, 6px); background: none; color: var(--ui-ckp-muted); cursor: pointer;
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0;
+  border: 0; border-radius: var(--jk-radius-s, 8px); background: none; color: var(--ui-ckp-muted); cursor: pointer;
 }
 .ui-ckp .ui-ckp__replay { margin: -2px -5px -2px -4px; }
 .ui-ckp .ui-ckp__replay:hover, .ui-ckp .ui-ckp__rewind:hover { background: var(--ui-ckp-fill); color: var(--ui-ckp-ink); }
@@ -321,15 +321,15 @@ const css = `
 }
 .ui-ckp__icon svg { width: 12px; height: 12px; }
 .ui-ckp__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-ckp__tag { flex: none; padding: 0 6px; border-radius: var(--jk-radius-xs, 5px); background: var(--ui-ckp-fill); color: var(--ui-ckp-muted); font-size: 11.5px; font-weight: 500; line-height: 19px; }
+.ui-ckp__tag { flex: none; padding: 0 6px; border-radius: var(--jk-radius-xs, 5px); background: var(--ui-ckp-fill); color: var(--ui-ckp-muted); font-size: 12.5px; font-weight: 500; line-height: 19px; }
 .ui-ckp__tag[data-tone="failed"] { background: color-mix(in srgb, var(--ui-ckp-danger) 10%, var(--ui-ckp-bg)); color: var(--ui-ckp-danger); }
 .ui-ckp__tag:is([data-tone="running"], [data-tone="head"]) { background: color-mix(in srgb, var(--ui-ckp-accent) 10%, var(--ui-ckp-bg)); color: var(--ui-ckp-accent); }
 .ui-ckp__row:not([data-path]) > :is(.ui-ckp__icon, .ui-ckp__title, .ui-ckp__tag, .ui-ckp__time) { opacity: 0.55; }
 .ui-ckp__row:not([data-path]):is(:hover, :focus-within) > :is(.ui-ckp__icon, .ui-ckp__title, .ui-ckp__tag, .ui-ckp__time) { opacity: 1; }
-.ui-ckp__meta { flex: none; display: flex; gap: 8px; margin-left: auto; color: var(--ui-ckp-muted); font-size: 12px; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 150ms; }
+.ui-ckp__meta { flex: none; display: flex; gap: 8px; margin-left: auto; color: var(--ui-ckp-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 150ms; }
 .ui-ckp__row:is(:hover, :focus-within) .ui-ckp__meta { opacity: 1; }
 .ui-ckp__files { display: inline-flex; align-items: center; gap: 3px; }
-.ui-ckp__time { flex: none; min-width: 30px; color: var(--ui-ckp-muted); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+.ui-ckp__time { flex: none; min-width: 30px; color: var(--ui-ckp-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: right; }
 .ui-ckp .ui-ckp__rewind { margin-right: -5px; }
 @container (max-width: 480px) { .ui-ckp__meta { display: none; } .ui-ckp__time { margin-left: auto; } }
 @media (hover: hover) {

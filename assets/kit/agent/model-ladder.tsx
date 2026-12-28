@@ -22,7 +22,7 @@ export default function Demo() {
   return (
     <>
       <ModelLadder tiers={tiers} items={items} baseline="large" labels={labels} />
-      <button type="button" className="jk-btn" onClick={() => setCount((n) => n + 1)}>문의 하나 더 받기</button>
+      <button type="button" className="jk-btn" style={{ justifySelf: "start" }} onClick={() => setCount((n) => n + 1)}>문의 하나 더 받기</button>
     </>
   );
 }

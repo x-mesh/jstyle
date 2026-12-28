@@ -278,14 +278,14 @@ const CA_CSS = `
   --ui-ca-focus: var(--jk-focus, #64c563);
 }
 .ui-ca__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.ui-ca__meta { margin: 0; font-size: 12.5px; font-weight: 500; color: var(--ui-ca-muted); }
+.ui-ca__meta { margin: 0; font-size: 13px; font-weight: 500; color: var(--ui-ca-muted); }
 .ui-ca__meta-dot { color: var(--ui-ca-faint); }
 .ui-ca .ui-ca__action {
   border: 1px solid var(--ui-ca-border);
   background: var(--ui-ca-surface);
   color: var(--ui-ca-ink);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 550;
   min-height: 28px;
   padding: 0 12px;
@@ -311,7 +311,7 @@ const CA_CSS = `
   background: var(--ui-ca-fill);
   color: var(--ui-ca-muted);
   font: inherit;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
@@ -347,7 +347,7 @@ const CA_CSS = `
   border: 1px solid var(--ui-ca-line);
   background: var(--ui-ca-surface);
   color: var(--ui-ca-accent);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 .ui-ca__card-title {
@@ -364,24 +364,24 @@ const CA_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border: 0;
   background: none;
   color: var(--ui-ca-muted);
   cursor: pointer;
   padding: 0;
-  border-radius: var(--jk-radius-xs, 6px);
+  border-radius: var(--jk-radius-s, 8px);
 }
 .ui-ca .ui-ca__card-close:hover { background: var(--ui-ca-surface); color: var(--ui-ca-ink); }
-.ui-ca__card-meta { margin: 1px 0 0; font-size: 12px; color: var(--ui-ca-muted); }
+.ui-ca__card-meta { margin: 1px 0 0; font-size: 12.5px; color: var(--ui-ca-muted); }
 .ui-ca__card-quote {
   margin: 10px 0 0;
   padding: 9px 12px;
-  border-left: 2px solid var(--ui-ca-accent);
-  border-radius: 0 var(--jk-radius-xs, 6px) var(--jk-radius-xs, 6px) 0;
+  
+  border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-ca-surface);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.65;
   color: var(--ui-ca-ink);
 }
@@ -402,7 +402,7 @@ const CA_CSS = `
   min-height: 24px;
   text-decoration: none;
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ui-ca-accent);
   cursor: pointer;

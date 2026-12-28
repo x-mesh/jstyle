@@ -108,6 +108,8 @@ const ASEQ_CSS = `
   --ui-aseq-focus: var(--jk-focus, #2563eb);
   --ui-aseq-amber: var(--jk-warm-text, #b45309);
   --ui-aseq-red: var(--jk-red-text, #c81e1e);
+  --ui-aseq-primary: var(--jk-primary, #18181b);
+  --ui-aseq-on-primary: var(--jk-on-primary, #ffffff);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-aseq {
   --ui-aseq-surface: var(--jk-surface, #18181b);
@@ -117,6 +119,8 @@ const ASEQ_CSS = `
   --ui-aseq-focus: var(--jk-focus, #60a5fa);
   --ui-aseq-amber: var(--jk-warm-text, #fbbf24);
   --ui-aseq-red: var(--jk-red-text, #f87171);
+  --ui-aseq-primary: var(--jk-primary, #fafafa);
+  --ui-aseq-on-primary: var(--jk-on-primary, #18181b);
 }
 .ui-aseq {
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
@@ -130,9 +134,9 @@ const ASEQ_CSS = `
   gap: 12px;
 }
 .ui-aseq__head { display: flex; align-items: baseline; gap: 10px; }
-.ui-aseq__title { font-weight: 650; font-size: 14px; }
-.ui-aseq__summary { font-size: 12px; color: var(--ui-aseq-muted); }
-.ui-aseq__chips { display: flex; box-sizing: border-box; padding-block: 3px; }
+.ui-aseq__title { font-weight: 700; font-size: 15px; }
+.ui-aseq__summary { font-size: 12.5px; color: var(--ui-aseq-muted); }
+.ui-aseq__chips { display: flex; box-sizing: border-box; padding-block: 3px; margin-inline: auto; }
 .ui-aseq__col { flex: none; display: flex; justify-content: center; padding: 0 4px; box-sizing: border-box; }
 .ui-aseq__chipname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-aseq .ui-aseq__chip:focus-visible, .ui-aseq__msg:focus-visible { outline: 2px solid var(--ui-aseq-focus); outline-offset: 1px; }
@@ -143,7 +147,7 @@ const ASEQ_CSS = `
   min-width: 0;
   max-width: 100%;
   font: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: var(--jk-radius-pill, 999px);
@@ -152,7 +156,7 @@ const ASEQ_CSS = `
   color: var(--ui-aseq-ink);
   cursor: pointer;
 }
-.ui-aseq .ui-aseq__chip--on { border-color: var(--ui-aseq-focus); }
+.ui-aseq .ui-aseq__chip--on { border-color: var(--ui-aseq-primary); }
 .ui-aseq__mark {
   width: 16px; height: 16px;
   display: grid;
@@ -168,16 +172,16 @@ const ASEQ_CSS = `
   from { opacity: 1; }
   to { opacity: 0.55; }
 }
-.ui-aseq__chiplogo { display: inline-flex; font-size: 12px; line-height: 1; }
+.ui-aseq__chiplogo { display: inline-flex; font-size: 12.5px; line-height: 1; }
 .ui-aseq__diagram { overflow-x: auto; }
-.ui-aseq__svg { display: block; }
+.ui-aseq__svg { display: block; margin-inline: auto; }
 .ui-aseq__lifeline { stroke: var(--ui-aseq-border); stroke-width: 1; stroke-dasharray: 3 4; }
 .ui-aseq__msg { cursor: pointer; }
 .ui-aseq__msg:hover .ui-aseq__msgline { stroke-width: 2; }
 .ui-aseq__msgline { fill: none; stroke-width: 1.5; }
-.ui-aseq__msglabel { font-size: 10.5px; fill: var(--ui-aseq-ink); }
-.ui-aseq__timelabel { font-size: 10px; fill: var(--ui-aseq-muted); }
-.ui-aseq__frametag { font-size: 9.5px; fill: var(--ui-aseq-muted); }
+.ui-aseq__msglabel { font-size: 12px; fill: var(--ui-aseq-ink); }
+.ui-aseq__timelabel { font-size: 11.5px; fill: var(--ui-aseq-muted); }
+.ui-aseq__frametag { font-size: 11px; fill: var(--ui-aseq-muted); }
 .ui-aseq__framebox { fill: color-mix(in srgb, var(--ui-aseq-muted) 6%, transparent); stroke: var(--ui-aseq-border); stroke-width: 1; rx: 6; }
 .ui-aseq__msg--draw { animation: ui-aseq-draw 0.35s ease both; }
 @keyframes ui-aseq-draw {
@@ -202,11 +206,11 @@ const ASEQ_CSS = `
   display: flex;
   flex-direction: column;
   gap: 5px;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 .ui-aseq__cardtitle { font-weight: 650; display: flex; align-items: center; gap: 6px; }
 .ui-aseq__cardtag {
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   padding: 1px 6px;
   border-radius: var(--jk-radius-pill, 999px);
@@ -214,13 +218,13 @@ const ASEQ_CSS = `
   color: var(--ui-aseq-muted);
 }
 .ui-aseq__carddetail {
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--ui-aseq-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
   white-space: pre-wrap;
   word-break: break-word;
 }
-.ui-aseq__cardtime { font-size: 11px; color: var(--ui-aseq-muted); }
+.ui-aseq__cardtime { font-size: 12px; color: var(--ui-aseq-muted); }
 @media (prefers-reduced-motion: reduce) {
   .ui-aseq__mark--twinkle { animation: none; }
   .ui-aseq__bar--shimmer { animation: none; }

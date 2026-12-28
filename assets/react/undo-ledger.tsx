@@ -123,6 +123,7 @@ const ALGL_CSS = `
   --ui-algl-muted: var(--jk-sub, #71717a);
   --ui-algl-focus: var(--jk-focus, #2563eb);
   --ui-algl-blue: var(--jk-blue, #2563eb);
+  --ui-algl-blue-soft: var(--jk-p-f5fbff, #f5fbff);
   --ui-algl-red: var(--jk-red-text, #c81e1e);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-algl {
@@ -132,6 +133,7 @@ const ALGL_CSS = `
   --ui-algl-muted: var(--jk-sub, #a1a1aa);
   --ui-algl-focus: var(--jk-focus, #60a5fa);
   --ui-algl-blue: var(--jk-blue, #60a5fa);
+  --ui-algl-blue-soft: var(--jk-p-f5fbff, #202427);
   --ui-algl-red: var(--jk-red-text, #f87171);
 }
 .ui-algl {
@@ -150,9 +152,9 @@ const ALGL_CSS = `
   padding: 12px 16px;
   border-bottom: 1px solid var(--ui-algl-border);
 }
-.ui-algl__title { font-size: 14px; font-weight: 650; }
-.ui-algl__agent { font-size: 12px; color: var(--ui-algl-muted); }
-.ui-algl__count { margin-left: auto; font-size: 11.5px; color: var(--ui-algl-muted); }
+.ui-algl__title { font-size: 15px; font-weight: 700; }
+.ui-algl__agent { font-size: 12.5px; color: var(--ui-algl-muted); }
+.ui-algl__count { margin-left: auto; font-size: 12.5px; color: var(--ui-algl-muted); }
 .ui-algl__list { display: flex; flex-direction: column; }
 .ui-algl__row {
   position: relative;
@@ -165,8 +167,8 @@ const ALGL_CSS = `
 }
 .ui-algl__row:last-child { border-bottom: none; border-radius: 0 0 var(--jk-radius-l, 12px) var(--jk-radius-l, 12px); }
 .ui-algl__row:last-child .ui-algl__note { top: auto; bottom: calc(100% - 4px); }
-.ui-algl__row--up { background: color-mix(in srgb, var(--ui-algl-blue) 4%, transparent); }
-.ui-algl__row--lit { background: color-mix(in srgb, var(--ui-algl-blue) 8%, transparent); }
+.ui-algl__row--up { background: var(--ui-algl-blue-soft); }
+.ui-algl__row--lit { background: var(--ui-algl-blue-soft); }
 .ui-algl__row--lit::before,
 .ui-algl__row--up::before {
   content: "";
@@ -189,43 +191,43 @@ const ALGL_CSS = `
   border-radius: var(--jk-radius-s, 8px);
   border: 1px solid var(--ui-algl-border);
   background: var(--ui-algl-surface);
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--ui-algl-muted);
 }
 .ui-algl__main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.ui-algl__action { font-size: 13px; font-weight: 600; }
-.ui-algl__target { font-size: 12px; color: var(--ui-algl-muted); }
-.ui-algl__change { display: flex; align-items: center; gap: 6px; font-size: 12px; flex-wrap: wrap; }
+.ui-algl__action { font-size: 13.5px; font-weight: 600; }
+.ui-algl__target { font-size: 12.5px; color: var(--ui-algl-muted); }
+.ui-algl__change { display: flex; align-items: center; gap: 6px; font-size: 12.5px; flex-wrap: wrap; }
 .ui-algl__before { color: var(--ui-algl-muted); text-decoration: line-through; }
 .ui-algl__after { font-weight: 550; }
 .ui-algl__arrow { color: var(--ui-algl-muted); }
-.ui-algl__detail { font-size: 12px; color: var(--ui-algl-muted); }
+.ui-algl__detail { font-size: 12.5px; color: var(--ui-algl-muted); }
 .ui-algl__sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ui-algl__sys {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   padding: 1px 7px;
   border-radius: var(--jk-radius-pill, 999px);
   border: 1px solid var(--ui-algl-border);
   color: var(--ui-algl-muted);
 }
-.ui-algl__when { font-size: 11px; color: var(--ui-algl-muted); font-variant-numeric: tabular-nums; }
+.ui-algl__when { font-size: 12px; color: var(--ui-algl-muted); font-variant-numeric: tabular-nums; }
 .ui-algl__badge {
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   padding: 1px 6px;
   border-radius: var(--jk-radius-pill, 999px);
   color: var(--ui-algl-muted);
   border: 1px dashed var(--ui-algl-border);
 }
-.ui-algl__cant { font-size: 10.5px; color: var(--ui-algl-red); }
+.ui-algl__cant { font-size: 12px; color: var(--ui-algl-red); }
 .ui-algl__acts { display: flex; align-items: center; gap: 6px; }
 .ui-algl .ui-algl__btn {
   font: inherit;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 3px 10px;
-  border-radius: var(--jk-radius-pill, 999px);
+  min-height: 28px; padding: 0 10px;
+  border-radius: var(--jk-radius-s, 8px);
   cursor: pointer;
   border: 1px solid var(--ui-algl-border);
   background: var(--ui-algl-surface);
@@ -249,7 +251,7 @@ const ALGL_CSS = `
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-algl-surface);
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-algl-muted);
   line-height: 1.45;
 }

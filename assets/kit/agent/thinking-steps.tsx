@@ -18,7 +18,7 @@ export default function Demo() {
   return (
     <>
       <ThinkingSteps steps={all.slice(0, count)} stepMs={300} running={count < all.length} labels={labels} />
-      <button type="button" className="jk-btn" disabled={count < all.length} onClick={() => setCount(0)}>다시 보기</button>
+      <button type="button" className="jk-btn" style={{ justifySelf: "start" }} disabled={count < all.length} onClick={() => setCount(0)}>다시 보기</button>
     </>
   );
 }

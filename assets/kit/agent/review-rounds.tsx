@@ -15,7 +15,7 @@ export default function Demo() {
   return (
     <div style={{ display: "grid", gap: 12, width: "100%" }}>
       <ReviewRounds task="요금 안내 글" maxRounds={4} writer={{ id: "w", name: "글쓴이" }} critic={{ id: "c", name: "검토자" }} rounds={[...written, phase === "done" ? { ...last, phase, critique: "처음 보는 사람도 이해할 수 있습니다.", score: 88 } : { ...last, phase }]} labels={labels} />
-      <button type="button" className="jk-btn" onClick={() => setPhase(phase === "writing" ? "reviewing" : phase === "reviewing" ? "done" : "writing")}>다음 상태</button>
+      <button type="button" className="jk-btn" style={{ justifySelf: "start" }} onClick={() => setPhase(phase === "writing" ? "reviewing" : phase === "reviewing" ? "done" : "writing")}>다음 상태</button>
     </div>
   );
 }

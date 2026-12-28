@@ -135,6 +135,8 @@ const ARM_CSS = `
   --ui-arm-green: var(--jk-green-text, #15803d);
   --ui-arm-amber: var(--jk-warm-text, #b45309);
   --ui-arm-red: var(--jk-red-text, #c81e1e);
+  --ui-arm-primary: var(--jk-primary, #18181b);
+  --ui-arm-on-primary: var(--jk-on-primary, #ffffff);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-arm {
   --ui-arm-surface: var(--jk-surface, #18181b);
@@ -146,6 +148,8 @@ const ARM_CSS = `
   --ui-arm-green: var(--jk-green-text, #4ade80);
   --ui-arm-amber: var(--jk-warm-text, #fbbf24);
   --ui-arm-red: var(--jk-red-text, #f87171);
+  --ui-arm-primary: var(--jk-primary, #fafafa);
+  --ui-arm-on-primary: var(--jk-on-primary, #18181b);
 }
 .ui-arm {
   width: 100%;
@@ -164,8 +168,8 @@ const ARM_CSS = `
   padding: 12px 16px;
   border-bottom: 1px solid var(--ui-arm-border);
 }
-.ui-arm__title { font-size: 13px; font-weight: 600; }
-.ui-arm__summary { font-size: 11px; color: var(--ui-arm-muted); }
+.ui-arm__title { font-size: 15px; font-weight: 700; }
+.ui-arm__summary { font-size: 12px; color: var(--ui-arm-muted); }
 .ui-arm__months {
   position: relative;
   height: 22px;
@@ -175,7 +179,7 @@ const ARM_CSS = `
 .ui-arm__month {
   position: absolute;
   top: 4px;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ui-arm-muted);
   text-transform: uppercase;
@@ -214,7 +218,7 @@ const ARM_CSS = `
 .ui-arm__cell { border-radius: 1px; }
 .ui-arm__lname {
   min-width: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 550;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -298,16 +302,16 @@ const ARM_CSS = `
 }
 .ui-arm__cardcol { display: flex; flex-direction: column; gap: 4px; max-width: 260px; }
 .ui-arm__cardlabel {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ui-arm-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.ui-arm__cardtext { font-size: 11px; }
+.ui-arm__cardtext { font-size: 12px; }
 .ui-arm__badge {
   align-self: flex-start;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
   border-radius: var(--jk-radius-pill, 999px);
   padding: 2px 8px;
@@ -321,22 +325,22 @@ const ARM_CSS = `
 .ui-arm__badge--done { --ui-arm-tone: var(--ui-arm-muted); }
 .ui-arm__spark { display: block; }
 .ui-arm__ms { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
-.ui-arm__msitem { font-size: 10.5px; display: flex; gap: 6px; }
+.ui-arm__msitem { font-size: 12px; display: flex; gap: 6px; }
 .ui-arm__msat { color: var(--ui-arm-muted); font-variant-numeric: tabular-nums; }
 .ui-arm .ui-arm__act {
   align-self: flex-start;
-  border: 1px solid var(--ui-arm-focus);
+  border: 1px solid var(--ui-arm-primary);
   background: none;
-  border-radius: var(--jk-radius-xs, 6px);
-  padding: 4px 10px;
+  border-radius: var(--jk-radius-s, 8px);
+  min-height: 28px; padding: 0 10px;
   font-family: inherit;
-  font-size: 10.5px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   color: inherit;
 }
 .ui-arm .ui-arm__act:focus-visible { outline: 2px solid var(--ui-arm-focus); outline-offset: 2px; }
-.ui-arm .ui-arm__act:hover { background: color-mix(in srgb, var(--ui-arm-focus) 8%, transparent); }
+.ui-arm .ui-arm__act:hover { background: color-mix(in srgb, var(--ui-arm-primary) 8%, transparent); }
 @media (prefers-reduced-motion: reduce) {
   .ui-arm__fill { transition: none; }
   .ui-arm__pulse { animation: none; }

@@ -64,6 +64,8 @@ const TAA_CSS = `
   --ui-taa-muted: var(--jk-sub, #71717a);
   --ui-taa-focus: var(--jk-focus, #2563eb);
   --ui-taa-amber: var(--jk-warm-text, #b45309);
+  --ui-taa-primary: var(--jk-primary, #18181b);
+  --ui-taa-on-primary: var(--jk-on-primary, #ffffff);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-taa {
   --ui-taa-surface: var(--jk-surface, #18181b);
@@ -72,6 +74,8 @@ const TAA_CSS = `
   --ui-taa-muted: var(--jk-sub, #a1a1aa);
   --ui-taa-focus: var(--jk-focus, #60a5fa);
   --ui-taa-amber: var(--jk-warm-text, #fbbf24);
+  --ui-taa-primary: var(--jk-primary, #fafafa);
+  --ui-taa-on-primary: var(--jk-on-primary, #18181b);
 }
 .ui-taa {
   border: 1px solid var(--ui-taa-border);
@@ -97,22 +101,22 @@ const TAA_CSS = `
   height: 15px;
 }
 .ui-taa__title {
-  font-size: 13px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 700;
 }
 .ui-taa .ui-taa__act {
   margin-left: auto;
   border: 1px solid var(--ui-taa-border);
-  border-radius: var(--jk-radius-xs, 6px);
+  border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-taa-surface);
   color: var(--ui-taa-ink);
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 550;
-  padding: 3px 10px;
+  min-height: 28px; padding: 0 10px;
   cursor: pointer;
 }
 .ui-taa .ui-taa__act:hover {
-  border-color: var(--ui-taa-focus);
+  border-color: var(--ui-taa-primary);
 }
 .ui-taa__grid {
   display: grid;
@@ -135,7 +139,7 @@ const TAA_CSS = `
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-taa-muted);
   white-space: nowrap;
 }
@@ -158,7 +162,7 @@ const TAA_CSS = `
   background: color-mix(in srgb, var(--ui-taa-muted) 12%, var(--ui-taa-surface));
 }
 .ui-taa__cell[data-today] {
-  outline: 1px solid var(--ui-taa-focus);
+  outline: 1px solid var(--ui-taa-muted);
   outline-offset: 1px;
 }
 .ui-taa__foot {
@@ -166,7 +170,7 @@ const TAA_CSS = `
   align-items: center;
   justify-content: space-between;
   margin-top: 10px;
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ui-taa-muted);
 }
 .ui-taa__today {

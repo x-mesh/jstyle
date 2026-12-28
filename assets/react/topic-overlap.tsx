@@ -139,7 +139,11 @@ const AOM_CSS = `
   --ui-aom-focus: var(--jk-focus, #2563eb);
   --ui-aom-blue: var(--jk-blue, #2563eb);
   --ui-aom-amber: var(--jk-warm-text, #b45309);
+  --ui-aom-amber-tint: var(--jk-warm-tint, #fff3d6);
   --ui-aom-red: var(--jk-red-text, #c81e1e);
+  --ui-aom-red-tint: var(--jk-pink-tint, #fde8ee);
+  --ui-aom-amber-fill: var(--jk-yellow, #f9b000);
+  --ui-aom-red-fill: var(--jk-red, #f44712);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-aom {
   --ui-aom-surface: var(--jk-surface, #18181b);
@@ -150,7 +154,11 @@ const AOM_CSS = `
   --ui-aom-focus: var(--jk-focus, #60a5fa);
   --ui-aom-blue: var(--jk-blue, #60a5fa);
   --ui-aom-amber: var(--jk-warm-text, #fbbf24);
+  --ui-aom-amber-tint: var(--jk-warm-tint, #332a12);
   --ui-aom-red: var(--jk-red-text, #f87171);
+  --ui-aom-red-tint: var(--jk-pink-tint, #3b2c30);
+  --ui-aom-amber-fill: var(--jk-yellow, #f9b000);
+  --ui-aom-red-fill: var(--jk-red, #f44712);
 }
 .ui-aom {
   border: 1px solid var(--ui-aom-border);
@@ -169,8 +177,8 @@ const AOM_CSS = `
   padding: 12px 16px;
   border-bottom: 1px solid var(--ui-aom-border);
 }
-.ui-aom__title { font-size: 13px; font-weight: 600; }
-.ui-aom__sub { font-size: 11px; color: var(--ui-aom-muted); }
+.ui-aom__title { font-size: 15px; font-weight: 700; }
+.ui-aom__sub { font-size: 12px; color: var(--ui-aom-muted); }
 .ui-aom__canvas {
   position: relative;
   min-height: 280px;
@@ -207,7 +215,7 @@ const AOM_CSS = `
   background: var(--ui-aom-surface);
   color: inherit;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -229,7 +237,7 @@ const AOM_CSS = `
   flex: none;
   border-radius: 5px;
   background: color-mix(in srgb, var(--ui-aom-ink) 8%, transparent);
-  font-size: 9px;
+  font-size: 11px;
   overflow: hidden;
 }
 .ui-aom__chiplead img { width: 100%; height: 100%; object-fit: contain; }
@@ -248,7 +256,7 @@ const AOM_CSS = `
   border-radius: var(--jk-radius-pill, 999px);
   background: var(--ui-aom-surface);
   font-family: inherit;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -261,8 +269,8 @@ const AOM_CSS = `
   outline-offset: 2px;
 }
 .ui-aom .ui-aom__badge--dim { opacity: 0.4; }
-.ui-aom .ui-aom__badge--high { border-color: var(--ui-aom-red); color: var(--ui-aom-red); }
-.ui-aom .ui-aom__badge--medium { border-color: var(--ui-aom-amber); color: var(--ui-aom-amber); }
+.ui-aom .ui-aom__badge--high { border-color: var(--ui-aom-red-fill); color: var(--ui-aom-red); }
+.ui-aom .ui-aom__badge--medium { border-color: var(--ui-aom-amber-fill); color: var(--ui-aom-amber); }
 .ui-aom .ui-aom__badge--low { border-style: dashed; color: var(--ui-aom-muted); }
 .ui-aom__badgename { overflow: hidden; text-overflow: ellipsis; }
 .ui-aom__badgedot {
@@ -279,7 +287,7 @@ const AOM_CSS = `
   gap: 6px;
   padding: 10px 16px;
   border-top: 1px solid var(--ui-aom-border);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-aom-muted);
 }
 .ui-aom .ui-aom__syncchip {
@@ -292,7 +300,7 @@ const AOM_CSS = `
   background: var(--ui-aom-surface);
   color: inherit;
   font-family: inherit;
-  font-size: 10.5px;
+  font-size: 12px;
   cursor: pointer;
 }
 .ui-aom .ui-aom__syncchip:focus-visible {
@@ -316,13 +324,13 @@ const AOM_CSS = `
   align-items: center;
   padding: 2px 8px;
   border-radius: var(--jk-radius-pill, 999px);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
 }
-.ui-aom__cardbadge--high { background: color-mix(in srgb, var(--ui-aom-red) 12%, transparent); color: var(--ui-aom-red); }
-.ui-aom__cardbadge--medium { background: color-mix(in srgb, var(--ui-aom-amber) 14%, transparent); color: var(--ui-aom-amber); }
+.ui-aom__cardbadge--high { background: var(--ui-aom-red-tint); color: var(--ui-aom-red); }
+.ui-aom__cardbadge--medium { background: var(--ui-aom-amber-tint); color: var(--ui-aom-amber); }
 .ui-aom__cardbadge--low { background: var(--ui-aom-soft); color: var(--ui-aom-muted); }
-.ui-aom__cardtitle { font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+.ui-aom__cardtitle { font-size: 13.5px; font-weight: 600; line-height: 1.45; }
 .ui-aom .ui-aom__cardclose {
   margin-left: auto;
   border: 0;
@@ -330,7 +338,7 @@ const AOM_CSS = `
   padding: 2px 6px;
   border-radius: var(--jk-radius-xs, 6px);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-aom-muted);
   cursor: pointer;
 }
@@ -340,24 +348,24 @@ const AOM_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  min-height: 28px; padding: 0 10px;
   border: 1px solid var(--ui-aom-border);
   border-radius: var(--jk-radius-s, 8px);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12.5px;
   color: inherit;
   background: var(--ui-aom-surface);
   cursor: pointer;
 }
-.ui-aom__sideperson { color: var(--ui-aom-muted); font-size: 10px; }
-.ui-aom__note { font-size: 11px; color: var(--ui-aom-muted); }
+.ui-aom__sideperson { color: var(--ui-aom-muted); font-size: 11.5px; }
+.ui-aom__note { font-size: 12px; color: var(--ui-aom-muted); }
 .ui-aom .ui-aom__linkconf {
   border: 0;
   background: none;
   padding: 0;
   text-align: left;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ui-aom-blue);
   text-decoration: underline;
   cursor: pointer;

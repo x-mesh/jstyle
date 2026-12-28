@@ -260,9 +260,11 @@ const css = `
   --ui-atg-ink: var(--jk-ink, #18181b);
   --ui-atg-muted: var(--jk-sub, #74747c);
   --ui-atg-blue: var(--jk-blue, #0b6fd6);
+  --ui-atg-blue-tint: var(--jk-p-e0effc, #e0effc);
   --ui-atg-amber: var(--jk-warm-text, #b45309);
   width: 100%; overflow: hidden; border: 1px solid var(--ui-atg-border); border-radius: var(--jk-radius-xl, 16px); background: var(--ui-atg-surface);
-  color: var(--ui-atg-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: 13px; line-height: 18px;
+  color: var(--ui-atg-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: 13.5px; line-height: 18px;
+  --ui-atg-amber-fill: var(--jk-yellow, #f9b000);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-atg {
   --ui-atg-surface: var(--jk-surface, #1b1b1e);
@@ -270,19 +272,21 @@ const css = `
   --ui-atg-ink: var(--jk-ink, #fafafa);
   --ui-atg-muted: var(--jk-sub, #a1a1aa);
   --ui-atg-blue: var(--jk-blue, #60a5fa);
+  --ui-atg-blue-tint: var(--jk-p-e0effc, #28343d);
   --ui-atg-amber: var(--jk-warm-text, #fbbf24);
+  --ui-atg-amber-fill: var(--jk-yellow, #f9b000);
 }
 .ui-atg *, .ui-atg *::before, .ui-atg *::after { box-sizing: border-box; }
 .ui-atg__head { display: flex; align-items: center; gap: 8px; padding: 12px 16px 12px 18px; border-bottom: 1px solid var(--ui-atg-border); }
 .ui-atg__spark { flex: none; display: grid; width: 15px; height: 15px; color: var(--ui-atg-blue); }
-.ui-atg__title { min-width: 0; overflow: hidden; font-size: 14px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
+.ui-atg__title { min-width: 0; overflow: hidden; font-size: 15px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .ui-atg__dur { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 2px 9px; border-radius: var(--jk-radius-xs, 6px); background: color-mix(in srgb, var(--ui-atg-ink) 6%, transparent); font-variant-numeric: tabular-nums; }
-.ui-atg__dur[data-live] { background: color-mix(in srgb, var(--ui-atg-blue) 11%, var(--ui-atg-surface)); color: var(--ui-atg-blue); }
+.ui-atg__dur[data-live] { background: var(--ui-atg-blue-tint); color: var(--ui-atg-blue); }
 .ui-atg__dur[data-live]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: ui-atg-pulse 1.4s ease-in-out infinite; }
 .ui-atg__ticking > span { white-space: pre; animation: ui-atg-tick 420ms ease-out backwards; }
 .ui-atg__body { position: relative; margin: 0 16px 0 18px; }
 .ui-atg__axis { position: relative; height: 32px; margin-left: var(--ui-atg-gutter); border-bottom: 1px solid var(--ui-atg-border); }
-.ui-atg__tick { position: absolute; top: 8px; padding-left: 5px; color: var(--ui-atg-muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-atg__tick { position: absolute; top: 8px; padding-left: 5px; color: var(--ui-atg-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-atg__dot { position: absolute; z-index: 1; bottom: -6px; width: 11px; height: 11px; margin-left: -5.5px; border: 3px solid var(--ui-atg-surface); border-radius: 50%; background: var(--ui-atg-blue); }
 .ui-atg__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1px var(--ui-atg-blue); animation: ui-atg-ring 1.6s ease-out infinite; }
 .ui-atg__rows { position: relative; }
@@ -301,15 +305,15 @@ const css = `
 .ui-atg__mark i[data-on] { background: color-mix(in srgb, var(--tone) 72%, var(--ui-atg-ink)); }
 .ui-atg__text { flex: 1; min-width: 0; }
 .ui-atg__name { display: block; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-.ui-atg__sums { display: flex; flex-wrap: wrap; gap: 0 7px; color: var(--ui-atg-muted); font-size: 11.5px; line-height: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-atg__sums { display: flex; flex-wrap: wrap; gap: 0 7px; color: var(--ui-atg-muted); font-size: 12px; line-height: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-atg__sums [data-waited] { color: var(--ui-atg-amber); }
 .ui-atg__lane { position: relative; flex: 1; min-width: 0; }
 .ui-atg__rest { position: absolute; top: 50%; left: 0; height: 2px; margin-top: -1px; border-radius: 1px; background: color-mix(in srgb, var(--tone) 16%, var(--ui-atg-surface)); }
-.ui-atg__seg { position: absolute; top: 16px; display: flex; align-items: center; height: 28px; overflow: hidden; border: 1px solid; border-radius: var(--jk-radius-xs, 7px); color: color-mix(in srgb, var(--tone) 62%, var(--ui-atg-ink)); font-size: 12px; animation: ui-atg-wipe 480ms cubic-bezier(0.3, 0.7, 0.3, 1) backwards; }
+.ui-atg__seg { position: absolute; top: 16px; display: flex; align-items: center; height: 28px; overflow: hidden; border: 1px solid; border-radius: var(--jk-radius-xs, 7px); color: color-mix(in srgb, var(--tone) 62%, var(--ui-atg-ink)); font-size: 12.5px; animation: ui-atg-wipe 480ms cubic-bezier(0.3, 0.7, 0.3, 1) backwards; }
 .ui-atg [data-state="thinking"] { border-color: color-mix(in srgb, var(--tone) 26%, var(--ui-atg-surface)); background: color-mix(in srgb, var(--tone) 9%, var(--ui-atg-surface)); }
 .ui-atg [data-state="tool"] { border-color: color-mix(in srgb, var(--tone) 48%, var(--ui-atg-surface)); background: color-mix(in srgb, var(--tone) 28%, var(--ui-atg-surface)); }
 .ui-atg [data-state="waiting"] {
-  border-color: color-mix(in srgb, var(--ui-atg-amber) 42%, var(--ui-atg-surface)); border-style: dashed; color: var(--ui-atg-amber);
+  border-color: color-mix(in srgb, var(--ui-atg-amber-fill) 42%, var(--ui-atg-surface)); border-style: dashed; color: var(--ui-atg-amber);
   background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--ui-atg-amber) 15%, var(--ui-atg-surface)) 0 5px, color-mix(in srgb, var(--ui-atg-amber) 5%, var(--ui-atg-surface)) 5px 10px) 0 0 / 14.142px 14.142px;
 }
 .ui-atg__seg[data-state="waiting"][data-live] { animation: ui-atg-wipe 480ms cubic-bezier(0.3, 0.7, 0.3, 1) backwards, ui-atg-stripes 1.1s linear infinite; }
@@ -321,8 +325,8 @@ const css = `
 .ui-atg__hline { stroke-dasharray: 1; animation: ui-atg-draw 520ms ease-in-out backwards; }
 .ui-atg__light { stroke: var(--ui-atg-blue); stroke-width: 3; stroke-dasharray: 0.35 1.4; stroke-dashoffset: -1.05; animation: ui-atg-light 900ms ease-in-out 120ms backwards; }
 .ui-atg__tip { animation: ui-atg-fade 200ms ease-out 460ms backwards; }
-.ui-atg__hlabel { position: absolute; height: 20px; padding: 0 7px; overflow: hidden; border: 1px solid var(--ui-atg-border); border-radius: var(--jk-radius-xs, 6px); background: var(--ui-atg-surface); color: color-mix(in srgb, var(--ui-atg-ink) 75%, var(--ui-atg-surface)); font-size: 11.5px; line-height: 18px; text-align: center; text-overflow: ellipsis; white-space: nowrap; box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-atg-ink) 7%, transparent); transform: translateY(-50%); animation: ui-atg-pop 280ms ease-out 380ms backwards; }
-.ui-atg__legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 18px 12px; border-top: 1px solid var(--ui-atg-border); color: var(--ui-atg-muted); font-size: 12px; }
+.ui-atg__hlabel { position: absolute; height: 20px; padding: 0 7px; overflow: hidden; border: 1px solid var(--ui-atg-border); border-radius: var(--jk-radius-xs, 6px); background: var(--ui-atg-surface); color: color-mix(in srgb, var(--ui-atg-ink) 75%, var(--ui-atg-surface)); font-size: 12.5px; line-height: 18px; text-align: center; text-overflow: ellipsis; white-space: nowrap; box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-atg-ink) 7%, transparent); transform: translateY(-50%); animation: ui-atg-pop 280ms ease-out 380ms backwards; }
+.ui-atg__legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 18px 12px; border-top: 1px solid var(--ui-atg-border); color: var(--ui-atg-muted); font-size: 12.5px; }
 .ui-atg__legend span { display: inline-flex; align-items: center; gap: 6px; }
 .ui-atg__legend i { --tone: var(--ui-atg-muted); width: 16px; height: 10px; border: 1px solid; border-radius: 3px; }
 @keyframes ui-atg-flow { to { left: 100%; } }

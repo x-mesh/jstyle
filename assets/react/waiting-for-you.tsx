@@ -72,7 +72,7 @@ const BOY_CSS = `
   --ui-boy-muted: var(--jk-sub, #71717a);
   --ui-boy-primary: var(--jk-primary, #18181b);
   --ui-boy-on-primary: var(--jk-on-primary, #ffffff);
-  --ui-boy-on-wait: var(--jk-p-ffffff, #ffffff);
+  --ui-boy-on-wait: #ffffff;
   --ui-boy-wait-ink: var(--jk-pink, #c22d52);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-boy {
@@ -83,7 +83,7 @@ const BOY_CSS = `
   --ui-boy-muted: var(--jk-sub, #a1a1aa);
   --ui-boy-primary: var(--jk-primary, #fafafa);
   --ui-boy-on-primary: var(--jk-on-primary, #18181b);
-  --ui-boy-on-wait: var(--jk-p-ffffff, #ffffff);
+  --ui-boy-on-wait: #ffffff;
   --ui-boy-wait-ink: var(--jk-pink, #ff6985);
 }
 .ui-boy {

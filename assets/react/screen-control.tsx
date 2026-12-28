@@ -313,7 +313,7 @@ export function ScreenControl({
               <svg viewBox="0 0 16 16">
                 <path d="M2 1 L2 12.5 L5 9.8 L7 14.5 L9.2 13.5 L7.2 9 L11.5 8.6 Z" fill={aColor} stroke="#fff" strokeWidth="1" />
               </svg>
-              <span className="ui-cu__cname">{aName}</span>
+              <span className="ui-cu__cname" style={cursor.x > 70 ? { left: "auto", right: 10 } : undefined}>{aName}</span>
             </div>
           )}
         </div>

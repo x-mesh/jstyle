@@ -219,7 +219,7 @@ const HSW_CSS = `
   display: grid; place-items: center; width: var(--ui-hsw-boxw, 104px); min-height: 38px;
   border: 1px solid var(--ui-hsw-border); border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-hsw-surface);
-  font-size: 12px; line-height: 1.25; padding: 5px 8px;
+  font-size: 12px; line-height: 1.25; padding: 5px 8px; overflow-wrap: anywhere;
 }
 .ui-hsw__shape--circle { width: 38px; height: 38px; min-height: 0; border-radius: 50%; padding: 0; font-size: 11px; }
 .ui-hsw__shape--diamond {
@@ -548,7 +548,7 @@ export function HandoverLanes({
                 className="ui-hsw__card"
                 style={{
                   left: Math.min(sel.left + sel.w / 2 - 100, canvasW - 208),
-                  ...(sel.lane > 0 && sel.lane === lanes.length - 1 ? { bottom: canvasH - sel.top + 8 } : { top: sel.top + sel.h + 8 }),
+                  ...(sel.lane > 0 ? { bottom: canvasH - sel.top + 8 } : { top: sel.top + sel.h + 8 }),
                 }}
                 role="dialog"
                 aria-label={sel.task.title}

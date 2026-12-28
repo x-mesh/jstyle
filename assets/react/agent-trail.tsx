@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 
 const cn = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(" ");
 
@@ -108,6 +108,20 @@ const MARKS: Partial<Record<TrailStepState, ReactNode>> = {
 const CHEVRON = icon("m6 9 6 6 6-6");
 
 const DONE_SHOWN = 3;
+const BEND = "M8 0C8 7 20 4 20 12";
+const BEND_LENGTH = 18;
+const SUB_ROW = 24;
+
+/** The way from the running mark to the sub-step in progress, with a light travelling along it. */
+function Flow({ index }: { index: number }) {
+  const drop = index * SUB_ROW + SUB_ROW / 2;
+  return (
+    <svg className="ui-atr__flow" width="28" height={12 + drop} style={{ "--length": BEND_LENGTH + drop } as CSSProperties} aria-hidden="true">
+      <path d={`${BEND}v${drop}`} />
+      <path className="ui-atr__light" d={`${BEND}v${drop}`} />
+    </svg>
+  );
+}
 
 export function AgentTrail({ steps, title, agent, expanded, onExpandedChange, onApprove, onDecline, labels, className }: AgentTrailProps) {
   const L = useMemo(() => ({ ...DEF_LABELS, ...labels }), [labels]);
@@ -152,6 +166,8 @@ export function AgentTrail({ steps, title, agent, expanded, onExpandedChange, on
           const subs = step.substeps ?? [];
           const open = subs.length > 0 && isOpen(step);
           const last = i === visible.length - 1;
+          const subStates = subs.map((sub, n) => sub.state ?? (state === "running" && n === subs.length - 1 ? "running" : "done"));
+          const current = state === "running" ? subStates.lastIndexOf("running") : -1;
           const before = visible[i - 1];
           const asks = state === "waiting" && (step.ask !== undefined || onApprove !== undefined || onDecline !== undefined);
           const asking = asks && !shut[step.id];
@@ -192,9 +208,10 @@ export function AgentTrail({ steps, title, agent, expanded, onExpandedChange, on
               </div>
               {open ? (
                 <div className="ui-atr__subs" data-last={last || undefined} data-under={asking || undefined}>
-                  <svg className="ui-atr__bend" viewBox="0 0 28 12" aria-hidden="true"><path d="M8 0C8 7 20 4 20 12" /></svg>
+                  <svg className="ui-atr__bend" viewBox="0 0 28 12" aria-hidden="true"><path d={BEND} /></svg>
+                  {current >= 0 ? <Flow index={current} /> : null}
                   {subs.map((sub, n) => {
-                    const live = sub.state ?? (state === "running" && n === subs.length - 1 ? "running" : "done");
+                    const live = subStates[n];
                     return (
                       <div key={sub.id ?? n} className={`ui-atr__sub ui-atr__sub--${live}`}>
                         <i className="ui-atr__dot" />
@@ -299,10 +316,12 @@ const css = `
 .ui-atr__sub { position: relative; display: flex; align-items: center; gap: 12px; min-height: 24px; padding-left: 37px; font-size: 13px; animation: ui-atr-in 300ms ease-out backwards; }
 .ui-atr__sub::before { content: ""; position: absolute; top: 0; bottom: 0; left: 19.25px; width: 1.5px; background: var(--ui-atr-border); transition: background 300ms; }
 [data-last] > .ui-atr__sub:last-child::before { bottom: 50%; }
-.ui-atr__sub--running::before { background: linear-gradient(var(--ui-atr-border), var(--ui-atr-line) 50%, var(--ui-atr-border) 50%); }
 [data-state="done"] > .ui-atr__subs .ui-atr__sub::before { background: color-mix(in srgb, var(--ui-atr-line) 45%, var(--ui-atr-surface)); }
 [data-state="done"] > .ui-atr__subs .ui-atr__bend path { stroke: color-mix(in srgb, var(--ui-atr-line) 45%, var(--ui-atr-surface)); }
-.ui-atr__dot { position: absolute; left: 17.5px; width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--ui-atr-muted) 65%, var(--ui-atr-surface)); }
+.ui-atr__flow { position: absolute; z-index: 1; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.ui-atr__flow path { fill: none; stroke: color-mix(in srgb, var(--ui-atr-line) 45%, var(--ui-atr-surface)); stroke-width: 1.5; stroke-dasharray: var(--length) 9999; transition: stroke-dasharray 420ms ease-out; animation: ui-atr-draw 520ms ease-out; }
+.ui-atr__flow .ui-atr__light { opacity: 0; stroke: var(--ui-atr-line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 14 9999; stroke-dashoffset: 14; animation: ui-atr-flow 1.5s cubic-bezier(0.45, 0.1, 0.55, 0.9) 300ms infinite; }
+.ui-atr__dot { position: absolute; z-index: 2; left: 17.5px; width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--ui-atr-muted) 65%, var(--ui-atr-surface)); }
 .ui-atr__sub--pending .ui-atr__dot { background: var(--ui-atr-border); }
 .ui-atr__sub--running .ui-atr__dot { background: var(--ui-atr-line); }
 .ui-atr__sub--running .ui-atr__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1px var(--ui-atr-line); animation: ui-atr-ring 1.6s ease-out infinite; }
@@ -314,6 +333,8 @@ const css = `
 .ui-atr .ui-atr__foldbtn:focus-visible, .ui-atr .ui-atr__needs:focus-visible, .ui-atr .ui-atr__subbtn:focus-visible, .ui-atr .ui-atr__ans:focus-visible { outline: 2px solid var(--ui-atr-blue); outline-offset: 1px; }
 @keyframes ui-atr-spin { to { transform: rotate(360deg); } }
 @keyframes ui-atr-shine { to { background-position: 0 0; } }
+@keyframes ui-atr-draw { from { stroke-dasharray: 0 9999; } }
+@keyframes ui-atr-flow { 0% { opacity: 0; stroke-dashoffset: 14; } 15%, 80% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: calc(14 - var(--length)); } }
 @keyframes ui-atr-pop { from { opacity: 0; transform: scale(0.4); } }
 @keyframes ui-atr-in { from { opacity: 0; transform: translateY(-4px); } }
 @keyframes ui-atr-call { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-atr-dash) 45%, transparent); } 70%, to { box-shadow: 0 0 0 6px transparent; } }

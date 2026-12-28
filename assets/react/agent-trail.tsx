@@ -319,8 +319,8 @@ const css = `
 [data-state="done"] > .ui-atr__subs .ui-atr__sub::before { background: color-mix(in srgb, var(--ui-atr-line) 45%, var(--ui-atr-surface)); }
 [data-state="done"] > .ui-atr__subs .ui-atr__bend path { stroke: color-mix(in srgb, var(--ui-atr-line) 45%, var(--ui-atr-surface)); }
 .ui-atr__flow { position: absolute; z-index: 1; top: 0; left: 0; overflow: visible; pointer-events: none; }
-.ui-atr__flow path { fill: none; stroke: color-mix(in srgb, var(--ui-atr-line) 45%, var(--ui-atr-surface)); stroke-width: 1.5; stroke-dasharray: var(--length) 9999; transition: stroke-dasharray 420ms ease-out; animation: ui-atr-draw 520ms ease-out; }
-.ui-atr__flow .ui-atr__light { opacity: 0; stroke: var(--ui-atr-line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 14 9999; stroke-dashoffset: 14; animation: ui-atr-flow 1.5s cubic-bezier(0.45, 0.1, 0.55, 0.9) 300ms infinite; }
+.ui-atr__flow path { fill: none; stroke: color-mix(in srgb, var(--ui-atr-line) 45%, var(--ui-atr-surface)); stroke-width: 1.5; stroke-dasharray: calc(var(--length) * 1px) 9999px; transition: stroke-dasharray 420ms ease-out; animation: ui-atr-draw 520ms ease-out; }
+.ui-atr__flow .ui-atr__light { opacity: 0; stroke: var(--ui-atr-line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 14px 9999px; stroke-dashoffset: 14px; animation: ui-atr-flow 1.5s cubic-bezier(0.45, 0.1, 0.55, 0.9) 300ms infinite; }
 .ui-atr__dot { position: absolute; z-index: 2; left: 17.5px; width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--ui-atr-muted) 65%, var(--ui-atr-surface)); }
 .ui-atr__sub--pending .ui-atr__dot { background: var(--ui-atr-border); }
 .ui-atr__sub--running .ui-atr__dot { background: var(--ui-atr-line); }
@@ -333,8 +333,8 @@ const css = `
 .ui-atr .ui-atr__foldbtn:focus-visible, .ui-atr .ui-atr__needs:focus-visible, .ui-atr .ui-atr__subbtn:focus-visible, .ui-atr .ui-atr__ans:focus-visible { outline: 2px solid var(--ui-atr-blue); outline-offset: 1px; }
 @keyframes ui-atr-spin { to { transform: rotate(360deg); } }
 @keyframes ui-atr-shine { to { background-position: 0 0; } }
-@keyframes ui-atr-draw { from { stroke-dasharray: 0 9999; } }
-@keyframes ui-atr-flow { 0% { opacity: 0; stroke-dashoffset: 14; } 15%, 80% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: calc(14 - var(--length)); } }
+@keyframes ui-atr-draw { from { stroke-dasharray: 0px 9999px; } }
+@keyframes ui-atr-flow { 0% { opacity: 0; stroke-dashoffset: 14px; } 15%, 80% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: calc((14 - var(--length)) * 1px); } }
 @keyframes ui-atr-pop { from { opacity: 0; transform: scale(0.4); } }
 @keyframes ui-atr-in { from { opacity: 0; transform: translateY(-4px); } }
 @keyframes ui-atr-call { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-atr-dash) 45%, transparent); } 70%, to { box-shadow: 0 0 0 6px transparent; } }

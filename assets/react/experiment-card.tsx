@@ -331,10 +331,10 @@ export function ExperimentCard({
                 className="ui-ec__row"
                 data-winner={isWinner || undefined}
                 aria-pressed={isWinner}
-                disabled={fixed}
+                aria-disabled={fixed || undefined}
                 onMouseEnter={() => setHovered(variant.id)}
                 onMouseLeave={() => setHovered((prev) => (prev === variant.id ? null : prev))}
-                onClick={() => pickWinner(variant)}
+                onClick={() => !fixed && pickWinner(variant)}
               >
                 <span className="ui-ec__badge" aria-hidden>
                   {variant.key}
@@ -509,10 +509,10 @@ const EC_CSS = `
   border-radius: var(--jk-radius, 10px);
   cursor: pointer;
 }
-.ui-ec .ui-ec__row:disabled { cursor: default; }
-.ui-ec .ui-ec__row:enabled:hover { background: var(--ui-ec-soft); }
+.ui-ec .ui-ec__row[aria-disabled] { cursor: default; }
+.ui-ec .ui-ec__row:not([aria-disabled]):hover { background: var(--ui-ec-soft); }
 .ui-ec .ui-ec__row[data-winner] { background: color-mix(in srgb, var(--ui-ec-focus) 7%, transparent); }
-.ui-ec .ui-ec__row[data-winner]:enabled:hover { background: color-mix(in srgb, var(--ui-ec-focus) 10%, transparent); }
+.ui-ec .ui-ec__row[data-winner]:not([aria-disabled]):hover { background: color-mix(in srgb, var(--ui-ec-focus) 10%, transparent); }
 .ui-ec .ui-ec__row:focus-visible { outline: 2px solid var(--ui-ec-focus); outline-offset: -2px; }
 .ui-ec__badge {
   display: inline-flex;

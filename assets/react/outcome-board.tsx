@@ -35,7 +35,7 @@ export type BoardProject = {
   id: string;
   name: string;
   source?: { name: string; logo?: ReactNode };
-  /** Turns the card red with a Needs-you chip and a Review button. */
+  /** Turns the card yellow with a Needs-you chip and a Review button. */
   needs?: { agent?: string; text?: string };
 };
 
@@ -479,7 +479,12 @@ const css = `
   --ui-ab-ink: var(--jk-ink, #18181b);
   --ui-ab-muted: var(--jk-sub, #74747c);
   --ui-ab-focus: var(--jk-focus, #2563eb);
-  --ui-ab-danger: var(--jk-red-text, #dc2626);
+  --ui-ab-needs: var(--jk-warm-text, #8a5a00);
+  --ui-ab-needs-tint: var(--jk-warm-tint, #fff3d6);
+  --ui-ab-needs-line: var(--jk-warm-line, #f6dc9c);
+  --ui-ab-primary: var(--jk-primary, #0abe3a);
+  --ui-ab-primary-hover: var(--jk-primary-hover, #09a834);
+  --ui-ab-on-primary: var(--jk-on-primary, #ffffff);
   --ui-ab-active: var(--jk-green, #22b573);
   --ui-ab-on-tone: #fff;
   --ui-ab-grey: color-mix(in srgb, var(--ui-ab-ink) 34%, var(--ui-ab-surface));
@@ -493,7 +498,9 @@ const css = `
   --ui-ab-ink: var(--jk-ink, #fafafa);
   --ui-ab-muted: var(--jk-sub, #a1a1aa);
   --ui-ab-focus: var(--jk-focus, #60a5fa);
-  --ui-ab-danger: var(--jk-red-text, #f87171);
+  --ui-ab-needs: var(--jk-warm-text, #d6a25b);
+  --ui-ab-needs-tint: var(--jk-warm-tint, #332a12);
+  --ui-ab-needs-line: var(--jk-warm-line, #523c00);
   --ui-ab-active: var(--jk-green, #4ade80);
 }
 .ui-ab *, .ui-ab *::before, .ui-ab *::after { box-sizing: border-box; }
@@ -505,7 +512,7 @@ const css = `
 }
 .ui-ab__card[data-kind="project"] { display: flex; flex-direction: column; padding: 13px 6px 9px; }
 .ui-ab__card[data-faded] { opacity: 0.4; }
-.ui-ab__card--needs { border-color: color-mix(in srgb, var(--ui-ab-danger) 45%, var(--ui-ab-border)); }
+.ui-ab__card--needs { border-color: var(--ui-ab-needs-line); }
 .ui-ab__card:has(.ui-ab__open):hover { border-color: color-mix(in srgb, var(--ui-ab-ink) 24%, var(--ui-ab-surface)); }
 .ui-ab__top { display: flex; align-items: center; gap: 10px; min-height: 36px; }
 [data-kind="project"] > .ui-ab__top { padding: 0 6px; }
@@ -526,13 +533,13 @@ const css = `
 .ui-ab__status[data-status="active"] { background: var(--ui-ab-active); opacity: 1; box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--ui-ab-active) 24%, transparent); animation: ui-ab-breathe 2s ease-in-out infinite; }
 .ui-ab__hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ui-ab__note { flex: 1; min-height: 76px; margin: 12px 0 10px; padding: 9px 10px; border: 1px solid var(--ui-ab-border); border-radius: var(--jk-radius-s, 9px); background: var(--ui-ab-fill); }
-.ui-ab__note--needs { display: grid; align-content: start; justify-items: start; gap: 2px; border-color: color-mix(in srgb, var(--ui-ab-danger) 26%, var(--ui-ab-border)); background: color-mix(in srgb, var(--ui-ab-danger) 6%, var(--ui-ab-surface)); }
+.ui-ab__note--needs { display: grid; align-content: start; justify-items: start; gap: 2px; border-color: var(--ui-ab-needs-line); background: var(--ui-ab-needs-tint); }
 .ui-ab__latest { display: grid; }
 .ui-ab__who { overflow: hidden; color: color-mix(in srgb, var(--tone) 78%, var(--ui-ab-ink)); font-size: 12.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-.ui-ab__needs-who { color: var(--ui-ab-danger); font-size: 12.5px; font-weight: 500; }
+.ui-ab__needs-who { color: var(--ui-ab-needs); font-size: 12.5px; font-weight: 500; }
 .ui-ab__said { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
-.ui-ab .ui-ab__review { position: relative; z-index: 1; height: 24px; margin: 5px 0 0; padding: 0 9px; border: 0; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ab-danger); color: var(--ui-ab-surface); font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer; }
-.ui-ab .ui-ab__review:hover { opacity: 0.88; }
+.ui-ab .ui-ab__review { position: relative; z-index: 1; height: 24px; margin: 5px 0 0; padding: 0 9px; border: 0; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ab-primary); color: var(--ui-ab-on-primary); font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer; }
+.ui-ab .ui-ab__review:hover { background: var(--ui-ab-primary-hover); }
 .ui-ab .ui-ab__review:focus-visible { outline: 2px solid var(--ui-ab-focus); outline-offset: 2px; }
 .ui-ab__strip { display: flex; gap: 3px; padding: 0 6px; }
 .ui-ab__strip i { flex: 1; height: 15px; border-radius: 2.5px; background: color-mix(in srgb, var(--ui-ab-ink) 6%, var(--ui-ab-surface)); }

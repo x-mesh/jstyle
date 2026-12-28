@@ -113,7 +113,8 @@ const AGR_CSS = `
   --ui-arcp-ink: var(--jk-ink, #18181b);
   --ui-arcp-muted: var(--jk-sub, #71717a);
   --ui-arcp-focus: var(--jk-focus, #2563eb);
-  --ui-arcp-blue: var(--jk-blue, #2563eb);
+  --ui-arcp-needs: var(--jk-warm-text, #8a5a00);
+  --ui-arcp-needs-fill: var(--jk-yellow, #f9b000);
   --ui-arcp-green: var(--jk-green-text, #15803d);
   --ui-arcp-green-fill: var(--jk-green, #0abe3a);
   --ui-arcp-red: var(--jk-red-text, #c81e1e);
@@ -122,7 +123,6 @@ const AGR_CSS = `
   --ui-arcp-on-primary: var(--jk-on-primary, #ffffff);
   --ui-arcp-tray: var(--jk-fill, #f6f6f7);
   --ui-arcp-red-tint: var(--jk-pink-tint, #fde8ee);
-  --ui-arcp-blue-tint: var(--jk-p-e0effc, #e0effc);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-arcp {
   --ui-arcp-surface: var(--jk-surface, #18181b);
@@ -130,7 +130,8 @@ const AGR_CSS = `
   --ui-arcp-ink: var(--jk-ink, #fafafa);
   --ui-arcp-muted: var(--jk-sub, #a1a1aa);
   --ui-arcp-focus: var(--jk-focus, #60a5fa);
-  --ui-arcp-blue: var(--jk-blue, #60a5fa);
+  --ui-arcp-needs: var(--jk-warm-text, #d6a25b);
+  --ui-arcp-needs-fill: var(--jk-yellow, #f9b000);
   --ui-arcp-green: var(--jk-green-text, #4ade80);
   --ui-arcp-green-fill: var(--jk-green, #0abe3a);
   --ui-arcp-red: var(--jk-red-text, #f87171);
@@ -139,7 +140,6 @@ const AGR_CSS = `
   --ui-arcp-on-primary: var(--jk-on-primary, #18181b);
   --ui-arcp-tray: var(--jk-fill, #282829);
   --ui-arcp-red-tint: var(--jk-pink-tint, #3b2c30);
-  --ui-arcp-blue-tint: var(--jk-p-e0effc, #28343d);
 }
 .ui-arcp {
   border: 1px solid var(--ui-arcp-border);
@@ -172,7 +172,7 @@ const AGR_CSS = `
   background: var(--ui-arcp-border);
   transition: height 240ms ease;
 }
-.ui-arcp__bar--needs { background: var(--ui-arcp-blue); }
+.ui-arcp__bar--needs { background: var(--ui-arcp-needs-fill); }
 .ui-arcp__bar--failed { background: var(--ui-arcp-red-fill); }
 .ui-arcp__bar--done { background: var(--ui-arcp-green-fill); opacity: 0.55; }
 .ui-arcp__board {
@@ -205,7 +205,7 @@ const AGR_CSS = `
   border-radius: var(--jk-radius-pill, 999px);
   padding: 0;
 }
-.ui-arcp__lane--needs .ui-arcp__lanecount { color: var(--ui-arcp-blue);  }
+.ui-arcp__lane--needs .ui-arcp__lanecount { color: var(--ui-arcp-needs); }
 .ui-arcp__lane--failed .ui-arcp__lanecount { color: var(--ui-arcp-red);  }
 .ui-arcp__cards {
   list-style: none;

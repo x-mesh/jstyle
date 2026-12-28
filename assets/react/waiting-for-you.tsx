@@ -72,8 +72,9 @@ const BOY_CSS = `
   --ui-boy-muted: var(--jk-sub, #71717a);
   --ui-boy-primary: var(--jk-primary, #18181b);
   --ui-boy-on-primary: var(--jk-on-primary, #ffffff);
-  --ui-boy-on-wait: #ffffff;
-  --ui-boy-wait-ink: var(--jk-pink, #c22d52);
+  --ui-boy-on-wait: var(--jk-base, #111111);
+  --ui-boy-wait-ink: var(--jk-warm-text, #8a5a00);
+  --ui-boy-wait-soft: var(--jk-warm-tint, #fff3d6);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-boy {
   --ui-boy-surface: var(--jk-surface, #18181b);
@@ -83,12 +84,12 @@ const BOY_CSS = `
   --ui-boy-muted: var(--jk-sub, #a1a1aa);
   --ui-boy-primary: var(--jk-primary, #fafafa);
   --ui-boy-on-primary: var(--jk-on-primary, #18181b);
-  --ui-boy-on-wait: #ffffff;
-  --ui-boy-wait-ink: var(--jk-pink, #ff6985);
+  --ui-boy-on-wait: var(--jk-base, #111111);
+  --ui-boy-wait-ink: var(--jk-warm-text, #d6a25b);
+  --ui-boy-wait-soft: var(--jk-warm-tint, #332a12);
 }
 .ui-boy {
-  --ui-boy-wait: #c22d52;
-  --ui-boy-wait-soft: color-mix(in srgb, var(--ui-boy-wait) 12%, var(--ui-boy-surface));
+  --ui-boy-wait: var(--jk-yellow, #f9b000);
   color: var(--ui-boy-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
 }
@@ -112,7 +113,7 @@ const BOY_CSS = `
 .ui-boy__tick { position: absolute; top: 0; font-size: 11px; color: var(--ui-boy-muted); transform: translateX(-50%); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ui-boy__detail { margin-top: 12px; border: 1px solid var(--ui-boy-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-boy-soft); padding: 12px; display: grid; gap: 8px; }
 .ui-boy__dhead { display: flex; align-items: center; gap: 8px; }
-.ui-boy__dicon { width: 22px; height: 22px; border-radius: var(--jk-radius-xs, 6px); display: grid; place-items: center; flex: none; background: var(--ui-boy-wait); color: white; }
+.ui-boy__dicon { width: 22px; height: 22px; border-radius: var(--jk-radius-xs, 6px); display: grid; place-items: center; flex: none; background: var(--ui-boy-wait); color: var(--ui-boy-on-wait); }
 .ui-boy__dicon svg { width: 13px; height: 13px; }
 .ui-boy__dtitle { font-size: 13.5px; font-weight: 700; flex: 1; min-width: 0; }
 .ui-boy__dagent { font-size: 11.5px; color: var(--ui-boy-muted); flex: none; }

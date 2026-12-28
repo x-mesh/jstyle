@@ -148,14 +148,13 @@ const ART_CSS = `
   --ui-art-blue: var(--jk-blue, #2563eb);
   --ui-art-green: var(--jk-green-text, #15803d);
   --ui-art-green-fill: var(--jk-green, #0abe3a);
-  --ui-art-red: var(--jk-red-text, #c81e1e);
   --ui-art-amber: var(--jk-warm-text, #b45309);
   --ui-art-amber-fill: var(--jk-yellow, #f9b000);
   --ui-art-primary: var(--jk-primary, #18181b);
   --ui-art-on-primary: var(--jk-on-primary, #ffffff);
   --ui-art-blue-tint: var(--jk-p-e0effc, #e0effc);
   --ui-art-green-tint: var(--jk-p-e1f6e3, #e1f6e3);
-  --ui-art-red-tint: var(--jk-pink-tint, #fde8ee);
+  --ui-art-amber-tint: var(--jk-warm-tint, #fff3d6);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-art {
   --ui-art-surface: var(--jk-surface, #18181b);
@@ -166,14 +165,13 @@ const ART_CSS = `
   --ui-art-blue: var(--jk-blue, #60a5fa);
   --ui-art-green: var(--jk-green-text, #4ade80);
   --ui-art-green-fill: var(--jk-green, #0abe3a);
-  --ui-art-red: var(--jk-red-text, #f87171);
   --ui-art-amber: var(--jk-warm-text, #fbbf24);
   --ui-art-amber-fill: var(--jk-yellow, #f9b000);
   --ui-art-primary: var(--jk-primary, #fafafa);
   --ui-art-on-primary: var(--jk-on-primary, #18181b);
   --ui-art-blue-tint: var(--jk-p-e0effc, #28343d);
   --ui-art-green-tint: var(--jk-p-e1f6e3, #243426);
-  --ui-art-red-tint: var(--jk-pink-tint, #3b2c30);
+  --ui-art-amber-tint: var(--jk-warm-tint, #332a12);
 }
 .ui-art {
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
@@ -265,7 +263,7 @@ const ART_CSS = `
 }
 .ui-art__status--routing { color: var(--ui-art-blue); background: var(--ui-art-blue-tint);  }
 .ui-art__status--routed, .ui-art__status--escalated { color: var(--ui-art-green); background: var(--ui-art-green-tint);  }
-.ui-art__status--escalated { color: var(--ui-art-red); background: var(--ui-art-red-tint);  }
+.ui-art__status--escalated { color: var(--ui-art-amber); background: var(--ui-art-amber-tint);  }
 .ui-art__shimmer {
   position: absolute;
   left: 10px; right: 10px; bottom: -1px;

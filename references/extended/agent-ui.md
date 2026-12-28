@@ -255,7 +255,7 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `model-pull`의 `eta`는 초입니다.
 - `memory-graph`의 `onToggle`은 바뀐 뒤의 사용 여부를 세 번째 값으로 넘깁니다. 추가 창은 `catalog`나 `onAddFiles`를 넣어야 열립니다.
 - `agent-branches`의 `start`, `end`, `duration`, `labels.time`은 밀리초가 아니라 초입니다.
-- `handoff-relay`는 스스로 재생합니다. 실제 진행에 맞추려면 `time`에 밀리초를 넣습니다. 그러면 재생 단추가 사라집니다.
+- `handoff-relay`는 스스로 재생합니다. 실제 진행에 맞추려면 `time`에 밀리초를 넣습니다. 그러면 재생 단추가 사라집니다. 끝난 뒤의 문구는 `labels.summary(시간, 인계 횟수)`로 바꿉니다.
 - `agent-state-machine`은 승인해도 스스로 옮겨 가지 않습니다. 앱이 `current`를 바꿔야 합니다. 같은 상태로 다시 들어오면 승인 단추가 다시 나옵니다.
 - `handoff-swimlanes`의 승인 단추는 `kind`가 `gate`이고 상태가 `waiting`이거나 비어 있을 때만 나옵니다.
 - `critical-path`에서 바꾼 시간과 담당은 가정일 뿐입니다. 실제로 반영하려면 `onChange`로 받아 앱이 처리합니다.
@@ -275,7 +275,7 @@ node <skill>/bin/jstyle.mjs add agent-activity-log approval-card --to src/compon
 - `agent-org-chart`는 `escalations`의 `to`가 없으면 가장 가까운 사람에게 질문을 보냅니다. 답한 질문은 앱이 목록에서 뺍니다.
 - `agent-roadmap`의 날짜는 `YYYY-MM-DD`이고 `progress`는 0~1입니다. 한국어 화면에서는 `labels.day`와 `labels.month`도 넣습니다.
 - `agent-metro-map`의 `at`에는 시각이 아니라 역의 `id`를 넣습니다. `duration`은 초입니다.
-- `agent-trail`의 `duration`은 밀리초입니다. 허락과 거절 단추는 `onApprove`, `onDecline`을 넣어야 나옵니다.
+- `agent-trail`의 `duration`은 밀리초입니다. 허락과 거절 단추는 `onApprove`, `onDecline`을 넣어야 나옵니다. 진행 중인 단계의 시간은 `startedAt`(시작 시각)부터 셉니다.
 - `agent-recap`은 `onAction`이 돌려준 Promise가 실패하면 카드를 되돌리고 알립니다. `action`이 없는 확인 카드는 `review`로 부르고 상태를 바꾸지 않습니다.
 - `agent-issue-stack`은 `autoPlay`가 기본으로 켜져 있습니다. 동작 줄이기를 켠 사람에게는 자동으로 넘기지 않습니다.
 - `agent-island`의 `Escape`는 컴포넌트 안에 초점이 있을 때만 동작합니다. `elapsed`는 초입니다.

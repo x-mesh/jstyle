@@ -1,19 +1,7 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode, type SVGProps } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-type IconProps = SVGProps<SVGSVGElement> & { size?: number };
-const Icon = ({ size, ...props }: IconProps) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props} />
-);
-const Pause = (props: IconProps) => <Icon {...props}><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></Icon>;
-const Play = (props: IconProps) => <Icon {...props}><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></Icon>;
-const RotateCcw = (props: IconProps) => <Icon {...props}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></Icon>;
 const cn = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(" ");
 
 export type RelayAgent = {
@@ -47,6 +35,8 @@ export type HandoffRelayProps = {
   formatCost?: (amount: number) => string;
   onHandoff?: (from: string, to: string) => void;
   onFinish?: () => void;
+  title?: string;
+  /** Replaces the built-in English text. */
   labels?: Partial<HandoffRelayLabels>;
   className?: string;
 };
@@ -61,6 +51,9 @@ export type HandoffRelayLabels = {
   pause: string;
   replay: string;
   speed: string;
+  approved: string;
+  failed: string;
+  summary: (time: string, handoffs: number) => string;
 };
 
 const LABELS: HandoffRelayLabels = {
@@ -72,218 +65,41 @@ const LABELS: HandoffRelayLabels = {
   pause: "Pause",
   replay: "Replay",
   speed: "Playback speed",
+  approved: "Approved",
+  failed: "Failed",
+  summary: (time, handoffs) => `in ${time} · ${handoffs} ${handoffs === 1 ? "handoff" : "handoffs"}`,
 };
 
-function hashId(s: string) {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-const HLR_PALETTE = [
-  "#3b82f6",
-  "#8b5cf6",
-  "#f97316",
-  "#22c55e",
-  "#ec4899",
-  "#06b6d4",
-];
-
-function hlrColor(index: number, given?: string) {
-  if (given !== undefined) return given;
-  return HLR_PALETTE[index % HLR_PALETTE.length];
-}
-
-function pixelRows(seed: string, n: number): boolean[] {
-  let h = hashId(seed);
-  const out: boolean[] = [];
-  for (let i = 0; i < n * n; i++) {
-    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
-    out.push((h & 3) !== 0);
-  }
-  return out;
-}
-
 function hlrTime(ms: number): string {
-  const total = Math.max(0, Math.floor(ms / 1000));
-  const m = Math.floor(total / 60);
-  const s = total % 60;
-  return `${m}:${String(s).padStart(2, "0")}`;
+  if (ms < 59_950) return `${(Math.max(0, ms) / 1000).toFixed(1)}s`;
+  const total = Math.round(ms / 1000);
+  return `${Math.floor(total / 60)}m ${String(total % 60).padStart(2, "0")}s`;
 }
 
-function hlrCost(n: number): string {
-  return `$${n.toFixed(2)}`;
-}
+const hlrCost = (n: number) => `$${n.toFixed(2)}`;
 
-const HLR_CSS = `
-.ui-hlr, .ui-hlr * { box-sizing: border-box; }
-:where(.ui-hlr :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
-/* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
-.ui-hlr {
-  width: 100%;
-  --ui-hlr-surface: var(--jk-surface, #ffffff);
-  --ui-hlr-border: var(--jk-line-strong, #e4e4e7);
-  --ui-hlr-ink: var(--jk-ink, #18181b);
-  --ui-hlr-muted: var(--jk-sub, #71717a);
-  --ui-hlr-focus: var(--jk-focus, #2563eb);
-  --ui-hlr-blue: var(--jk-blue, #2563eb);
-  --ui-hlr-green: var(--jk-green-text, #15803d);
-  --ui-hlr-red: var(--jk-red-text, #c81e1e);
-}
-:where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-hlr {
-  --ui-hlr-surface: var(--jk-surface, #18181b);
-  --ui-hlr-border: var(--jk-line-strong, #3f3f46);
-  --ui-hlr-ink: var(--jk-ink, #fafafa);
-  --ui-hlr-muted: var(--jk-sub, #a1a1aa);
-  --ui-hlr-focus: var(--jk-focus, #60a5fa);
-  --ui-hlr-blue: var(--jk-blue, #60a5fa);
-  --ui-hlr-green: var(--jk-green-text, #4ade80);
-  --ui-hlr-red: var(--jk-red-text, #f87171);
-}
-.ui-hlr {
-  display: flex; flex-direction: column;
-  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-hlr-ink);
-  border: 1px solid var(--ui-hlr-border); border-radius: var(--jk-radius-l, 12px);
-  background: var(--ui-hlr-surface); overflow: hidden;
-}
+const PALETTE = ["#3b82f6", "#a855f7", "#f97316", "#22b573", "#ec4899", "#06b6d4"];
+/** 3 by 3 pixels, one figure per agent in the order they are given. */
+const FIGURES = ["000101111", "111111101", "111000111", "101010101", "010111010", "111101111", "110110011", "011110100"];
+const SPEEDS = [1, 1.5, 2, 4];
+const LOG_ROWS = 5;
+const ROW = 32;
 
-.ui-hlr__bar {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 12px 14px 10px; border-bottom: 1px solid var(--ui-hlr-border);
-}
-.ui-hlr__heading { min-width: 0; }
-.ui-hlr__title { font-size: 13px; font-weight: 600; }
-.ui-hlr__task { font-size: 11.5px; color: var(--ui-hlr-muted); margin-top: 2px; }
-.ui-hlr__meta {
-  margin-left: auto; display: inline-flex; gap: 10px; align-items: baseline;
-  font-size: 11px; color: var(--ui-hlr-muted); white-space: nowrap;
-}
-.ui-hlr__cost { font-weight: 600; color: var(--ui-hlr-ink); }
-
-.ui-hlr__relay {
-  display: flex; align-items: center; gap: 0;
-  padding: 14px; overflow-x: auto;
-}
-.ui-hlr__tile {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  min-width: 92px; flex: 0 0 auto; text-align: center;
-}
-.ui-hlr__tilebox {
-  display: grid; place-items: center;
-  width: 44px; height: 44px; border-radius: var(--jk-radius, 10px);
-  border: 1px solid var(--ui-hlr-border);
-  background: color-mix(in srgb, var(--ui-hlr-accent, var(--ui-hlr-blue)) 6%, var(--ui-hlr-surface));
-}
-.ui-hlr__tile--held .ui-hlr__tilebox {
-  border-color: color-mix(in srgb, var(--ui-hlr-accent, var(--ui-hlr-blue)) 55%, var(--ui-hlr-border));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-hlr-accent, var(--ui-hlr-blue)) 18%, transparent);
-}
-.ui-hlr__mark {
-  display: inline-grid; grid-template-columns: repeat(5, 4px); gap: 1px;
-}
-.ui-hlr__mark--twinkle { animation: hlr-twinkle 1.8s ease-in-out infinite; }
-.ui-hlr__px { width: 4px; height: 4px; border-radius: 0.5px; }
-.ui-hlr__name { font-size: 11.5px; font-weight: 600; }
-.ui-hlr__role { font-size: 10px; color: var(--ui-hlr-muted); }
-.ui-hlr__link {
-  flex: 1 1 auto; min-width: 26px; height: 2px; align-self: flex-start;
-  margin-top: 22px; border-radius: 1px;
-  background: color-mix(in srgb, var(--ui-hlr-ink) 10%, transparent);
-}
-.ui-hlr__link--filled {
-  background: color-mix(in srgb, var(--ui-hlr-accent, var(--ui-hlr-blue)) 55%, var(--ui-hlr-border));
-}
-
-.ui-hlr__log {
-  display: flex; flex-direction: column;
-  border-top: 1px solid var(--ui-hlr-border);
-  max-height: 220px; overflow-y: auto;
-}
-.ui-hlr__step {
-  display: flex; align-items: baseline; gap: 8px;
-  padding: 6px 14px; font-size: 12px;
-  border-bottom: 1px solid color-mix(in srgb, var(--ui-hlr-border) 55%, transparent);
-}
-.ui-hlr__step:last-child { border-bottom: 0; }
-.ui-hlr__steplogo { display: inline-flex; align-self: center; flex: 0 0 auto; }
-.ui-hlr__steptile {
-  display: grid; place-items: center; width: 18px; height: 18px;
-  border: 1px solid var(--ui-hlr-border); border-radius: 4px; overflow: hidden;
-}
-.ui-hlr__steptile--fill { border-radius: 0; width: 18px; height: 18px; }
-.ui-hlr__steptime {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10.5px; color: var(--ui-hlr-muted); min-width: 40px;
-}
-.ui-hlr__steptext { min-width: 0; }
-.ui-hlr__stepnote { color: var(--ui-hlr-muted); }
-.ui-hlr__stepcost { margin-left: auto; font-size: 10.5px; color: var(--ui-hlr-muted); }
-.ui-hlr__step--end-ok .ui-hlr__steptext { color: var(--ui-hlr-green); }
-.ui-hlr__step--end-bad .ui-hlr__steptext { color: var(--ui-hlr-red); }
-
-.ui-hlr__footer {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 14px; border-top: 1px solid var(--ui-hlr-border);
-  font-size: 11.5px; color: var(--ui-hlr-muted); min-height: 34px;
-}
-.ui-hlr__footername { font-weight: 600; color: var(--ui-hlr-ink); }
-.ui-hlr__ctrl { display: inline-flex; gap: 4px; margin-left: auto; }
-.ui-hlr .ui-hlr__btn {
-  display: inline-flex; align-items: center; gap: 4px;
-  border: 1px solid var(--ui-hlr-border); border-radius: var(--jk-radius-xs, 6px); cursor: pointer;
-  padding: 3px 8px; font: inherit; font-size: 11px; color: var(--ui-hlr-ink);
-  background: var(--ui-hlr-surface);
-}
-.ui-hlr .ui-hlr__btn:hover { border-color: var(--ui-hlr-focus); color: var(--ui-hlr-focus); }
-.ui-hlr .ui-hlr__btn:focus-visible { outline: 2px solid var(--ui-hlr-focus); outline-offset: 1px; }
-.ui-hlr .ui-hlr__speed { font-variant-numeric: tabular-nums; min-width: 34px; justify-content: center; }
-
-.ui-hlr__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-@keyframes hlr-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-@media (prefers-reduced-motion: reduce) {
-  .ui-hlr__mark--twinkle { animation: none; }
-}
-`;
-
-function RelayMark({
-  seed,
-  color,
-  filled,
-  twinkle,
-}: {
-  seed: string;
-  color: string;
-  filled: boolean;
-  twinkle?: boolean;
-}) {
-  const px = pixelRows(seed, 5);
+function Mark({ index, live }: { index: number; live?: boolean }) {
   return (
-    <span
-      className={cn("ui-hlr__mark", twinkle && filled && "ui-hlr__mark--twinkle")}
-      aria-hidden="true"
-    >
-      {px.map((on, i) => (
-        <span
-          key={i}
-          className="ui-hlr__px"
-          style={{
-            background: on
-              ? filled
-                ? color
-                : `color-mix(in srgb, ${color} 30%, transparent)`
-              : "transparent",
-          }}
-        />
-      ))}
+    <span className="ui-hlr__mark" data-live={live || undefined} aria-hidden="true">
+      {[...FIGURES[Math.max(0, index) % FIGURES.length]].map((on, i) => <i key={i} data-on={on === "1" || undefined} style={{ "--i": i } as CSSProperties} />)}
     </span>
   );
 }
 
-const HLR_SPEEDS = [1, 1.5, 2, 4];
+const icon = (d: string) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+);
+const REPLAY = icon("M4 5v5h5M4.6 10a8 8 0 1 1-.4 4.5");
+const PAUSE = <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>;
+const PLAY = <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg>;
+const ARROW = icon("M4 12h15M14 7l5 5-5 5");
 
 export function HandoffRelay({
   agents,
@@ -291,245 +107,237 @@ export function HandoffRelay({
   task,
   time,
   autoPlay = true,
-  speed = 1,
+  speed: firstSpeed = 1,
   formatCost = hlrCost,
   onHandoff,
   onFinish,
+  title,
   labels,
   className,
 }: HandoffRelayProps) {
   const words = { ...LABELS, ...labels };
   const driven = time !== undefined;
-  const [clock, setClock] = useState(0);
   const stopAt = events.find((e) => e.end !== undefined)?.at ?? Math.max(0, ...events.map((e) => e.at));
-  const now = driven ? time : clock;
+  const [clock, setClock] = useState(0);
   const [playing, setPlaying] = useState(autoPlay);
-  const [innerSpeed, setInnerSpeed] = useState(speed);
-  const effSpeed = driven ? 1 : innerSpeed;
-  const rafRef = useRef<number | null>(null);
-  const notifiedRef = useRef<Set<string>>(new Set());
-  const cbRef = useRef({ onHandoff, onFinish });
-  cbRef.current = { onHandoff, onFinish };
+  const [speed, setSpeed] = useState(firstSpeed);
+  const [run, setRun] = useState(0);
+  const clockRef = useRef(0);
+  const told = useRef(0);
+  const log = useRef<HTMLDivElement>(null);
+  const callbacks = useRef({ onHandoff, onFinish });
+  useLayoutEffect(() => {
+    callbacks.current = { onHandoff, onFinish };
+  });
+  const now = driven ? time : clock;
 
   useEffect(() => {
-    if (driven) return;
-    if (!playing) return;
-    let start: number | null = null;
-    const base = clock;
+    if (driven || !playing) return;
+    const base = clockRef.current;
+    let start: number | undefined;
+    let frame = 0;
     const tick = (t: number) => {
-      if (start === null) start = t;
-      const delta = t - start;
-      const next = Math.min(stopAt, base + delta * effSpeed);
+      start ??= t;
+      const next = Math.min(stopAt, base + (t - start) * speed);
+      clockRef.current = next;
       setClock(next);
-      if (next >= stopAt) {
-        setPlaying(false);
-        return;
-      }
-      rafRef.current = requestAnimationFrame(tick);
+      if (next >= stopAt) setPlaying(false);
+      else frame = requestAnimationFrame(tick);
     };
-    rafRef.current = requestAnimationFrame(tick);
-    return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing, driven, effSpeed, stopAt]);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, driven, speed, stopAt, run]);
 
   const visible = events.filter((e) => e.at <= now);
-  const lastVisible = visible[visible.length - 1];
-  const holderId =
-    lastVisible !== undefined ? lastVisible.to ?? lastVisible.agent : undefined;
-
-  const cost = visible.reduce((sum, e) => sum + (e.cost ?? 0), 0);
-  const reached = new Set<string>();
-  for (const e of visible) {
-    reached.add(e.agent);
-    if (e.to !== undefined) reached.add(e.to);
-  }
-  const handoffs = new Set<string>();
-  for (const e of visible) {
-    if (e.to !== undefined) handoffs.add(e.to);
-  }
+  const count = visible.length;
 
   useEffect(() => {
-    for (const [i, e] of visible.entries()) {
-      const key = `${i}:${e.at}:${e.agent}:${e.to ?? ""}`;
-      if (notifiedRef.current.has(key)) continue;
-      notifiedRef.current.add(key);
-      if (e.to !== undefined) cbRef.current.onHandoff?.(e.agent, e.to);
-      if (e.end !== undefined) cbRef.current.onFinish?.();
+    if (count < told.current) told.current = 0;
+    const fresh = events.filter((e) => e.at <= now).slice(told.current);
+    told.current += fresh.length;
+    for (const e of fresh) {
+      if (e.to !== undefined) callbacks.current.onHandoff?.(e.agent, e.to);
+      if (e.end !== undefined) callbacks.current.onFinish?.();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [now, events]);
+  }, [count, events, now]);
 
-  const logRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
-  }, [visible.length]);
+    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, [count]);
 
+  const indexOf = (id: string) => agents.findIndex((a) => a.id === id);
+  const colorOf = (index: number) => agents[index]?.color ?? PALETTE[Math.max(0, index) % PALETTE.length];
+  const latest = visible[count - 1];
+  const ending = visible.find((e) => e.end !== undefined);
+  const holderId = latest?.to ?? latest?.agent;
   const holder = agents.find((a) => a.id === holderId);
-  const holderDoing =
-    holder !== undefined
-      ? holder.doing ??
-        [...visible].reverse().find((e) => e.agent === holder.id)?.text
-      : undefined;
-  const showControls = !driven;
-  const finished = clock >= stopAt;
-
-  const togglePlay = () => {
-    if (finished) {
-      notifiedRef.current = new Set();
-      setClock(0);
-      setPlaying(true);
-      return;
-    }
-    setPlaying((p) => !p);
-  };
+  const doing = holder?.doing ?? visible.findLast((e) => e.agent === holder?.id)?.text;
+  const reached = new Set(visible.flatMap((e) => (e.to === undefined ? [e.agent] : [e.agent, e.to])));
+  const passes = visible.flatMap((e, i) => (e.to === undefined ? [] : [{ key: i, from: indexOf(e.agent), to: indexOf(e.to) }])).filter((one) => one.from >= 0 && one.to >= 0);
+  const crosses = (one: { from: number; to: number }, link: number) => Math.min(one.from, one.to) < link && link <= Math.max(one.from, one.to);
+  const finished = !driven && clock >= stopAt && !playing && count > 0;
 
   const replay = () => {
-    notifiedRef.current = new Set();
+    clockRef.current = 0;
+    told.current = 0;
     setClock(0);
+    setRun((n) => n + 1);
     setPlaying(true);
-  };
-
-  const cycleSpeed = () => {
-    const i = HLR_SPEEDS.indexOf(effSpeed);
-    setInnerSpeed(HLR_SPEEDS[(i + 1) % HLR_SPEEDS.length]);
   };
 
   return (
     <div className={cn("ui-hlr", className)}>
-      <style href="ui-hlr" precedence="default">{HLR_CSS}</style>
+      <style href="ui-hlr" precedence="default">{css}</style>
       <header className="ui-hlr__bar">
         <div className="ui-hlr__heading">
-          <span className="ui-hlr__title">{words.title}</span>
-          {task !== undefined && <div className="ui-hlr__task">{task}</div>}
+          <div className="ui-hlr__title">{title ?? words.title}</div>
+          {task !== undefined ? <div className="ui-hlr__task">{task}</div> : null}
         </div>
-        <div className="ui-hlr__meta">
-          <span className="ui-hlr__cost">{formatCost(cost)}</span>
-          <span>{words.time(now)}</span>
-        </div>
+        <span className="ui-hlr__meta">{words.time(now)}</span>
+        <span className="ui-hlr__meta">{formatCost(visible.reduce((sum, e) => sum + (e.cost ?? 0), 0))}</span>
       </header>
       <div className="ui-hlr__relay">
-        {agents.map((a, i) => {
-          const color = hlrColor(i, a.color);
-          const filled = reached.has(a.id);
+        <div className="ui-hlr__agents" style={{ gridTemplateColumns: `repeat(${agents.length}, minmax(76px, 1fr))` }}>
+          {agents.map((a, i) => {
+            const pass = passes.findLast((one) => crosses(one, i));
+            const held = holderId === a.id && ending === undefined;
+            return (
+              <div key={a.id} className="ui-hlr__tile" data-reached={reached.has(a.id) || undefined} data-held={held || undefined} style={{ "--tone": colorOf(i) } as CSSProperties}>
+                {i > 0 ? (
+                  <span className="ui-hlr__link" data-filled={pass !== undefined || undefined} data-back={(pass && pass.to < pass.from) || undefined} aria-hidden="true">
+                    {pass ? <i key={pass.key} /> : null}
+                  </span>
+                ) : null}
+                <span className="ui-hlr__tilebox"><Mark index={i} live={held} /></span>
+                <span className="ui-hlr__name" title={a.name}>{a.name}</span>
+                {a.role !== undefined ? <span className="ui-hlr__role" title={a.role}>{a.role}</span> : null}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div ref={log} className="ui-hlr__log" role="log" aria-label={words.log} style={{ height: Math.min(LOG_ROWS, events.length) * ROW + 16 }} tabIndex={0}>
+        {visible.map((e, i) => {
+          const by = indexOf(e.to ?? e.agent);
           return (
-            <span key={a.id} style={{ display: "contents" }}>
-              {i > 0 && (
-                <span
-                  className={cn(
-                    "ui-hlr__link",
-                    handoffs.has(a.id) && "ui-hlr__link--filled",
-                  )}
-                  style={{ "--ui-hlr-accent": color } as CSSProperties}
-                  aria-hidden="true"
-                />
-              )}
-              <span
-                className={cn(
-                  "ui-hlr__tile",
-                  holderId === a.id && "ui-hlr__tile--held",
-                )}
-                style={{ "--ui-hlr-accent": color } as CSSProperties}
-              >
-                <span className="ui-hlr__tilebox">
-                  <RelayMark
-                    seed={a.id}
-                    color={color}
-                    filled={filled}
-                    twinkle={holderId === a.id}
-                  />
-                </span>
-                <span className="ui-hlr__name">{a.name}</span>
-                {a.role !== undefined && (
-                  <span className="ui-hlr__role">{a.role}</span>
-                )}
+            <div key={i} className="ui-hlr__step" style={{ "--tone": colorOf(by) } as CSSProperties}>
+              <span className="ui-hlr__steptile" data-fill={e.logoFill || undefined} data-quiet={(e.to === undefined && e.end === undefined) || undefined}>{e.logo ?? <Mark index={by} />}</span>
+              <span className="ui-hlr__steptext">
+                {e.to !== undefined ? <><b>{agents[indexOf(e.agent)]?.name ?? e.agent}</b><span className="ui-hlr__arrow">{ARROW}</span><b>{agents[by]?.name ?? e.to}</b> </> : null}
+                {e.end !== undefined ? <><span className="ui-hlr__pill" data-end={e.end}>{words[e.end]}</span> </> : null}
+                <span data-soft={e.to !== undefined || e.end !== undefined || undefined}>{e.text}</span>
+                {e.note !== undefined ? <span data-soft=""> · {e.note}</span> : null}
               </span>
-            </span>
+              {e.cost !== undefined ? <span className="ui-hlr__stepcost">{formatCost(e.cost)}</span> : null}
+              <span className="ui-hlr__steptime">{words.time(e.at)}</span>
+            </div>
           );
         })}
       </div>
-      <div ref={logRef} className="ui-hlr__log" role="log" aria-label={words.log}>
-        {visible.map((e, i) => (
-          <div
-            key={i}
-            className={cn(
-              "ui-hlr__step",
-              e.end === "approved" && "ui-hlr__step--end-ok",
-              e.end === "failed" && "ui-hlr__step--end-bad",
-            )}
-          >
-            <span className="ui-hlr__steptime">{words.time(e.at)}</span>
-            <span className="ui-hlr__steplogo">
-              {e.logo !== undefined ? (
-                e.logoFill ? (
-                  <span className="ui-hlr__steptile ui-hlr__steptile--fill">
-                    {e.logo}
-                  </span>
-                ) : (
-                  <span className="ui-hlr__steptile">{e.logo}</span>
-                )
-              ) : (
-                <RelayMark
-                  seed={e.agent}
-                  color={hlrColor(
-                    Math.max(0, agents.findIndex((a) => a.id === e.agent)),
-                    agents.find((a) => a.id === e.agent)?.color,
-                  )}
-                  filled
-                />
-              )}
-            </span>
-            <span className="ui-hlr__steptext">
-              {e.text}
-              {e.note !== undefined && (
-                <span className="ui-hlr__stepnote"> · {e.note}</span>
-              )}
-            </span>
-            {e.cost !== undefined && (
-              <span className="ui-hlr__stepcost">{formatCost(e.cost)}</span>
-            )}
-          </div>
-        ))}
-      </div>
       <footer className="ui-hlr__footer">
-        {holder !== undefined ? (
-          <>
-            <span className="ui-hlr__footername">{holder.name}</span>
-            <span>{holderDoing}</span>
-          </>
+        <span className="ui-hlr__state" key={ending ? "end" : holderId}>
+          {ending?.end ? (
+            <><span className="ui-hlr__pill" data-end={ending.end}>{words[ending.end]}</span> {words.summary(words.time(ending.at), passes.length)}</>
+          ) : holder ? (
+            <><span className="ui-hlr__statemark" style={{ "--tone": colorOf(indexOf(holder.id)) } as CSSProperties}><Mark index={indexOf(holder.id)} live /></span><b>{holder.name}</b>{doing ? ` · ${doing}` : ""}</>
+          ) : words.ready}
+        </span>
+        {driven ? null : finished ? (
+          <button type="button" className="ui-hlr__btn" onClick={replay}>{REPLAY}{words.replay}</button>
         ) : (
-          <span>{words.ready}</span>
-        )}
-        {showControls && (
-          <span className="ui-hlr__ctrl">
-            <button
-              type="button"
-              className="ui-hlr__btn"
-              onClick={togglePlay}
-              aria-label={playing ? words.pause : words.play}
-            >
-              {playing ? <Pause size={12} /> : <Play size={12} />}
-            </button>
-            <button
-              type="button"
-              className="ui-hlr__btn"
-              onClick={replay}
-              aria-label={words.replay}
-            >
-              <RotateCcw size={12} />
-            </button>
-            <button
-              type="button"
-              className="ui-hlr__btn ui-hlr__speed"
-              onClick={cycleSpeed}
-              aria-label={words.speed}
-            >
-              {effSpeed}×
-            </button>
-          </span>
+          <>
+            <button type="button" className="ui-hlr__btn ui-hlr__btn--bare" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} aria-label={words.speed}>{speed}×</button>
+            <button type="button" className="ui-hlr__btn ui-hlr__btn--bare" onClick={replay} aria-label={words.replay}>{REPLAY}</button>
+            <button type="button" className="ui-hlr__btn" onClick={() => setPlaying(!playing)}>{playing ? PAUSE : PLAY}{playing ? words.pause : words.play}</button>
+          </>
         )}
       </footer>
     </div>
   );
 }
+
+const css = `
+.ui-hlr {
+  --ui-hlr-surface: var(--jk-surface, #fff);
+  --ui-hlr-border: var(--jk-line, #ececee);
+  --ui-hlr-ink: var(--jk-ink, #18181b);
+  --ui-hlr-muted: var(--jk-sub, #74747c);
+  --ui-hlr-blue: var(--jk-blue, #0b80ea);
+  --ui-hlr-green: var(--jk-green-text, #15803d);
+  --ui-hlr-red: var(--jk-red-text, #dc2626);
+  width: 100%; max-width: 560px; overflow: hidden; border: 1px solid var(--ui-hlr-border); border-radius: var(--jk-radius-xl, 16px); background: var(--ui-hlr-surface);
+  color: var(--ui-hlr-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: 13.5px; line-height: 20px;
+}
+:where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-hlr {
+  --ui-hlr-surface: var(--jk-surface, #1b1b1e);
+  --ui-hlr-border: var(--jk-line, #323236);
+  --ui-hlr-ink: var(--jk-ink, #fafafa);
+  --ui-hlr-muted: var(--jk-sub, #a1a1aa);
+  --ui-hlr-blue: var(--jk-blue, #60a5fa);
+  --ui-hlr-green: var(--jk-green-text, #4ade80);
+  --ui-hlr-red: var(--jk-red-text, #f87171);
+}
+.ui-hlr *, .ui-hlr *::before, .ui-hlr *::after { box-sizing: border-box; }
+.ui-hlr b { font-weight: 500; }
+.ui-hlr__bar { display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px 0; }
+.ui-hlr__heading { flex: 1; min-width: 0; }
+.ui-hlr__title { font-size: 14px; font-weight: 550; }
+.ui-hlr__task, .ui-hlr__meta, .ui-hlr__role, .ui-hlr__steptime, .ui-hlr__stepcost { color: var(--ui-hlr-muted); font-size: 13px; }
+.ui-hlr__meta, .ui-hlr__steptime, .ui-hlr__stepcost { flex: none; font-variant-numeric: tabular-nums; }
+.ui-hlr__relay { padding: 26px 14px 24px; overflow-x: auto; border-bottom: 1px solid var(--ui-hlr-border); }
+.ui-hlr__agents { display: grid; }
+.ui-hlr__tile { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0 4px; }
+.ui-hlr__tilebox { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 10px; border: 1px solid var(--ui-hlr-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-hlr-surface); box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-hlr-ink) 6%, transparent); transition: border-color 300ms; }
+[data-held] > .ui-hlr__tilebox { border-color: color-mix(in srgb, var(--tone) 45%, var(--ui-hlr-border)); }
+[data-held] > .ui-hlr__tilebox::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; animation: ui-hlr-land 900ms ease-out 260ms backwards; }
+.ui-hlr__mark { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; width: 15px; height: 15px; }
+.ui-hlr__mark i { border-radius: 1px; }
+.ui-hlr__mark i[data-on] { background: var(--tone); transition: background 400ms; }
+.ui-hlr__mark[data-live] i[data-on] { animation: ui-hlr-twinkle 1.4s ease-in-out calc(var(--i) * 130ms) infinite; }
+.ui-hlr__tile:not([data-reached]), .ui-hlr__steptile[data-quiet] { --tone: color-mix(in srgb, var(--ui-hlr-muted) 48%, var(--ui-hlr-surface)) !important; }
+.ui-hlr__name, .ui-hlr__role { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-hlr__name { color: var(--ui-hlr-muted); font-weight: 500; transition: color 300ms; }
+[data-reached] > .ui-hlr__name { color: var(--ui-hlr-ink); }
+[data-held] > .ui-hlr__name { background: linear-gradient(90deg, var(--ui-hlr-ink) 40%, color-mix(in srgb, var(--ui-hlr-ink) 30%, var(--ui-hlr-surface)) 50%, var(--ui-hlr-ink) 60%) 100% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ui-hlr-shine 1.9s linear infinite; }
+.ui-hlr__link { position: absolute; top: 21px; left: calc(-50% + 28px); width: calc(100% - 56px); height: 2px; overflow: hidden; border-radius: 1px; background: var(--ui-hlr-border); }
+.ui-hlr__link::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--ui-hlr-blue) 52%, var(--ui-hlr-surface)); transform: scaleX(0); transform-origin: left; transition: transform 420ms ease-out; }
+.ui-hlr__link[data-back]::before { transform-origin: right; }
+.ui-hlr__link[data-filled]::before { transform: scaleX(1); }
+.ui-hlr__link i { position: absolute; top: 0; bottom: 0; left: -60%; width: 60%; opacity: 0; background: linear-gradient(90deg, transparent, var(--ui-hlr-blue) 80%, transparent); animation: ui-hlr-pass 750ms ease-in-out; }
+.ui-hlr__link[data-back] i { animation-direction: reverse; background: linear-gradient(270deg, transparent, var(--ui-hlr-blue) 80%, transparent); }
+.ui-hlr__log { padding: 8px 18px; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: none; outline: none; }
+.ui-hlr__log:focus-visible { box-shadow: inset 0 0 0 2px var(--ui-hlr-blue); }
+.ui-hlr__log::-webkit-scrollbar { display: none; }
+.ui-hlr__step { display: flex; align-items: center; gap: 10px; height: 32px; animation: ui-hlr-in 340ms ease-out backwards; }
+.ui-hlr__steptile { flex: none; display: grid; place-items: center; width: 22px; height: 22px; overflow: hidden; border: 1px solid var(--ui-hlr-border); border-radius: var(--jk-radius-xs, 6px); background: var(--ui-hlr-surface); }
+.ui-hlr__steptile > svg { width: 14px; height: 14px; }
+.ui-hlr__steptile[data-fill] { border: 0; }
+.ui-hlr__steptile[data-fill] > * { width: 100%; height: 100%; }
+.ui-hlr__steptile .ui-hlr__mark { width: 11px; height: 11px; gap: 1px; }
+.ui-hlr__steptext { flex: 1; min-width: 0; overflow: hidden; color: color-mix(in srgb, var(--ui-hlr-ink) 76%, var(--ui-hlr-surface)); text-overflow: ellipsis; white-space: nowrap; }
+.ui-hlr__steptext b { color: var(--ui-hlr-ink); }
+.ui-hlr__steptext [data-soft] { color: var(--ui-hlr-muted); }
+.ui-hlr__arrow { display: inline-grid; width: 14px; height: 14px; margin: 0 6px; color: color-mix(in srgb, var(--ui-hlr-muted) 70%, var(--ui-hlr-surface)); vertical-align: -2.5px; }
+.ui-hlr__stepcost { opacity: 0.75; }
+.ui-hlr__pill { display: inline-block; padding: 0 7px; border-radius: var(--jk-radius-xs, 6px); background: color-mix(in srgb, var(--ui-hlr-green) 13%, var(--ui-hlr-surface)); color: var(--ui-hlr-green); font-size: 12.5px; }
+.ui-hlr__pill[data-end="failed"] { background: color-mix(in srgb, var(--ui-hlr-red) 11%, var(--ui-hlr-surface)); color: var(--ui-hlr-red); }
+.ui-hlr__footer { display: flex; align-items: center; gap: 4px; min-height: 50px; padding: 8px 10px 8px 18px; border-top: 1px solid var(--ui-hlr-border); }
+.ui-hlr__state { flex: 1; min-width: 0; overflow: hidden; color: color-mix(in srgb, var(--ui-hlr-ink) 76%, var(--ui-hlr-surface)); text-overflow: ellipsis; white-space: nowrap; animation: ui-hlr-in 300ms ease-out backwards; }
+.ui-hlr__state b { color: var(--ui-hlr-ink); }
+.ui-hlr__statemark { display: inline-block; margin: -2px 9px 0 0; vertical-align: middle; }
+.ui-hlr__statemark .ui-hlr__mark { width: 13px; height: 13px; }
+.ui-hlr .ui-hlr__btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 32px; margin: 0; padding: 0 12px; border: 1px solid var(--ui-hlr-border); border-radius: var(--jk-radius-s, 8px); background: var(--ui-hlr-surface); color: var(--ui-hlr-ink); font: inherit; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
+.ui-hlr .ui-hlr__btn--bare { min-width: 32px; padding: 0 7px; border-color: transparent; color: var(--ui-hlr-muted); font-weight: 400; }
+.ui-hlr .ui-hlr__btn:hover { background: color-mix(in srgb, var(--ui-hlr-ink) 5%, var(--ui-hlr-surface)); }
+.ui-hlr .ui-hlr__btn:focus-visible { outline: 2px solid var(--ui-hlr-blue); outline-offset: 1px; }
+.ui-hlr .ui-hlr__btn svg { width: 15px; height: 15px; }
+@keyframes ui-hlr-twinkle { 50% { opacity: 0.35; } }
+@keyframes ui-hlr-shine { to { background-position: 0 0; } }
+@keyframes ui-hlr-pass { 0% { left: -60%; opacity: 1; } 100% { left: 100%; opacity: 1; } }
+@keyframes ui-hlr-land { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 45%, transparent); } to { box-shadow: 0 0 0 9px transparent; } }
+@keyframes ui-hlr-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-hlr *, .ui-hlr *::before, .ui-hlr *::after { animation: none !important; transition: none !important; }
+  .ui-hlr__log { scroll-behavior: auto; }
+}
+`;

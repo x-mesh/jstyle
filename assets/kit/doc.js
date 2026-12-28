@@ -99,6 +99,69 @@
   }, { rootMargin: "0px 0px -70% 0px" });
   sections.forEach((section) => observer.observe(section));
 
+  // The agent demos render after the browser has scrolled to the hash and push the section down.
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) {
+    const settle = new ResizeObserver(() => target.scrollIntoView());
+    settle.observe(document.querySelector(".doc-main"));
+    const stop = () => settle.disconnect();
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(type, stop, { once: true, passive: true });
+    setTimeout(stop, 1500);
+  }
+
+  const sidebar = document.querySelector(".doc-nav");
+  const input = sidebar.querySelector(".doc-search input");
+  const results = sidebar.querySelector(".doc-results");
+  const list = results.querySelector("ul");
+  const compact = (text) => text.toLowerCase().replace(/[\s·,-]/g, "");
+  const index = window.jstyleSearch.map((entry) => ({ ...entry, name: compact(entry.title + entry.note), all: compact(entry.title + entry.note + entry.words) }));
+  const search = (event) => {
+    const terms = input.value.split(/\s+/).map(compact).filter(Boolean);
+    const found = index.filter((entry) => terms.every((term) => entry.all.includes(term)));
+    // While a Korean syllable is being composed it can match nothing for a moment; keep the last results.
+    if (terms.length && !found.length && event?.isComposing) return;
+    const rank = (entry) => (compact(entry.title).startsWith(terms[0]) ? 0 : terms.every((term) => entry.name.includes(term)) ? 1 : 2);
+    found.sort((a, b) => rank(a) - rank(b));
+    sidebar.classList.toggle("is-searching", terms.length > 0);
+    results.hidden = !terms.length;
+    results.querySelector("p").textContent = found.length ? `${found.length}개 찾음` : "맞는 컴포넌트가 없습니다.";
+    list.replaceChildren(...(terms.length ? found : []).map((entry) => {
+      const link = document.createElement("a");
+      const note = document.createElement("small");
+      link.href = entry.href;
+      note.textContent = entry.note;
+      link.append(entry.title, note);
+      const item = document.createElement("li");
+      item.append(link);
+      return item;
+    }));
+    results.scrollTop = 0;
+  };
+  const clear = () => { input.value = ""; search(); };
+  input.addEventListener("input", search);
+  input.addEventListener("compositionend", search);
+  list.addEventListener("click", (event) => {
+    if (event.target.closest("a") && !event.metaKey && !event.ctrlKey && !event.shiftKey) setTimeout(clear);
+  });
+  sidebar.querySelector(".doc-search").addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    const items = [...list.querySelectorAll("a")];
+    const at = items.indexOf(document.activeElement);
+    if (event.key === "Escape" && input.value) {
+      clear();
+      input.focus();
+    } else if (event.key === "Enter" && event.target === input && items.length) items[0].click();
+    else if (event.key === "ArrowDown" && items.length) items[Math.min(at + 1, items.length - 1)].focus();
+    else if (event.key === "ArrowUp" && at >= 0) (items[at - 1] ?? input).focus();
+    else return;
+    event.preventDefault();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey || event.target.closest("input, textarea, select, [contenteditable]")) return;
+    event.preventDefault();
+    input.focus();
+  });
+
   const themeButtons = [...document.querySelectorAll("[data-doc-theme-switch] button")];
   const markTheme = (theme) => themeButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.value === theme)));
   markTheme(document.documentElement.dataset.jkTheme ?? "");

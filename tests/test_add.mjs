@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { html, pages, sourceHash } from "../scripts/build_agent_page.mjs";
+import { html, pages, searchIndex, sourceHash } from "../scripts/build_agent_page.mjs";
 import { checkSource, loadKitTokens } from "../scripts/check.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -38,6 +38,7 @@ test("the kit's agent pages show every component once with current scripts", () 
     const built = /source:(\w+)/.exec(fs.readFileSync(path.join(kit, `${name}.js`), "utf8"))?.[1];
     assert.equal(built, sourceHash(), `assets/kit/${name}.js ${stale}`);
   }
+  assert.equal(fs.readFileSync(path.join(kit, "agent-search.js"), "utf8").replaceAll("\r\n", "\n"), searchIndex(), `assets/kit/agent-search.js ${stale}`);
   for (const page of pages) assert.equal(fs.readFileSync(path.join(kit, `${page.file}.html`), "utf8").replaceAll("\r\n", "\n"), html(page), `assets/kit/${page.file}.html ${stale}`);
 });
 

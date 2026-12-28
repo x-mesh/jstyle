@@ -351,6 +351,21 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       }
     }
 
+    // The sidebar search covers the kit page and every agent page from either side.
+    const find = (value) => evaluate(`(() => { const input = document.querySelector('.doc-search input'); input.value = ${JSON.stringify(value)}; input.dispatchEvent(new InputEvent('input', { bubbles: true })); return [...document.querySelectorAll('.doc-results a')].map((link) => link.getAttribute('href')); })()`);
+    await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await cdp("Page.navigate", { url: pageUrl });
+    await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0 && location.pathname.endsWith('index.html')");
+    assert.equal((await find("approval card"))[0], "agent.html#approval-card");
+    assert.equal((await find("버튼"))[0], "index.html#buttons");
+    assert.deepEqual(await find("없는컴포넌트"), []);
+    assert.equal(await text(".doc-results p"), "맞는 컴포넌트가 없습니다.");
+    await find("belief trail");
+    await click(".doc-search input");
+    await key("Enter");
+    await waitFor("location.pathname.endsWith('agent-trace.html') && location.hash === '#belief-trail'");
+    await waitFor("document.readyState === 'complete' && Math.abs(document.querySelector('#belief-trail').getBoundingClientRect().top) < 40");
+
     assert.deepEqual(exceptions, []);
   } finally {
     for (const call of pending.values()) clearTimeout(call.timer);

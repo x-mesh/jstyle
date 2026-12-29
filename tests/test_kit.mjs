@@ -48,7 +48,7 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       }
       assert.fail(`Condition not reached: ${expression}`);
     };
-    // This check fails now and then in CI. The message tells a page that has not reloaded yet from a saved value that was lost.
+    // The message tells a page that has not reloaded yet from a saved value that was lost.
     const assertScheme = async (expected) => {
       const state = await evaluate(`({
         scheme: document.documentElement.dataset.jkScheme,
@@ -58,6 +58,27 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
         url: location.href,
       })`);
       assert.equal(state.scheme, expected, `expected the ${expected} scheme: ${JSON.stringify(state)}`);
+    };
+    // Chrome now and then gives a document that has just opened an empty view of localStorage: it reads nothing there and
+    // what it writes is lost, while the next document reads the storage normally. A document that cannot see the mark is
+    // reloaded, so every save and every saved value below is checked in a document that sees the storage.
+    const reloadOnce = async (settled) => {
+      await evaluate("window.beforeReload = true");
+      await cdp("Page.reload");
+      await waitFor(`window.beforeReload !== true && ${settled}`);
+    };
+    const seesStorage = async (settled, seed = false) => {
+      const sees = 'localStorage.getItem("jk-test-mark") === "1"';
+      for (let attempt = 1; attempt <= 3 && !(await evaluate(sees)); attempt++) {
+        // The first page writes the mark; it counts once a later document reads it back.
+        if (seed) await evaluate('localStorage.setItem("jk-test-mark", "1")');
+        await reloadOnce(settled);
+      }
+      assert.equal(await evaluate(sees), true, "localStorage stayed empty through three reloads");
+    };
+    const reload = async (settled) => {
+      await reloadOnce(settled);
+      await seesStorage(settled);
     };
     const click = async (selector) => {
       const point = await evaluate(`(async () => {
@@ -85,6 +106,7 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });
     await cdp("Page.navigate", { url: pageUrl });
     await waitFor("document.readyState === 'complete' && window.jk && document.querySelectorAll('.doc-code').length > 0");
+    await seesStorage("document.readyState === 'complete' && window.jk && document.querySelectorAll('.doc-code').length > 0", true);
     assert.equal(await evaluate("document.querySelectorAll('.doc-nav ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
     assert.ok(await evaluate("document.querySelectorAll('#doc-icon-grid figure').length") > 40);
     assert.equal(await evaluate("[...document.querySelectorAll('.doc-code code')].some((code) => /data-doc-|doc-result/.test(code.textContent))"), false);
@@ -219,7 +241,8 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     assert.equal(await attr("#fx-trail", "data-playing"), "true");
     assert.equal(await text("#fx-trail [data-jk-fx-label]"), "정지");
     assert.equal(await text("#fx-trail [data-jk-fx-icon]"), "Ⅱ");
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('#fx-trail .jk-fx-trail-card'), '::before').animationPlayState"), "running");
+    // An effect stays paused until the page learns that it scrolled into view, and that notice arrives a frame or more later.
+    await waitFor("getComputedStyle(document.querySelector('#fx-trail .jk-fx-trail-card'), '::before').animationPlayState === 'running'");
     await click("#fx-trail .jk-fx-control");
     assert.equal(await attr("#fx-trail", "data-playing"), "false");
     await click("#fx-stagger .jk-fx-control");
@@ -322,8 +345,7 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     assert.equal(await evaluate(primaryText), "#c3bdff");
     await click('.doc-nav [data-doc-theme-switch] [value="graphite"]');
     assert.equal(await evaluate(primaryText), "#c5cfdd");
-    await cdp("Page.reload");
-    await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0");
+    await reload("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0");
     assert.equal(await evaluate(primaryText), "#c5cfdd");
     assert.equal(await attr('.doc-nav [data-doc-theme-switch] [value="graphite"]', "aria-pressed"), "true");
     await click('.doc-nav [data-doc-theme-switch] [value=""]');
@@ -335,9 +357,7 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       await evaluate(`localStorage.setItem("jk-doc-scheme", "${scheme}")`);
       for (const width of [390, 340]) {
         await cdp("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: 2, mobile: true });
-        await evaluate("window.beforeReload = true");
-        await cdp("Page.reload");
-        await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0");
+        await reload("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0");
         await assertScheme(scheme);
         assert.equal(await evaluate("document.documentElement.scrollWidth"), width);
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.doc-main *')].filter((element) => element.getBoundingClientRect().right > innerWidth + 1 && !element.closest('.jk-table-wrap, .jk-grid-wrap, .jk-org-wrap, .jk-shell-nav ul, .jk-fx, .jk-lp-marquee, .jk-lp-app, .doc-code pre, .jk-tabs')).map((element) => element.className)"), [], `Overflow at ${width}px in ${scheme}`);
@@ -351,14 +371,14 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       assert.equal(await evaluate("document.querySelectorAll('.doc-nav ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
       await waitFor("[...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
       assert.equal(await evaluate("document.querySelector('.doc-groups [aria-current=page]').parentElement.querySelectorAll('ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
+      await seesStorage("document.readyState === 'complete' && window.jk && [...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
       if (file === "agent") {
         assert.match(await text("#run-approval .doc-code code"), /from "@\/components\/ui\/run-approval"/);
         const zoom = "getComputedStyle(document.querySelector('#run-approval .doc-stack')).zoom";
         assert.equal(await evaluate(zoom), "1");
         await click('[data-doc-size-switch] button[value="l"]');
         assert.equal(await evaluate(zoom), "1.28");
-        await cdp("Page.reload");
-        await waitFor("document.readyState === 'complete' && !!document.querySelector('#run-approval .ui-apc__btn--primary')");
+        await reload("document.readyState === 'complete' && !!document.querySelector('#run-approval .ui-apc__btn--primary')");
         assert.equal(await evaluate(zoom), "1.28");
         assert.equal(await attr('[data-doc-size-switch] button[value="l"]', "aria-pressed"), "true");
         await click('[data-doc-size-switch] button[value="s"]');
@@ -370,9 +390,7 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       for (const scheme of ["dark", "light"]) {
         await evaluate(`localStorage.setItem("jk-doc-scheme", "${scheme}")`);
         await cdp("Emulation.setDeviceMetricsOverride", { width: 340, height: 844, deviceScaleFactor: 2, mobile: true });
-        await evaluate("window.beforeReload = true");
-        await cdp("Page.reload");
-        await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0 && [...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
+        await reload("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0 && [...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
         await assertScheme(scheme);
         assert.equal(await evaluate("document.documentElement.scrollWidth"), 340, `${file}.html overflow in ${scheme}`);
       }

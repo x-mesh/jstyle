@@ -106,11 +106,11 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 .bubble:has(.edit){width:348px;max-height:calc(100vh - 24px);overflow:auto}.bubble:has(.edit) h3{cursor:move;touch-action:none}
 .edit{display:grid;gap:4px;padding-top:8px;border-top:1px solid var(--line-2)}.edit-head{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600}.edit-head span{flex:1}
 .edit-act{font-size:12px;padding:2px 8px;border-radius:6px;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line-2)}.edit-act:hover:not(:disabled){color:var(--text);background:var(--well)}.edit-act:disabled{opacity:.4;cursor:default}.edit-act[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:none}
-.edit-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px;min-height:26px;font-size:12px}.edit-row>span{color:var(--soft);white-space:nowrap}.edit-row[data-changed]>span{color:var(--text);font-weight:600}.edit-row[data-changed]>span::after{content:"";display:inline-block;width:5px;height:5px;margin-left:3px;border-radius:50%;background:var(--note);vertical-align:middle}
+.edit-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px;min-height:26px;font-size:12px}.edit-row>span{color:var(--soft);white-space:nowrap}.edit-row>span[data-scrub]{cursor:ew-resize;touch-action:none;user-select:none}.scrub-cover{position:fixed;inset:0;z-index:90;cursor:ew-resize}.edit-row[data-changed]>span{color:var(--text);font-weight:600}.edit-row[data-changed]>span::after{content:"";display:inline-block;width:5px;height:5px;margin-left:3px;border-radius:50%;background:var(--note);vertical-align:middle}
 .edit-pair{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.edit-pair .edit-row{grid-template-columns:44px auto;justify-content:start}
 .edit input[type=number],.edit select,.bubble .edit textarea{font:inherit;font-size:12px;color:var(--text);background:var(--canvas);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line-2)}.edit select{height:26px;padding:0 6px}.bubble .edit textarea{min-height:30px;padding:5px 8px;line-height:1.5;field-sizing:content;max-height:120px}
 .edit-num{display:flex;align-items:center;gap:2px}.edit-num input{width:42px;height:26px;padding:0 2px;text-align:center;appearance:textfield}.edit-num input::-webkit-inner-spin-button{display:none}.edit-num button{width:22px;height:26px;border-radius:6px;color:var(--soft);font-size:14px}.edit-num button:hover{background:var(--well);color:var(--text)}
-.edit-colors{display:flex;flex-wrap:wrap;gap:4px}.edit-colors button,.edit-colors label{position:relative;width:18px;height:18px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line-2),inset 0 0 0 1px var(--hair);overflow:hidden}.edit-colors [aria-pressed=true],.edit-colors [data-on]{outline:2px solid var(--note);outline-offset:1px}.edit-colors .none{background:linear-gradient(135deg,#fff 46%,#d33 46% 54%,#fff 54%)}.edit-colors label{display:grid;place-items:center;cursor:pointer;background:conic-gradient(#e5484d,#f5d90a,#30a46c,#0091ff,#8e4ec6,#e5484d)}.edit-colors label input{position:absolute;inset:0;opacity:0;cursor:pointer}.edit-colors label:focus-within{outline:2px solid var(--text);outline-offset:1px}
+.edit-colors{display:flex;flex-wrap:wrap;gap:3px}.edit-colors button,.edit-colors label{position:relative;width:20px;height:20px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line-2),inset 0 0 0 1px var(--hair);overflow:hidden}.edit-colors [aria-pressed=true],.edit-colors [data-on]{box-shadow:inset 0 0 0 2px var(--note),inset 0 0 0 3px #fff}.edit-colors button:focus-visible{outline-offset:1px}.edit-colors .none{background:linear-gradient(135deg,#fff 46%,#d33 46% 54%,#fff 54%)}.edit-colors label{display:grid;place-items:center;cursor:pointer;background:conic-gradient(#e5484d,#f5d90a,#30a46c,#0091ff,#8e4ec6,#e5484d)}.edit-colors label input{position:absolute;inset:0;opacity:0;cursor:pointer}.edit-colors label:focus-within{outline:2px solid var(--ring);outline-offset:1px}
 .edit-group{display:grid;gap:4px}.edit-group+.edit-group{margin-top:2px;padding-top:4px;border-top:1px solid var(--line)}
 .edit-group-head{display:flex;align-items:center;gap:6px;min-height:24px}.edit-group-head>button:first-child{flex:1;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--faint);text-align:left}.edit-group-head>button:first-child:hover{color:var(--text)}
 .edit-group-head>button:first-child::before{content:"";flex:none;border:4px solid transparent;border-top:5px solid currentColor;border-bottom-width:0;transition:transform .15s}.edit-group[data-folded] .edit-group-head>button:first-child::before{transform:rotate(-90deg)}
@@ -118,7 +118,7 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 .edit-group-body{display:grid;gap:4px;padding:0 0 4px 14px}.edit-group[data-folded]>.edit-group-body{display:none}
 .bubble:has(.edit)>textarea{min-height:34px;max-height:140px;field-sizing:content}.bubble[data-away]{visibility:hidden}.bubble:focus{outline:none}.bubble .more{display:none;margin-right:auto}.bubble[data-compact] .more{display:block}.bubble[data-compact]>:is(.kinds,textarea,.input-shortcuts),.bubble[data-compact] .edit>:not([data-group=place]),.bubble[data-compact] .edit-group-head{display:none}.bubble[data-compact] .edit{padding-top:0;border-top:0}.bubble[data-compact] .edit-group[data-group=place]>.edit-group-body{display:grid;padding:0}
 .edit-seg{display:flex;flex-wrap:wrap;gap:4px}
-.edits{display:grid;gap:1px;margin-top:3px;font-size:12px;color:var(--soft)}.edits i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--hair);vertical-align:-1px}.edits b{font-weight:600;color:var(--text)}
+.edits{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;margin-top:3px;font-size:12px;color:var(--soft)}.edit-line{display:contents}.edit-line.full,.edits>span:not(.edit-line){display:block;grid-column:1/-1}.edits .ek{color:var(--faint)}.edits .ev{min-width:0;overflow-wrap:anywhere}.edits .ev.long>span:first-child{display:block}.edits i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--hair);vertical-align:-1px}.edits b{font-weight:600;color:var(--text)}
 .edit-tools{display:flex;gap:6px}
 .input-shortcuts{color:var(--soft);font-size:12px;line-height:1.5}.input-shortcuts kbd{font:inherit;font-family:var(--mono);color:var(--text);white-space:nowrap}
 .dock{position:fixed;left:calc((100vw - var(--panel-w,0px)) / 2);bottom:18px;z-index:15;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--line-2),var(--lift-2)}
@@ -130,7 +130,7 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 .panel-scroll{flex:1;min-height:0;overflow:auto}.panel .info-body{border-bottom:1px solid var(--line)}
 .review{padding:14px 16px 18px;display:grid;gap:14px}.rv-empty{margin:0;font-size:13px;line-height:1.7;color:var(--soft)}
 .rv-group h4{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--soft)}.rv-group[data-current] h4{color:var(--text)}.rv-group[data-current] h4::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:var(--note);vertical-align:middle}.rv-group h5{margin:8px 0 4px;font-size:12px;font-weight:600;color:var(--faint)}.rv-group ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
-.rv-group li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 8px;align-items:start;margin:0 -8px;padding:6px 8px;border-radius:8px;font-size:13px;line-height:1.5}.rv-group li.fresh{animation:fresh 1.8s ease-out}.rv-group .n{width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--note);color:#fff;font-size:11px;line-height:20px;text-align:center}
+.rv-group li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 8px;align-items:start;margin:0 -8px;padding:6px 8px;border-radius:8px;font-size:13px;line-height:1.5}.rv-group li:hover,.rv-group li:focus-within{background:var(--well)}.rv-group li.fresh{animation:fresh 1.8s ease-out}.rv-group .n{width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--note);color:#fff;font-size:11px;line-height:20px;text-align:center}
 .rv-group .k{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--well);color:var(--soft);white-space:nowrap}.rv-group .k[data-kind=keep]{background:var(--chip);color:var(--accent)}
 .rv-group .what{min-width:0;text-align:left;overflow-wrap:anywhere}.rv-group .what code{display:block;font-family:var(--mono);font-size:12px;color:var(--soft)}.rv-group .what:hover code{color:var(--text)}.rv-group .rm{grid-column:3;justify-self:start;font-size:12px;color:var(--faint);padding:0}.rv-group .rm:hover{color:var(--text);text-decoration:underline}
 .review .notes{display:grid;gap:6px;font-size:12px;color:var(--soft)}.review .notes textarea{min-height:56px}
@@ -388,6 +388,9 @@ const I18N = {
     "editInner": "안쪽 요소",
     "editOuter": "바깥 요소",
     "editUndo": "되돌리기",
+    "editScrub": "좌우로 끌어 값 바꾸기",
+    "keysTenfold": "숫자 칸에서 10단계씩 바꾸기",
+    "keysScrub": "이름표를 끌어 숫자 바꾸기",
     "cmdPalette": "명령 찾기",
     "cmdPlaceholder": "명령이나 시안 이름으로 찾기",
     "cmdEmpty": "맞는 명령이 없습니다.",
@@ -573,6 +576,9 @@ const I18N = {
     "editInner": "Inner element",
     "editOuter": "Outer element",
     "editUndo": "Undo",
+    "editScrub": "Drag sideways to change the value",
+    "keysTenfold": "Change a number by ten steps",
+    "keysScrub": "Drag a field name to change its number",
     "cmdPalette": "Find a command",
     "cmdPlaceholder": "Search commands and drafts",
     "cmdEmpty": "No matching command.",
@@ -1009,12 +1015,27 @@ function t(key, values={}) {
   if(!reviewable(view)||(view.kind==='url'&&!stage.classList.contains('ready')))return;
   frame.contentWindow?.postMessage({jstyle:'explorer',...message},view.kind==='url'?new URL(view.content).origin:'*');
  }
+ let peek=null,peekStage=null;
+ function syncPeek(frame){
+  const s=frame.closest('.stage'),on=peek&&peek.id===s.dataset.id&&(peek.screen??undefined)===s.dataset.screen;
+  tell(frame,{type:'peek',path:on?peek.path:null,n:on?peek.n:0});
+ }
+ function setPeek(next){
+  if(peek?.id===next?.id&&peek?.screen===next?.screen&&peek?.path===next?.path)return;
+  peek=next;
+  // A board card that only shows its snapshot is started, as hovering the card would, and stopped again after.
+  const s=next&&st.layout==='compare'?[...document.querySelectorAll('#grid .stage[data-id]')].find(n=>n.dataset.id===next.id&&(next.screen??undefined)===n.dataset.screen):null;
+  if(peekStage&&peekStage!==s){if(hoveredStage===peekStage&&!commenting)clearHover();peekStage=null;}
+  if(s&&!s.querySelector('iframe')){showHover(s);peekStage=s;}
+  frames().forEach(syncPeek);
+ }
  function syncFrame(frame){
   const id=idOf(frame),screen=frame.closest('.stage').dataset.screen;if(!reviewable(viewOf(frame.closest('.stage'))))return;
   tell(frame,{type:'scale',k:Number(frame.dataset.k)||1});
   tell(frame,{type:'pick',on:commenting});
   tell(frame,{type:'marks',items:comments.map((x,i)=>({x,n:i+1})).filter(({x})=>x.id===id&&x.screen===screen).map(({x,n})=>({path:x.element.path,n,edited:!!x.edits})).filter(x=>commenting||!x.edited)});
   tell(frame,{type:'edits',items:showOriginal?[]:editItems(id,screen),selected:pending&&pending.id===id&&pending.screen===screen&&!showOriginal?pending.element.path:null});
+  syncPeek(frame);
  }
  const pendingEdits=()=>pending?.kind==='change'&&pending.edits?Object.entries(pending.edits).map(([prop,v])=>({prop,...v})):[];
  // What a preview of this direction shows: the saved edits, with the open bubble's own on top.
@@ -1172,6 +1193,20 @@ function t(key, values={}) {
    paints.push(()=>{top.toggleAttribute('data-changed',g.fields.some(x=>x.props.some(p=>pending.edits[p])));if(sec.hasAttribute('data-folded'))show();});
    top.append(fold);sec.append(top,body);g.show=show;return g;
   })();
+  const shown=n=>String(Math.round(n*100)/100);
+  // A field's name is a handle: dragging it sideways changes the number, 3px a step.
+  // A draft is another frame and would take the pointer as it crosses, even from a capture, so a cover lies over the page for the drag.
+  const scrub=(name,input,read,write,unit)=>{
+   let from=null;const cover=el('div','scrub-cover');name.dataset.scrub='';name.dataset.tip=t('editScrub');
+   name.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();name.setPointerCapture(e.pointerId);document.body.append(cover);from={x:e.clientX,n:read()};});
+   name.addEventListener('pointermove',e=>{if(!from)return;write(from.n+Math.round((e.clientX-from.x)/3)*unit*(e.shiftKey?10:1));input.value=shown(read());});
+   for(const type of ['pointerup','pointercancel','lostpointercapture'])name.addEventListener(type,()=>{from=null;cover.remove();});
+  };
+  // Plain arrows are the number input's own; with Shift they move ten steps.
+  const tenfold=(input,read,write,unit)=>input.addEventListener('keydown',e=>{
+   const d={ArrowUp:1,ArrowDown:-1}[e.key];if(!d||!e.shiftKey||e.altKey||e.metaKey||e.ctrlKey)return;
+   e.preventDefault();write(read()+d*unit*10);input.value=shown(read());
+  });
   const row=field=>{const r=el('div','edit-row');r.append(el('span',null,(field.short||field.label)()));paints.push(()=>r.toggleAttribute('data-changed',field.props.some(p=>pending.edits[p])));return r;};
   // The offset shown is the distance from where the draft puts the element.
   const moveBy=()=>{const v=offsetPx(same(MOVE_FIELD));return v?v.map((n,i)=>Math.round((n-info.offset[i])*100)/100):[0,0];};
@@ -1193,7 +1228,8 @@ function t(key, values={}) {
      const by=(d,text,word)=>{const b=el('button',null,text);b.type='button';b.setAttribute('aria-label',`${name} ${word}`);b.addEventListener('click',()=>put(moveBy()[i]+d));return b;};
      input.addEventListener('input',()=>{if(Number.isFinite(input.valueAsNumber))put(input.valueAsNumber);});
      paints.push(()=>{const n=moveBy()[i];r.toggleAttribute('data-changed',n!==0);if(document.activeElement!==input)input.value=String(n);});
-     num.append(by(-1,'\u2212',t('editLess')),input,by(1,'+',t('editMore')));r.append(el('span',null,short),num);g.pair.append(r);
+     const tag=el('span',null,short);scrub(tag,input,()=>moveBy()[i],put,1);tenfold(input,()=>moveBy()[i],put,1);
+     num.append(by(-1,'\u2212',t('editLess')),input,by(1,'+',t('editMore')));r.append(tag,num);g.pair.append(r);
     });
     g.body.append(g.pair);continue;
    }
@@ -1204,7 +1240,7 @@ function t(key, values={}) {
     paints.push(()=>{if(document.activeElement!==input)input.value=same(f);});r.append(input);
    }else if(f.type==='color'){
     const list=el('div','edit-colors');list.setAttribute('role','group');list.setAttribute('aria-label',label);
-    const add=(value,css,name)=>{const b=el('button',clearColor(css)?'none':null);b.type='button';b.title=name;b.setAttribute('aria-label',name);if(!clearColor(css))b.style.backgroundColor=css;b.addEventListener('click',()=>set(f,[value]));paints.push(()=>b.setAttribute('aria-pressed',String(same(f)===value)));list.append(b);};
+    const add=(value,css,name)=>{const b=el('button',clearColor(css)?'none':null);b.type='button';b.title=value.startsWith('var(')?`${name} \u00b7 ${hexOf(css)}`:name;b.setAttribute('aria-label',name);if(!clearColor(css))b.style.backgroundColor=css;b.addEventListener('click',()=>set(f,[value]));paints.push(()=>b.setAttribute('aria-pressed',String(same(f)===value)));list.append(b);};
     const own=info.values[prop],colors=info.colors.filter(c=>c.css!==own).slice(0,8);
     add(own,own,clearColor(own)?t('editNone'):own);
     if(prop==='background-color'&&!clearColor(own))add('transparent','transparent',t('editNone'));
@@ -1212,6 +1248,15 @@ function t(key, values={}) {
     const other=el('label'),input=el('input');input.type='color';other.title=t('editOther');input.setAttribute('aria-label',`${label}: ${t('editOther')}`);
     input.addEventListener('input',()=>set(f,[input.value]));other.append(input);list.append(other);
     paints.push(()=>{const now=same(f);if(document.activeElement!==input)input.value=hexOf(cssOf(now));other.toggleAttribute('data-on',![own,'transparent',...colors.map(c=>c.value)].includes(now));});
+    // The row is one tab stop, on the chosen color; arrows walk it and Enter chooses.
+    const stops=()=>[...list.querySelectorAll('button,input')];
+    paints.push(()=>{const all=stops(),on=other.hasAttribute('data-on')?input:all.find(n=>n.getAttribute('aria-pressed')==='true')||all[0];all.forEach(n=>{n.tabIndex=n===on?0:-1;});});
+    list.addEventListener('keydown',e=>{
+     const all=stops(),at=all.indexOf(e.target),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+     if(at<0||e.shiftKey||e.altKey||e.metaKey||e.ctrlKey)return;
+     const to=d?all[(at+d+all.length)%all.length]:e.key==='Home'?all[0]:e.key==='End'?all.at(-1):null;
+     if(to){e.preventDefault();to.focus();}
+    });
     r.append(list);
    }else if(f.type==='px'){
     const base=f.props.map(p=>parseFloat(info.values[p])||0),num=el('div','edit-num'),input=el('input');
@@ -1221,7 +1266,8 @@ function t(key, values={}) {
     const now=()=>parseFloat(same(f))||0;
     const nudgeBy=(sign,text,name)=>{const b=el('button',null,text);b.type='button';b.setAttribute('aria-label',`${label} ${name}`);b.addEventListener('click',()=>put(Math.max(f.min,now()+sign*f.step)));return b;};
     input.addEventListener('input',()=>{if(input.value!=='')put(Math.max(f.min,input.valueAsNumber));});
-    paints.push(()=>{if(document.activeElement!==input)input.value=String(Math.round(now()*100)/100);});
+    paints.push(()=>{if(document.activeElement!==input)input.value=shown(now());});
+    scrub(r.firstChild,input,now,n=>put(Math.max(f.min,n)),f.step);tenfold(input,now,n=>put(Math.max(f.min,n)),f.step);
     num.append(nudgeBy(-1,'\u2212',t('editLess')),input,nudgeBy(1,'+',t('editMore')));r.append(num);
    }else if(f.type==='weight'){
     const sel=el('select');sel.setAttribute('aria-label',label);
@@ -1287,7 +1333,7 @@ function t(key, values={}) {
  // Arrow keys move the open element unless the key has a use where the focus is.
  $('#bubble').addEventListener('keydown',e=>{
   const by={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],at=e.target;
-  if(!by||!pending?.nudge||pending.kind!=='change'||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||at.matches('select,input')||(at.matches('textarea')&&at.value))return;
+  if(!by||!pending?.nudge||pending.kind!=='change'||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||at.matches('select,input')||at.closest('.edit-colors')||(at.matches('textarea')&&at.value))return;
   e.preventDefault();e.stopPropagation();pending.nudge(...by.map(n=>n*(e.shiftKey?10:1)));
  },true);
  // After a drag the bubble itself has the focus, so its keys work without a click.
@@ -1326,6 +1372,8 @@ function t(key, values={}) {
   {id:'pick',group:'loupe',keys:['p'],label:()=>t('selectTitle'),when:inLoupe,run:()=>choose(st.current)},
   {id:'nudge',group:'edit',shown:['arrows'],label:()=>t('keysNudge'),has:()=>REVIEW},
   {id:'nudge10',group:'edit',shown:['shift+arrows'],label:()=>t('keysNudge10'),has:()=>REVIEW},
+  {id:'tenfold',group:'edit',shown:['shift+arrowup'],label:()=>t('keysTenfold'),has:()=>REVIEW},
+  {id:'scrub',group:'edit',shown:['drag'],label:()=>t('keysScrub'),has:()=>REVIEW},
   {id:'free',group:'edit',shown:['alt+drag'],label:()=>t('keysFree'),has:()=>REVIEW},
   {id:'axis',group:'edit',shown:['shift+drag'],label:()=>t('keysAxis'),has:()=>REVIEW},
   {id:'inner',group:'edit',shown:['double'],label:()=>t('keysInner'),has:()=>REVIEW},
@@ -1446,16 +1494,19 @@ function t(key, values={}) {
  for(const type of ['pointerdown','keydown','focusout','scroll'])document.addEventListener(type,hideTip,true);
  document.documentElement.addEventListener('pointerleave',hideTip);
  // Saved edits in words for the panel, and in CSS terms for the agent.
+ // Hangul and other full-width letters take two columns of the panel's line.
+ const wide=text=>[...text].reduce((n,c)=>n+(c>'\u2e7f'?2:1),0);
  function editLines(x){
   return EDIT_FIELDS.map(f=>[f,x.edits.find(e=>f.props.includes(e.prop))]).filter(([,e])=>e).map(([f,e])=>{
-   const li=el('span'),side=v=>{const s=el('span');if(f.type==='color'&&!clearColor(v)&&!v.startsWith('var(')){const i=el('i');i.style.backgroundColor=v;s.append(i);}s.append(document.createTextNode(clearColor(v)?t('editNone'):v.length>40?`${v.slice(0,40)}…`:v));return s;};
-   if(f.type==='hide')li.append(el('b',null,t('editHidden')));
-   else if(f.type==='move'){
+   const line=el('span','edit-line'),value=el('span','ev'),side=v=>{const s=el('span');if(f.type==='color'&&!clearColor(v)&&!v.startsWith('var(')){const i=el('i');i.style.backgroundColor=v;s.append(i);}s.append(document.createTextNode(clearColor(v)?t('editNone'):v.length>40?`${v.slice(0,40)}…`:v));return s;};
+   if(f.type==='hide'){line.classList.add('full');line.append(el('b',null,t('editHidden')));return line;}
+   if(f.type==='move'){
     const to=offsetPx(e.after)||[0,0],from=offsetPx(e.before)||[0,0],by=to.map((n,i)=>Math.round((n-from[i])*100)/100);
-    li.append(document.createTextNode(`${f.label()} `),el('b',null,[by[0]&&`${by[0]>0?t('editRight'):t('editLeft')} ${Math.abs(by[0])}px`,by[1]&&`${by[1]>0?t('editDown'):t('editUp')} ${Math.abs(by[1])}px`].filter(Boolean).join(', ')));
+    value.append(el('b',null,[by[0]&&`${by[0]>0?t('editRight'):t('editLeft')} ${Math.abs(by[0])}px`,by[1]&&`${by[1]>0?t('editDown'):t('editUp')} ${Math.abs(by[1])}px`].filter(Boolean).join(', ')));
    }
-   else{const after=el('b');after.append(side(e.after));li.append(document.createTextNode(`${f.label()} `),side(e.before),document.createTextNode(' → '),after);}
-   return li;
+   else{const after=el('b');after.append(side(e.after));value.append(side(e.before),document.createTextNode(' → '),after);value.classList.toggle('long',wide(e.before)+wide(e.after)>34);}
+   line.append(el('span','ek',`${f.label()} `),value);
+   return line;
   });
  }
  window.addEventListener('scroll',placeBubble,{capture:true,passive:true});window.addEventListener('resize',placeBubble,{passive:true});
@@ -1470,7 +1521,8 @@ function t(key, values={}) {
   $('#info-body').hidden=st.layout!=='loupe';
  }
  function renderPanel(){
-  layoutPanel();
+  // The rows are rebuilt and never report the pointer leaving, so nothing stays pointed at.
+  setPeek(null);layoutPanel();
   const sum=$('#panel-sum'),review=$('#review'),foot=$('#panel-foot');
   sum.replaceChildren();review.replaceChildren();foot.replaceChildren();review.hidden=foot.hidden=!panelShown();
   paintHint();
@@ -1501,6 +1553,9 @@ function t(key, values={}) {
     what.addEventListener('click',()=>{if(st.layout==='loupe')goCell(c.id,x.screen);else setLayout('loupe',c.id,x.screen);});
     const k=el('span','k',(x.kind==='keep'?t('kindKeep'):t('kindChange')));k.dataset.kind=x.kind;
     rm.addEventListener('click',()=>{leaveBubble();remember();comments.splice(i,1);showEdits();renderPanel();});
+    // The row points at its element in the draft, by pointer or by focus, without moving the view.
+    const point=()=>setPeek({id:c.id,screen:x.screen,path:x.element.path,n:i+1});
+    li.addEventListener('pointerenter',point);li.addEventListener('pointerleave',()=>setPeek(null));what.addEventListener('focus',point);what.addEventListener('blur',()=>setPeek(null));
     li.append(el('span','n',String(i+1)),k,what,rm);if(i===fresh)li.classList.add('fresh');ol.append(li);
    }
    g.append(ol);

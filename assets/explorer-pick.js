@@ -33,6 +33,8 @@
   // The click that ends a drag must not pick again.
   let dragged = false;
   let marks = [];
+  let peek = null;
+  let lastPeek = [null, 0];
   let lastMarks = [];
   // The explorer shows this frame scaled down; outlines and labels grow by 1/scale so they stay readable.
   let scale = 1;
@@ -167,6 +169,17 @@
       if (el) marks.push({ el, node: box(ACCENT, String(item.n), false, 1) });
     }
     marks.forEach((mark) => place(mark.node, mark.el));
+  }
+
+  // The element a row of the review panel points at: its saved mark, drawn heavier.
+  function setPeek(path, n) {
+    peek?.node.remove();
+    peek = null;
+    lastPeek = [path, n];
+    const el = typeof path === "string" ? find(path) : null;
+    if (!el) return;
+    peek = { el, node: box(ACCENT, n > 0 ? String(n) : "", true, 2) };
+    place(peek.node, peek.el);
   }
 
   function setSelected(path) {
@@ -567,6 +580,7 @@
     marks.forEach((mark) => place(mark.node, mark.el));
     if (hover) place(hover.node, hover.el);
     if (selected) place(selected.node, selected.el);
+    if (peek) place(peek.node, peek.el);
   };
   addEventListener("scroll", replace, { capture: true, passive: true });
   addEventListener("resize", replace, { passive: true });
@@ -593,6 +607,8 @@
       setSelected(event.data.selected);
       if (selected) setHover(null);
       replace();
+    } else if (event.data.type === "peek") {
+      setPeek(event.data.path, Number(event.data.n) || 0);
     } else if (event.data.type === "step" && selected) {
       const at = chain.indexOf(selected.el);
       const next = event.data.inner ? chain[at - 1] : selected.el.parentElement;
@@ -600,6 +616,7 @@
     } else if (event.data.type === "scale" && event.data.k > 0 && event.data.k !== scale) {
       scale = event.data.k;
       drawMarks(lastMarks);
+      if (peek) setPeek(...lastPeek);
       if (selected) setSelected(elementPath(selected.el));
       if (hover) {
         const el = hover.el;

@@ -762,6 +762,10 @@ test("direct edits show in the draft, survive a rebuilt preview, undo and reach 
  const out={};
  await click(100,20);
  out.colors=picks.at(-1).edit.colors.map(c=>c.value).slice(0,1);
+ // The swatches are one tab stop; an arrow walks them and leaves the element where it is.
+ const swatches=[...field(T.editBackground).querySelectorAll('button,input')],arrow=new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true});
+ swatches[0].focus();swatches[0].dispatchEvent(arrow);
+ out.swatches=[swatches.filter(n=>n.tabIndex===0).length,document.activeElement===swatches[1],arrow.defaultPrevented,!!bubble.querySelector('.edit-row[data-move][data-changed]')];
  button('var(--brand)',field(T.editBackground)).click();
  for(let i=0;i<2;i++)button(T.editPadX+' '+T.editMore).click();
  button(T.editRadius+' '+T.editMore).click();button(T.editUndo).click();
@@ -770,6 +774,8 @@ test("direct edits show in the draft, survive a rebuilt preview, undo and reach 
  out.sendReady=!document.querySelector('#send-choice').disabled;
  button(T.addComment).click();await sleep(100);
  out.item=document.querySelector('#review .what').textContent;
+ // Each change is a name and its values, in two columns.
+ out.lines=[...document.querySelectorAll('#review .edit-line')].map(n=>[...n.children].map(c=>c.className).join());
  // The preview is thrown away and built again; the edits come back with it.
  mode.value='on-demand';mode.dispatchEvent(new Event('change'));await sleep(200);
  document.querySelector('#comment-mode').click();
@@ -819,10 +825,13 @@ test("direct edits show in the draft, survive a rebuilt preview, undo and reach 
   assert.equal(probed.status, 0, probed.stderr);
   const seen = JSON.parse(probed.stdout);
   assert.deepEqual(seen.colors, ["var(--brand)"]);
+  assert.deepEqual(seen.swatches, [1, true, true, false]);
   assert.equal(seen.sendReady, true);
   assert.match(seen.item, /First → Start/);
   assert.match(seen.item, /10px → 12px/);
   assert.doesNotMatch(seen.item, new RegExp(ko.editRadius));
+  assert.equal(seen.lines.length, 3);
+  assert.deepEqual([...new Set(seen.lines)], ["ek,ev"]);
   assert.deepEqual(seen.liveAfterEdit, ["a"]);
   assert.deepEqual(seen.second, ["Second", "rgb(10, 125, 75)", "12px", "rgb(221, 221, 221)", "button.go", false]);
   assert.deepEqual(seen.first, ["Start", "First", "Start"]);
@@ -926,6 +935,12 @@ test("an element can be dragged anywhere in the draft and nudged by keys", { ski
  out.first=moved();out.label=picks.at(-1).element.label;out.compact=bubble.hasAttribute('data-compact');out.count=picks.length;
  const key=(key,shiftKey)=>document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key,shiftKey,bubbles:true,cancelable:true}));
  key('ArrowRight');key('ArrowUp',true);out.keys=moved();
+ // A field's name is a handle, 3px a step, and Shift with an arrow is ten steps. Both end where they began.
+ const field=bubble.querySelector('input[aria-label="'+T.editMoveX+'"]');
+ const scrub=async dx=>{const r=field.closest('.edit-row').firstChild.getBoundingClientRect(),was=moved()[0];window.__probeClick=[r.left+4,r.top+r.height/2,r.left+4+dx,r.top+r.height/2];await wait(()=>!window.__probeClick&&moved()[0]!==was);let last,still=0;while(still<4){await sleep(80);const now=moved()[0];still=now===last?still+1:0;last=now;}return last;};
+ out.scrub=[await scrub(30),await scrub(-30)];
+ const ten=key=>{const e=new KeyboardEvent('keydown',{key,shiftKey:true,bubbles:true,cancelable:true});field.dispatchEvent(e);return [e.defaultPrevented,moved()[0]];};
+ out.tenfold=[ten('ArrowUp'),ten('ArrowDown')];
  // Dragged again from where it is now, to a place whose left edge almost meets the other box.
  const x=100+out.keys[0]+100,y=100+out.keys[1]+40;
  await drag([x,y],[x+(500-100-out.keys[0])+2,y-60]);
@@ -963,6 +978,8 @@ test("an element can be dragged anywhere in the draft and nudged by keys", { ski
   almostEqual(seen.first[0], 140, 3);
   almostEqual(seen.first[1], 150, 3);
   assert.deepEqual(seen.keys, [seen.first[0] + 1, seen.first[1] - 10]);
+  assert.deepEqual(seen.scrub, [seen.keys[0] + 10, seen.keys[0]]);
+  assert.deepEqual(seen.tenfold, [[true, seen.keys[0] + 10], [true, seen.keys[0]]]);
   assert.equal(seen.snapped[0], 400);
   almostEqual(seen.snapped[1], seen.keys[1] - 60, 12);
   assert.match(seen.item, new RegExp(`${ko.editMove} ${ko.editRight} 400px, ${ko.editDown} `));
@@ -1166,6 +1183,44 @@ test("a long element id is clipped to what the server accepts", { skip: CHROME_S
   const probed = f.runBrowserProbe("clip-result", "chrome-clip");
   assert.equal(probed.status, 0, probed.stderr);
   assert.deepEqual(JSON.parse(probed.stdout), { length: 300, end: "…" });
+});
+
+test("a row of the review list points at its element without moving the view", { skip: CHROME_SKIP("review row checks") }, async (t) => {
+  const f = new Fixture(t);
+  writeText(f.source, '<!doctype html><html><head><style>body{margin:0}button{position:absolute;left:0;top:0;width:300px;height:80px}</style></head><body><button>Go</button></body></html>');
+  f.data.candidates[0].nativeViewport = "1280x900";
+  f.save();
+  f.build(true);
+  const probe = String.raw`<script>
+(async()=>{
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));const wait=async test=>{for(let i=0;i<120&&!test();i++)await sleep(50);return test();};
+ const out={};
+ try{
+ const stage=document.querySelector('#grid .stage[data-id]'),live=()=>!!stage.querySelector('iframe'),mode=document.querySelector('#comment-mode');
+ mode.click();await wait(()=>stage.classList.contains('ready'));await sleep(200);
+ const frame=stage.querySelector('iframe');scrollBy(0,frame.getBoundingClientRect().top-document.querySelector('#bar').offsetHeight-40);await sleep(150);
+ const rect=frame.getBoundingClientRect(),scale=rect.width/frame.offsetWidth;window.__probeClick=[rect.left+100*scale,rect.top+30*scale];
+ const bubble=document.querySelector('#bubble');await wait(()=>!bubble.hidden);
+ const note=bubble.querySelector('textarea');note.value='Too tight';note.dispatchEvent(new Event('input',{bubbles:true}));
+ bubble.querySelector('[data-save]').click();await sleep(100);
+ // With comments off and nothing changed in it, the card goes back to its snapshot.
+ mode.click();await wait(()=>!live());
+ const row=document.querySelector('#review li'),what=row.querySelector('.what'),at=()=>[scrollX,scrollY,document.querySelector('[data-layout][aria-pressed=true]').dataset.layout].join();
+ const view=at();
+ out.idle=live();
+ row.dispatchEvent(new PointerEvent('pointerenter'));await wait(()=>stage.classList.contains('ready'));out.pointed=live();
+ row.dispatchEvent(new PointerEvent('pointerleave'));await wait(()=>!live());out.left=live();
+ what.focus();await wait(live);out.focused=live();
+ what.blur();await wait(()=>!live());out.blurred=live();
+ out.still=at()===view;
+ }catch(e){out.error=String(e&&e.stack);}
+ const result=document.createElement('pre');result.id='row-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</script>`;
+  writeText(f.output, f.page().replaceAll("</body></html>", () => probe + "</body></html>"));
+  const probed = f.runBrowserProbe("row-result", "chrome-row");
+  assert.equal(probed.status, 0, probed.stderr);
+  assert.deepEqual(JSON.parse(probed.stdout), { idle: false, pointed: true, left: false, focused: true, blurred: false, still: true });
 });
 
 test("the discovery hint closes and stays closed", { skip: CHROME_SKIP("hint checks") }, async (t) => {

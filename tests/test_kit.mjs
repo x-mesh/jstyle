@@ -68,11 +68,13 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       await waitFor(`window.beforeReload !== true && ${settled}`);
     };
     const seesStorage = async (settled, seed = false) => {
-      for (let attempt = 1; attempt <= 3 && !(await evaluate('localStorage.getItem("jk-test-mark") === "1"')); attempt++) {
+      const sees = 'localStorage.getItem("jk-test-mark") === "1"';
+      for (let attempt = 1; attempt <= 3 && !(await evaluate(sees)); attempt++) {
         // The first page writes the mark; it counts once a later document reads it back.
         if (seed) await evaluate('localStorage.setItem("jk-test-mark", "1")');
         await reloadOnce(settled);
       }
+      assert.equal(await evaluate(sees), true, "localStorage stayed empty through three reloads");
     };
     const reload = async (settled) => {
       await reloadOnce(settled);

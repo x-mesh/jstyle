@@ -8,6 +8,16 @@ const labels = {
   always: "항상",
   allow: "허용",
   deny: "거절",
+  region: (action: string) => `${action} 권한 요청`,
+  allowFor: "허용 기간",
+  more: (count: number) => `${count}개 더`,
+  allowed: "허용함",
+  denied: "거절함",
+  left: (minutes: number) => `${minutes}분 남음`,
+  expired: "만료됨",
+  revoke: "허용 취소",
+  change: "변경",
+  askAgain: "다시 묻기",
 };
 
 export default function Demo() {

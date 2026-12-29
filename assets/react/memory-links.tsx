@@ -238,7 +238,9 @@ const MG_CSS = `
   position: relative; height: max(440px, calc(var(--ui-mg-rows) * 74px)); max-width: 460px; width: 100%;
   margin: 0 auto;
 }
-.ui-mg__links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The hole keeps the lines from crossing the agent's name. */
+.ui-mg__links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  mask: radial-gradient(40px 18px at 50% calc(50% + 7px), transparent 99%, var(--ui-mg-ink)); }
 .ui-mg__links line { stroke-width: 1; vector-effect: non-scaling-stroke; }
 .ui-mg__center {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);

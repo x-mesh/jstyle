@@ -130,7 +130,7 @@ const RPM_CSS = `
 .ui-rpm .ui-rpm__tile {
   position: relative; border-radius: var(--jk-radius-xs, 6px); min-width: 34px; min-height: 0; margin: 0;
   background: none; color: inherit; font-family: inherit; text-align: start;
-  display: flex; flex-direction: column; justify-content: flex-end; padding: 4px 6px;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 4px;
   border: 1px solid var(--ui-rpm-border);
   overflow: hidden; cursor: pointer;
 }
@@ -142,8 +142,8 @@ const RPM_CSS = `
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .ui-rpm__fmeta {
-  font-size: 11px; position: relative; z-index: 1; font-variant-numeric: tabular-nums;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  display: flex; flex-wrap: wrap; column-gap: 3px;
+  font-size: 11px; line-height: 1.3; position: relative; z-index: 1; font-variant-numeric: tabular-nums;
 }
 .ui-rpm__add { color: var(--ui-rpm-green); }
 .ui-rpm__del { color: var(--ui-rpm-red); }

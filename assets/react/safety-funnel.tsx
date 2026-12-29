@@ -267,7 +267,7 @@ const GDF_CSS = `
 .ui-gdf__fill { position: absolute; top: 0; bottom: 0; opacity: 0.85; }
 .ui-gdf__blockl, .ui-gdf__blockr {
   position: absolute; top: 0; bottom: 0;
-  background: var(--ui-gdf-accent, var(--ui-gdf-blue));
+  background: color-mix(in srgb, var(--ui-gdf-accent, var(--ui-gdf-blue)) 32%, var(--ui-gdf-surface));
 }
 .ui-gdf__blockl { left: 0; }
 .ui-gdf__blockr { right: 0; }

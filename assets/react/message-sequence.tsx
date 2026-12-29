@@ -139,7 +139,10 @@ const ASEQ_CSS = `
 .ui-aseq__chips { display: flex; box-sizing: border-box; padding-block: 3px; margin-inline: auto; }
 .ui-aseq__col { flex: none; display: flex; justify-content: center; padding: 0 4px; box-sizing: border-box; }
 .ui-aseq__chipname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-aseq .ui-aseq__chip:focus-visible, .ui-aseq__msg:focus-visible { outline: 2px solid var(--ui-aseq-focus); outline-offset: 1px; }
+.ui-aseq .ui-aseq__chip:focus-visible { outline: 2px solid var(--ui-aseq-focus); outline-offset: 1px; }
+/* Browsers draw a thick ring on a clicked SVG group even when :focus-visible does not match. */
+.ui-aseq .ui-aseq__msg:focus { outline: none; }
+.ui-aseq .ui-aseq__msg:focus-visible { outline: 2px solid var(--ui-aseq-focus); outline-offset: 4px; }
 .ui-aseq .ui-aseq__chip {
   display: inline-flex;
   align-items: center;

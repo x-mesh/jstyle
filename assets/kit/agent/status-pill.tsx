@@ -3,7 +3,7 @@ import { useState } from "react";
 import { StatusPill, type StatusPillLabels, type IslandStatus } from "../../react/status-pill";
 
 const labels: Partial<StatusPillLabels> = {
-  status: { idle: "대기", working: "일하는 중", paused: "멈춤", done: "완료" }, close: "닫기", pause: "멈춤", resume: "계속", stop: "중지", empty: "아직 단계가 없습니다",
+  status: { idle: "중지함", working: "일하는 중", paused: "멈춤", done: "완료" }, close: "닫기", pause: "멈춤", resume: "계속", stop: "중지", empty: "아직 단계가 없습니다",
 };
 
 export default function Demo() {
@@ -15,7 +15,6 @@ export default function Demo() {
       status={status}
       progress={0.6}
       elapsed={162}
-      summary="중지했습니다"
       steps={[
         { id: "1", kind: "search", label: "매출 자료 찾기", detail: "4건" },
         { id: "2", kind: "read", label: "지난달 보고서 읽기", detail: "12쪽" },
@@ -23,7 +22,7 @@ export default function Demo() {
       ]}
       labels={labels}
       onPauseChange={(paused) => setStatus(paused ? "paused" : "working")}
-      onStop={() => setStatus("done")}
+      onStop={() => setStatus("idle")}
     />
   );
 }

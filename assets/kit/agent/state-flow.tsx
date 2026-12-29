@@ -6,8 +6,8 @@ const states: MachineState[] = [
   { id: "idle", label: "대기", description: "배포할 것이 없음" },
   { id: "build", label: "빌드", time: 240_000, visits: 42 },
   { id: "canary", label: "일부 배포", kind: "waiting", description: "사용자 10%에게 적용" },
-  { id: "failed", label: "되돌림", kind: "error", description: "오류율 2% 초과" },
-  { id: "live", label: "전체 배포", kind: "final", visits: 39 },
+  { id: "failed", col: 1, row: 1, label: "되돌림", kind: "error", description: "오류율 2% 초과" },
+  { id: "live", col: 2, row: 1, label: "전체 배포", kind: "final", visits: 39 },
 ];
 const transitions: MachineTransition[] = [
   { from: "idle", to: "build", label: "변경 합침", count: 42 },

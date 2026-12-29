@@ -69,6 +69,7 @@ const RNZ_CSS = `
   --ui-rnz-green: var(--jk-green-text, #15803d);
   --ui-rnz-green-fill: var(--jk-green, #0abe3a);
   --ui-rnz-amber: var(--jk-warm-text, #b45309);
+  --ui-rnz-amber-fill: var(--jk-yellow, #f9b000);
   --ui-rnz-amber-tint: var(--jk-warm-tint, #fff3d6);
   --ui-rnz-primary: var(--jk-primary, #18181b);
   --ui-rnz-on-primary: var(--jk-on-primary, #ffffff);
@@ -83,6 +84,7 @@ const RNZ_CSS = `
   --ui-rnz-green: var(--jk-green-text, #4ade80);
   --ui-rnz-green-fill: var(--jk-green, #0abe3a);
   --ui-rnz-amber: var(--jk-warm-text, #fbbf24);
+  --ui-rnz-amber-fill: var(--jk-yellow, #f9b000);
   --ui-rnz-amber-tint: var(--jk-warm-tint, #332a12);
   --ui-rnz-primary: var(--jk-primary, #fafafa);
   --ui-rnz-on-primary: var(--jk-on-primary, #18181b);
@@ -93,6 +95,7 @@ const RNZ_CSS = `
 .ui-rnz .ui-rnz__trigger:focus-visible { outline: 2px solid var(--ui-rnz-focus); outline-offset: 1px; }
 .ui-rnz__dot { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--ui-rnz-muted) 50%, transparent); flex: none; }
 .ui-rnz__dot--live { background: var(--ui-rnz-green-fill); animation: ui-rnz-pulse 1.6s ease-in-out infinite; }
+.ui-rnz__dot--needs { background: var(--ui-rnz-amber-fill); }
 .ui-rnz__badge { font-size: 11.5px; font-weight: 700; padding: 1px 6px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-rnz-amber-tint); color: var(--ui-rnz-amber); }
 .ui-rnz__pop { position: absolute; top: calc(100% + 6px); z-index: 50; width: 300px; border: 1px solid var(--ui-rnz-border); border-radius: var(--jk-radius, 10px); background: var(--ui-rnz-surface); box-shadow: 0 10px 30px rgb(0 0 0 / .16); }
 .ui-rnz__pop--end { right: 0; }
@@ -209,7 +212,7 @@ export function ActiveRuns({
         aria-expanded={isOpen}
         onClick={() => setOpen(!isOpen)}
       >
-        <span className={cn("ui-rnz__dot", run > 0 && "ui-rnz__dot--live")} />
+        <span className={cn("ui-rnz__dot", needs > 0 ? "ui-rnz__dot--needs" : run > 0 && "ui-rnz__dot--live")} />
         {summary}
         {needs > 0 && <span className="ui-rnz__badge">{L.needsYouBadge}</span>}
       </button>

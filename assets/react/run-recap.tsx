@@ -389,13 +389,14 @@ export function RunRecap({
     const out: { h: number; kind: RecapKind | null }[] = Array.from({ length: BARS }, () => ({ h: 0, kind: null }));
     for (const ev of ordered) {
       const t = toMs(ev.at);
+      const kind = cards[ev.id] === "acted" ? "done" : ev.kind;
       if (t < from || t > to) continue;
       const bar = out[Math.min(BARS - 1, Math.floor(((t - from) / span) * BARS))];
       bar.h += 1;
-      if (bar.kind === null || BAR_RANK[ev.kind] > BAR_RANK[bar.kind]) bar.kind = ev.kind;
+      if (bar.kind === null || BAR_RANK[kind] > BAR_RANK[bar.kind]) bar.kind = kind;
     }
     return out;
-  }, [ordered, from, to, span]);
+  }, [ordered, cards, from, to, span]);
   const maxBar = Math.max(1, ...bars.map((b) => b.h));
   const dated = new Date(from).toDateString() !== new Date(to).toDateString();
   const visible = ordered.slice(0, revealed);
@@ -429,7 +430,7 @@ export function RunRecap({
             <div key={kind} className={cn("ui-arcp__lane", `ui-arcp__lane--${kind}`)}>
               <div className="ui-arcp__lanehead">
                 {words[kind]}
-                <span className="ui-arcp__lanecount">{laneEvents.length}</span>
+                <span className="ui-arcp__lanecount">{laneEvents.filter((e) => cards[e.id] !== "acted").length}</span>
               </div>
               <ul className="ui-arcp__cards">
                 {laneEvents.length === 0 && <li className="ui-arcp__empty">{words.empty}</li>}

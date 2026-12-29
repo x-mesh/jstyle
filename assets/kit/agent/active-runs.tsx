@@ -13,10 +13,12 @@ export default function Demo() {
     { id: "scan", title: "경쟁사 요금 조사", step: "멈춤", done: 1, total: 4, state: "paused" },
     { id: "report", title: "주간 보고서", step: "공유 완료", done: 3, total: 3, state: "done" },
   ]);
+  const [opened, setOpened] = useState("");
   const set = (id: string, state: RunningTask["state"]) => setTasks((all) => all.map((task) => (task.id === id ? { ...task, state } : task)));
   return (
     <div style={{ minHeight: 330 }}>
-      <ActiveRuns tasks={tasks} defaultOpen align="start" onPause={(id) => set(id, "paused")} onResume={(id) => set(id, "running")} onOpen={(id) => console.log("open", id)} labels={labels} />
+      <ActiveRuns tasks={tasks} defaultOpen align="start" onPause={(id) => set(id, "paused")} onResume={(id) => set(id, "running")} onOpen={(id) => setOpened(tasks.find((task) => task.id === id)?.title ?? "")} labels={labels} />
+      <span role="status" style={{ marginLeft: 10, fontSize: 13 }}>{opened && `열림: ${opened}`}</span>
     </div>
   );
 }

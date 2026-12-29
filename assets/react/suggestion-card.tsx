@@ -212,9 +212,9 @@ const SR_CSS = `
 .ui-sr__bars span:nth-child(2), .ui-sr__mini span:nth-child(2) { height: 9px; }
 .ui-sr__bars span:nth-child(3), .ui-sr__mini span:nth-child(3) { height: 12px; }
 /* Scoped to the card, so other components with data-level on the page keep their colors */
-.ui-sr [data-level="1"] > span[data-on] { background: var(--ui-sr-amber-fill); }
-.ui-sr [data-level="2"] > span[data-on] { background: var(--ui-sr-accent); }
-.ui-sr [data-level="3"] > span[data-on] { background: var(--ui-sr-ok); }
+.ui-sr [data-level="1"] span[data-on] { background: var(--ui-sr-amber-fill); }
+.ui-sr [data-level="2"] span[data-on] { background: var(--ui-sr-accent); }
+.ui-sr [data-level="3"] span[data-on] { background: var(--ui-sr-ok); }
 .ui-sr__signal[data-level="0"] .ui-sr__bars span:first-child { background: var(--ui-sr-muted); }
 
 /* Never wider than the row – a long label shortens in its button instead of running out of the tray */

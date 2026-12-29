@@ -21,7 +21,7 @@ export default function Demo() {
       onSteer={(text) => setSteers((prev) => [...prev, { at: answer.length, text }])}
       onQueue={(text) => setQueue((prev) => [...prev, { id: String(Date.now()), text }])}
       onUnqueue={(id) => setQueue((prev) => prev.filter((item) => item.id !== id))}
-      labels={{ modes: { chat: "대화", act: "실행" }, permissions: { ask: "확인", edits: "편집", full: "전체 허용" }, context: "컨텍스트", steerPlaceholder: "실행 중 지시…", stop: "중지", queueNext: "다음에 실행", queued: "대기 중", steer: "지시", newline: "줄바꿈" }}
+      labels={{ modes: { chat: "대화", act: "실행" }, permissions: { ask: "확인", edits: "편집", full: "전체 허용" }, context: "컨텍스트", steerPlaceholder: "실행 중 지시…", stop: "중지", queueNext: "다음에 실행", queued: "대기 중", steer: "지시", permission: "권한", placeholder: "무엇이든 물어보세요…", quiet: "질문을 보내면 실행이 시작됩니다.", resume: "여기서 이어 하기", retry: "다시 시도", doneIn: (clock) => `${clock} 만에 완료`, dismiss: "닫기", unqueue: "대기열에서 빼기", send: "보내기", newline: "줄바꿈" }}
     />
   );
 }

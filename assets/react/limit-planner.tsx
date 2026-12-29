@@ -242,6 +242,10 @@ const RLP_CSS = `
 }
 .ui-rlp .ui-rlp__spread:hover { border-color: color-mix(in srgb, var(--ui-rlp-muted) 45%, var(--ui-rlp-border)); }
 .ui-rlp .ui-rlp__spread:focus-visible { outline: 2px solid var(--ui-rlp-focus); outline-offset: 1px; }
+@media (max-width: 520px) {
+  .ui-rlp__row::before { content: ""; order: 1; flex-basis: 100%; margin-top: -6px; }
+  .ui-rlp__row > :is(.ui-rlp__days, .ui-rlp__iconbtn) { order: 2; }
+}
 `;
 
 export function LimitPlanner({
@@ -272,7 +276,17 @@ export function LimitPlanner({
     return () => observer.disconnect();
   }, []);
 
-  const colorOf = (r: PlannedRun, i: number) => r.color ?? RLP_PALETTE[i % RLP_PALETTE.length];
+  // Each run keeps the color it first got, so removing one does not recolor the rest.
+  const colors = useRef(new Map<string, string>()).current;
+  const taken = new Set(list.map((r) => r.color ?? colors.get(r.id)));
+  list.forEach((r, i) => {
+    if (r.color || colors.has(r.id)) return;
+    const own = RLP_PALETTE[i % RLP_PALETTE.length];
+    const color = taken.has(own) ? RLP_PALETTE.find((c) => !taken.has(c)) ?? own : own;
+    colors.set(r.id, color);
+    taken.add(color);
+  });
+  const colorOf = (r: PlannedRun) => r.color ?? colors.get(r.id);
 
   const visible = useMemo(
     () => list
@@ -421,7 +435,7 @@ export function LimitPlanner({
             <line x1={padL} y1={yOf(limit)} x2={W - padR} y2={yOf(limit)}
               stroke="var(--ui-rlp-red)" strokeWidth="1.5" strokeDasharray="5 4" />
             {selRun && (
-              <path d={toPath(selPts)} fill="none" stroke={colorOf(selRun, list.findIndex((r) => r.id === selRun.id))}
+              <path d={toPath(selPts)} fill="none" stroke={colorOf(selRun)}
                 strokeWidth="2" strokeLinejoin="round" />
             )}
             {solidPts.length > 1 && (
@@ -450,7 +464,7 @@ export function LimitPlanner({
         </div>
         <div className="ui-rlp__rows" onPointerMove={onPointerMove} onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}>
-          {list.map((r, i) => {
+          {list.map((r) => {
             const end = r.at + (r.rise ?? 30) + (r.halfLife ?? 45) * 3;
             const isSel = r.id === selId;
             const isEditing = editing === r.id;
@@ -462,7 +476,7 @@ export function LimitPlanner({
                   onKeyDown={(e) => onGripKey(e, r)}>
                   <GripVertical size={13} aria-hidden="true" />
                 </span>
-                <span className="ui-rlp__dot" style={{ background: colorOf(r, i) }} aria-hidden="true" />
+                <span className="ui-rlp__dot" style={{ background: colorOf(r) }} aria-hidden="true" />
                 {isEditing ? (
                   <input className="ui-rlp__input" aria-label={words.name(r.name)} value={editName} autoFocus
                     onChange={(e) => setEditName(e.target.value)}

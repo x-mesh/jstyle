@@ -108,8 +108,6 @@ const AMR_CSS = `
   --ui-amr-blue-tint: var(--jk-p-e0effc, #e0effc);
   --ui-amr-green: var(--jk-green-text, #15803d);
   --ui-amr-green-tint: var(--jk-p-e1f6e3, #e1f6e3);
-  --ui-amr-amber: var(--jk-warm-text, #b45309);
-  --ui-amr-amber-tint: var(--jk-warm-tint, #fff3d6);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-amr {
   --ui-amr-surface: var(--jk-surface, #18181b);
@@ -121,8 +119,6 @@ const AMR_CSS = `
   --ui-amr-blue-tint: var(--jk-p-e0effc, #28343d);
   --ui-amr-green: var(--jk-green-text, #4ade80);
   --ui-amr-green-tint: var(--jk-p-e1f6e3, #243426);
-  --ui-amr-amber: var(--jk-warm-text, #fbbf24);
-  --ui-amr-amber-tint: var(--jk-warm-tint, #332a12);
 }
 .ui-amr {
   display: flex;
@@ -188,7 +184,7 @@ const AMR_CSS = `
   border: 1px solid var(--ui-amr-border);
   white-space: nowrap;
 }
-.ui-amr__badge--reading { color: var(--ui-amr-amber); border-color: transparent; background: var(--ui-amr-amber-tint); animation: ui-amr-shimmer 1.6s ease-in-out infinite; }
+.ui-amr__badge--reading { color: var(--ui-amr-blue); border-color: transparent; background: var(--ui-amr-blue-tint); animation: ui-amr-shimmer 1.6s ease-in-out infinite; }
 .ui-amr__badge--routing { color: var(--ui-amr-blue); border-color: transparent; background: var(--ui-amr-blue-tint); }
 .ui-amr__badge--routed { color: var(--ui-amr-green); border-color: transparent; background: var(--ui-amr-green-tint); }
 @keyframes ui-amr-shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }

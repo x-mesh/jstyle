@@ -493,6 +493,7 @@ const CREW_CSS = `
 .ui-cr__drow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .ui-cr__drow .ui-cr__dlabel { min-width: 44px; }
 .ui-cr__dstat { font-variant-numeric: tabular-nums; }
+.ui-cr__dstat svg { width: 13px; height: 13px; flex: none; color: var(--ui-cr-muted); }
 .ui-cr__dtools { display: flex; flex-direction: column; gap: 3px; }
 .ui-cr__dtool { display: flex; align-items: center; gap: 6px; color: var(--ui-cr-ink); }
 .ui-cr__dtool .ui-cr__tool { width: 16px; height: 16px; }

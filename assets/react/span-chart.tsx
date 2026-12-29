@@ -508,7 +508,8 @@ const css = `
   .ui-tw__stats > div:nth-child(4) { border-left-color: transparent; }
   .ui-tw__scroll { --ui-tw-label: 48%; --ui-tw-meta: 72px; }
   .ui-tw__row .ui-tw__note { display: none; }
-  .ui-tw__label { gap: 4px; padding-right: 6px; }
+  .ui-tw__label { gap: 4px; padding: 0 6px 0 calc(6px + var(--depth, 0) * 8px); }
+  .ui-tw__guide { left: calc(17px + var(--at) * 8px); }
 }
 @keyframes ui-tw-flow { to { left: 100%; } }
 @keyframes ui-tw-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

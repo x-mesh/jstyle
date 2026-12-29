@@ -428,11 +428,17 @@ function Card({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const side = box.x < stageWidth / 2 ? box.x + box.half + 14 : box.x - box.half - 14 - CARD_WIDTH;
+  const left = Math.max(8, Math.min(side, stageWidth - CARD_WIDTH - 8));
   useLayoutEffect(() => {
     const card = ref.current;
     const stage = card?.parentElement;
     if (!card || !stage) return;
-    card.style.top = `${Math.max(8, Math.min(box.y - card.offsetHeight / 2, stage.clientHeight - card.offsetHeight - 8))}px`;
+    const beside = Math.max(8, Math.min(box.y - card.offsetHeight / 2, stage.clientHeight - card.offsetHeight - 8));
+    const below = box.y + box.half + (box.above ? 0 : box.labelHeight) + 8;
+    const above = box.y - box.half - (box.above ? box.labelHeight : 0) - 8 - card.offsetHeight;
+    const top = left === side ? beside : below + card.offsetHeight <= stage.clientHeight - 8 ? below : above >= 8 ? above : beside;
+    card.style.top = `${top}px`;
   });
   const related = calls
     .filter((call) => call.from === node.id || call.to === node.id)
@@ -448,9 +454,8 @@ function Card({
     if (node.cost !== undefined)
       rows.push([words.cost, `${formatCost(node.cost)} · ${totalCost > 0 ? Math.round((node.cost / totalCost) * 100) : 0}%`]);
   }
-  const left = box.x < stageWidth / 2 ? box.x + box.half + 14 : box.x - box.half - 14 - CARD_WIDTH;
   return (
-    <div className="ui-ag__card" ref={ref} role="dialog" aria-label={node.name} style={{ left: Math.max(8, Math.min(left, stageWidth - CARD_WIDTH - 8)) }}>
+    <div className="ui-ag__card" ref={ref} role="dialog" aria-label={node.name} style={{ left }}>
       <div className="ui-ag__cardhead">
         <NodeGlyph node={node} />
         <div>

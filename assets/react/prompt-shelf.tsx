@@ -46,6 +46,7 @@ export type PromptShelfLabels = {
   use: string;
   copy: string;
   copied: string;
+  copyFailed: string;
   finished: string;
   ready: string;
   filled: (n: number, total: number) => string;
@@ -56,6 +57,7 @@ const LABELS: PromptShelfLabels = {
   use: "Use prompt",
   copy: "Copy",
   copied: "Copied",
+  copyFailed: "Could not copy",
   finished: "Finished prompt",
   ready: "Ready to use",
   filled: (n, total) => `${n}/${total} filled`,
@@ -172,7 +174,7 @@ export function PromptShelf({
   const [chosen, setChosen] = useState(value ?? first);
   const active = value ?? chosen;
   const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<boolean | null>(null);
 
   const template = useMemo(() => templates.find((t) => t.id === active) ?? templates[0], [templates, active]);
   const names = useMemo(() => (template ? namesOf(template.body) : []), [template]);
@@ -199,20 +201,18 @@ export function PromptShelf({
   async function copy() {
     if (!prompt) return;
     onCopy?.(prompt);
-    try {
-      await navigator.clipboard.writeText(prompt);
-    } catch {
-      return;
-    }
-    setCopied(true);
+    const ok = await Promise.resolve()
+      .then(() => navigator.clipboard.writeText(prompt))
+      .then(() => true, () => false);
+    setCopied(ok);
   }
 
   useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 1400);
+    if (copied === null) return;
+    const timer = window.setTimeout(() => setCopied(null), 1400);
     return () => window.clearTimeout(timer);
   }, [copied]);
-  useEffect(() => setCopied(false), [prompt]);
+  useEffect(() => setCopied(null), [prompt]);
 
   function use() {
     if (!template || !complete) return;
@@ -295,7 +295,7 @@ export function PromptShelf({
               {words.use}
             </button>
             <button type="button" className="ui-pl__copy" onClick={copy}>
-              {copied ? words.copied : words.copy}
+              {copied === null ? words.copy : copied ? words.copied : words.copyFailed}
             </button>
             <span className={["ui-pl__ready", complete && "ui-pl__ready--ok"].filter(Boolean).join(" ")} aria-live="polite">
               {complete ? words.ready : words.filled(names.filter((name) => values[name].trim() !== "").length, names.length)}

@@ -108,7 +108,7 @@ const CG_CSS = `
   border-radius: var(--jk-radius-l, 12px);
   padding: 14px;
 }
-.ui-cg__head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.ui-cg__head { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
 .ui-cg__pix { display: grid; grid-template-columns: repeat(4, 4px); grid-auto-rows: 4px; gap: 1px; flex: none; }
 .ui-cg__pix i { border-radius: 1px; }
 .ui-cg__mname { font-size: 15px; font-weight: 700; }
@@ -298,6 +298,7 @@ export function ThresholdGate({
       <input
         type="range"
         className="ui-cg__slider"
+        style={{ marginLeft: -7, width: `calc(${(100 * (count - 1)) / count}% + 14px)` }}
         min={min}
         max={1}
         step={STEP}

@@ -215,6 +215,9 @@ export function PastPrompts({
     return map;
   }, [turns]);
 
+  // An edited first prompt has no parent, so its lane hangs off the first one.
+  const laneBefore = (t: PromptTurn) => (t.parent == null ? undefined : lanes.get(t.parent)) ?? 0;
+
   const active = useMemo(() => {
     const set = new Set<string>();
     let id: string | undefined = head ?? turns[turns.length - 1]?.id;
@@ -230,9 +233,9 @@ export function PastPrompts({
   const spans: { from: number; to: number }[] = [];
   turns.forEach((t, i) => {
     const lane = lanes.get(t.id) ?? 0;
-    const parentLane = t.parent == null ? undefined : lanes.get(t.parent);
+    const parentLane = laneBefore(t);
     (spans[lane] ??= { from: i, to: i }).to = i;
-    if (parentLane != null && spans[parentLane]) spans[parentLane].to = i;
+    if (spans[parentLane]) spans[parentLane].to = i;
   });
   const total = turns.reduce((s, t) => s + (t.cost ?? 0), 0);
   const headId = head ?? turns[turns.length - 1]?.id;
@@ -261,7 +264,7 @@ export function PastPrompts({
         <div className="ui-ph__body">
           {turns.map((t, i) => {
             const lane = lanes.get(t.id) ?? 0;
-            const parentLane = (t.parent == null ? undefined : lanes.get(t.parent)) ?? lane;
+            const parentLane = laneBefore(t);
             const isActive = active.has(t.id);
             const isHead = t.id === headId;
             const status = t.status ?? "done";

@@ -172,10 +172,12 @@ const DCT_CSS = `
 .ui-dct__risk--high { color: var(--ui-dct-red); border-color: transparent; background: var(--ui-dct-red-tint); }
 .ui-dct__risk--medium { color: var(--ui-dct-amber); border-color: transparent; background: var(--ui-dct-amber-tint); }
 .ui-dct__options { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; padding-left: 16px; position: relative; }
-.ui-dct__options::before {
-  content: ""; position: absolute; left: 3px; top: 14px; bottom: 14px; width: 1px;
+.ui-dct .ui-dct__opt::after {
+  content: ""; position: absolute; left: -14px; top: -9px; bottom: -1px; width: 1px;
   background: var(--ui-dct-border);
 }
+.ui-dct .ui-dct__opt:first-child::after { top: 13px; }
+.ui-dct .ui-dct__opt:last-child::after { bottom: calc(100% - 22px); }
 .ui-dct .ui-dct__opt {
   position: relative; width: 100%; text-align: left; border: 1px solid var(--ui-dct-border);
   border-radius: var(--jk-radius-l, 12px); padding: 9px 12px; background: var(--ui-dct-surface); cursor: pointer;

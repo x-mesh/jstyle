@@ -101,7 +101,10 @@ const BOY_CSS = `
 .ui-boy__lane { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; }
 .ui-boy__lname { font-size: 12px; font-weight: 600; color: var(--ui-boy-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ui-boy__track { position: relative; height: 30px; border-radius: var(--jk-radius-s, 8px); background: var(--ui-boy-soft); overflow: hidden; }
-.ui-boy .ui-boy__span { position: absolute; top: 3px; bottom: 3px; border-radius: var(--jk-radius-xs, 6px); display: block;  padding: 0 7px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; border: 1px solid transparent; line-height: 22px; text-align: left; }
+.ui-boy .ui-boy__span { position: absolute; top: 3px; bottom: 3px; border-radius: var(--jk-radius-xs, 6px); display: block; container-type: inline-size; padding: 0; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; border: 1px solid transparent; line-height: 22px; text-align: left; }
+.ui-boy__stext { display: block; padding: 0 7px; overflow: hidden; text-overflow: ellipsis; }
+@container (max-width: 40px) { .ui-boy__stext { padding: 0 3px; } }
+@container (max-width: 22px) { .ui-boy__stext { opacity: 0; } }
 .ui-boy .ui-boy__span--work { color: var(--ui-boy-ink); background: color-mix(in srgb, var(--tone) 18%, var(--ui-boy-surface)); border: 1px solid color-mix(in srgb, var(--tone) 42%, var(--ui-boy-surface)); }
 .ui-boy .ui-boy__span--wait { background: var(--ui-boy-wait); color: var(--ui-boy-on-wait); cursor: pointer; }
 .ui-boy .ui-boy__span--wait:hover { filter: brightness(1.08); }
@@ -212,7 +215,7 @@ export function WaitingForYou({
                           title={s.title}
                           style={{ left: `${left}%`, width: `${width}%`, ["--tone" as string]: color }}
                         >
-                          {s.title}
+                          <span className="ui-boy__stext">{s.title}</span>
                         </span>
                       );
                     }
@@ -230,7 +233,7 @@ export function WaitingForYou({
                         style={{ left: `${left}%`, width: `${width}%` }}
                         onClick={() => setOpenId(openId === s.id ? null : s.id)}
                       >
-                        {s.title}
+                        <span className="ui-boy__stext">{s.title}</span>
                       </button>
                     );
                   })}

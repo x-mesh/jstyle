@@ -137,7 +137,7 @@ export function TimeLanes({
   const known = Math.max(0, ...segments.map((s) => Math.max(s.start, s.end ?? 0)), ...handoffs.map((h) => h.at));
   const clock = now ?? known;
   const range = duration ?? Math.max(clock * 1.08, 5);
-  const gutter = width < 520 ? 108 : 204;
+  const gutter = width < 520 ? 128 : 204;
   const plot = Math.max(1, width - gutter);
   const x = (t: number) => (Math.min(Math.max(t, 0), range) / range) * plot;
   const y = (row: number) => row * ROW + ROW / 2;
@@ -267,6 +267,7 @@ const css = `
   --ui-atg-amber-fill: var(--jk-yellow, #f9b000);
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-atg {
+  --ui-atg-tone-share: 45%;
   --ui-atg-surface: var(--jk-surface, #1b1b1e);
   --ui-atg-border: var(--jk-line, #323236);
   --ui-atg-ink: var(--jk-ink, #fafafa);
@@ -309,7 +310,7 @@ const css = `
 .ui-atg__sums [data-waited] { color: var(--ui-atg-amber); }
 .ui-atg__lane { position: relative; flex: 1; min-width: 0; }
 .ui-atg__rest { position: absolute; top: 50%; left: 0; height: 2px; margin-top: -1px; border-radius: 1px; background: color-mix(in srgb, var(--tone) 16%, var(--ui-atg-surface)); }
-.ui-atg__seg { position: absolute; top: 16px; display: flex; align-items: center; height: 28px; overflow: hidden; border: 1px solid; border-radius: var(--jk-radius-xs, 7px); color: color-mix(in srgb, var(--tone) 62%, var(--ui-atg-ink)); font-size: 12.5px; animation: ui-atg-wipe 480ms cubic-bezier(0.3, 0.7, 0.3, 1) backwards; }
+.ui-atg__seg { position: absolute; top: 16px; display: flex; align-items: center; height: 28px; overflow: hidden; border: 1px solid; border-radius: var(--jk-radius-xs, 7px); color: color-mix(in srgb, var(--tone) var(--ui-atg-tone-share, 62%), var(--ui-atg-ink)); font-size: 12.5px; animation: ui-atg-wipe 480ms cubic-bezier(0.3, 0.7, 0.3, 1) backwards; }
 .ui-atg [data-state="thinking"] { border-color: color-mix(in srgb, var(--tone) 26%, var(--ui-atg-surface)); background: color-mix(in srgb, var(--tone) 9%, var(--ui-atg-surface)); }
 .ui-atg [data-state="tool"] { border-color: color-mix(in srgb, var(--tone) 48%, var(--ui-atg-surface)); background: color-mix(in srgb, var(--tone) 28%, var(--ui-atg-surface)); }
 .ui-atg [data-state="waiting"] {

@@ -196,6 +196,7 @@ const HSW_CSS = `
   background: var(--ui-hsw-surface);
   border-right: 1px solid color-mix(in srgb, var(--ui-hsw-border) 60%, transparent);
 }
+.ui-hsw__lane:last-of-type .ui-hsw__lanehead::after { content: ""; position: absolute; top: 100%; right: -1px; width: 1px; height: var(--ui-hsw-foot, 0px); background: color-mix(in srgb, var(--ui-hsw-border) 60%, transparent); }
 .ui-hsw__laneavatar {
   display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto;
   border: 1px solid var(--ui-hsw-border); border-radius: var(--jk-radius-xs, 6px);
@@ -425,11 +426,12 @@ export function HandoverLanes({
           style={
             {
               width: canvasW * scale,
+              minWidth: scale < 1 ? undefined : "100%",
               height: fitHeight !== undefined ? canvasH * scale : canvasH,
             } as CSSProperties
           }
         >
-          <div style={{ position: "relative", width: canvasW, height: canvasH, transform: scale < 1 ? `scale(${scale})` : undefined, transformOrigin: "top left" }}>
+          <div style={{ position: "relative", width: canvasW, minWidth: scale < 1 ? undefined : "100%", height: canvasH, transform: scale < 1 ? `scale(${scale})` : undefined, transformOrigin: "top left" }}>
             {lanes.map((lane, li) => (
               <div
                 key={lane.id}
@@ -438,7 +440,7 @@ export function HandoverLanes({
               >
                 <div
                   className="ui-hsw__lanehead"
-                  style={{ "--ui-hsw-lanew": `${HSW_LANE_W}px` } as CSSProperties}
+                  style={{ "--ui-hsw-lanew": `${HSW_LANE_W}px`, "--ui-hsw-foot": `${HSW_PAD_Y * 2}px` } as CSSProperties}
                 >
                   <span
                     className="ui-hsw__laneavatar"

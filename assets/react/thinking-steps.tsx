@@ -82,6 +82,7 @@ export function ThinkingSteps({
   const [started, setStarted] = useState(false);
   const done = started && !running && visible >= steps.length;
   const reportedRef = useRef(false);
+  const spentRef = useRef(0);
 
   // A list that only grew goes on; a different one starts over.
   const signature = steps.map((step) => `${step.kind}:${step.label}\n`).join("");
@@ -91,6 +92,7 @@ export function ThinkingSteps({
     seenRef.current = signature;
     reportedRef.current = false;
     if (grew) return;
+    spentRef.current = 0;
     setVisible(0);
     setElapsed(0);
     setStarted(false);
@@ -98,9 +100,12 @@ export function ThinkingSteps({
 
   useEffect(() => {
     if (done) return;
-    const startedAt = performance.now() - elapsed * 1000;
+    let last = performance.now();
     const timer = window.setInterval(() => {
-      const seconds = (performance.now() - startedAt) / 1000;
+      const now = performance.now();
+      spentRef.current += (now - last) / 1000;
+      last = now;
+      const seconds = spentRef.current;
       setElapsed(seconds);
       const nextCount = Math.min(steps.length, Math.floor((seconds * 1000) / stepMs));
       setVisible(nextCount);
@@ -121,6 +126,7 @@ export function ThinkingSteps({
     if (!done || !loop) return;
     const timer = window.setTimeout(() => {
       reportedRef.current = false;
+      spentRef.current = 0;
       setStarted(false);
       setVisible(0);
       setElapsed(0);

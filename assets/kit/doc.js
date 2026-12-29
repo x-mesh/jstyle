@@ -79,12 +79,17 @@
   const links = [...document.querySelectorAll(".doc-nav ol a")];
   const sections = links.map((link) => document.querySelector(link.hash));
   const nav = document.querySelector(".doc-nav > :is(ol, ul)");
-  // Scrolls only the list; scrollIntoView would also move the page.
+  // Scrolls only the lists; scrollIntoView would also move the page.
   const reveal = (link) => {
     const box = nav.getBoundingClientRect();
     const row = link.getBoundingClientRect();
     if (row.top < box.top) nav.scrollTop += row.top - box.top - 16;
     else if (row.bottom > box.bottom) nav.scrollTop += row.bottom - box.bottom + 16;
+    const strip = link.parentElement.closest("ol");
+    if (!strip) return;
+    const side = strip.getBoundingClientRect();
+    if (row.left < side.left) strip.scrollLeft += row.left - side.left - 16;
+    else if (row.right > side.right) strip.scrollLeft += row.right - side.right + 16;
   };
   const revealGroup = (group) => {
     reveal(group.lastElementChild);

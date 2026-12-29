@@ -567,7 +567,7 @@ export function SharedEditing({
           if (e.key === "Escape" && !e.nativeEvent.isComposing && !comment.open) close(comment.id);
         }}
       >
-        <span className="ui-ac__av ui-ac__av--small" aria-hidden="true">{face(agent, nameOf(comment.agent))}</span>
+        <span className="ui-ac__av ui-ac__av--small" aria-hidden="true">{agent?.avatar ?? [...nameOf(comment.agent)][0]?.toUpperCase()}</span>
         <span className="ui-ac__notetext">
           <strong>{nameOf(comment.agent)}</strong> {comment.text}
         </span>

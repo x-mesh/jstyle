@@ -103,11 +103,11 @@ const RNW_CSS = `
 .ui-rw .ui-rw__act { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 12.5px; font-weight: 600; min-height: 28px; padding: 0 10px; border-radius: var(--jk-radius-s, 8px); border: 1px solid var(--ui-rw-border); background: var(--ui-rw-surface); color: var(--ui-rw-ink); cursor: pointer; }
 .ui-rw .ui-rw__act:hover { border-color: var(--ui-rw-primary); }
 .ui-rw .ui-rw__act:focus-visible { outline: 2px solid var(--ui-rw-focus); outline-offset: 1px; }
-.ui-rw__ruler { position: relative; height: 36px; margin: 12px 16px 0; }
+.ui-rw__ruler { position: relative; height: 36px; margin: 12px 22px 0; }
 .ui-rw__tick { position: absolute; top: 0; height: 100%; }
 .ui-rw__tick::before { content: ""; position: absolute; left: 0; top: 29px; width: 1px; height: 5px; background: var(--ui-rw-border); }
 .ui-rw__tick span { position: absolute; top: 0; left: 0; transform: translateX(-50%); font-size: 11.5px; color: var(--ui-rw-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ui-rw__band { position: relative; height: 34px; margin: 2px 16px 0; border-radius: var(--jk-radius-xs, 6px); background: color-mix(in srgb, var(--ui-rw-muted) 10%, transparent); }
+.ui-rw__band { position: relative; height: 34px; margin: 2px 22px 0; border-radius: var(--jk-radius-xs, 6px); background: color-mix(in srgb, var(--ui-rw-muted) 10%, transparent); }
 .ui-rw__win { position: absolute; top: 0; bottom: 0; border-radius: var(--jk-radius-xs, 6px); background: color-mix(in srgb, var(--ui-rw-blue) 14%, var(--ui-rw-surface)); border: 1px solid color-mix(in srgb, var(--ui-rw-blue) 40%, var(--ui-rw-surface)); touch-action: none; cursor: grab; }
 .ui-rw__win:active { cursor: grabbing; }
 .ui-rw__win--fixed { cursor: default; touch-action: auto; }

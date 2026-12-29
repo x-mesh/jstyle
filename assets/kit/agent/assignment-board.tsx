@@ -12,6 +12,9 @@ const start: DelegateTask[] = [
   { id: "3", title: "오류 기록 살펴보기", estimate: 20, agentId: "code" },
 ];
 
+const fit: Record<string, string> = { 1: "code", 2: "help" };
+const route = (list: DelegateTask[]) => list.map((task) => (task.agentId ? task : { ...task, agentId: fit[task.id] ?? "code" }));
+
 export default function Demo() {
   const [tasks, setTasks] = useState(start);
   return (
@@ -20,6 +23,7 @@ export default function Demo() {
       tasks={tasks}
       suggestion={{ taskId: "2", agentId: "help" }}
       labels={labels}
+      onModeChange={(mode) => mode === "auto" && setTasks(route)}
       onAssign={(taskId, agentId) => setTasks((list) => list.map((task) => (task.id === taskId ? { ...task, agentId: agentId ?? undefined } : task)))}
     />
   );

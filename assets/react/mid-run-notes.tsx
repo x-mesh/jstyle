@@ -121,6 +121,7 @@ const ASG_CSS = `
   font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--ui-asg-ink);
 }
 .ui-asg__pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ui-asg-green-fill); }
+.ui-asg__pulse--off { background: var(--ui-asg-muted); }
 .ui-asg__pulse--run { animation: ui-asg-pulse 1.4s ease-in-out infinite; }
 @keyframes ui-asg-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
 .ui-asg .ui-asg__pause {
@@ -249,7 +250,7 @@ export function MidRunNotes({
           <span className="ui-asg__agent">{agent}</span>
         </span>
         <span className="ui-asg__clock">
-          <span className={cn("ui-asg__pulse", status === "running" && "ui-asg__pulse--run")} aria-hidden="true" />
+          <span className={cn("ui-asg__pulse", status === "running" && "ui-asg__pulse--run", status === "paused" && "ui-asg__pulse--off")} aria-hidden="true" />
           {startedAt !== undefined ? words.time(Math.max(0, elapsed)) : null}
         </span>
         {(status === "running" && onPause) || (status === "paused" && onResume) ? (

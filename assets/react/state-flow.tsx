@@ -62,6 +62,7 @@ const CARD_H = 84;
 const CELL_W = 268;
 const CELL_H = 132;
 const PAD = 26;
+const PAD_X = 14;
 const COLS = 3;
 
 const PALETTE = ["#3b82f6", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899", "#06b6d4"];
@@ -284,8 +285,8 @@ export function StateFlow({
   const edges = useMemo<Edge[]>(() => {
     const center = (id: string) => {
       const c = pos.get(id);
-      if (!c) return { x: PAD + CARD_W / 2, y: PAD + CARD_H / 2 };
-      return { x: PAD + c.col * CELL_W + CARD_W / 2, y: PAD + c.row * CELL_H + CARD_H / 2 };
+      if (!c) return { x: PAD_X + CARD_W / 2, y: PAD + CARD_H / 2 };
+      return { x: PAD_X + c.col * CELL_W + CARD_W / 2, y: PAD + c.row * CELL_H + CARD_H / 2 };
     };
     const lane: Record<string, number> = {};
     return transitions.filter((t) => pos.has(t.from) && pos.has(t.to)).map((t) => {
@@ -308,7 +309,7 @@ export function StateFlow({
         const down = b.y >= a.y ? 1 : -1;
         const y1 = a.y + (down * CARD_H) / 2;
         const y2 = b.y - (down * CARD_H) / 2;
-        const side = n * 14;
+        const side = back ? -28 - n * 14 : n * 14;
         d = `M ${a.x + side} ${y1} C ${a.x + side} ${y1 + down * 24}, ${b.x + side} ${y2 - down * 24}, ${b.x + side} ${y2}`;
         bx = (a.x + b.x) / 2 + side;
         by = (y1 + y2) / 2;
@@ -318,7 +319,7 @@ export function StateFlow({
         const bend = (n % 2 === 0 ? 1 : -1) * Math.ceil((n + 1) / 2) * 14;
         d = `M ${x1} ${a.y} C ${x1 + 40 + bend} ${a.y + bend}, ${x2 - 40 + bend} ${b.y + bend}, ${x2} ${b.y}`;
         bx = cubicMid(x1, x1 + 40 + bend, x2 - 40 + bend, x2);
-        by = cubicMid(a.y, a.y + bend, b.y + bend, b.y);
+        by = cubicMid(a.y, a.y + bend, b.y + bend, b.y) + (a.y === b.y ? Math.sign(bend) * 15 : 0);
       } else {
         const lift = 26 + n * 16;
         const topY = Math.min(a.y - CARD_H / 2, b.y - CARD_H / 2) - lift;
@@ -345,7 +346,7 @@ export function StateFlow({
   const maxRow = states.reduce((m, s) => Math.max(m, pos.get(s.id)?.row ?? 0), 0);
   const maxCol = states.reduce((m, s) => Math.max(m, pos.get(s.id)?.col ?? 0), 0);
   const lift = Math.max(0, ...edges.map((e) => 16 - e.by));
-  const canvasW = Math.max(PAD * 2 + maxCol * CELL_W + CARD_W, ...edges.map((e) => e.bx + 56));
+  const canvasW = Math.max(PAD_X * 2 + maxCol * CELL_W + CARD_W, ...edges.map((e) => e.bx + 56));
   const canvasH = PAD * 2 + maxRow * CELL_H + CARD_H + lift;
   const reached = new Set<string>();
   for (const e of edges) if (e.t.count) reached.add(e.t.to);
@@ -431,7 +432,7 @@ export function StateFlow({
                   isCurrent && "ui-asm__card--current",
                   sel && sel.kind === "state" && sel.id === s.id && "ui-asm__card--sel",
                 )}
-                style={{ left: PAD + c.col * CELL_W, top: PAD + c.row * CELL_H, "--s-color": color } as CSSProperties}
+                style={{ left: PAD_X + c.col * CELL_W, top: PAD + c.row * CELL_H, "--s-color": color } as CSSProperties}
               >
                 <button
                   type="button"

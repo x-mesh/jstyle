@@ -357,7 +357,8 @@ const FBL_CSS = `
 .ui-fbl__mark { display: grid; gap: 1px; }
 .ui-fbl__px { width: 4px; height: 4px; border-radius: 1px; }
 .ui-fbl__paths { display: grid; gap: 0; align-items: stretch; justify-content: center; grid-auto-flow: column; grid-auto-columns: 1fr; width: max-content; }
-.ui-fbl__path { flex: none; display: flex; flex-direction: column; align-items: center; position: relative; padding: 14px 13px; background: linear-gradient(var(--ui-fbl-border), var(--ui-fbl-border)) center / 2px 100% no-repeat; }
+.ui-fbl__path { flex: none; display: flex; flex-direction: column; align-items: center; position: relative; padding: 14px 13px 0; background: linear-gradient(var(--ui-fbl-border), var(--ui-fbl-border)) top / 2px 14px no-repeat; }
+.ui-fbl__tail { flex: 1; width: 2px; min-height: 14px; background: var(--ui-fbl-border); }
 .ui-fbl__path--skipped { opacity: 0.65; }
 .ui-fbl__pathlabel { white-space: nowrap;
   font-size: 12px; font-weight: 600; border-radius: var(--jk-radius-pill, 999px); padding: 1px 10px;
@@ -391,7 +392,7 @@ const FBL_CSS = `
 @media (hover: none) { .ui-fbl__tools { opacity: 1; } }
 @keyframes fbl-travel { from { background-position: 0 -100%; } to { background-position: 0 100%; } }
 .ui-fbl__line--live {
-  background: linear-gradient(to bottom, transparent 10%, var(--ui-fbl-primary) 45%, transparent 62%);
+  background: linear-gradient(to bottom, var(--ui-fbl-border) 10%, var(--ui-fbl-primary) 45%, var(--ui-fbl-border) 62%);
   background-size: 100% 200%;
   animation: fbl-travel 1s linear infinite;
 }
@@ -720,6 +721,8 @@ export function FlowEditor({
             )}
           </div>
           {s.paths !== undefined && (
+            <>
+            <span className="ui-fbl__line" />
             <div className="ui-fbl__paths">
               {s.paths.map((p) => (
                 <div
@@ -742,9 +745,11 @@ export function FlowEditor({
                     false,
                   )}
                   {renderSteps(p.steps)}
+                  <span className="ui-fbl__tail" />
                 </div>
               ))}
             </div>
+            </>
           )}
           {addPoint(s.id, words.addAfter(s.title), (t) => addAfter(s.id, t), st === "running")}
         </div>

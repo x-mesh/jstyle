@@ -325,13 +325,13 @@ const RC_CSS = `
   border: 1px solid var(--ui-rc-border); background: var(--ui-rc-surface); color: var(--ui-rc-ink);
   font: inherit; font-size: 12.5px;
 }
-.ui-rc__draft textarea { min-height: 90px; resize: vertical; font-family: var(--ui-rc-mono); font-size: 12.5px; }
+.ui-rc__draft textarea { min-height: 90px; resize: vertical; }
 .ui-rc__foot {
   flex-wrap: wrap; margin: 14px -16px -14px; display: flex; align-items: center; gap: 6px; padding: 9px 16px;
   border-top: 1px solid var(--ui-rc-border);
 }
 .ui-rc .ui-rc__btn {
-  display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 11px; border-radius: var(--jk-radius-s, 8px);
+  white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 11px; border-radius: var(--jk-radius-s, 8px);
   border: 1px solid var(--ui-rc-border); background: none; cursor: pointer;
   font: inherit; font-size: 12.5px; font-weight: 600; color: var(--ui-rc-ink);
 }
@@ -366,6 +366,10 @@ const RC_CSS = `
 .ui-rc__empty { padding: 40px 16px; text-align: center; color: var(--ui-rc-muted); }
 .ui-rc__detail { position: relative; }
 .ui-rc__rejectwrap { position: relative; display: inline-flex; }
+@media (max-width: 560px) {
+  .ui-rc__list { border-right: 0; }
+  .ui-rc__reasons { left: auto; right: 0; }
+}
 @media (prefers-reduced-motion: reduce) { .ui-rc .ui-rc__row, .ui-rc .ui-rc__filter { transition: none; } }
 `;
 

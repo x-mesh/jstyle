@@ -192,17 +192,17 @@ const MRT_CSS = `
   font-size: 11px; color: var(--ui-mrt-muted);
 }
 .ui-mrt__foot {
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap;
   border-top: 1px solid var(--ui-mrt-border); padding-top: 10px;
 }
-.ui-mrt__blend { display: flex; flex-direction: column; gap: 1px; }
+.ui-mrt__blend { display: flex; flex-direction: column; gap: 1px; margin-right: auto; }
 .ui-mrt__blendlabel { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ui-mrt-muted); }
 .ui-mrt__blendval { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ui-mrt__blenddelta { font-size: 12px; }
 .ui-mrt__blenddelta--down { color: var(--ui-mrt-green); }
 .ui-mrt__blenddelta--up { color: var(--ui-mrt-red); }
 .ui-mrt__fail { font-size: 12px; color: var(--ui-mrt-red); }
-.ui-mrt__fb { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.ui-mrt__fb { display: flex; align-items: center; gap: 5px; }
 .ui-mrt__fblab { font-size: 12px; color: var(--ui-mrt-muted); display: inline-flex; align-items: center; gap: 4px; }
 .ui-mrt .ui-mrt__fbsel {
   font: inherit; font-size: 12.5px; color: var(--ui-mrt-ink);

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { TeamStage, type TeamStageLabels, type CrewAgent, type CrewHandoff } from "../../react/team-stage";
+import { TeamStage, type TeamStageLabels, type CrewAgent, type CrewHandoff, type CrewSteerAction } from "../../react/team-stage";
 
 const labels: Partial<TeamStageLabels> = {
   project: "프로젝트", working: (n) => `실행 중 ${n}`, needYou: (n) => `확인 필요 ${n}`, agents: (n) => `전체 ${n}`,
@@ -20,12 +20,24 @@ const crew: CrewAgent = {
 };
 const path = [["lead", "code"], ["code", "check"], ["check", "docs"], ["docs", "lead"]];
 
+const answers: Record<Exclude<CrewSteerAction, "message">, Partial<CrewAgent>> = {
+  pause: { status: "paused", activity: "잠시 멈췄습니다" },
+  stop: { status: "idle", activity: "하던 일을 중지했습니다" },
+  resume: { status: "active", activity: "이어서 하는 중" },
+  approve: { status: "active", activity: "배포하는 중" },
+  decline: { status: "idle", activity: "배포하지 않기로 했습니다" },
+  retry: { status: "active", activity: "다시 시도하는 중" },
+};
+const change = (agent: CrewAgent, id: string, next: Partial<CrewAgent>): CrewAgent =>
+  agent.id === id ? { ...agent, ...next } : { ...agent, children: agent.children?.map((child) => change(child, id, next)) };
+
 export default function Demo() {
+  const [root, setRoot] = useState(crew);
   const [handoffs, setHandoffs] = useState<CrewHandoff[]>([]);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => setHandoffs((list) => [...list.slice(-3), { id: String(Date.now()), from: path[Math.floor(Date.now() / 3000) % 4][0], to: path[Math.floor(Date.now() / 3000) % 4][1] }]), 3000);
     return () => clearInterval(timer);
   }, []);
-  return <TeamStage title="배포 준비" root={crew} handoffs={handoffs} labels={labels} onSteer={() => {}} />;
+  return <TeamStage title="배포 준비" root={root} handoffs={handoffs} labels={labels} onSteer={(agent, action, message) => setRoot((now) => change(now, agent.id, action === "message" ? { last: { from: "나", text: message ?? "" } } : answers[action]))} />;
 }

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { FlowEditor, type FlowEditorLabels, type FlowStep, type FlowTemplate } from "../../react/flow-editor";
+import { useEffect, useState } from "react";
+import { FlowEditor, type FlowEditorLabels, type FlowStatus, type FlowStep, type FlowTemplate } from "../../react/flow-editor";
 
 const labels: Partial<FlowEditorLabels> = {
   untitled: "이름 없는 흐름", steps: (n) => `${n}단계`, run: "시험 실행", stop: "멈춤", empty: "아직 단계가 없습니다. 시작 조건부터 넣으세요.", addTrigger: "시작 조건 추가", addAfter: (step) => `${step} 다음에 단계 추가`, addTo: (path) => `${path} 갈래에 단계 추가`, up: "위로", down: "아래로", remove: "단계 삭제", close: "메뉴 닫기",
@@ -18,8 +18,24 @@ const first: FlowStep[] = [
   { id: "draft", kind: "agent", title: "답장 초안 쓰기", detail: "보내기 전에 확인받음" },
 ];
 
+/** The first branch runs, the others are skipped. */
+const routeOf = (steps: FlowStep[]): string[] => steps.flatMap((step) => [step.id, ...routeOf(step.paths?.[0]?.steps ?? [])]);
+const skippedOf = (steps: FlowStep[]): string[] => steps.flatMap((step) => (step.paths ?? []).flatMap((path, i) => (i === 0 ? skippedOf(path.steps) : [path.id])));
+
 export default function Demo() {
   const [steps, setSteps] = useState(first);
-  const [running, setRunning] = useState(false);
-  return <FlowEditor name="문의 답장" height={568} steps={steps} onStepsChange={setSteps} triggers={triggers} templates={templates} status={running && steps[0] ? { [steps[0].id]: "running" } : undefined} onRun={() => setRunning(true)} onStop={() => setRunning(false)} labels={labels} />;
+  const [at, setAt] = useState<number | null>(null);
+  const route = routeOf(steps);
+  const running = at !== null && at < route.length;
+  useEffect(() => {
+    if (!running) return;
+    const timer = setTimeout(() => setAt((n) => (n === null ? n : n + 1)), 1400);
+    return () => clearTimeout(timer);
+  }, [at, running]);
+  const status: Record<string, FlowStatus> = {};
+  if (at !== null) {
+    for (const id of skippedOf(steps)) status[id] = "skipped";
+    route.slice(0, at + 1).forEach((id, i) => { status[id] = i < at ? "done" : "running"; });
+  }
+  return <FlowEditor name="문의 답장" height={580} steps={steps} onStepsChange={(next) => { setSteps(next); setAt(null); }} triggers={triggers} templates={templates} status={status} onRun={() => setAt(0)} onStop={() => setAt(null)} labels={labels} />;
 }

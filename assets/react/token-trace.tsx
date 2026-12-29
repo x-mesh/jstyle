@@ -326,7 +326,8 @@ const TRACE_CSS = `
   height: 20px;
   border-radius: 5px;
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-content: flex-start;
   padding: 0;
   min-width: 3px;
   box-sizing: border-box;
@@ -338,10 +339,12 @@ const TRACE_CSS = `
   0%, 100% { opacity: 1; }
   50% { opacity: 0.65; }
 }
+/* A detail that does not fit wraps to a second line that the bar clips, so "18 GB" never turns into "1…". */
+.ui-it__bar::before { content: ""; width: 0; height: 18px; }
 .ui-it__bar-detail {
+  flex: none;
   padding: 0 7px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 18px;
   font-size: 12px;
   font-weight: 600;
   color: var(--ui-it-ink);

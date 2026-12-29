@@ -170,11 +170,12 @@ const CM_CSS = `
 .ui-cmap .ui-cmap__tile:hover { filter: brightness(0.97); }
 .ui-cmap .ui-cmap__tile:focus-visible { outline: 2px solid var(--ui-cmap-focus); outline-offset: 1px; z-index: 2; }
 .ui-cmap__tile-label {
-  font-size: 11px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11px; font-weight: 650; min-width: 0; flex: none;
   display: flex; align-items: center; gap: 3px;
 }
+.ui-cmap__tile-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-cmap__tile-label svg { width: 10px; height: 10px; flex: none; }
-.ui-cmap__tile-tok { font-size: 11px; font-family: var(--ui-cmap-mono); opacity: 0.85; }
+.ui-cmap__tile-tok { white-space: nowrap; font-size: 11px; font-family: var(--ui-cmap-mono); opacity: 0.85; }
 .ui-cmap .ui-cmap__tile--mark { outline: 1.5px dashed color-mix(in srgb, var(--tone) 70%, transparent); outline-offset: -3px; }
 .ui-cmap__tip {
   position: absolute; z-index: 5; pointer-events: none; background: var(--ui-cmap-ink); color: var(--ui-cmap-surface);
@@ -372,7 +373,7 @@ export function ContextLayout({
             >
               <span className="ui-cmap__tile-label">
                 {t.b.icon}
-                {t.b.label}
+                <span className="ui-cmap__tile-name">{t.b.label}</span>
               </span>
               {t.h > 34 && <span className="ui-cmap__tile-tok">{fmtTok(t.b.tokens)}</span>}
             </button>

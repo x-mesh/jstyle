@@ -220,9 +220,12 @@ const ARM_CSS = `
   min-width: 0;
   font-size: 12px;
   font-weight: 550;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .ui-arm__track { position: relative; flex: 1; }
 .ui-arm__gridline {
@@ -501,6 +504,8 @@ export function ScheduleMap({
                   {deps.map((dep) => {
                     const from = clip(Math.min(endOf(dep), startMs));
                     const to = clip(Math.max(endOf(dep), startMs));
+                    // A shorter line is two or three loose dots
+                    if (endOf(dep) <= startMs && to - from < 3) return null;
                     return (
                       <span
                         key={dep.id}

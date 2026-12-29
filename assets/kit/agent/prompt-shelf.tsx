@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PromptShelf, type PromptShelfLabels } from "../../react/prompt-shelf";
 
-const labels: Partial<PromptShelfLabels> = { title: "프롬프트", use: "이 프롬프트 쓰기", copy: "복사", copied: "복사됨", finished: "완성된 프롬프트", ready: "바로 쓸 수 있습니다", filled: (n, total) => `${total}칸 중 ${n}칸 입력` };
+const labels: Partial<PromptShelfLabels> = { title: "프롬프트", use: "이 프롬프트 쓰기", copy: "복사", copied: "복사됨", copyFailed: "복사하지 못했습니다", finished: "완성된 프롬프트", ready: "바로 쓸 수 있습니다", filled: (n, total) => `${total}칸 중 ${n}칸 입력` };
 
 export default function Demo() {
   const [used, setUsed] = useState("");

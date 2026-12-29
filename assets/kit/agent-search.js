@@ -97,7 +97,7 @@ window.jstyleSearch = [
   {"title":"같은 파일을 고칠 때","note":"협업 · edit-overlap","href":"agent-team.html#edit-overlap","words":"두 에이전트가 같은 파일을 고치면 겹침으로 표시합니다. 어느 쪽을 쓸지 모두 고르면 합칠 수 있습니다."},
   {"title":"나를 기다리는 일","note":"협업 · waiting-for-you","href":"agent-team.html#waiting-for-you","words":"에이전트가 일한 시간과 내 답을 기다린 시간을 나눠 보여 줍니다. 분홍색 막대를 누르면 질문이 나옵니다."},
   {"title":"결과 검토하기","note":"협업 · review-desk","href":"agent-team.html#review-desk","words":"위험한 일부터 차례로 승인하거나, 고치거나, 거절합니다. 확인할 곳에는 밑줄과 이유가 붙습니다."},
-  {"title":"누가 누구에게 보고하나","note":"조직과 진행 · team-chart","href":"agent-progress.html#team-chart","words":"사람과 에이전트의 보고 관계를 보여 줍니다. 물어볼 것이 생기면 담당자까지 이어지는 길이 노랗게 바뀌고, 담당자 카드에 질문이 나옵니다."},
+  {"title":"누가 누구에게 보고하나","note":"조직과 진행 · team-chart","href":"agent-progress.html#team-chart","words":"사람과 에이전트의 보고 관계를 보여 줍니다. 물어볼 것이 생기면 담당자까지 이어지는 카드의 테두리가 노랗게 바뀌고, 담당자 카드에 질문이 나옵니다."},
   {"title":"일정이 늦어지지 않나","note":"조직과 진행 · schedule-map","href":"agent-progress.html#schedule-map","words":"일마다 진행한 만큼 막대를 채우고, 늦어질 날짜를 점선으로 보여 줍니다. 줄을 누르면 상태와 중간 목표가 나옵니다."},
   {"title":"노선도로 보는 진행","note":"조직과 진행 · progress-lines","href":"agent-progress.html#progress-lines","words":"에이전트마다 지나는 단계를 노선으로 그립니다. 지나온 길은 진하게, 남은 길은 흐리게 보이고, 역이나 에이전트를 누르면 자세한 내용이 나옵니다."},
   {"title":"한 단계씩 진행한 기록","note":"조직과 진행 · step-trail","href":"agent-progress.html#step-trail","words":"끝난 단계, 진행 중인 단계와 그 하위 단계, 허락할 일을 한 줄로 잇습니다. 끝난 단계가 많으면 앞쪽을 접어 둡니다."},

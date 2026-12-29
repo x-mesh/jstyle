@@ -36,7 +36,7 @@ const CARD_W = 146;
 const CARD_H = 80;
 const DOT = 13;
 const LABEL_H = 38;
-const SPACE = 26;
+const SPACE = 38;
 const PAD_X = 58;
 const PAD_Y = 30;
 
@@ -100,8 +100,11 @@ function route(a: Spot, b: Spot) {
     const way = Math.sign(dx);
     const [x1, x2] = [a.x + way * (a.w + 4), b.x - way * (b.w + 5)];
     if (Math.abs(dy) < 1) return `M${x1} ${a.y}H${x2}`;
-    const bend = (x1 + x2) / 2;
-    const r = Math.min(8, Math.abs(x2 - x1) / 2, Math.abs(dy) / 2);
+    const gap = Math.abs(x2 - x1);
+    // Next to its card, the bend stays clear of the label under the circle.
+    const near = gap < CARD_W && a.w !== b.w ? (a.w < b.w ? gap - 11 : 11) : gap / 2;
+    const bend = x1 + way * near;
+    const r = Math.min(8, gap / 2, Math.abs(dy) / 2);
     const turn = Math.sign(dy) * r;
     return `M${x1} ${a.y}H${bend - way * r}Q${bend} ${a.y} ${bend} ${a.y + turn}V${b.y - turn}Q${bend} ${b.y} ${bend + way * r} ${b.y}H${x2}`;
   }

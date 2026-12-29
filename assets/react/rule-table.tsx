@@ -242,7 +242,15 @@ const DMN_CSS = `
 @container (max-width: 640px) {
   .ui-dmn__req { flex-wrap: wrap; }
   .ui-dmn__req-chips { margin-left: 0; justify-content: flex-start; }
-  .ui-dmn__grid { overflow-x: auto; }
+  /* The covers scroll with the table and hide the edge shadow on a side with nothing more to show. */
+  .ui-dmn__grid {
+    overflow-x: auto;
+    background:
+      linear-gradient(90deg, var(--ui-dmn-surface) 40%, transparent) 0 0 / 40px 100% no-repeat local,
+      linear-gradient(270deg, var(--ui-dmn-surface) 40%, transparent) 100% 0 / 40px 100% no-repeat local,
+      linear-gradient(90deg, color-mix(in srgb, var(--ui-dmn-ink) 18%, transparent), transparent) 0 0 / 14px 100% no-repeat scroll,
+      linear-gradient(270deg, color-mix(in srgb, var(--ui-dmn-ink) 18%, transparent), transparent) 100% 0 / 14px 100% no-repeat scroll;
+  }
   .ui-dmn__thead, .ui-dmn__rows { min-width: 620px; }
 }
 @media (prefers-reduced-motion: reduce) { .ui-dmn__agent--twinkle span { animation: none; } }
@@ -456,7 +464,7 @@ export function RuleTable({
                     </div>
                   );
                 })}
-                {outputs.length > 0 && <div className="ui-dmn__divider" />}
+                {outputs.length > 0 && <div className="ui-dmn__divider" style={{ gridColumn: inputs.length + 1, gridRow: rule.note === undefined ? 1 : "1 / 3" }} />}
                 {outputs.map((o) => {
                   const cell = rule.then[o.id];
                   return (
@@ -466,7 +474,7 @@ export function RuleTable({
                   );
                 })}
                 {rule.note !== undefined && (
-                  <div className="ui-dmn__note" style={{ gridColumn: "1 / -1" }}>{rule.note}</div>
+                  <div className="ui-dmn__note" style={{ gridColumn: `1 / ${inputs.length + 1}`, gridRow: 2 }}>{rule.note}</div>
                 )}
               </div>
             );

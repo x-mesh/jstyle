@@ -268,7 +268,7 @@ const TAM_CSS = `
   font-weight: 600;
   border-radius: var(--jk-radius-pill, 999px);
   padding: 1px 8px;
-  color: color-mix(in srgb, var(--tam-c) 60%, var(--ui-tam-ink));
+  color: color-mix(in srgb, var(--tam-c) 50%, var(--ui-tam-ink));
   background: color-mix(in srgb, var(--tam-c) 14%, transparent);
 }
 .ui-tam__task {
@@ -344,7 +344,7 @@ const TAM_CSS = `
   align-items: center;
   gap: 4px;
   font-weight: 600;
-  color: var(--tam-c);
+  color: color-mix(in srgb, var(--tam-c) 65%, var(--ui-tam-ink));
 }
 .ui-tam__cstat svg {
   width: 11px;

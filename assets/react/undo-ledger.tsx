@@ -182,7 +182,7 @@ const ALGL_CSS = `
 }
 .ui-algl__row--lit::before, .ui-algl__row--up::before { opacity: 1; }
 .ui-algl__row--undone .ui-algl__action { text-decoration: line-through; color: var(--ui-algl-muted); }
-.ui-algl__row--undone { opacity: 0.62; }
+.ui-algl__row--undone :is(.ui-algl__icon, .ui-algl__main) { opacity: 0.62; }
 .ui-algl__icon {
   display: grid;
   place-items: center;

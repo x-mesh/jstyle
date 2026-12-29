@@ -35,7 +35,7 @@ export default function Demo() {
       comments={comments}
       onResolveComment={(one) => setComments((now) => now.filter((c) => c.id !== one.id))}
       formatCost={(won) => `${won.toLocaleString("ko-KR")}원`}
-      labels={{ present: "문서에 있는 에이전트", follow: "따라가기:", following: "따라가는 중:", away: "문서에 없음", typing: "입력 중", accept: "반영", reject: "거절", acceptAll: "모두 반영", stale: "그사이 글이 바뀜", resolve: "해결", close: "닫기", comment: (name) => `${name}의 댓글`, replace: (before, after) => `“${before}”을(를) “${after}”(으)로` }}
+      labels={{ present: "문서에 있는 에이전트", follow: "따라가기:", following: "따라가는 중:", away: "문서에 없음", typing: "입력 중", accept: "반영", reject: "거절", acceptAll: "모두 반영", stale: "그사이 글이 바뀜", resolve: "해결", close: "닫기", comment: (name) => `${name}의 댓글`, replace: (before, after) => `“${before}” 대신 “${after}”` }}
     />
   );
 }

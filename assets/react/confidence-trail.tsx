@@ -169,18 +169,14 @@ export function ConfidenceTrail({
     return { s, prev };
   });
 
-  const W = 300;
   const H = 76;
-  const PADX = 10;
   const PADY = 10;
   const pts: { b: number; last: boolean }[] = [
     { b: prior, last: false },
     ...read.map((s, i) => ({ b: s.belief as number, last: i === read.length - 1 })),
   ];
-  const px = (i: number) =>
-    pts.length === 1 ? W / 2 : PADX + (i * (W - PADX * 2)) / (pts.length - 1);
+  const px = (i: number) => (pts.length === 1 ? "50%" : `${(2 + (i * 96) / (pts.length - 1)).toFixed(2)}%`);
   const py = (b: number) => PADY + (1 - clamp(b) / 100) * (H - PADY * 2);
-  const path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${px(i).toFixed(1)},${py(p.b).toFixed(1)}`).join(" ");
 
   return (
     <div className={cn("ui-bt", className)}>
@@ -207,9 +203,11 @@ export function ConfidenceTrail({
             <span>{words.yes}</span>
             <span>{words.no}</span>
           </div>
-          <svg className="ui-bt__line" viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={[words.title, question ?? a.name].filter(Boolean).join(": ")}>
-            <line x1={PADX} x2={W - PADX} y1={py(50)} y2={py(50)} stroke="var(--ui-bt-border)" strokeDasharray="3 3" />
-            <path d={path} fill="none" stroke="var(--ui-bt-muted)" strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" opacity={0.7} />
+          <svg className="ui-bt__line" width="100%" height={H} role="img" aria-label={[words.title, question ?? a.name].filter(Boolean).join(": ")}>
+            <line x1="2%" x2="98%" y1={py(50)} y2={py(50)} stroke="var(--ui-bt-border)" strokeDasharray="3 3" />
+            {pts.slice(1).map((p, i) => (
+              <line key={i} x1={px(i)} y1={py(pts[i].b)} x2={px(i + 1)} y2={py(p.b)} stroke="var(--ui-bt-muted)" strokeWidth={1.5} strokeLinecap="round" opacity={0.7} />
+            ))}
             {pts.map((p, i) => (
               <circle
                 key={i}

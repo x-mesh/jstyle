@@ -80,6 +80,8 @@ export type TypingAnswerLabels = {
   dismiss: string;
   retry: string;
   copy: string;
+  copied: string;
+  copyFailed: string;
   regenerate: string;
 };
 
@@ -99,6 +101,8 @@ const LABELS: TypingAnswerLabels = {
   dismiss: "Dismiss answer",
   retry: "Retry",
   copy: "Copy",
+  copied: "Copied",
+  copyFailed: "Could not copy",
   regenerate: "Regenerate",
 };
 
@@ -327,8 +331,16 @@ export function TypingAnswer({
     fadeTimer.current = window.setTimeout(() => onDismiss?.(), 420);
   };
 
+  const [copied, setCopied] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (copied === null) return;
+    const timer = window.setTimeout(() => setCopied(null), 1600);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
   const copy = () => {
-    if (navigator.clipboard != null) navigator.clipboard.writeText(text).catch(() => {});
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(text))
+      .then(() => setCopied(true), () => setCopied(false));
     onCopy?.(text);
   };
 
@@ -434,7 +446,7 @@ export function TypingAnswer({
               <>
                 {onCopy && (
                   <button type="button" className="ui-rst__btn" onClick={copy}>
-                    <Copy size={10} aria-hidden="true" /> {words.copy}
+                    <Copy size={10} aria-hidden="true" /> {copied === null ? words.copy : copied ? words.copied : words.copyFailed}
                   </button>
                 )}
                 {onRegenerate && (

@@ -118,7 +118,7 @@ const AIA_CSS = `
   font: inherit; font-size: 12px; font-weight: 650; line-height: 1; vertical-align: 2px; cursor: pointer; }
 .ui-aia .ui-aia__cite:hover, .ui-aia .ui-aia__cite:focus-visible { background: color-mix(in srgb, var(--ui-aia-focus) 26%, transparent);
   outline: none; }
-.ui-aia__pop { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 20;
+.ui-aia__pop { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; z-index: 20;
   display: flex; flex-direction: column; gap: 3px; width: 260px; padding: 10px 12px; border: 1px solid var(--ui-aia-border);
   border-radius: var(--jk-radius, 10px); background: var(--ui-aia-surface); box-shadow: 0 8px 24px color-mix(in srgb, var(--ui-aia-ink) 14%, transparent);
   animation: ui-aia-in 140ms ease; }
@@ -188,6 +188,7 @@ export type RichAnswerProps = {
 export type RichAnswerLabels = {
   copy: string;
   copied: string;
+  copyFailed: string;
   regenerate: string;
   stop: string;
   helpful: string;
@@ -202,6 +203,7 @@ export type RichAnswerLabels = {
 const LABELS: RichAnswerLabels = {
   copy: "Copy",
   copied: "Copied",
+  copyFailed: "Could not copy",
   regenerate: "Regenerate",
   stop: "Stop",
   helpful: "Helpful",
@@ -393,7 +395,7 @@ export function RichAnswer({
     [reveal.visible, reveal.done, streaming],
   );
   const [preview, setPreview] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<boolean | null>(null);
   const [vote, setVote] = useState<AnswerFeedback | null>(null);
   const [reason, setReason] = useState<string | null>(null);
   const [reasonOpen, setReasonOpen] = useState(false);
@@ -415,14 +417,12 @@ export function RichAnswer({
   const handleCopy = async () => {
     const copy = answerToText(answer, sources, text.sources);
     onCopy?.(copy);
-    try {
-      await navigator.clipboard.writeText(copy);
-    } catch {
-      return;
-    }
-    setCopied(true);
+    const ok = await Promise.resolve()
+      .then(() => navigator.clipboard.writeText(copy))
+      .then(() => true, () => false);
+    setCopied(ok);
     window.clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setCopied(false), 1600);
+    copyTimer.current = window.setTimeout(() => setCopied(null), 1600);
   };
 
   const pick = (value: AnswerFeedback) => {
@@ -472,7 +472,7 @@ export function RichAnswer({
         <div className="ui-aia__toolbar">
           <button type="button" className="ui-aia__tool" onClick={handleCopy}>
             {copied ? <Check className="ui-aia__tool-icon" aria-hidden="true" /> : <Copy className="ui-aia__tool-icon" aria-hidden="true" />}
-            {copied ? text.copied : text.copy}
+            {copied === null ? text.copy : copied ? text.copied : text.copyFailed}
           </button>
           {onRegenerate ? (
             <button type="button" className="ui-aia__tool" onClick={onRegenerate}>

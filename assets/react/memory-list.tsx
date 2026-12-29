@@ -120,7 +120,8 @@ const MP_CSS = `
   border-color: transparent; color: var(--ui-mpnl-focus);
   background: var(--ui-mpnl-tint); font-weight: 650;
 }
-.ui-mpnl__list { display: flex; flex-direction: column; gap: 9px; overflow-y: auto; }
+/* The scroll box clips focus rings, so it reaches 3px past its content. */
+.ui-mpnl__list { display: flex; flex-direction: column; gap: 9px; margin: -3px; padding: 3px; overflow-y: auto; }
 .ui-mpnl__group { display: flex; flex-direction: column; gap: 5px; }
 .ui-mpnl__gh {
   font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em;

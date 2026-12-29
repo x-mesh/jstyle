@@ -396,18 +396,19 @@ const MF_CSS = `
 }
 
 .ui-mf__models {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .ui-mf__model {
-  display: flex;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 10px;
   padding: 8px 10px;
   border: 1px solid var(--ui-mf-border);
   border-radius: calc(var(--jk-radius-l, 12px) - 4px);

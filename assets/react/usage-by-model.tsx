@@ -157,7 +157,7 @@ export function UsageByModel({
       <span
         className={cn(
           "ui-mu__delta",
-          up ? "ui-mu__delta--up" : "ui-mu__delta--down",
+          (metric === "cost" ? pct <= 0 : up) ? "ui-mu__delta--good" : "ui-mu__delta--bad",
         )}
       >
         <Icon size={13} aria-hidden="true" />
@@ -413,8 +413,8 @@ const MU_CSS = `
   font-size: 13px;
   font-weight: 550;
 }
-.ui-mu__delta--up { color: var(--ui-mu-green); }
-.ui-mu__delta--down { color: var(--ui-mu-red); }
+.ui-mu__delta--good { color: var(--ui-mu-green); }
+.ui-mu__delta--bad { color: var(--ui-mu-red); }
 .ui-mu__switch {
   display: inline-flex;
   gap: 2px;
@@ -565,7 +565,8 @@ const MU_CSS = `
   font-weight: 550;
 }
 .ui-mu__card-pct {
-  width: 34px;
+  flex: none;
+  width: 40px;
   text-align: right;
   color: var(--ui-mu-muted);
 }

@@ -56,6 +56,8 @@ const LR_PAD_T = 10;
 const LR_PAD_B = 18;
 const LR_SLOT = 24;
 const LR_BAR_W = 11;
+/** A narrower slot cannot hold the centered value of the last bar. */
+const LR_NOW_W = 48;
 
 type LrGeom = {
   w: number;
@@ -284,7 +286,8 @@ export function ResponseTimes({
                 {now && (
                   <text
                     className="ui-lr__nowval"
-                    x={g.cx(i)}
+                    x={g.slot < LR_NOW_W ? g.w - 2 : g.cx(i)}
+                    style={g.slot < LR_NOW_W ? { textAnchor: "end" } : undefined}
                     y={top - 5}
                   >
                     {words.time(p.p95)}

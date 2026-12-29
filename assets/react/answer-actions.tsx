@@ -270,21 +270,28 @@ export function AnswerActions({
 
   /* ----- Copy ----- */
   const [copied, setCopied] = useState(0);
+  const [copyFailed, setCopyFailed] = useState(0);
   useEffect(() => {
-    if (!copied) return;
-    const t = window.setTimeout(() => setCopied(0), 1600);
+    if (!copied && !copyFailed) return;
+    const t = window.setTimeout(() => {
+      setCopied(0);
+      setCopyFailed(0);
+    }, 1600);
     return () => window.clearTimeout(t);
-  }, [copied]);
+  }, [copied, copyFailed]);
   const copy = async () => {
     onCopy?.(text);
     if (text !== undefined) {
       try {
         await navigator.clipboard.writeText(text);
       } catch {
+        setCopied(0);
+        setCopyFailed(Date.now());
         announce(words.copyFailed);
         return;
       }
     }
+    setCopyFailed(0);
     setCopied(Date.now());
     announce(words.copied);
   };
@@ -363,7 +370,7 @@ export function AnswerActions({
     onSpeak?.(next);
   };
 
-  const active = Boolean(copied) || panel || playing || regenerating;
+  const active = Boolean(copied || copyFailed) || panel || playing || regenerating;
 
   /* ----- One button with its tooltip ----- */
   const button = (o: {
@@ -403,11 +410,11 @@ export function AnswerActions({
     if (key === "copy")
       return button({
         key: "copy",
-        tip: copied ? words.copied : words.copy,
+        tip: copyFailed ? words.copyFailed : copied ? words.copied : words.copy,
         labelText: copied ? words.copied : words.copy,
         onClick: copy,
-        flash: Boolean(copied),
-        extra: { "data-done": copied ? "" : undefined },
+        flash: Boolean(copied || copyFailed),
+        extra: { "data-done": copied ? "" : undefined, "data-failed": copyFailed ? "" : undefined },
         children: (
           <span className="ui-ma__icon ui-ma__morph">
             <span className="ui-ma__layer" data-on={copied ? undefined : ""}>
@@ -722,6 +729,8 @@ const MA_CSS = `
 .ui-ma__tip { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 3; display: block; width: max-content; padding: 3px 7px; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ma-ink); font-size: 12.5px; font-weight: 500; line-height: 16px; color: var(--ui-ma-surface); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 3px); transition: opacity 140ms ease, transform 200ms var(--ui-ma-ease); }
 .ui-ma__btn:focus-visible + .ui-ma__tip,
 .ui-ma__item[data-flash] .ui-ma__tip { opacity: 1; transform: translate(-50%, 0); transition-delay: 0ms; }
+/* The failure text is wider than the space left of the first button. */
+.ui-ma__item[data-flash] .ui-ma__btn[data-failed] + .ui-ma__tip { left: 0; transform: none; transition: opacity 140ms ease; }
 @media (hover: hover) {
   .ui-ma__item:hover .ui-ma__tip { opacity: 1; transform: translate(-50%, 0); transition-delay: 380ms; }
 }

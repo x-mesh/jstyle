@@ -128,6 +128,7 @@ const FLAME_CSS = `
   color: var(--ui-afl-ink);
   outline: none;
 }
+.ui-afl .ui-afl__search input:focus-visible { outline: none; }
 .ui-afl__search svg { color: var(--ui-afl-muted); }
 .ui-afl .ui-afl__clear { display: inline-flex; border: none; background: none; padding: 0; color: var(--ui-afl-muted); cursor: pointer; }
 .ui-afl__crumbs { display: flex; align-items: center; gap: 4px; padding: 7px 14px; border-bottom: 1px solid var(--ui-afl-border); flex-wrap: wrap; font-size: 12px; color: var(--ui-afl-muted); }
@@ -432,10 +433,11 @@ export function CallStackChart({
 
   const { rows, range } = layout(view, clock, metric);
   const searching = query.trim() !== "";
+  const drawn = new Set(rows.flatMap((row) => row.map((item) => item.node.id)));
   const hits = new Set<string>();
   const spans: [number, number][] = [];
   const collect = (node: FlameNode) => {
-    if (matchesQuery(node, query)) {
+    if (drawn.has(node.id) && matchesQuery(node, query)) {
       hits.add(node.id);
       spans.push([node.start, nodeEnd(node, clock)]);
     }

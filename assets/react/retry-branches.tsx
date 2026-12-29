@@ -177,7 +177,7 @@ const RWB_CSS = `
   border: 1.5px solid var(--ui-rwb-amber-fill); background: var(--ui-rwb-surface); border-radius: 1.5px; z-index: 2;
 }
 .ui-rwb__cplabel {
-  position: absolute; top: -14px; transform: translateX(-50%); font-size: 11px;
+  position: absolute; top: -20px; transform: translateX(-50%); font-size: 11px;
   color: var(--ui-rwb-amber); white-space: nowrap; z-index: 2;
 }
 .ui-rwb__result {

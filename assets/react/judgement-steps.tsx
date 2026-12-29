@@ -419,7 +419,7 @@ const css = `
 .ui-dpp__row { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; min-height: 18px; }
 .ui-dpp .ui-dpp__row dt { margin: 0; color: var(--ui-dpp-muted); font-weight: 400; }
 .ui-dpp .ui-dpp__row dd { min-width: 0; margin: 0; color: color-mix(in srgb, var(--ui-dpp-ink) 70%, var(--ui-dpp-surface)); overflow-wrap: anywhere; }
-.ui-dpp .ui-dpp__row .ui-dpp__answer { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ui-dpp-ink); font-weight: 550; }
+.ui-dpp .ui-dpp__row .ui-dpp__answer { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ui-dpp-ink); font-weight: 550; word-break: keep-all; }
 .ui-dpp .ui-dpp__row .ui-dpp__answer[data-missing] { color: var(--ui-dpp-amber); }
 .ui-dpp__answer > span:first-child { min-width: 0; }
 .ui-dpp__score { flex: none; margin: -1px 0; padding: 1px 6px; border-radius: var(--jk-radius-xs, 5px); background: var(--ui-dpp-tint); color: var(--ui-dpp-blue-text); font-size: 12.5px; font-variant-numeric: tabular-nums; }

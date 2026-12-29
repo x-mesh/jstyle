@@ -146,8 +146,8 @@ const FBC_CSS = `
   border: 1px solid var(--ui-fbc-border); border-radius: var(--jk-radius, 10px); background: var(--ui-fbc-surface);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.14); padding: 10px; text-align: left; cursor: default;
 }
-.ui-fbc__cardtitle { font-size: 13.5px; font-weight: 600; margin-bottom: 4px; }
-.ui-fbc__cardtext { font-size: 12px; color: var(--ui-fbc-muted); white-space: pre-wrap; margin-bottom: 6px; overflow-wrap: anywhere; }
+.ui-fbc__cardtitle { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 4px; }
+.ui-fbc__cardtext { display: block; font-size: 12px; color: var(--ui-fbc-muted); white-space: pre-wrap; margin-bottom: 6px; overflow-wrap: anywhere; }
 .ui-fbc__carddetail { font-size: 12px; color: var(--ui-fbc-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace; overflow-wrap: anywhere; }
 .ui-fbc__wire { display: flex; align-items: center; flex: none; width: 26px; }
 .ui-fbc__wline { height: 2px; width: 100%; background: var(--ui-fbc-border); }
@@ -183,7 +183,7 @@ const FBC_CSS = `
   border: 1px solid var(--ui-fbc-border); border-radius: var(--jk-radius, 10px); background: var(--ui-fbc-surface);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.14); padding: 10px; cursor: default; text-align: left;
 }
-.ui-fbc__ncardtitle { font-size: 13.5px; font-weight: 600; font-family: inherit; margin-bottom: 4px; }
+.ui-fbc__ncardtitle { display: block; font-size: 13.5px; font-weight: 600; font-family: inherit; margin-bottom: 4px; }
 .ui-fbc__ncardrow { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 1px 0; }
 .ui-fbc__ncardkey { color: var(--ui-fbc-muted); }
 .ui-fbc__note { font-size: 12px; color: var(--ui-fbc-muted); margin-top: 4px; overflow-wrap: anywhere; }
@@ -262,7 +262,7 @@ export function BackupModels({
 
   const endCard = (end: ChainEnd, kind: "req" | "res") =>
     card !== null && card.kind === kind ? (
-      <span className="ui-fbc__card">
+      <span className="ui-fbc__card" role="tooltip">
         <span className="ui-fbc__cardtitle">{end.name}</span>
         {end.text ? <span className="ui-fbc__cardtext">{end.text}</span> : null}
         {(end.details ?? []).map((d, i) => (
@@ -354,7 +354,7 @@ export function BackupModels({
                   <span className={cn("ui-fbc__ndot", `ui-fbc__ndot--${a.status}`)} aria-hidden="true" />
                 </span>
                 {card !== null && card.kind === "node" && card.id === a.id ? (
-                  <span className="ui-fbc__ncard">
+                  <span className="ui-fbc__ncard" role="tooltip">
                     <span className="ui-fbc__ncardtitle">{a.model}</span>
                     <div className="ui-fbc__ncardrow">
                       <span className="ui-fbc__ncardkey">{words.state}</span>

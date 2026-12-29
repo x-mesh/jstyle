@@ -213,8 +213,8 @@ const AWB_CSS = `
 .ui-awb__filemeta { margin-left: auto; font-size: 11px; color: var(--ui-awb-muted); flex: none; }
 .ui-awb .ui-awb__filemore { border: 0; background: none; font: inherit; font-size: 11px; color: var(--ui-awb-muted); padding: 3px 6px; cursor: pointer; }
 .ui-awb__earlier { padding-top: 4px; font-size: 11px; color: var(--ui-awb-muted); }
-.ui-awb__tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 7px; margin-top: 12px; }
-.ui-awb .ui-awb__tool { border: 1px solid var(--ui-awb-border); border-radius: var(--jk-radius, 10px); background: var(--ui-awb-surface); padding: 8px 9px; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.ui-awb__tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(120px, min(150px, 50% - 4px)), 1fr)); gap: 7px; margin-top: 12px; }
+.ui-awb .ui-awb__tool { border: 1px solid var(--ui-awb-border); border-radius: var(--jk-radius, 10px); background: var(--ui-awb-surface); display: flex; flex-direction: column; padding: 8px 9px; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .ui-awb .ui-awb__tool:hover { border-color: color-mix(in srgb, var(--ui-awb-muted) 45%, var(--ui-awb-border)); }
 .ui-awb .ui-awb__tool--open { border-color: color-mix(in srgb, var(--ui-awb-blue) 45%, var(--ui-awb-border)); }
 .ui-awb__toolrow { display: flex; align-items: center; gap: 6px; }

@@ -238,14 +238,14 @@ const PQ_CSS = `
 .ui-pq .ui-pq__btn--allow:hover { background: var(--ui-pq-primary-hover); border-color: transparent; }
 .ui-pq .ui-pq__btn--allowdanger { background: var(--ui-pq-danger); border-color: transparent; color: var(--ui-pq-surface); }
 .ui-pq .ui-pq__btn--allowdanger:hover { opacity: 0.9; border-color: transparent; }
-.ui-pq__fold { display: flex; align-items: center; gap: 8px; padding: 12px 16px; }
-.ui-pq__foldtext { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; }
+.ui-pq__fold { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; }
+.ui-pq__foldtext { display: flex; flex: 1 1 240px; align-items: center; gap: 8px; min-width: 0; font-size: 13px; }
 .ui-pq__foldstate { font-weight: 600; flex: none; }
 .ui-pq__foldstate--allow { color: var(--ui-pq-ok); }
 .ui-pq__foldstate--deny { color: var(--ui-pq-danger); }
 .ui-pq__foldwhat { color: var(--ui-pq-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-pq__left { flex: none; font-size: 12.5px; color: var(--ui-pq-muted); font-variant-numeric: tabular-nums; margin-left: auto; }
-.ui-pq__foldbtns { display: inline-flex; gap: 6px; flex: none; margin-left: 8px; }
+.ui-pq__foldbtns { display: inline-flex; gap: 6px; flex: none; margin-left: auto; }
 `;
 
 export function AccessRequest({

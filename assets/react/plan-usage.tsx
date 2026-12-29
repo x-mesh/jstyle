@@ -514,13 +514,14 @@ export function PlanUsage({
                     ? l.used.toFixed(l.decimals)
                     : num.format(l.used)
                   )}
-                  {l.unit ? ` ${l.unit}` : ""}
+                  {l.unit && unbounded ? ` ${l.unit}` : ""}
                   {" / "}
                   {unbounded
                     ? "∞"
                     : (l.decimals != null
                         ? (l.total as number).toFixed(l.decimals)
                         : num.format(l.total as number))}
+                  {l.unit && !unbounded ? ` ${l.unit}` : ""}
                 </span>
               </div>
             );

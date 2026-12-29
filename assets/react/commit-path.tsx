@@ -125,6 +125,20 @@ const DEFAULT_LABELS: CommitPathLabels = {
   landed: (who, message) => `${who} landed ${message}`,
 };
 
+function copyByHand(text: string): boolean {
+  const back = document.activeElement;
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.append(field);
+  field.select();
+  const copied = document.execCommand("copy");
+  field.remove();
+  if (back instanceof HTMLElement) back.focus({ preventScroll: true });
+  return copied;
+}
+
 function toMs(time: number | string | Date | undefined): number | null {
   if (time === undefined) return null;
   if (typeof time === "number") return time;
@@ -210,8 +224,11 @@ const CTR_CSS = `
 .ui-ctr__scroll { overflow-y: auto; padding: 10px 14px 14px; position: relative; }
 .ui-ctr__empty { font-size: 12.5px; color: var(--ui-ctr-muted); text-align: center; padding: 24px 0; }
 .ui-ctr__list { display: grid; gap: 2px; position: relative; }
-.ui-ctr__list::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px; background: color-mix(in srgb, var(--ui-ctr-blue) 28%, var(--ui-ctr-border)); border-radius: 2px; }
 .ui-ctr__row { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 6px 4px 6px 0; border-radius: var(--jk-radius-s, 8px); }
+.ui-ctr__row::before { content: ""; position: absolute; left: 9px; top: 0; bottom: -2px; width: 2px; background: color-mix(in srgb, var(--ui-ctr-blue) 28%, var(--ui-ctr-border)); }
+.ui-ctr__row:first-child::before { top: 10px; }
+.ui-ctr__list--whole > .ui-ctr__row:last-child::before { bottom: auto; height: 10px; }
+.ui-ctr__list--whole > .ui-ctr__row:only-child::before { display: none; }
 .ui-ctr__row:hover { background: var(--ui-ctr-soft); }
 .ui-ctr__row--dim { opacity: 0.55; }
 .ui-ctr .ui-ctr__mark { grid-column: 1; justify-self: center; width: 20px; height: 20px; margin-top: 2px; border-radius: var(--jk-radius-pill, 999px); border: 2px solid var(--ui-ctr-surface); background: var(--ui-ctr-soft); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--ui-ctr-muted); cursor: pointer; z-index: 1; }
@@ -238,8 +255,8 @@ const CTR_CSS = `
 .ui-ctr__committing { font-size: 11.5px; font-weight: 600; background: linear-gradient(90deg, var(--ui-ctr-muted) 40%, var(--ui-ctr-ink) 50%, var(--ui-ctr-muted) 60%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ctr-shimmer 1.4s linear infinite; }
 @keyframes ctr-shimmer { to { background-position: -200% 0; } }
 .ui-ctr .ui-ctr__chev { border: none; background: none; color: var(--ui-ctr-muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 4px 6px; border-radius: 5px; }
-.ui-ctr__chev span { display: block; transition: transform 0.15s ease; }
-.ui-ctr__chev--on span { transform: rotate(90deg); }
+.ui-ctr__chev svg { display: block; transition: transform 0.15s ease; }
+.ui-ctr__chev--on svg { transform: rotate(90deg); }
 .ui-ctr__open { grid-column: 2 / -1; display: grid; gap: 5px; padding: 6px 0 2px; animation: ctr-fade 0.2s ease; }
 @keyframes ctr-fade { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
 .ui-ctr__author { display: flex; align-items: center; gap: 6px; font-size: 12px; flex-wrap: wrap; }
@@ -256,13 +273,13 @@ const CTR_CSS = `
 .ui-ctr__diffs { display: flex; gap: 8px; font-size: 11.5px; font-weight: 700; }
 .ui-ctr__add { color: var(--ui-ctr-green); }
 .ui-ctr__del { color: var(--ui-ctr-red); }
-.ui-ctr__fold { display: grid; gap: 2px; margin-top: 2px; }
+.ui-ctr__fold { grid-column: 2 / -1; display: grid; gap: 2px; }
 .ui-ctr__sub { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 3px 0; }
 .ui-ctr__subdot { justify-self: center; width: 8px; height: 8px; border-radius: var(--jk-radius-pill, 999px); border: 2px solid var(--ui-ctr-surface); z-index: 1; }
 .ui-ctr__submsg { font-size: 12px; color: var(--ui-ctr-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-ctr__submeta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ui-ctr-muted); }
 .ui-ctr__subkind { font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 1px 5px; border-radius: 5px; }
-@media (prefers-reduced-motion: reduce) { .ui-ctr__spin, .ui-ctr__committing, .ui-ctr__open { animation: none; } .ui-ctr__chev span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ui-ctr__spin, .ui-ctr__committing, .ui-ctr__open { animation: none; } .ui-ctr__chev svg { transition: none; } }
 .ui-ctr__fade { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: linear-gradient(to top, var(--ui-ctr-surface), transparent); pointer-events: none; }
 `;
 
@@ -402,13 +419,16 @@ export function CommitPath({
   };
 
   const copyId = (id: string) => {
-    navigator.clipboard?.writeText(id).then(
-      () => {
-        setCopied(id);
-        window.setTimeout(() => setCopied(null), 1200);
-      },
-      () => undefined,
-    );
+    const done = () => {
+      setCopied(id);
+      window.setTimeout(() => setCopied(null), 1200);
+    };
+    // Pages served over plain http have no navigator.clipboard
+    if (!navigator.clipboard) {
+      if (copyByHand(id)) done();
+      return;
+    }
+    navigator.clipboard.writeText(id).then(done, () => undefined);
   };
 
   const colorOf = (c: TrailCommit) => c.author.color ?? CTR_PALETTE[Math.abs(hashOf(c.id)) % CTR_PALETTE.length] ?? "#3b82f6";
@@ -515,30 +535,6 @@ export function CommitPath({
               </span>
             </div>
           )}
-          {isExp && mergeKids.length > 0 && (
-            <div className="ui-ctr__fold">
-              {mergeKids.map((k) => (
-                <div key={k.id} className="ui-ctr__sub">
-                  <span className="ui-ctr__subdot" style={{ background: kindColor(k.kind ?? "", kinds) }} />
-                  <span className="ui-ctr__submsg">{k.message.trim() === "" ? labels.untitled : k.message}</span>
-                  <span className="ui-ctr__submeta">
-                    {k.kind !== undefined && (
-                      <span
-                        className="ui-ctr__subkind"
-                        style={{
-                          color: kindColor(k.kind, kinds),
-                          background: `color-mix(in srgb, ${kindColor(k.kind, kinds)} 14%, transparent)`,
-                        }}
-                      >
-                        {kindLabel(k.kind, kinds)}
-                      </span>
-                    )}
-                    {k.time !== undefined && <span>{timeText(k)}</span>}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
         <div className="ui-ctr__side">
           {c.kind !== undefined && (
@@ -569,6 +565,30 @@ export function CommitPath({
             </button>
           )}
         </div>
+        {isExp && mergeKids.length > 0 && (
+          <div className="ui-ctr__fold">
+            {mergeKids.map((k) => (
+              <div key={k.id} className="ui-ctr__sub">
+                <span className="ui-ctr__subdot" style={{ background: kindColor(k.kind ?? "", kinds) }} />
+                <span className="ui-ctr__submsg">{k.message.trim() === "" ? labels.untitled : k.message}</span>
+                <span className="ui-ctr__submeta">
+                  {k.kind !== undefined && (
+                    <span
+                      className="ui-ctr__subkind"
+                      style={{
+                        color: `color-mix(in srgb, ${kindColor(k.kind, kinds)} 55%, var(--ui-ctr-ink))`,
+                        background: `color-mix(in srgb, ${kindColor(k.kind, kinds)} 14%, transparent)`,
+                      }}
+                    >
+                      {kindLabel(k.kind, kinds)}
+                    </span>
+                  )}
+                  {k.time !== undefined && <span>{timeText(k)}</span>}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   };
@@ -607,7 +627,7 @@ export function CommitPath({
         {commits.length === 0 ? (
           <div className="ui-ctr__empty">{labels.empty}</div>
         ) : (
-          <div className="ui-ctr__list">{commits.map(row)}</div>
+          <div className={cn("ui-ctr__list", !hasMore && "ui-ctr__list--whole")}>{commits.map(row)}</div>
         )}
         {hasMore && <div className="ui-ctr__fade" />}
       </div>

@@ -23,7 +23,7 @@ export default function Demo() {
       agents={team}
       tools={[{ id: "shell", name: "터미널", description: "명령 실행" }, { id: "read", name: "파일 읽기", description: "작업 폴더 안에서만" }, { id: "ticket", name: "문의함", description: "문의 읽기" }, { id: "web", name: "웹 검색", description: "공개된 페이지" }]}
       onReplay={(call, input, tool, agent) =>
-        setTeam((now) => now.map((one) => (one.id !== agent.id ? one : { ...one, tools: one.tools.map((has) => (has.id !== tool.id ? has : { ...has, calls: [...(has.calls ?? []), { ...call, id: crypto.randomUUID(), input, status: "queued", at: undefined, duration: undefined, output: undefined, error: undefined }] })) })))
+        setTeam((now) => now.map((one) => (one.id !== agent.id ? one : { ...one, tools: one.tools.map((has) => (has.id !== tool.id ? has : { ...has, calls: [...(has.calls ?? []), { ...call, id: `${tool.id}-again-${has.calls?.length ?? 0}`, input, status: "queued", at: undefined, duration: undefined, output: undefined, error: undefined }] })) })))
       }
       labels={labels}
     />

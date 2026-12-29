@@ -498,6 +498,7 @@ const css = `
 .ui-cc__box { margin: -1px; padding: 14px 12px 10px; border: 1px solid var(--ui-cc-border); border-radius: var(--jk-radius-xl, 16px); background: var(--ui-cc-surface); transition: border-color 160ms; }
 .ui-cc__box:focus-within { border-color: var(--ui-cc-focus); }
 .ui-cc .ui-cc__area { display: block; width: 100%; min-height: 54px; margin: 0; padding: 0 4px; border: 0; background: none; box-shadow: none; color: var(--ui-cc-ink); font: inherit; font-size: 14px; line-height: 21px; resize: none; outline: none; }
+.ui-cc .ui-cc__area:focus-visible { outline: none; }
 .ui-cc .ui-cc__area::placeholder { color: var(--ui-cc-muted); opacity: 1; }
 .ui-cc p.ui-cc__dictation { display: flex; align-items: center; gap: 8px; margin: 2px 4px 8px; color: var(--ui-cc-muted); }
 .ui-cc__wave { flex: none; display: flex; align-items: center; gap: 2px; height: 14px; }

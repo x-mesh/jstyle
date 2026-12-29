@@ -207,7 +207,7 @@ const DLP_CSS = `
   display: inline-flex; align-items: center; justify-content: center;
 }
 .ui-dlp .ui-dlp__model-info:hover { background: var(--ui-dlp-border); }
-.ui-dlp__details { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 12px; margin-top: 8px; border-top: 1px dashed var(--ui-dlp-border); padding-top: 8px; }
+.ui-dlp__details { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 12px; margin: 8px 0; border-top: 1px dashed var(--ui-dlp-border); padding-top: 8px; }
 .ui-dlp__scores { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
 .ui-dlp__score { display: grid; grid-template-columns: 74px 1fr 34px; align-items: center; gap: 8px; font-size: 12px; }
 .ui-dlp__score-name { color: var(--ui-dlp-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -369,6 +369,7 @@ const TCLENS_CSS = `
 }
 .ui-tclens__phead {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   font-size: 12px;
@@ -378,6 +379,8 @@ const TCLENS_CSS = `
   color: var(--ui-tclens-muted);
   font-weight: 450;
 }
+.ui-tclens__plabel, .ui-tclens .ui-tclens__pclose { white-space: nowrap; }
+@media (max-width: 520px) { .ui-tclens__pspan { order: 1; flex-basis: 100%; } }
 .ui-tclens .ui-tclens__pclose {
   margin-left: auto;
   border: 0;
@@ -721,7 +724,7 @@ export function ToolStats({
       {winData && (
         <div className="ui-tclens__panel">
           <div className="ui-tclens__phead">
-            <span>{words.selected}</span>
+            <span className="ui-tclens__plabel">{words.selected}</span>
             <span className="ui-tclens__pspan">
               {tclensStamp(winData.from, tz, words.locale)} – {tclensStamp(winData.to, tz, words.locale)}
             </span>

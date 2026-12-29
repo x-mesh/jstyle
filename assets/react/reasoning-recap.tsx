@@ -218,7 +218,7 @@ const RS_CSS = `
   justify-content: center; font-size: 11px; font-weight: 700; color: white;
   border: 1.5px solid var(--ui-rs-surface); background: var(--ui-rs-blue);
 }
-.ui-rs__logo + .ui-rs__logo { margin-left: -6px; }
+.ui-rs__logo + .ui-rs__logo { margin-left: -4px; }
 .ui-rs .ui-rs__srccount {
   display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border: 0; background: none;
   font: inherit; font-size: 12px; font-weight: 650; color: var(--ui-rs-muted); padding: 0;
@@ -479,10 +479,10 @@ export function ReasoningRecap({
         )}
         {srcOpen && srcTotal > 0 && (
           <div className="ui-rs__section">
-            {sources.map((s) => (
+            {sources.map((s, i) => (
               <div key={s.name} className="ui-rs__src">
                 <span className="ui-rs__logo" aria-hidden="true"
-                  style={{ background: RS_PALETTE[rsHash(s.name) % RS_PALETTE.length] }}>
+                  style={{ background: RS_PALETTE[i % RS_PALETTE.length] }}>
                   {s.name.slice(0, 1).toUpperCase()}
                 </span>
                 {s.href ? (

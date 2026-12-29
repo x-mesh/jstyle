@@ -251,6 +251,7 @@ const TCN_CSS = `
   background: transparent;
   min-width: 130px;
 }
+.ui-tcn .ui-tcn__search input:focus-visible { outline: none; }
 .ui-tcn__search svg {
   color: var(--ui-tcn-muted);
   flex-shrink: 0;
@@ -614,6 +615,8 @@ export function CallNetwork({
     </button>
   );
 
+  const unfiltered = kindSel === null && statusSel === null && q.trim() === "";
+
   return (
     <div className={cn("ui-tcn", className)}>
       <style href="ui-tcn" precedence="default">
@@ -624,9 +627,13 @@ export function CallNetwork({
         <button
           type="button"
           className="ui-tcn__chip"
-          data-sel={kindSel === null ? "" : undefined}
-          aria-pressed={kindSel === null}
-          onClick={() => setKindSel(null)}
+          data-sel={unfiltered ? "" : undefined}
+          aria-pressed={unfiltered}
+          onClick={() => {
+            setKindSel(null);
+            setStatusSel(null);
+            setQ("");
+          }}
         >
           {words.all}
         </button>

@@ -94,8 +94,8 @@ const PV_CSS = `
 @keyframes pv-shimmer { to { background-position: -220% 0; } }
 @media (max-width: 520px) { .ui-pv { --ui-pv-label: 104px; } }
 @media (prefers-reduced-motion: reduce) { .ui-pv__bar--run { animation: none; } }
-.ui-pv__num { position: absolute; top: 4.5px; font-size: 11.5px; color: var(--ui-pv-muted); white-space: nowrap; }
-.ui-pv__finalline { position: absolute; top: -1px; bottom: -1px; border-left: 1.5px dashed color-mix(in srgb, var(--ui-pv-amber) 65%, transparent); }
+.ui-pv__num { position: absolute; top: 0; line-height: 22px; font-size: 11.5px; background: var(--ui-pv-surface); color: var(--ui-pv-muted); white-space: nowrap; }
+.ui-pv__finalline { position: absolute; top: -1px; bottom: 20px; border-left: 1.5px dashed color-mix(in srgb, var(--ui-pv-amber) 65%, transparent); }
 .ui-pv__axis { position: relative; height: 20px; margin: 0 var(--ui-pv-end) 0 calc(var(--ui-pv-label) + 10px); border-top: 1px solid var(--ui-pv-border); }
 .ui-pv__tick { position: absolute; top: 4px; font-size: 11px; color: var(--ui-pv-muted); transform: translateX(-50%); white-space: nowrap; }
 .ui-pv__tick::before { content: ""; position: absolute; top: -5px; left: 50%; height: 4px; border-left: 1px solid var(--ui-pv-border); }
@@ -180,7 +180,10 @@ export function PlanCheck({
             const aEnd = actualEnd(s);
             const running = s.start != null && s.end == null;
             const waiting = s.start == null && s.end == null;
-            const over = aEnd != null && aEnd > (planEnd.get(s.id) ?? 0);
+            const ghostEnd = planEnd.get(s.id) ?? 0;
+            const barEnd = aEnd ?? now;
+            const numAt = (planStart.get(s.id) ?? 0) <= barEnd ? Math.max(barEnd, ghostEnd) : barEnd;
+            const over = aEnd != null && aEnd > ghostEnd;
             return (
               <div key={s.id} className="ui-pv__row">
                 <div className="ui-pv__label">
@@ -200,7 +203,7 @@ export function PlanCheck({
                   )}
                   {!waiting && (
                     <span className="ui-pv__num"
-                      style={{ left: `calc(${pct(aEnd ?? now)} + 6px)` }}>
+                      style={{ left: `calc(${pct(numAt)} + 6px)` }}>
                       {words.time(aEnd ?? now)}
                     </span>
                   )}

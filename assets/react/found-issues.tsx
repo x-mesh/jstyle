@@ -112,7 +112,8 @@ const FINDINGS_CSS = `
 .ui-afg__who { flex: 1; min-width: 0; }
 .ui-afg__name { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-afg__step { font-size: 12px; color: var(--ui-afg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-afg__name, .ui-afg__who > .ui-afg__step { display: block; }
+.ui-afg__name { display: block; }
+.ui-afg__who > .ui-afg__step { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
 .ui-afg__prog { width: 90px; flex: 0 1 90px; min-width: 40px; }
 .ui-afg__feed { border-top: 1px solid var(--ui-afg-border); }
 .ui-afg__track, .ui-afg__fill { display: block; }

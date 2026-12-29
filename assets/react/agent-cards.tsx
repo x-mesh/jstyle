@@ -114,15 +114,16 @@ const FLEET_CSS = `
 .ui-fl__cards { flex: 999 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; }
 .ui-fl__treepanel { flex: 1 1 340px; min-width: 0; box-shadow: -1px -1px 0 var(--ui-fl-border); background: var(--ui-fl-soft); padding: 12px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
 .ui-fl__treewrap { position: relative; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
-.ui-fl__treewrap::before {
+.ui-fl__treewrap > div::before {
   content: "";
   position: absolute;
-  left: 6px;
+  left: -12px;
   top: -8px;
-  bottom: 14px;
+  bottom: 0;
   width: 1px;
   background: var(--ui-fl-border);
 }
+.ui-fl__treewrap > div:last-child::before { bottom: auto; height: 29px; }
 .ui-fl__connector {
   position: absolute;
   left: -12px;

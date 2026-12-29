@@ -308,7 +308,7 @@ const WRT_CSS = `
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.ui-wrt__now { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--ui-wrt-red-fill); }
+.ui-wrt__now { position: absolute; top: 18px; bottom: 0; width: 1.5px; background: var(--ui-wrt-red-fill); }
 .ui-wrt__nowtag {
   position: absolute;
   top: 2px;
@@ -350,8 +350,7 @@ const WRT_CSS = `
 .ui-wrt__seg[data-status="pending"] { opacity: 0.4; }
 .ui-wrt__seg[data-status="running"] { opacity: 0.9; }
 .ui-wrt__seg[data-status="waiting"] {
-  outline: 1.5px dashed var(--ui-wrt-amber-fill);
-  outline-offset: 1px;
+  border: 1.5px dashed var(--ui-wrt-amber-fill);
 }
 .ui-wrt__seg[data-open] {
   border-top-right-radius: 2px;
@@ -359,13 +358,15 @@ const WRT_CSS = `
   -webkit-mask-image: linear-gradient(90deg, black 85%, transparent);
   mask-image: linear-gradient(90deg, black 85%, transparent);
 }
-.ui-wrt__row[data-sched] .ui-wrt__seg { opacity: 0.85; border-style: dashed; }
+.ui-wrt__row[data-sched] .ui-wrt__seg { opacity: 0.85; }
 .ui-wrt__empty { padding: 18px 14px; font-size: 12.5px; color: var(--ui-wrt-muted); }
 @container (max-width: 480px) {
   .ui-wrt__head { flex-wrap: wrap; gap: 4px 10px; }
   .ui-wrt__sum { order: 3; flex: 1 1 100%; }
   .ui-wrt__axis .ui-wrt__ticklabel:nth-child(even) { display: none; }
+  .ui-wrt__seg { padding: 0 3px; container-type: inline-size; }
 }
+@container (max-width: 30px) { .ui-wrt__segtxt { display: none; } }
 .ui-wrt__axis { position: relative; height: 16px; margin-left: var(--ui-wrt-label); }
 `;
 

@@ -223,7 +223,9 @@ const AOM_CSS = `
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 }
 .ui-aom .ui-aom__chip--open, .ui-aom .ui-aom__badge--open { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-aom-ink) 16%, transparent); }
-.ui-aom .ui-aom__chip--dim { opacity: 0.4; }
+/* Fades the content, not the box: a see-through box shows the curve behind the words. */
+.ui-aom .ui-aom__chip--dim { box-shadow: none; }
+.ui-aom .ui-aom__chip--dim > *, .ui-aom .ui-aom__badge--dim > * { opacity: 0.4; }
 .ui-aom .ui-aom__chip:focus-visible, .ui-aom .ui-aom__side:focus-visible, .ui-aom .ui-aom__linkconf:focus-visible, .ui-aom .ui-aom__cardclose:focus-visible {
   outline: 2px solid var(--ui-aom-focus);
   outline-offset: 2px;
@@ -268,10 +270,10 @@ const AOM_CSS = `
   outline: 2px solid var(--ui-aom-focus);
   outline-offset: 2px;
 }
-.ui-aom .ui-aom__badge--dim { opacity: 0.4; }
 .ui-aom .ui-aom__badge--high { border-color: var(--ui-aom-red-fill); color: var(--ui-aom-red); }
 .ui-aom .ui-aom__badge--medium { border-color: var(--ui-aom-amber-fill); color: var(--ui-aom-amber); }
 .ui-aom .ui-aom__badge--low { border-style: dashed; color: var(--ui-aom-muted); }
+.ui-aom .ui-aom__badge.ui-aom__badge--dim { border-color: color-mix(in srgb, currentColor 40%, var(--ui-aom-surface)); box-shadow: none; }
 .ui-aom__badgename { overflow: hidden; text-overflow: ellipsis; }
 .ui-aom__badgedot {
   flex: none;
@@ -320,8 +322,11 @@ const AOM_CSS = `
   gap: 8px;
 }
 .ui-aom__cardbadge {
-  display: inline-flex;
-  align-items: center;
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   padding: 2px 8px;
   border-radius: var(--jk-radius-pill, 999px);
   font-size: 11.5px;
@@ -330,9 +335,11 @@ const AOM_CSS = `
 .ui-aom__cardbadge--high { background: var(--ui-aom-red-tint); color: var(--ui-aom-red); }
 .ui-aom__cardbadge--medium { background: var(--ui-aom-amber-tint); color: var(--ui-aom-amber); }
 .ui-aom__cardbadge--low { background: var(--ui-aom-soft); color: var(--ui-aom-muted); }
-.ui-aom__cardtitle { font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+.ui-aom__cardtitle { min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; }
 .ui-aom .ui-aom__cardclose {
+  flex: none;
   margin-left: auto;
+  white-space: nowrap;
   border: 0;
   background: none;
   padding: 2px 6px;

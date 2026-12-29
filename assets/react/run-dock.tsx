@@ -201,6 +201,7 @@ const RNC_CSS = `
 .ui-rnc__ctxfill { display: block; height: 100%; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-rnc-ink); transition: width .3s; }
 .ui-rnc__ctxfill--hot { background: var(--ui-rnc-warn); }
 .ui-rnc__sep { width: 1px; height: 16px; background: var(--ui-rnc-line); flex: none; }
+@media (max-width: 520px) { .ui-rnc__sep { display: none; } }
 .ui-rnc__modes { display: inline-flex; padding: 2px; gap: 2px; border: 0; border-radius: var(--jk-radius-s, 8px); background: var(--ui-rnc-track); }
 .ui-rnc .ui-rnc__mode {
   font: inherit; font-size: 12.5px; font-weight: 600; min-height: 24px; padding: 0 10px;

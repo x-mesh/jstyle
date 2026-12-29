@@ -247,6 +247,50 @@ test("update reports an installer that fails or leaves this copy behind", { skip
   assert.match(moved.stderr, /check: jstyle doctor/);
 });
 
+test("install.sh installs for each agent on PATH and links the copy skills keeps for them", { skip: process.platform === "win32" && "install.sh needs bash" }, (t) => {
+  const tools = ["bash", "dirname", "grep", "ln", "mkdir", "cat"].map((name) => [name, spawnSync("which", [name], { encoding: "utf8" }).stdout.trim()]);
+  const install = (commands) => {
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), "jstyle-install-"));
+    t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+    const bin = path.join(home, "path");
+    fs.mkdirSync(bin);
+    for (const [name, target] of [["node", process.execPath], ...tools]) fs.symlinkSync(target, path.join(bin, name));
+    for (const name of commands) fs.writeFileSync(path.join(bin, name), "#!/bin/sh\n", { mode: 0o755 });
+    // Stands in for npx skills: records its arguments and puts a copy in both folders, so the link shows which one install.sh chose.
+    fs.writeFileSync(path.join(bin, "npx"), `#!${path.join(bin, "bash")}
+printf '%s\\n' "$@" > "$HOME/npx-args"
+for dir in .agents .claude; do
+  mkdir -p "$HOME/$dir/skills/jstyle/bin"
+  printf '#!/bin/sh\\n' > "$HOME/$dir/skills/jstyle/bin/jstyle.mjs"
+  "${process.execPath}" -e 'require("fs").chmodSync(process.argv[1], 0o755)' "$HOME/$dir/skills/jstyle/bin/jstyle.mjs"
+done
+`, { mode: 0o755 });
+    const run = spawnSync(path.join(bin, "bash"), [path.join(ROOT, "install.sh")], { encoding: "utf8", env: { HOME: home, PATH: bin } });
+    const argsFile = path.join(home, "npx-args");
+    const args = fs.existsSync(argsFile) ? fs.readFileSync(argsFile, "utf8").trim().split("\n") : null;
+    const link = path.join(home, ".local", "bin", "jstyle");
+    return { run, args, copy: fs.existsSync(link) ? path.relative(home, fs.readlinkSync(link)).split(path.sep)[0] : null };
+  };
+
+  for (const [commands, agents, copy] of [
+    [["claude"], ["claude-code"], ".claude"],
+    [["codex"], ["codex"], ".agents"],
+    [["agy"], ["antigravity-cli"], ".agents"],
+    [["claude", "agy"], ["claude-code", "antigravity-cli"], ".agents"],
+    [["claude", "codex", "agy"], ["claude-code", "codex", "antigravity-cli"], ".agents"],
+  ]) {
+    const result = install(commands);
+    assert.equal(result.run.status, 0, `${commands}: ${result.run.stderr}`);
+    assert.deepEqual(result.args.slice(result.args.indexOf("-a") + 1, -1), agents);
+    assert.equal(result.copy, copy, `${commands}`);
+  }
+
+  const none = install([]);
+  assert.equal(none.run.status, 1);
+  assert.equal(none.args, null);
+  assert.match(none.run.stderr, /claude, codex, agy가 모두 없습니다/);
+});
+
 test("update --force installs an older main", { skip: process.platform === "win32" && "install.sh needs bash" }, async (t) => {
   const root = installedCopy(t, "0.3.0");
   const cli = path.join(root, "bin", "jstyle.mjs");

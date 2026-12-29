@@ -11,7 +11,7 @@ usage() {
   cat <<EOF
 usage: install.sh [--help]
 
-PATH에 있는 에이전트(claude, codex)에 jstyle 스킬을 설치하고,
+PATH에 있는 에이전트(claude, codex, agy)에 jstyle 스킬을 설치하고,
 jstyle 명령을 \$JSTYLE_BIN_DIR(기본값 ~/.local/bin)에 연결합니다.
 다시 실행하면 최신 버전으로 업데이트합니다.
 EOF
@@ -41,16 +41,19 @@ if [ -n "$script_dir" ] && [ -f "$script_dir/SKILL.md" ] && grep -q '^name: jsty
 fi
 
 agents=()
+# skills keeps the copy in ~/.agents only for a universal agent such as codex or
+# agy; for claude-code alone it copies straight into ~/.claude/skills.
+SKILL_DIR="$HOME/.claude/skills/jstyle"
 command -v claude >/dev/null 2>&1 && agents+=(claude-code)
-command -v codex >/dev/null 2>&1 && agents+=(codex)
-[ "${#agents[@]}" -gt 0 ] || die "PATH에 claude나 codex가 없습니다. 다른 에이전트는 npx skills add $REPO -g 로 설치하세요"
-# skills keeps the copy in ~/.agents only for a universal agent such as codex;
-# for claude-code alone it copies straight into ~/.claude/skills.
 if command -v codex >/dev/null 2>&1; then
+  agents+=(codex)
   SKILL_DIR="$HOME/.agents/skills/jstyle"
-else
-  SKILL_DIR="$HOME/.claude/skills/jstyle"
 fi
+if command -v agy >/dev/null 2>&1; then
+  agents+=(antigravity-cli)
+  SKILL_DIR="$HOME/.agents/skills/jstyle"
+fi
+[ "${#agents[@]}" -gt 0 ] || die "PATH에 claude, codex, agy가 모두 없습니다. 다른 에이전트는 npx skills add $REPO -g 로 설치하세요"
 
 link="$BIN_DIR/jstyle"
 if [ -e "$link" ] && [ ! -L "$link" ]; then

@@ -128,7 +128,12 @@ test("a full redesign studies the past and records the decision", () => {
   assert.deepEqual(sectionNames(redesign), ["과거 찾기", "바꾼 이유와 요소 나누기", "시안 비교", "결정 기록"]);
   const text = fs.readFileSync(path.join(ROOT, redesign), "utf8");
   for (const marker of ["- 지킬 조건:", "- 버릴 것:", "- 새로 풀 것:", "이유 모름", '"baseline": true']) assert.ok(text.includes(marker), marker);
-  assert.ok(!/^\d+\. .*되살린/m.test(text), "a restored past must not be a required option");
+  const compare = text.split(/^## /m).find((section) => section.startsWith("시안 비교"));
+  const options = [...compare.matchAll(/^\d+\. (.+)$/gm)].map((m) => m[1]);
+  assert.equal(options.length, 2, "only the current screen and the new options are required");
+  assert.match(options[0], /^현재 화면/);
+  assert.match(options[1], /^새 안: .*셋/);
+  for (const rule of ["과거의 장점을 모은 안이나 지금 배치를 다듬은 안은 새 안으로 세지 않습니다", "화면의 주인공, 첫 조작, 정보를 읽는 순서", "480px"]) assert.ok(compare.includes(rule), rule);
 });
 
 test("a new product finishes the front before the backend", () => {

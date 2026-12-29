@@ -787,6 +787,9 @@ test("direct edits show in the draft, survive a rebuilt preview, undo and reach 
  bubble.querySelector('[data-save]').click();await sleep(100);
  const count=()=>document.querySelectorAll('#review .rv-group .n').length;
  document.querySelector('#undo-edit').click();out.undone=count();
+ // What was undone comes back, by the button and by the keys, and goes away again.
+ const z=shiftKey=>document.dispatchEvent(new KeyboardEvent('keydown',{key:shiftKey?'Z':'z',metaKey:true,shiftKey,bubbles:true,cancelable:true}));
+ document.querySelector('#redo-edit').click();out.redo=[count()];z(false);out.redo.push(count());z(true);out.redo.push(count(),document.querySelector('#redo-edit').disabled);z(false);
  // Without edits the board has no reason to keep this preview running, so it is turned on again.
  mode.value='always';mode.dispatchEvent(new Event('change'));await wait(()=>document.querySelectorAll('#grid .stage.ready iframe').length===2);await sleep(200);
  await click(100,20);out.afterUndo=picks.at(-1).element.text;
@@ -824,6 +827,7 @@ test("direct edits show in the draft, survive a rebuilt preview, undo and reach 
   assert.deepEqual(seen.second, ["Second", "rgb(10, 125, 75)", "12px", "rgb(221, 221, 221)", "button.go", false]);
   assert.deepEqual(seen.first, ["Start", "First", "Start"]);
   assert.equal(seen.undone, 0);
+  assert.deepEqual(seen.redo, [1, 0, 1, true]);
   assert.equal(seen.afterUndo, "First");
   assert.equal(seen.toast, ko.sent);
   assert.equal(await exit, 0);
@@ -833,6 +837,67 @@ test("direct edits show in the draft, survive a rebuilt preview, undo and reach 
   assert.equal(comment.element.path, "body > main > button:nth-of-type(1)");
   assert.deepEqual(comment.edits, [{ prop: "font-size", before: "16px", after: "14.5px" }]);
   assert.ok(!("scope" in comment));
+});
+
+test("one table gives the keys, the shortcut sheet, the command list and the hints", { skip: CHROME_SKIP("shortcut checks") }, async (t) => {
+  const f = new Fixture(t);
+  f.data.lang = "ko";
+  f.save();
+  f.build(true);
+  const ko = i18nTable().ko;
+  const probe = String.raw`<script>
+(async()=>{
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms)),T=${JSON.stringify(ko)};
+ const key=(key,more={})=>{const e=new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true,...more});document.dispatchEvent(e);return e.defaultPrevented;};
+ const commenting=()=>document.querySelector('#comment-mode').getAttribute('aria-pressed')==='true';
+ const sheet=()=>document.querySelector('#overlay').hidden?null:document.querySelector('#sheet').dataset.kind;
+ const rows=()=>[...document.querySelectorAll('#cmd-list .cmd-row span:first-child')].map(n=>n.textContent);
+ const out={};
+ // A Hangul layout reports its own letter, so the physical key decides.
+ key('\u314a',{code:'KeyC'});out.hangul=commenting();key('c',{code:'KeyC'});out.latin=commenting();
+ // Cmd+C is the browser's, not the comment key.
+ out.copyKept=[key('c',{metaKey:true}),commenting()];
+ key('?');out.sheet=sheet();out.listed=[...document.querySelectorAll('#sheet .keys-row')].map(r=>r.firstChild.textContent);
+ // An open sheet takes every key, so nothing under it fires.
+ key('c');key('f');key('p');out.under=[commenting(),sheet()];
+ key('Escape');out.closed=sheet();
+ key('k',{metaKey:true});out.palette=[sheet(),document.activeElement.className,rows().includes(T.cmdLoupe),rows().includes(T.cmdBoard)];
+ const input=document.querySelector('#sheet input');input.value=T.cmdLoupe;input.dispatchEvent(new Event('input'));out.found=rows();
+ key('Enter',{isComposing:true});out.composing=sheet();
+ key('Enter');await sleep(400);out.ran=[sheet(),document.querySelector('#loupe').hidden];
+ key('k',{ctrlKey:true});out.inLoupe=[rows().includes(T.cmdBoard),rows().includes(T.selectTitle)];
+ key('ArrowUp');out.wrapped=document.querySelector('#cmd-list [aria-selected=true] span').textContent;key('Escape');
+ key('Escape');await sleep(400);out.back=document.querySelector('#loupe').hidden;
+ // The hint takes the native title aside and shows the key from the same table.
+ const hover=n=>n.dispatchEvent(new PointerEvent('pointerover',{bubbles:true,pointerType:'mouse'})),tip=document.querySelector('#tip');
+ const theme=document.querySelector('#theme-toggle');hover(theme);out.title=[theme.title,theme.dataset.tip===theme.getAttribute('aria-label')];
+ const zoom=document.querySelector('#zoom-in');hover(zoom);await sleep(700);
+ out.tip=[tip.hidden,tip.textContent,zoom.getAttribute('aria-keyshortcuts'),document.querySelector('#open-commands').getAttribute('aria-keyshortcuts')];
+ const result=document.createElement('pre');result.id='keys-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</script>`;
+  writeText(f.output, f.page().replaceAll("</body></html>", () => probe + "</body></html>"));
+  const probed = f.runBrowserProbe("keys-result", "chrome-keys", asUri(f.output), "1400,900");
+  assert.equal(probed.status, 0, probed.stderr);
+  const seen = JSON.parse(probed.stdout);
+  assert.deepEqual([seen.hangul, seen.latin], [true, false]);
+  assert.deepEqual(seen.copyKept, [false, false]);
+  assert.equal(seen.sheet, "keys");
+  for (const label of [ko.cmdPalette, ko.commentMode, ko.editUndo, ko.editRedo, ko.zoomFit, ko.previous, ko.keysNudge]) assert.ok(seen.listed.includes(label), label);
+  assert.deepEqual(seen.under, [false, "keys"]);
+  assert.equal(seen.closed, null);
+  assert.deepEqual(seen.palette, ["palette", "cmd-input", true, false]);
+  assert.deepEqual(seen.found, [ko.cmdLoupe]);
+  assert.equal(seen.composing, "palette");
+  assert.deepEqual(seen.ran, [null, false]);
+  assert.deepEqual(seen.inLoupe, [true, true]);
+  assert.equal(seen.wrapped, ko.cmdOpenDraft.replace("{name}", () => seen.wrapped.replace(/ \S+$/u, "")));
+  assert.equal(seen.back, true);
+  assert.deepEqual(seen.title, ["", true]);
+  assert.equal(seen.tip[0], false);
+  assert.ok(seen.tip[1].startsWith(ko.zoomIn) && seen.tip[1].endsWith("+"), seen.tip[1]);
+  assert.match(seen.tip[3], /^(?:Meta|Control)\+K$/);
+  assert.equal(seen.tip[2], "+");
 });
 
 test("an element can be dragged anywhere in the draft and nudged by keys", { skip: CHROME_SKIP("drag checks") }, async (t) => {
@@ -1542,8 +1607,8 @@ test("shell secondary text meets body contrast", async (t) => {
     }
   }
   // jstyle's own tools redefine the tokens on a dark ground.
-  const toolRule = template.match(/:is\(\.bar,\.panel,\.dock,\.bubble\)\{([^}]*)\}/)[1];
-  const tool = Object.fromEntries(Array.from(toolRule.matchAll(/--(surface|raised|well|faint|soft|text|accent):(#[0-9a-f]{6})/g), (match) => [match[1], match[2]]));
+  const toolRule = template.match(/:is\(\.bar,\.panel,\.dock,\.bubble,\.sheet\)\{([^}]*)\}/)[1];
+  const tool = Object.fromEntries(Array.from(toolRule.matchAll(/--(surface|raised|well|faint|soft|text|accent|ring):(#[0-9a-f]{6})/g), (match) => [match[1], match[2]]));
   for (const text of ["faint", "soft", "text"]) {
     for (const ground of ["surface", "raised", "well"]) {
       await t.test(`tool text=${text} ground=${ground}`, () => {
@@ -1556,6 +1621,13 @@ test("shell secondary text meets body contrast", async (t) => {
     const [high, low] = [1, luminance(tool.accent)];
     assert.ok((high + 0.05) / (low + 0.05) >= 4.5, tool.accent);
   });
+  // A focus ring is a graphic, so it needs 3:1 against the surface it sits on.
+  for (const ground of ["surface", "raised", "well"]) {
+    await t.test(`tool focus ring ground=${ground}`, () => {
+      const [high, low] = [luminance(tool.ring), luminance(tool[ground])].sort((a, b) => b - a);
+      assert.ok((high + 0.05) / (low + 0.05) >= 3, `${tool.ring} on ${tool[ground]}`);
+    });
+  }
 });
 
 test("resource examples in text, comments and scripts stay unchanged", (t) => {

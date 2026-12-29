@@ -546,9 +546,16 @@
     if (href) hold(event, href);
   });
   addEventListener("keydown", (event) => {
-    if (!on || event.key !== "Escape") return;
-    swallow(event);
-    post({ type: "cancel" });
+    if (on && event.key === "Escape") {
+      swallow(event);
+      post({ type: "cancel" });
+      return;
+    }
+    // The explorer's command list opens from inside a draft too. Every other key stays with the draft.
+    if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.code === "KeyK") {
+      event.preventDefault();
+      post({ type: "command" });
+    }
   }, true);
   // While commenting, this frame takes the pointer, so board zoom gestures are handed to the explorer.
   addEventListener("wheel", (event) => {

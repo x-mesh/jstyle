@@ -29,7 +29,7 @@ const traceScript = [
   { id: "writer", parent: "root", name: "글쓰기 담당", kind: "subagent", start: 11400, end: 37000, detail: "Sonnet 5.6", icon: "burst" },
   { id: "voice", parent: "writer", name: "말투 안내 읽기", kind: "tool", start: 12000, end: 15600, detail: "문서함" },
   { id: "frames", parent: "writer", name: "가격 화면 시안 읽기", kind: "tool", start: 12300, end: 17400, detail: "디자인 도구" },
-  { id: "copy", parent: "writer", name: "요금제 문구 작성", kind: "llm", start: 18000, end: 36600, cost: 0.09, tokens: 26000, detail: "Sonnet 5.6" },
+  { id: "copy", parent: "writer", name: "요금제 문구 작성", kind: "llm", start: 18000, end: 35400, cost: 0.09, tokens: 26000, detail: "Sonnet 5.6" },
   { id: "coder", parent: "root", name: "개발 담당", kind: "subagent", start: 15600, end: 43500, detail: "Opus 5.6", icon: "hex" },
   { id: "branch", parent: "coder", name: "작업 브랜치 만들기", kind: "tool", start: 16200, end: 18300, detail: "저장소", icon: "code" },
   { id: "page", parent: "coder", name: "가격 페이지 작성", kind: "llm", start: 18600, end: 43000, cost: 0.2, tokens: 48000, detail: "Opus 5.6" },
@@ -63,7 +63,7 @@ function useTraceClock() {
 export default function Demo() {
   const now = useTraceClock();
   return (
-    <div style={{ width: "100%", minHeight: 660 }}>
+    <div style={{ width: "100%", minHeight: 540 }}>
       <SpanChart root={{ ...traceAt(now)[0], input: "금요일까지 새 가격 페이지 출시" }} now={now} labels={labels} />
     </div>
   );

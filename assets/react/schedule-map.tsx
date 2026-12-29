@@ -122,7 +122,7 @@ const LABELS: ScheduleMapLabels = {
 
 const ARM_CSS = `
 .ui-arm, .ui-arm * { box-sizing: border-box; }
-:where(.ui-arm :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-arm :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-arm {
   width: 100%;
@@ -164,12 +164,12 @@ const ARM_CSS = `
 .ui-arm__tray {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: 8px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--ui-arm-border);
 }
-.ui-arm__title { font-size: 15px; font-weight: 700; }
-.ui-arm__summary { font-size: 12px; color: var(--ui-arm-muted); }
+.ui-arm__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
+.ui-arm__summary { font-size: var(--jk-text-caption, 11px); color: var(--ui-arm-muted); }
 .ui-arm__months {
   position: relative;
   height: 22px;
@@ -179,7 +179,7 @@ const ARM_CSS = `
 .ui-arm__month {
   position: absolute;
   top: 4px;
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   color: var(--ui-arm-muted);
   text-transform: uppercase;
@@ -191,10 +191,10 @@ const ARM_CSS = `
   display: flex;
   align-items: stretch;
   width: 100%;
-  min-height: 44px;
+  min-height: 36px;
   border: 0;
   border-bottom: 1px solid var(--ui-arm-border);
-  padding: 0;
+  padding: 0 0;
   background: none;
   color: inherit;
   font-family: inherit;
@@ -210,15 +210,15 @@ const ARM_CSS = `
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: 5px;
+  padding: 4px 8px;
   border-right: 1px solid var(--ui-arm-border);
 }
 .ui-arm__pixel { flex: none; display: grid; grid-template: repeat(3, 4px) / repeat(3, 4px); gap: 1px; }
 .ui-arm__cell { border-radius: 1px; }
 .ui-arm__lname {
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 550;
   line-height: 1.3;
   display: -webkit-box;
@@ -297,27 +297,27 @@ const ARM_CSS = `
 }
 .ui-arm__card {
   border-bottom: 1px solid var(--ui-arm-border);
-  padding: 10px 12px;
+  padding: 7px 10px;
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px;
   background: color-mix(in srgb, var(--ui-arm-border) 22%, transparent);
 }
 .ui-arm__cardcol { display: flex; flex-direction: column; gap: 4px; max-width: 260px; }
 .ui-arm__cardlabel {
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   color: var(--ui-arm-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-.ui-arm__cardtext { font-size: 12px; }
+.ui-arm__cardtext { font-size: var(--jk-text-caption, 11px); }
 .ui-arm__badge {
   align-self: flex-start;
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   border-radius: var(--jk-radius-pill, 999px);
-  padding: 2px 8px;
+  padding: 2px 7px;
   color: var(--ui-arm-tone);
   background: color-mix(in srgb, var(--ui-arm-tone) 13%, transparent);
 }
@@ -327,17 +327,17 @@ const ARM_CSS = `
 .ui-arm__badge--waiting { --ui-arm-tone: var(--ui-arm-blue); }
 .ui-arm__badge--done { --ui-arm-tone: var(--ui-arm-muted); }
 .ui-arm__spark { display: block; }
-.ui-arm__ms { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
-.ui-arm__msitem { font-size: 12px; display: flex; gap: 6px; }
+.ui-arm__ms { list-style: none; margin: 0; padding: 0 0; display: flex; flex-direction: column; gap: 3px; }
+.ui-arm__msitem { font-size: var(--jk-text-caption, 11px); display: flex; gap: 5px; }
 .ui-arm__msat { color: var(--ui-arm-muted); font-variant-numeric: tabular-nums; }
 .ui-arm .ui-arm__act {
   align-self: flex-start;
   border: 1px solid var(--ui-arm-primary);
   background: none;
-  border-radius: var(--jk-radius-s, 8px);
-  min-height: 28px; padding: 0 10px;
+  border-radius: var(--jk-radius-xs, 6px);
+  min-height: 24px; padding: 0 8px;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
   cursor: pointer;
   color: inherit;

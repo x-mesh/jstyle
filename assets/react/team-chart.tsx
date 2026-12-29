@@ -105,7 +105,7 @@ function ToolTiles({ tools }: { tools: OrgTool[] }) {
 
 const AOC_CSS = `
 .ui-aoc, .ui-aoc * { box-sizing: border-box; }
-:where(.ui-aoc :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-aoc :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-aoc {
   width: 100%;
@@ -155,22 +155,22 @@ const AOC_CSS = `
 .ui-aoc__titlebar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
+  gap: 6px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--ui-aoc-border);
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
 }
 .ui-aoc__titlebar svg { color: var(--ui-aoc-muted); }
 .ui-aoc__count {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 500;
   color: var(--ui-aoc-muted);
 }
 .ui-aoc__scroll {
   overflow: auto;
-  padding: 24px 16px 28px;
+  padding: 24px 12px 28px;
 }
 .ui-aoc__tree {
   display: flex;
@@ -191,7 +191,7 @@ const AOC_CSS = `
 }
 .ui-aoc__kids {
   display: flex;
-  gap: 18px;
+  gap: 14px;
   padding-top: 22px;
   position: relative;
 }
@@ -233,9 +233,9 @@ const AOC_CSS = `
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   width: 176px;
-  padding: 10px 12px;
+  padding: 7px 10px;
   border: 1px solid var(--ui-aoc-border);
   border-radius: var(--jk-radius-l, 12px);
   background: var(--ui-aoc-surface);
@@ -249,33 +249,33 @@ const AOC_CSS = `
   border-color: var(--ui-aoc-amber-fill);
   box-shadow: none; background: var(--ui-aoc-hot);
 }
-.ui-aoc__top { display: flex; align-items: center; gap: 8px; }
+.ui-aoc__top { display: flex; align-items: center; gap: 6px; }
 .ui-aoc__av {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   flex: none;
   overflow: hidden;
   border-radius: var(--jk-radius-pill, 999px);
   background: var(--ui-aoc-blue-tint);
   color: var(--ui-aoc-blue);
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
 }
 .ui-aoc__av img { width: 100%; height: 100%; object-fit: cover; }
 .ui-aoc__av--agent { border-radius: var(--jk-radius-s, 8px); }
 .ui-aoc__id { display: flex; flex-direction: column; min-width: 0; }
 .ui-aoc__name {
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .ui-aoc__role {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-aoc-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -285,7 +285,7 @@ const AOC_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-aoc-muted);
 }
 .ui-aoc__modelmark {
@@ -297,11 +297,11 @@ const AOC_CSS = `
   border-radius: 4px;
   background: var(--ui-aoc-blue-tint);
   color: var(--ui-aoc-blue);
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 700;
 }
 .ui-aoc__task {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   line-height: 1.4;
   color: var(--ui-aoc-muted);
   display: -webkit-box;
@@ -312,7 +312,7 @@ const AOC_CSS = `
 .ui-aoc__foot {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 .ui-aoc__tools { display: inline-flex; gap: 3px; }
 .ui-aoc__tile {
@@ -324,7 +324,7 @@ const AOC_CSS = `
   border: 1px solid var(--ui-aoc-border);
   border-radius: 5px;
   background: var(--ui-aoc-surface);
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   color: var(--ui-aoc-muted);
 }
@@ -333,7 +333,7 @@ const AOC_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   color: var(--ui-aoc-muted);
 }
@@ -357,17 +357,17 @@ const AOC_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .ui-aoc__status--working .ui-aoc__dot { animation: none; }
 }
-.ui-aoc__ask { font-size: 12px; line-height: 1.4; padding-top: 6px; border-top: 1px solid var(--ui-aoc-border); overflow-wrap: anywhere; }
+.ui-aoc__ask { font-size: var(--jk-text-caption, 11px); line-height: 1.4; padding-top: 6px; border-top: 1px solid var(--ui-aoc-border); overflow-wrap: anywhere; }
 .ui-aoc__askfrom { font-weight: 600; }
-.ui-aoc__acts { display: flex; gap: 6px; }
+.ui-aoc__acts { display: flex; gap: 5px; }
 .ui-aoc .ui-aoc__act {
   flex: 1;
-  min-height: 28px; padding: 0 10px;
+  min-height: 24px; padding: 0 8px;
   border: 1px solid var(--ui-aoc-border);
-  border-radius: var(--jk-radius-s, 8px);
+  border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-aoc-surface);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   color: var(--ui-aoc-ink);
   cursor: pointer;

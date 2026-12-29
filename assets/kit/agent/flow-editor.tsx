@@ -37,5 +37,5 @@ export default function Demo() {
     for (const id of skippedOf(steps)) status[id] = "skipped";
     route.slice(0, at + 1).forEach((id, i) => { status[id] = i < at ? "done" : "running"; });
   }
-  return <FlowEditor name="문의 답장" height={580} steps={steps} onStepsChange={(next) => { setSteps(next); setAt(null); }} triggers={triggers} templates={templates} status={status} onRun={() => setAt(0)} onStop={() => setAt(null)} labels={labels} />;
+  return <FlowEditor name="문의 답장" height={510} steps={steps} onStepsChange={(next) => { setSteps(next); setAt(null); }} triggers={triggers} templates={templates} status={status} onRun={() => setAt(0)} onStop={() => setAt(null)} labels={labels} />;
 }

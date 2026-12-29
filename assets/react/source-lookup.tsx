@@ -73,7 +73,7 @@ function smpPixelRows(id: string, rows = 4) {
 
 const SMP_CSS = `
 .ui-smap, .ui-smap * { box-sizing: border-box; }
-:where(.ui-smap :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-smap :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-smap {
   width: 100%;
@@ -112,8 +112,8 @@ const SMP_CSS = `
 .ui-smap__head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: 8px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--ui-smap-border);
 }
 .ui-smap__mark {
@@ -140,17 +140,17 @@ const SMP_CSS = `
   background: var(--ui-smap-primary);
 }
 .ui-smap__modelname {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 .ui-smap__modelsub {
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-smap-muted);
 }
 .ui-smap__count {
   margin-left: auto;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-smap-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -168,7 +168,7 @@ const SMP_CSS = `
 .ui-smap__docs {
   display: flex;
   gap: 4px;
-  padding: 10px 12px 0;
+  padding: 7px 10px 0;
   overflow-x: auto;
 }
 .ui-smap .ui-smap__doctab {
@@ -177,12 +177,12 @@ const SMP_CSS = `
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   border-radius: var(--jk-radius-s, 8px) var(--jk-radius-s, 8px) 0 0;
   border: 1px solid transparent;
   border-bottom: none;
-  padding: 5px 10px;
+  padding: 4px 8px;
   color: var(--ui-smap-muted);
   background: transparent;
   cursor: pointer;
@@ -195,8 +195,8 @@ const SMP_CSS = `
 .ui-smap__srchead {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
+  gap: 6px;
+  padding: 7px 12px;
   border-bottom: 1px solid var(--ui-smap-border);
   background: color-mix(in srgb, var(--ui-smap-ink) 3%, transparent);
 }
@@ -208,14 +208,14 @@ const SMP_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 700;
   color: var(--ui-smap-blue);
   background: var(--ui-smap-blue-tint);
 }
 .ui-smap__srctitle {
   min-width: 0;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 650;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -224,13 +224,13 @@ const SMP_CSS = `
 .ui-smap__srcmeta {
   margin-left: auto;
   flex: none;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-smap-muted);
 }
 .ui-smap__text {
   position: relative;
-  padding: 14px;
-  font-size: 13.5px;
+  padding: 10px 12px;
+  font-size: var(--jk-text-small, 12.5px);
   line-height: 1.75;
   white-space: pre-wrap;
   overflow-y: auto;
@@ -251,11 +251,11 @@ const SMP_CSS = `
 .ui-smap__fieldshead {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
+  gap: 6px;
+  padding: 7px 12px;
   border-bottom: 1px solid var(--ui-smap-border);
   background: color-mix(in srgb, var(--ui-smap-ink) 3%, transparent);
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 650;
   color: var(--ui-smap-muted);
 }
@@ -263,7 +263,7 @@ const SMP_CSS = `
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px 10px;
+  padding: 6px 8px;
   overflow-y: auto;
   max-height: 380px;
 }
@@ -271,13 +271,13 @@ const SMP_CSS = `
   display: grid;
   grid-template-columns: minmax(70px, auto) 1fr auto;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
   text-align: left;
   border: 1px solid transparent;
   border-radius: var(--jk-radius-s, 8px);
   background: transparent;
-  padding: 7px 8px;
+  padding: 5px 7px;
   cursor: pointer;
   font: inherit;
   color: inherit;
@@ -295,7 +295,7 @@ const SMP_CSS = `
 }
 .ui-smap__flabel {
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -303,7 +303,7 @@ const SMP_CSS = `
 }
 .ui-smap__ftype {
   flex: none;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   color: var(--ui-smap-muted);
   border: 1px solid var(--ui-smap-border);
@@ -314,7 +314,7 @@ const SMP_CSS = `
 .ui-smap__fval {
   min-width: 0;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--jk-text-small, 12.5px);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -333,10 +333,10 @@ const SMP_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   border-radius: var(--jk-radius-pill, 999px);
-  padding: 2px 8px;
+  padding: 2px 7px;
   border: 1px dashed color-mix(in srgb, var(--ui-smap-ink) 30%, transparent);
   color: var(--ui-smap-muted);
   white-space: nowrap;
@@ -348,8 +348,8 @@ const SMP_CSS = `
 .ui-smap__skel {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 8px;
+  gap: 6px;
+  padding: 5px 7px;
 }
 .ui-smap__skelbar {
   flex: 1;
@@ -378,8 +378,8 @@ const SMP_CSS = `
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-smap-muted);
   padding: 2px 0 2px 2px;
   overflow: hidden;
@@ -392,7 +392,7 @@ const SMP_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 700;
   color: var(--ui-smap-surface);
   background: var(--ui-smap-muted);
@@ -412,10 +412,10 @@ const SMP_CSS = `
 .ui-smap__foot {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 14px;
+  gap: 5px;
+  padding: 6px 12px;
   border-top: 1px solid var(--ui-smap-border);
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-smap-muted);
   font-variant-numeric: tabular-nums;
 }

@@ -63,7 +63,7 @@ export interface MemoryListProps {
 
 const MP_CSS = `
 .ui-mpnl, .ui-mpnl * { box-sizing: border-box; }
-:where(.ui-mpnl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-mpnl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-mpnl {
   width: 100%;
@@ -89,18 +89,18 @@ const MP_CSS = `
   --ui-mpnl-tint: var(--jk-primary-tint, #233025);
 }
 .ui-mpnl {
-  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-mpnl-ink); font-size: 13px;
+  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-mpnl-ink); font-size: var(--jk-text-small, 12.5px);
 }
 .ui-mpnl__root {
-  display: flex; flex-direction: column; gap: 9px;
+  display: flex; flex-direction: column; gap: 7px;
   border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-l, 12px);
-  background: var(--ui-mpnl-surface); padding: 12px;
+  background: var(--ui-mpnl-surface); padding: 8px 10px;
 }
-.ui-mpnl__head { display: flex; align-items: center; gap: 8px; }
-.ui-mpnl__title { font-size: 15px; font-weight: 700; }
-.ui-mpnl__count { font-size: 12px; color: var(--ui-mpnl-muted); }
-.ui-mpnl__switch { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
-.ui-mpnl__switchlabel { font-size: 12px; color: var(--ui-mpnl-muted); }
+.ui-mpnl__head { display: flex; align-items: center; gap: 6px; }
+.ui-mpnl__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
+.ui-mpnl__count { font-size: var(--jk-text-caption, 11px); color: var(--ui-mpnl-muted); }
+.ui-mpnl__switch { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; }
+.ui-mpnl__switchlabel { font-size: var(--jk-text-caption, 11px); color: var(--ui-mpnl-muted); }
 .ui-mpnl .ui-mpnl__switchbtn {
   cursor: pointer; width: 34px; height: 20px; border-radius: var(--jk-radius-pill, 999px); border: 0;
   background: var(--ui-mpnl-border); padding: 2px; display: inline-flex;
@@ -111,7 +111,7 @@ const MP_CSS = `
 .ui-mpnl__filters { display: flex; flex-wrap: wrap; gap: 4px; }
 .ui-mpnl .ui-mpnl__chip {
   cursor: pointer; border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-pill, 999px);
-  padding: 2px 10px; font: inherit; font-size: 12px;
+  padding: 2px 8px; font: inherit; font-size: var(--jk-text-caption, 11px);
   background: transparent; color: var(--ui-mpnl-muted);
 }
 .ui-mpnl .ui-mpnl__chip:hover { border-color: var(--ui-mpnl-primary); color: var(--ui-mpnl-focus); }
@@ -121,22 +121,22 @@ const MP_CSS = `
   background: var(--ui-mpnl-tint); font-weight: 650;
 }
 /* The scroll box clips focus rings, so it reaches 3px past its content. */
-.ui-mpnl__list { display: flex; flex-direction: column; gap: 9px; margin: -3px; padding: 3px; overflow-y: auto; }
-.ui-mpnl__group { display: flex; flex-direction: column; gap: 5px; }
+.ui-mpnl__list { display: flex; flex-direction: column; gap: 7px; margin: -3px; padding: 3px; overflow-y: auto; }
+.ui-mpnl__group { display: flex; flex-direction: column; gap: 4px; }
 .ui-mpnl__gh {
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em;
+  font-size: var(--jk-text-caption, 11px); font-weight: 700; letter-spacing: 0.07em;
   text-transform: uppercase; color: var(--ui-mpnl-muted); padding: 1px 2px 0;
 }
 .ui-mpnl__item {
   display: flex; flex-direction: column; gap: 4px;
-  border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-s, 8px); padding: 7px 9px;
+  border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-s, 8px); padding: 5px 8px;
 }
 .ui-mpnl__item:focus-within { border-color: var(--ui-mpnl-focus); }
 .ui-mpnl__item--paused { border-style: dashed;  }
-.ui-mpnl__top { display: flex; align-items: flex-start; gap: 6px; }
+.ui-mpnl__top { display: flex; align-items: flex-start; gap: 5px; }
 .ui-mpnl .ui-mpnl__text {
   cursor: text; text-align: left; border: 0; background: transparent; font: inherit;
-  color: var(--ui-mpnl-ink); line-height: 1.4; flex: 1; padding: 0;
+  color: var(--ui-mpnl-ink); line-height: 1.4; flex: 1; padding: 0 0;
 }
 .ui-mpnl .ui-mpnl__text:hover { color: var(--ui-mpnl-focus); }
 .ui-mpnl__acts { display: inline-flex; gap: 1px; opacity: 0; transition: opacity 0.12s; }
@@ -151,33 +151,33 @@ const MP_CSS = `
 }
 .ui-mpnl .ui-mpnl__act:hover { color: var(--ui-mpnl-ink); background: color-mix(in srgb, var(--ui-mpnl-muted) 14%, transparent); }
 .ui-mpnl .ui-mpnl__act--danger:hover { color: var(--ui-mpnl-red); }
-.ui-mpnl__meta { display: flex; gap: 6px; font-size: 11.5px; color: var(--ui-mpnl-muted); }
-.ui-mpnl__edit { display: flex; flex-direction: column; gap: 5px; }
+.ui-mpnl__meta { display: flex; gap: 5px; font-size: var(--jk-text-caption, 11px); color: var(--ui-mpnl-muted); }
+.ui-mpnl__edit { display: flex; flex-direction: column; gap: 4px; }
 .ui-mpnl .ui-mpnl__editarea {
   width: 100%; font: inherit; color: var(--ui-mpnl-ink); line-height: 1.4;
-  border: 1px solid var(--ui-mpnl-primary); border-radius: var(--jk-radius-xs, 6px); padding: 5px 7px;
+  border: 1px solid var(--ui-mpnl-primary); border-radius: var(--jk-radius-xs, 6px); padding: 4px 6px;
   background: var(--ui-mpnl-surface); resize: vertical;
 }
 .ui-mpnl .ui-mpnl__editarea:focus { outline: 2px solid var(--ui-mpnl-focus); outline-offset: 1px; }
 .ui-mpnl__editacts { display: flex; gap: 4px; }
 .ui-mpnl .ui-mpnl__save, .ui-mpnl .ui-mpnl__cancel {
   cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
-  border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 10px;
-  font: inherit; font-size: 12.5px; background: transparent; color: var(--ui-mpnl-ink);
+  border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-xs, 6px); min-height: 24px; padding: 0 8px;
+  font: inherit; font-size: var(--jk-text-caption, 11px); background: transparent; color: var(--ui-mpnl-ink);
 }
 .ui-mpnl .ui-mpnl__save { border-color: var(--ui-mpnl-primary); color: var(--ui-mpnl-focus); font-weight: 600; }
 .ui-mpnl .ui-mpnl__save:hover { background: color-mix(in srgb, var(--ui-mpnl-primary) 10%, transparent); }
 .ui-mpnl .ui-mpnl__cancel:hover { border-color: var(--ui-mpnl-muted); }
 .ui-mpnl .ui-mpnl__newbtn {
-  cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-  border: 1px dashed var(--ui-mpnl-border); border-radius: var(--jk-radius-s, 8px); padding: 7px 9px;
-  font: inherit; font-size: 12.5px; background: transparent; color: var(--ui-mpnl-muted);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  border: 1px dashed var(--ui-mpnl-border); border-radius: var(--jk-radius-s, 8px); padding: 5px 8px;
+  font: inherit; font-size: var(--jk-text-caption, 11px); background: transparent; color: var(--ui-mpnl-muted);
 }
 .ui-mpnl .ui-mpnl__newbtn:hover { border-color: var(--ui-mpnl-primary); color: var(--ui-mpnl-focus); }
-.ui-mpnl__new { display: flex; flex-direction: column; gap: 5px; }
+.ui-mpnl__new { display: flex; flex-direction: column; gap: 4px; }
 .ui-mpnl .ui-mpnl__newinput, .ui-mpnl .ui-mpnl__newcat {
-  font: inherit; font-size: 12.5px; color: var(--ui-mpnl-ink);
-  border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-xs, 6px); padding: 5px 7px;
+  font: inherit; font-size: var(--jk-text-caption, 11px); color: var(--ui-mpnl-ink);
+  border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-xs, 6px); padding: 4px 6px;
   background: var(--ui-mpnl-surface);
 }
 .ui-mpnl .ui-mpnl__newinput { flex: 1; min-width: 0; }
@@ -185,28 +185,28 @@ const MP_CSS = `
 .ui-mpnl__newrow { display: flex; gap: 4px; }
 .ui-mpnl .ui-mpnl__add {
   cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
-  border: 1px solid var(--ui-mpnl-primary); border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 10px;
-  font: inherit; font-size: 12.5px; font-weight: 600;
+  border: 1px solid var(--ui-mpnl-primary); border-radius: var(--jk-radius-xs, 6px); min-height: 24px; padding: 0 8px;
+  font: inherit; font-size: var(--jk-text-caption, 11px); font-weight: 600;
   background: transparent; color: var(--ui-mpnl-focus);
 }
 .ui-mpnl .ui-mpnl__add:hover { background: color-mix(in srgb, var(--ui-mpnl-primary) 10%, transparent); }
 .ui-mpnl .ui-mpnl__add:disabled { opacity: 0.45; cursor: default; }
 .ui-mpnl__tray {
-  display: flex; align-items: center; gap: 7px; min-height: 26px;
+  display: flex; align-items: center; gap: 6px; min-height: 24px;
   border-top: 1px solid var(--ui-mpnl-border); padding-top: 8px;
 }
-.ui-mpnl__traymsg { font-size: 12px; color: var(--ui-mpnl-muted); flex: 1; }
+.ui-mpnl__traymsg { font-size: var(--jk-text-caption, 11px); color: var(--ui-mpnl-muted); flex: 1; }
 .ui-mpnl .ui-mpnl__undo {
   cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-  border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 10px;
-  font: inherit; font-size: 12.5px; font-weight: 600;
+  border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-xs, 6px); min-height: 24px; padding: 0 8px;
+  font: inherit; font-size: var(--jk-text-caption, 11px); font-weight: 600;
   background: transparent; color: var(--ui-mpnl-ink);
 }
 .ui-mpnl .ui-mpnl__undo:hover { border-color: var(--ui-mpnl-primary); color: var(--ui-mpnl-focus); }
 .ui-mpnl .ui-mpnl__action {
   cursor: pointer; margin-left: auto; display: inline-flex; align-items: center;
-  border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 10px;
-  font: inherit; font-size: 12.5px; background: transparent; color: var(--ui-mpnl-ink);
+  border: 1px solid var(--ui-mpnl-border); border-radius: var(--jk-radius-xs, 6px); min-height: 24px; padding: 0 8px;
+  font: inherit; font-size: var(--jk-text-caption, 11px); background: transparent; color: var(--ui-mpnl-ink);
 }
 .ui-mpnl .ui-mpnl__action:hover { border-color: var(--ui-mpnl-primary); color: var(--ui-mpnl-focus); }
 .ui-mpnl .ui-mpnl__item--paused .ui-mpnl__text { color: var(--ui-mpnl-muted); }

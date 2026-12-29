@@ -614,8 +614,8 @@ const css = `
   min-width: 0;
   color: var(--ui-tcl-ink);
   font-family: var(--jk-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
-  font-size: 13px;
-  line-height: 20px;
+  font-size: var(--jk-text-small, 12.5px);
+  line-height: 18px;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
@@ -643,10 +643,10 @@ const css = `
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  min-height: 44px;
-  padding: 0 14px;
+  min-height: 32px;
+  padding: 0 10px;
   border-radius: var(--jk-radius-l, 12px);
   cursor: pointer;
   transition: background-color 160ms ease, border-radius 0ms linear 380ms;
@@ -681,7 +681,7 @@ const css = `
   height: 16px;
   color: var(--ui-tcl-icon);
 }
-.ui-tcl__icon > svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ui-tcl__icon > svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
 .ui-tcl__main {
   display: flex;
@@ -696,7 +696,7 @@ const css = `
   overflow: hidden;
   color: var(--ui-tcl-strong);
   font-family: var(--ui-tcl-mono);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 500;
   letter-spacing: 0;
   text-overflow: ellipsis;
@@ -717,7 +717,7 @@ const css = `
   gap: 6px;
   flex: none;
   color: var(--ui-tcl-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   line-height: 16px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -764,9 +764,9 @@ const css = `
 .ui-tcl__clip { min-height: 0; overflow: hidden; }
 .ui-tcl__sections {
   display: grid;
-  gap: 14px;
-  padding: 12px 14px 14px;
-  border-top: 0.5px solid var(--ui-tcl-line);
+  gap: 8px;
+  padding: 8px 10px 10px;
+  border-top: 1px solid var(--ui-tcl-line);
 }
 
 .ui-tcl__section { display: grid; gap: 6px; min-width: 0; }
@@ -775,18 +775,16 @@ const css = `
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 28px;
+  min-height: 24px;
 }
 /* Tiny uppercase labels: "ARGUMENTS", "RESULT" */
 .ui-tcl__label {
   color: var(--ui-tcl-muted);
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   line-height: 16px;
   font-weight: 500;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
 }
-.ui-tcl__pending { margin: 0; color: var(--ui-tcl-muted); font-size: 12px; line-height: 16px; }
+.ui-tcl__pending { margin: 0; color: var(--ui-tcl-muted); font-size: var(--jk-text-caption, 11px); line-height: 16px; }
 
 /* Copy: a small white icon button with the card's hairline */
 .ui-tcl .ui-tcl__copy {
@@ -794,11 +792,10 @@ const css = `
   position: relative;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--jk-radius-xs, 6px);
-  background: var(--ui-tcl-card);
-  box-shadow: var(--ui-tcl-shadow);
+  background: none;
   color: var(--ui-tcl-icon);
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease;
@@ -824,15 +821,14 @@ const css = `
 .ui-tcl__code {
   position: relative;
   margin: 0;
-  padding: 10px 12px;
+  padding: 6px 10px;
   overflow: hidden;
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-tcl-code);
-  box-shadow: inset 0 0 0 0.5px var(--ui-tcl-line);
   color: var(--ui-tcl-muted);
   font-family: var(--ui-tcl-mono);
-  font-size: 12px;
-  line-height: 20px;
+  font-size: var(--jk-text-caption, 11px);
+  line-height: 17px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   tab-size: 2;
@@ -866,7 +862,7 @@ const css = `
   margin-left: -4px;
   border-radius: var(--jk-radius-xs, 6px);
   color: var(--ui-tcl-text);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   line-height: 16px;
   font-weight: 500;
   cursor: pointer;
@@ -878,13 +874,12 @@ const css = `
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 8px 8px 8px 12px;
+  min-height: 34px;
+  padding: 5px 6px 5px 10px;
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-tcl-red-bg);
-  box-shadow: inset 0 0 0 0.5px var(--ui-tcl-red-line);
 }
-.ui-tcl__error > .ui-tcl__err { flex: none; align-self: flex-start; width: 16px; height: 16px; margin-top: 6px; }
+.ui-tcl__error > .ui-tcl__err { flex: none; align-self: flex-start; width: 16px; height: 16px; margin-top: 4px; }
 .ui-tcl__error-text {
   flex: 1;
   min-width: 0;
@@ -894,7 +889,7 @@ const css = `
   overflow-y: auto;
   white-space: pre-line;
   color: var(--ui-tcl-red);
-  font-size: 13px;
+  font-size: var(--jk-text-small, 12.5px);
   line-height: 20px;
   overflow-wrap: anywhere;
 }
@@ -905,13 +900,13 @@ const css = `
   align-items: center;
   gap: 6px;
   flex: none;
-  height: 28px;
-  padding: 0 10px 0 6px;
+  height: 24px;
+  padding: 0 8px 0 6px;
   border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-tcl-card);
   box-shadow: var(--ui-tcl-shadow);
   color: var(--ui-tcl-strong);
-  font-size: 13px;
+  font-size: var(--jk-text-small, 12.5px);
   line-height: 20px;
   font-weight: 500;
   cursor: pointer;
@@ -930,7 +925,7 @@ const css = `
   gap: 8px;
   justify-self: start;
   max-width: 100%;
-  min-height: 32px;
+  min-height: 28px;
   margin-left: -6px;
   padding: 4px 10px 4px 6px;
   border-radius: var(--jk-radius-s, 8px);
@@ -940,8 +935,8 @@ const css = `
 }
 .ui-tcl-group__stack { display: flex; align-items: center; gap: 4px; flex: none; padding: 1px; }
 .ui-tcl-group__stack .ui-tcl__icon {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border: 1px solid var(--ui-tcl-border);
   border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-tcl-card);
@@ -967,7 +962,7 @@ const css = `
 .ui-tcl-group__label.ui-tcl__shine { color: var(--ui-tcl-muted); }
 .ui-tcl-group__failed { flex: none; color: var(--ui-tcl-red); }
 .ui-tcl-group__time { flex: none; color: var(--ui-tcl-faint); font-variant-numeric: tabular-nums; }
-.ui-tcl-group__list { display: grid; gap: 8px; padding: 6px 4px 4px; }
+.ui-tcl-group__list { display: grid; gap: 6px; padding: 4px; }
 .ui-tcl-group > .ui-tcl__body > .ui-tcl__clip { margin-inline: -4px; }
 
 /* A soft light sweeping over "Using tools…" */
@@ -1002,7 +997,7 @@ const css = `
 
 /* Touch screens: bigger tap targets */
 @media (pointer: coarse) {
-  .ui-tcl .ui-tcl__head { min-height: 52px; }
+  .ui-tcl .ui-tcl__head { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ui-tcl *,

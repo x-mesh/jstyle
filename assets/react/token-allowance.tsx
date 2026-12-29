@@ -61,7 +61,7 @@ function fmtTb(n: number) {
 
 const TB_CSS = `
 .ui-tb, .ui-tb * { box-sizing: border-box; }
-:where(.ui-tb :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-tb :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-tb {
   width: 100%;
@@ -85,8 +85,8 @@ const TB_CSS = `
 .ui-tb {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px 14px;
+  gap: 8px;
+  padding: 8px 12px 10px;
   border: 1px solid var(--ui-tb-border);
   border-radius: var(--jk-radius-l, 12px);
   background: var(--ui-tb-surface);
@@ -96,7 +96,7 @@ const TB_CSS = `
 .ui-tb__head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .ui-tb__icon {
   display: inline-flex;
@@ -107,16 +107,16 @@ const TB_CSS = `
   height: 15px;
 }
 .ui-tb__title {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 .ui-tb .ui-tb__act {
   margin-left: auto;
   font: inherit;
-  font-size: 12.5px;
-  min-height: 28px; padding: 0 12px;
-  border-radius: var(--jk-radius-s, 8px);
+  font-size: var(--jk-text-small, 12.5px);
+  min-height: 24px; padding: 0 10px;
+  border-radius: var(--jk-radius-xs, 6px);
   border: 1px solid var(--ui-tb-border);
   background: var(--ui-tb-surface);
   color: var(--ui-tb-ink);
@@ -146,7 +146,7 @@ const TB_CSS = `
   position: absolute;
   right: 0;
   bottom: 2px;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   color: var(--ui-tb-red);
 }
@@ -170,7 +170,7 @@ const TB_CSS = `
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
   color: var(--ui-tb-muted);
 }
 .ui-tb__over {
@@ -192,7 +192,7 @@ const TB_CSS = `
   position: absolute;
   right: 0;
   bottom: 2px;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tb-muted);
 }
 .ui-tb__ticks {
@@ -208,7 +208,7 @@ const TB_CSS = `
   left: 0;
   width: 38px;
   text-align: right;
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tb-muted);
   transform: translateY(-50%);
 }
@@ -216,14 +216,14 @@ const TB_CSS = `
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
-  font-size: 12px;
+  gap: 5px 8px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tb-muted);
 }
 .ui-tb__leg {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 .ui-tb__dot {
   width: 8px;
@@ -234,7 +234,7 @@ const TB_CSS = `
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 .ui-tb__avgsw {
   width: 10px;

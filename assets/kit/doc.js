@@ -115,6 +115,24 @@
   systemDark.addEventListener("change", () => { if (savedScheme() === "system") applyScheme("system"); });
   applyScheme(savedScheme());
 
+  // Agent pages only: scales the demos; the copied code keeps the small size.
+  const sizeGroup = document.querySelector("[data-doc-size-switch]");
+  if (sizeGroup) {
+    const root = document.documentElement;
+    const markSize = () => sizeGroup.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button.value === root.dataset.docSize)));
+    sizeGroup.addEventListener("click", (event) => {
+      const button = event.target.closest("button[value]");
+      if (!button) return;
+      const reading = [...document.querySelectorAll(".doc-section")].find((section) => section.getBoundingClientRect().bottom > 120);
+      const top = reading?.getBoundingClientRect().top;
+      root.dataset.docSize = button.value;
+      if (reading) scrollBy(0, reading.getBoundingClientRect().top - top);
+      try { localStorage.setItem("jk-doc-size", button.value); } catch { /* Private windows can block storage; the choice still applies to this visit. */ }
+      markSize();
+    });
+    markSize();
+  }
+
   const links = [...document.querySelectorAll(".doc-nav ol a")];
   const sections = links.map((link) => document.querySelector(link.hash));
   const nav = document.querySelector(".doc-nav > :is(ol, ul)");

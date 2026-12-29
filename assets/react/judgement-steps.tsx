@@ -104,7 +104,7 @@ const STEP_MS = 1400;
 const ACTION_MS = 3200;
 const REST_MS = 2400;
 const GAP = 72;
-const WIRE_Y = 78;
+const WIRE_Y = 72;
 
 const icon = (d: string) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -361,7 +361,7 @@ const css = `
   --ui-dpp-fill: color-mix(in srgb, var(--ui-dpp-ink) 4%, var(--ui-dpp-surface));
   --ui-dpp-tint: color-mix(in srgb, var(--ui-dpp-blue) 13%, var(--ui-dpp-surface));
   --ui-dpp-blue-text: color-mix(in srgb, var(--ui-dpp-blue) 80%, var(--ui-dpp-ink));
-  width: 100%; color: var(--ui-dpp-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: 13.5px; line-height: 18px;
+  width: 100%; color: var(--ui-dpp-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: var(--jk-text-small, 12.5px); line-height: 18px;
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-dpp {
   --ui-dpp-surface: var(--jk-surface, #1b1b1e);
@@ -375,9 +375,9 @@ const css = `
 }
 .ui-dpp *, .ui-dpp *::before, .ui-dpp *::after { box-sizing: border-box; }
 .ui-dpp__canvas { position: relative; padding: 4px; }
-.ui-dpp .ui-dpp__grid { display: grid; row-gap: 72px; margin: 0; padding: 0; list-style: none; }
+.ui-dpp .ui-dpp__grid { display: grid; row-gap: 56px; margin: 0; padding: 0; list-style: none; }
 .ui-dpp__card {
-  position: relative; display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 12px 6px 6px;
+  position: relative; display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 9px 5px 5px;
   border: 1px solid var(--ui-dpp-border); border-radius: var(--jk-radius-l, 14px); background: var(--ui-dpp-surface);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); transition: border-color 400ms;
 }
@@ -397,22 +397,22 @@ const css = `
 .ui-dpp__top { display: flex; align-items: center; gap: 10px; padding: 0 6px; }
 .ui-dpp__icon {
   flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--ui-dpp-border); border-radius: var(--jk-radius-xs, 8px);
-  background: var(--ui-dpp-surface); color: color-mix(in srgb, var(--ui-dpp-ink) 72%, var(--ui-dpp-surface)); font-size: 12.5px; font-weight: 600;
+  background: var(--ui-dpp-surface); color: color-mix(in srgb, var(--ui-dpp-ink) 72%, var(--ui-dpp-surface)); font-size: var(--jk-text-caption, 11px); font-weight: 600;
 }
 .ui-dpp__icon svg { display: block; width: 17px; height: 17px; }
 .ui-dpp__names { flex: 1; display: grid; min-width: 0; }
 .ui-dpp__name { font-weight: 550; overflow-wrap: anywhere; }
-.ui-dpp__sub { color: var(--ui-dpp-muted); font-size: 12.5px; line-height: 16px; overflow-wrap: anywhere; }
+.ui-dpp__sub { color: var(--ui-dpp-muted); font-size: var(--jk-text-caption, 11px); line-height: 16px; overflow-wrap: anywhere; }
 .ui-dpp__state { flex: none; display: grid; place-items: center; width: 16px; height: 16px; color: var(--ui-dpp-green); animation: ui-dpp-pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
 .ui-dpp__state svg { width: 15px; height: 15px; stroke-width: 2.6; }
 .ui-dpp__state[data-state="missing"] { color: var(--ui-dpp-amber); }
 .ui-dpp__state[data-state="running"] { width: 14px; height: 14px; border: 2px solid color-mix(in srgb, var(--ui-dpp-blue) 24%, transparent); border-top-color: var(--ui-dpp-blue); border-radius: 50%; animation: ui-dpp-spin 800ms linear infinite; }
 /* Buttons repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
-.ui-dpp .ui-dpp__button { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: var(--jk-radius-s, 8px); background: none; color: var(--ui-dpp-muted); cursor: pointer; }
+.ui-dpp .ui-dpp__button { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: var(--jk-radius-s, 8px); background: none; color: var(--ui-dpp-muted); cursor: pointer; }
 .ui-dpp .ui-dpp__button:hover { background: var(--ui-dpp-fill); color: var(--ui-dpp-ink); }
 .ui-dpp .ui-dpp__button:focus-visible { outline: 2px solid var(--ui-dpp-blue); outline-offset: 1px; }
 .ui-dpp__button svg { width: 15px; height: 15px; }
-.ui-dpp .ui-dpp__box { flex: 1; display: grid; align-content: start; gap: 6px; min-height: 66px; margin: 12px 0 0; padding: 11px; border: 1px solid var(--ui-dpp-border); border-radius: var(--jk-radius-s, 9px); background: color-mix(in srgb, var(--ui-dpp-ink) 4%, transparent); }
+.ui-dpp .ui-dpp__box { flex: 1; display: grid; align-content: start; gap: 6px; min-height: 56px; margin: 9px 0 0; padding: 8px; border: 1px solid var(--ui-dpp-border); border-radius: var(--jk-radius-s, 9px); background: color-mix(in srgb, var(--ui-dpp-ink) 4%, transparent); }
 .ui-dpp__box--text { animation: ui-dpp-fresh 480ms ease-out backwards; }
 .ui-dpp__title { font-weight: 550; overflow-wrap: anywhere; }
 .ui-dpp__text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: color-mix(in srgb, var(--ui-dpp-ink) 70%, var(--ui-dpp-surface)); }
@@ -422,10 +422,10 @@ const css = `
 .ui-dpp .ui-dpp__row .ui-dpp__answer { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ui-dpp-ink); font-weight: 550; word-break: keep-all; }
 .ui-dpp .ui-dpp__row .ui-dpp__answer[data-missing] { color: var(--ui-dpp-amber); }
 .ui-dpp__answer > span:first-child { min-width: 0; }
-.ui-dpp__score { flex: none; margin: -1px 0; padding: 1px 6px; border-radius: var(--jk-radius-xs, 5px); background: var(--ui-dpp-tint); color: var(--ui-dpp-blue-text); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ui-dpp__score { flex: none; margin: -1px 0; padding: 1px 6px; border-radius: var(--jk-radius-xs, 5px); background: var(--ui-dpp-tint); color: var(--ui-dpp-blue-text); font-size: var(--jk-text-caption, 11px); font-variant-numeric: tabular-nums; }
 .ui-dpp__blank { display: block; width: 72px; max-width: 100%; height: 8px; margin-top: 5px; border-radius: var(--jk-radius-pill, 999px); background: color-mix(in srgb, var(--ui-dpp-ink) 10%, transparent); }
 .ui-dpp__blank[data-running] { background: linear-gradient(90deg, color-mix(in srgb, var(--ui-dpp-ink) 8%, transparent) 25%, color-mix(in srgb, var(--ui-dpp-ink) 22%, transparent) 50%, color-mix(in srgb, var(--ui-dpp-ink) 8%, transparent) 75%) 100% 0 / 300% 100%; animation: ui-dpp-sheen 1.3s linear infinite; }
-.ui-dpp__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; padding: 3px 6px 0; color: var(--ui-dpp-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ui-dpp__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; padding: 2px 6px 0; color: var(--ui-dpp-muted); font-size: var(--jk-text-caption, 11px); font-variant-numeric: tabular-nums; }
 .ui-dpp__pager { display: flex; margin-right: -4px; }
 .ui-dpp__fresh { animation: ui-dpp-fresh 480ms ease-out backwards; }
 .ui-dpp__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -439,7 +439,7 @@ const css = `
 [data-state="done"] > .ui-dpp__port--in { stroke: color-mix(in srgb, var(--line) 48%, var(--ui-dpp-surface)); }
 .ui-dpp__wire {
   position: absolute; overflow: hidden; padding: 1px 6px; border-radius: var(--jk-radius-xs, 5px); background: var(--ui-dpp-tint); color: var(--ui-dpp-blue-text);
-  font-family: inherit; font-size: 12px; line-height: 17px; text-overflow: ellipsis; white-space: nowrap;
+  font-family: inherit; font-size: var(--jk-text-caption, 11px); line-height: 17px; text-overflow: ellipsis; white-space: nowrap;
   transform: translate(-50%, -50%); animation: ui-dpp-wire 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 220ms backwards;
 }
 .ui-dpp__wire[data-missing] { background: var(--ui-dpp-amber-tint); color: var(--ui-dpp-amber); }

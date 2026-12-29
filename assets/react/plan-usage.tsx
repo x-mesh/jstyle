@@ -111,7 +111,7 @@ const SPARK_H = 36;
 
 const CSS = `
 .ui-um, .ui-um * { box-sizing: border-box; }
-:where(.ui-um :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-um :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-um {
   width: 100%;
@@ -152,24 +152,24 @@ border: 1px solid var(--ui-um-border);
 border-radius: var(--jk-radius-l, 12px);
 background: var(--ui-um-surface);
 color: var(--ui-um-ink);
-padding: 16px;
+padding: 12px 12px;
 display: grid;
-gap: 14px;
+gap: 10px;
 }
 .ui-um__head {
 display: flex;
 align-items: baseline;
 justify-content: space-between;
-gap: 10px;
+gap: 8px;
 flex-wrap: wrap;
 }
 .ui-um__title {
 margin: 0;
-font-size: 15px;
+font-size: var(--jk-text-ui, 13.5px);
 font-weight: 700;
 }
 .ui-um__plan {
-font-size: 12px;
+font-size: var(--jk-text-caption, 11px);
 color: var(--ui-um-muted);
 }
 .ui-um__periods {
@@ -186,8 +186,8 @@ border-radius: var(--jk-radius-xs, 6px);
 background: transparent;
 color: var(--ui-um-muted);
 font: inherit;
-font-size: 12.5px;
-padding: 3px 9px;
+font-size: var(--jk-text-small, 12.5px);
+padding: 3px 8px;
 cursor: pointer;
 }
 .ui-um .ui-um__period[aria-pressed="true"] {
@@ -196,7 +196,7 @@ color: var(--ui-um-ink);
 }
 .ui-um__main {
 display: grid;
-gap: 6px;
+gap: 5px;
 }
 .ui-um__bar {
 display: flex;
@@ -211,23 +211,23 @@ height: 100%;
 .ui-um__nums {
 display: flex;
 align-items: baseline;
-gap: 6px;
+gap: 5px;
 flex-wrap: wrap;
 }
 .ui-um__used {
-font-size: 20px;
+font-size: 17px;
 font-weight: 700;
 font-variant-numeric: tabular-nums;
 letter-spacing: -0.02em;
 }
 .ui-um__of {
-font-size: 12.5px;
+font-size: var(--jk-text-small, 12.5px);
 color: var(--ui-um-muted);
 font-variant-numeric: tabular-nums;
 }
 .ui-um__pct {
 margin-left: auto;
-font-size: 12.5px;
+font-size: var(--jk-text-small, 12.5px);
 font-weight: 600;
 font-variant-numeric: tabular-nums;
 color: var(--ui-um-muted);
@@ -243,17 +243,17 @@ color: var(--ui-um-red);
 .ui-um__legend {
 display: flex;
 flex-wrap: wrap;
-gap: 4px 14px;
+gap: 4px 10px;
 margin: 2px 0;
-padding: 0;
+padding: 0 0;
 list-style: none;
-font-size: 12px;
+font-size: var(--jk-text-caption, 11px);
 color: var(--ui-um-muted);
 }
 .ui-um__legend li {
 display: inline-flex;
 align-items: center;
-gap: 5px;
+gap: 4px;
 }
 .ui-um__legend b {
 color: var(--ui-um-ink);
@@ -266,14 +266,14 @@ height: 8px;
 border-radius: 2px;
 }
 .ui-um__reset {
-font-size: 12px;
+font-size: var(--jk-text-caption, 11px);
 color: var(--ui-um-muted);
 }
 .ui-um__spark {
 display: flex;
 align-items: flex-end;
 gap: 2px;
-height: 36px;
+height: 30px;
 }
 .ui-um__sparkbar {
 flex: 1;
@@ -288,7 +288,7 @@ opacity: 1;
 }
 .ui-um__limits {
 display: grid;
-gap: 10px;
+gap: 8px;
 border-top: 1px solid var(--ui-um-border);
 padding-top: 12px;
 }
@@ -296,8 +296,8 @@ padding-top: 12px;
 display: grid;
 grid-template-columns: minmax(72px, 28%) 1fr auto;
 align-items: center;
-gap: 10px;
-font-size: 12.5px;
+gap: 8px;
+font-size: var(--jk-text-small, 12.5px);
 }
 .ui-um__limit-label {
 color: var(--ui-um-muted);
@@ -343,9 +343,9 @@ border-radius: calc(var(--jk-radius-l, 12px) - 4px);
 background: var(--ui-um-surface);
 color: var(--ui-um-ink);
 font: inherit;
-font-size: 12.5px;
+font-size: var(--jk-text-small, 12.5px);
 font-weight: 600;
-min-height: 28px; padding: 0 12px;
+min-height: 24px; padding: 0 10px;
 cursor: pointer;
 }
 .ui-um .ui-um__btn:hover {

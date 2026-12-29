@@ -166,7 +166,7 @@ const DoneIcon = () => (
 
 const CSS = `
 .ui-di, .ui-di * { box-sizing: border-box; }
-:where(.ui-di :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-di :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-di {
   --ui-di-surface: var(--jk-surface, #ffffff);
@@ -199,7 +199,7 @@ const CSS = `
   max-width: 440px;
   background: var(--ui-di-soft);
   /* The gray tray frames the white card on every side */
-  padding: 6px;
+  padding: 4px;
   border-radius: var(--jk-radius-xl, 16px);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
   color: var(--ui-di-ink);
@@ -212,11 +212,11 @@ const CSS = `
 .ui-di__head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 18px 10px;
-  font-size: 14px;
+  gap: 6px;
+  padding: 7px 14px 7px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 500;
-  line-height: 20px;
+  line-height: 18px;
   color: var(--ui-di-amber);
   transition: color 300ms ease;
 }
@@ -241,18 +241,18 @@ const CSS = `
 .ui-di__row + .ui-di__row .ui-di__item { border-top: 1px solid var(--ui-di-border); }
 .ui-di__row[data-gone] + .ui-di__row .ui-di__item { border-top-color: transparent; }
 
-.ui-di__item { padding: 16px 20px 14px; }
+.ui-di__item { padding: 12px 14px 10px; }
 .ui-di__item:not([data-open]) { padding-bottom: 16px; }
 .ui-di .ui-di__title {
   display: block;
   width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 0 0;
   border: 0;
   background: none;
-  font-size: 14px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 500;
-  line-height: 20px;
+  line-height: 18px;
   text-align: start;
   color: var(--ui-di-ink);
   overflow-wrap: anywhere;
@@ -282,8 +282,8 @@ const CSS = `
 }
 .ui-di__detail {
   margin: 4px 0 0;
-  font-size: 13.5px;
-  line-height: 20px;
+  font-size: var(--jk-text-small, 12.5px);
+  line-height: 18px;
   color: var(--ui-di-muted);
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -293,22 +293,22 @@ const CSS = `
   align-items: center;
   /* Long or translated answers go on a second line instead of out of the card */
   flex-wrap: wrap;
-  gap: 8px;
-  min-height: 30px;
+  gap: 6px;
+  min-height: 26px;
   margin-top: 12px;
 }
 
 .ui-di .ui-di__btn {
   max-width: 100%;
-  min-height: 30px;
-  padding: 5px 12px;
+  min-height: 26px;
+  padding: 4px 10px;
   border: 0;
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-di-surface);
   box-shadow: inset 0 0 0 1px var(--ui-di-border);
-  font-size: 13.5px !important;
+  font-size: var(--jk-text-small, 12.5px) !important;
   font-weight: 500;
-  line-height: 20px;
+  line-height: 18px;
   color: var(--ui-di-ink);
   overflow-wrap: anywhere;
   transition: background-color 160ms ease, transform 160ms ease;
@@ -325,10 +325,10 @@ const CSS = `
 .ui-di__done {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
+  gap: 5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 500;
-  line-height: 20px;
+  line-height: 18px;
   max-width: 100%;
   color: var(--ui-di-green);
   overflow-wrap: anywhere;
@@ -339,9 +339,9 @@ const CSS = `
 .ui-di__empty {
   display: none;
   margin: 0;
-  padding: 18px 20px;
-  font-size: 13.5px;
-  line-height: 20px;
+  padding: 12px 14px;
+  font-size: var(--jk-text-small, 12.5px);
+  line-height: 18px;
   color: var(--ui-di-muted);
 }
 .ui-di[data-clear] .ui-di__empty { display: block; animation: ui-di-in 420ms var(--ui-di-ease) 300ms both; }

@@ -156,7 +156,7 @@ function niceTicks(end: number): number[] {
 
 const CPT_CSS = `
 .ui-cpt, .ui-cpt * { box-sizing: border-box; }
-:where(.ui-cpt :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-cpt :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-cpt {
   width: 100%;
@@ -179,43 +179,43 @@ const CPT_CSS = `
 }
 .ui-cpt {
   border: 1px solid var(--ui-cpt-border); border-radius: var(--jk-radius-xl, 16px);
-  background: var(--ui-cpt-surface); padding: 14px;
+  background: var(--ui-cpt-surface); padding: 10px 12px;
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-cpt-ink);
 }
-.ui-cpt__tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-.ui-cpt__title { min-width: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
-.ui-cpt__end { margin-left: auto; white-space: nowrap; font-size: 12px; color: var(--ui-cpt-muted); font-variant-numeric: tabular-nums; }
+.ui-cpt__tray { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.ui-cpt__title { min-width: 0; font-size: var(--jk-text-ui, 13.5px); font-weight: 700; letter-spacing: -0.01em; }
+.ui-cpt__end { margin-left: auto; white-space: nowrap; font-size: var(--jk-text-caption, 11px); color: var(--ui-cpt-muted); font-variant-numeric: tabular-nums; }
 .ui-cpt .ui-cpt__reset {
-  border: 1px solid var(--ui-cpt-border); border-radius: var(--jk-radius-s, 8px); background: var(--ui-cpt-surface);
-  font: inherit; font-size: 12.5px; font-weight: 550; min-height: 28px; padding: 0 10px; cursor: pointer; color: var(--ui-cpt-ink); white-space: nowrap;
+  border: 1px solid var(--ui-cpt-border); border-radius: var(--jk-radius-xs, 6px); background: var(--ui-cpt-surface);
+  font: inherit; font-size: var(--jk-text-small, 12.5px); font-weight: 550; min-height: 24px; padding: 0 8px; cursor: pointer; color: var(--ui-cpt-ink); white-space: nowrap;
 }
 .ui-cpt .ui-cpt__reset:hover { background: var(--ui-cpt-border); }
 .ui-cpt__grid { --ui-cpt-lane: 150px; margin-top: 18px; position: relative; }
 .ui-cpt[data-resizing] { overflow: hidden; }
 .ui-cpt__ticks { position: absolute; inset: 0 0 0 var(--ui-cpt-lane); pointer-events: none; }
 .ui-cpt__tick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ui-cpt-border); }
-.ui-cpt__tick-label { position: absolute; top: -14px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; color: var(--ui-cpt-muted); font-variant-numeric: tabular-nums; }
-.ui-cpt__lane { display: flex; align-items: stretch; min-height: 38px; }
+.ui-cpt__tick-label { position: absolute; top: -14px; transform: translateX(-50%); white-space: nowrap; font-size: var(--jk-text-caption, 11px); color: var(--ui-cpt-muted); font-variant-numeric: tabular-nums; }
+.ui-cpt__lane { display: flex; align-items: stretch; min-height: 32px; }
 .ui-cpt__lane-label {
-  width: var(--ui-cpt-lane); flex: none; display: flex; align-items: center; gap: 6px;
-  padding-right: 10px; font-size: 12px; border-top: 1px solid var(--ui-cpt-border);
+  width: var(--ui-cpt-lane); flex: none; display: flex; align-items: center; gap: 5px;
+  padding-right: 10px; font-size: var(--jk-text-caption, 11px); border-top: 1px solid var(--ui-cpt-border);
 }
-.ui-cpt__lane-logo { width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; }
+.ui-cpt__lane-logo { width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: var(--jk-text-caption, 11px); }
 .ui-cpt__lane-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-cpt__lane-model { font-size: 11px; color: var(--ui-cpt-muted); }
+.ui-cpt__lane-model { font-size: var(--jk-text-caption, 11px); color: var(--ui-cpt-muted); }
 .ui-cpt__track { position: relative; flex: 1; border-top: 1px solid var(--ui-cpt-border); }
 .ui-cpt__span {
   position: absolute; top: 6px; height: 26px; border-radius: var(--jk-radius-xs, 6px); display: flex; align-items: center;
-  container-type: inline-size; font-size: 12px; font-weight: 600; color: var(--ui-cpt-ink); cursor: grab; user-select: none;
+  container-type: inline-size; font-size: var(--jk-text-caption, 11px); font-weight: 600; color: var(--ui-cpt-ink); cursor: grab; user-select: none;
   overflow: hidden; white-space: nowrap; touch-action: none; background: color-mix(in srgb, var(--tone) 30%, var(--ui-cpt-surface)); border: 1px solid color-mix(in srgb, var(--tone) 70%, var(--ui-cpt-surface));
 }
 .ui-cpt__span:focus-visible { outline: 2px solid var(--ui-cpt-focus); outline-offset: 1px; }
-.ui-cpt__span-in { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; padding: 0 8px; overflow: hidden; }
+.ui-cpt__span-in { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; padding: 0 7px; overflow: hidden; }
 .ui-cpt__span-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* A name that does not fit a short bar wraps to a second line that is clipped, so no half letters show. */
 @container (max-width: 64px) { .ui-cpt__span-in { padding: 0 2px 0 3px; } }
 @container (max-width: 34px) {
-  .ui-cpt__span-in { flex-wrap: wrap; align-content: flex-start; line-height: 24px; }
+  .ui-cpt__span-in { flex-wrap: wrap; align-content: flex-start; line-height: 20px; }
   .ui-cpt__span-in::before { content: ""; width: 0; height: 24px; }
   .ui-cpt__span-name { flex: none; }
 }
@@ -226,9 +226,9 @@ const CPT_CSS = `
   position: absolute; right: 0; top: 0; bottom: 0; width: 7px; cursor: ew-resize;
   border-radius: 0 var(--jk-radius-xs, 6px) var(--jk-radius-xs, 6px) 0; background: color-mix(in srgb, var(--tone) 40%, transparent);
 }
-.ui-cpt__span-logo { width: 13px; height: 13px; flex: none; margin-right: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
-.ui-cpt__hint { margin-top: 10px; font-size: 12px; color: var(--ui-cpt-muted); }
-.ui-cpt__legend { display: flex; gap: 10px; margin-top: 8px; font-size: 11px; color: var(--ui-cpt-muted); }
+.ui-cpt__span-logo { width: 13px; height: 13px; flex: none; margin-right: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: var(--jk-text-caption, 11px); }
+.ui-cpt__hint { margin-top: 10px; font-size: var(--jk-text-caption, 11px); color: var(--ui-cpt-muted); }
+.ui-cpt__legend { display: flex; gap: 8px; margin-top: 8px; font-size: var(--jk-text-caption, 11px); color: var(--ui-cpt-muted); }
 .ui-cpt__legend-item { display: inline-flex; align-items: center; gap: 4px; }
 .ui-cpt__legend-dot { width: 8px; height: 8px; border-radius: 3px; }
 @media (max-width: 520px) { .ui-cpt__grid { --ui-cpt-lane: 80px; } }

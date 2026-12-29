@@ -38,7 +38,7 @@ const cn = (...names: (string | false | null | undefined)[]) => names.filter(Boo
 
 const AIA_CSS = `
 .ui-aia, .ui-aia * { box-sizing: border-box; }
-:where(.ui-aia :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-aia :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-aia {
   width: 100%;
@@ -63,9 +63,9 @@ const AIA_CSS = `
 }
 .ui-aia {
   color: var(--ui-aia-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  font-size: 13.5px; line-height: 1.55; display: flex; flex-direction: column; gap: 10px; }
+  font-size: var(--jk-text-small, 12.5px); line-height: 1.55; display: flex; flex-direction: column; gap: 8px; }
 .ui-aia--framed { border: 1px solid var(--ui-aia-border); border-radius: var(--jk-radius-xl, 16px);
-  background: var(--ui-aia-surface); padding: 20px 22px; box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-aia-ink) 5%, transparent); }
+  background: var(--ui-aia-surface); padding: 14px 22px; box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-aia-ink) 5%, transparent); }
 .ui-aia__answer { position: relative; }
 .ui-aia .ui-aia__p { margin: 0 0 8px; }
 .ui-aia .ui-aia__p:last-child { margin-bottom: 0; }
@@ -77,53 +77,53 @@ const AIA_CSS = `
 @keyframes ui-aia-blink { 50% { opacity: 0; } }
 .ui-aia__toolbar { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
 .ui-aia__spacer { flex: 1; }
-.ui-aia .ui-aia__tool { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 0;
-  border-radius: var(--jk-radius-s, 8px); background: transparent; color: var(--ui-aia-muted); font: inherit; font-size: 13px;
+.ui-aia .ui-aia__tool { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 0;
+  border-radius: var(--jk-radius-s, 8px); background: transparent; color: var(--ui-aia-muted); font: inherit; font-size: var(--jk-text-small, 12.5px);
   font-weight: 550; cursor: pointer; }
 .ui-aia .ui-aia__tool:hover { background: var(--ui-aia-soft); color: var(--ui-aia-ink); }
 .ui-aia .ui-aia__tool:focus-visible { outline: 2px solid var(--ui-aia-focus); outline-offset: 1px; }
-.ui-aia .ui-aia__tool--icon { padding: 5px 7px; }
+.ui-aia .ui-aia__tool--icon { padding: 4px 6px; }
 .ui-aia .ui-aia__tool--on { color: var(--ui-aia-focus); background: color-mix(in srgb, var(--ui-aia-primary) 12%, transparent); }
 .ui-aia__tool-icon { width: 14px; height: 14px; }
-.ui-aia__reasons { display: flex; flex-wrap: wrap; gap: 6px; animation: ui-aia-in 180ms ease; }
+.ui-aia__reasons { display: flex; flex-wrap: wrap; gap: 5px; animation: ui-aia-in 180ms ease; }
 @keyframes ui-aia-in { from { opacity: 0; transform: translateY(-3px); } }
-.ui-aia .ui-aia__reason { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid var(--ui-aia-border);
-  border-radius: var(--jk-radius-pill, 999px); background: var(--ui-aia-surface); color: var(--ui-aia-ink); font: inherit; font-size: 12.5px;
+.ui-aia .ui-aia__reason { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border: 1px solid var(--ui-aia-border);
+  border-radius: var(--jk-radius-pill, 999px); background: var(--ui-aia-surface); color: var(--ui-aia-ink); font: inherit; font-size: var(--jk-text-caption, 11px);
   font-weight: 500; cursor: pointer; }
 .ui-aia .ui-aia__reason:hover { background: var(--ui-aia-soft); }
 .ui-aia .ui-aia__reason:focus-visible { outline: 2px solid var(--ui-aia-focus); outline-offset: 1px; }
 .ui-aia .ui-aia__reason--on { border-color: var(--ui-aia-primary); color: var(--ui-aia-focus);
   background: color-mix(in srgb, var(--ui-aia-primary) 10%, transparent); }
 .ui-aia__reason-check { width: 12px; height: 12px; }
-.ui-aia__sources { display: flex; flex-direction: column; gap: 8px; }
-.ui-aia__sources-title { margin: 0; font-size: 13.5px; font-weight: 600; text-transform: uppercase;
+.ui-aia__sources { display: flex; flex-direction: column; gap: 6px; }
+.ui-aia__sources-title { margin: 0; font-size: var(--jk-text-small, 12.5px); font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.04em; color: var(--ui-aia-muted); }
-.ui-aia__grid { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px;
+.ui-aia__grid { margin: 0; padding: 0 0; list-style: none; display: grid; gap: 6px;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.ui-aia .ui-aia__card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px;
+.ui-aia .ui-aia__card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 7px 10px;
   border: 1px solid var(--ui-aia-border); border-radius: var(--jk-radius, 10px); background: var(--ui-aia-surface);
   color: var(--ui-aia-ink); text-decoration: none; }
 .ui-aia a.ui-aia__card:hover { border-color: color-mix(in srgb, var(--ui-aia-primary) 45%, var(--ui-aia-border));
   background: var(--ui-aia-soft); }
 .ui-aia a.ui-aia__card:focus-visible { outline: 2px solid var(--ui-aia-focus); outline-offset: 1px; }
-.ui-aia__card-top { display: flex; align-items: center; gap: 6px; }
+.ui-aia__card-top { display: flex; align-items: center; gap: 5px; }
 .ui-aia__card-index { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px;
   padding: 0 3px; border-radius: var(--jk-radius-pill, 999px); background: color-mix(in srgb, var(--ui-aia-primary) 14%, transparent);
-  color: var(--ui-aia-focus); font-size: 12px; font-weight: 650; }
+  color: var(--ui-aia-focus); font-size: var(--jk-text-caption, 11px); font-weight: 650; }
 .ui-aia__card-globe { width: 13px; height: 13px; color: var(--ui-aia-muted); }
-.ui-aia__card-name { font-size: 13.5px; font-weight: 600; color: var(--ui-aia-muted); }
+.ui-aia__card-name { font-size: var(--jk-text-small, 12.5px); font-weight: 600; color: var(--ui-aia-muted); }
 .ui-aia__card-ext { width: 12px; height: 12px; margin-left: auto; color: var(--ui-aia-muted);
   opacity: 0; transition: opacity 140ms ease; }
 .ui-aia__card:hover .ui-aia__card-ext { opacity: 1; }
-.ui-aia__card-title { font-weight: 550; font-size: 13.5px; }
-.ui-aia__card-snip { color: var(--ui-aia-muted); font-size: 12.5px; display: -webkit-box;
+.ui-aia__card-title { font-weight: 550; font-size: var(--jk-text-small, 12.5px); }
+.ui-aia__card-snip { color: var(--ui-aia-muted); font-size: var(--jk-text-caption, 11px); display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ui-aia__follow { display: flex; flex-direction: column; gap: 6px; }
-.ui-aia__follow-title { margin: 0; font-size: 13.5px; font-weight: 600; text-transform: uppercase;
+.ui-aia__follow { display: flex; flex-direction: column; gap: 5px; }
+.ui-aia__follow-title { margin: 0; font-size: var(--jk-text-small, 12.5px); font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.04em; color: var(--ui-aia-muted); }
-.ui-aia__follow-list { display: flex; flex-direction: column; gap: 6px; }
-.ui-aia .ui-aia__follow-btn { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--ui-aia-border);
-  border-radius: var(--jk-radius-s, 8px); background: var(--ui-aia-surface); color: var(--ui-aia-ink); font: inherit; font-size: 13.5px;
+.ui-aia__follow-list { display: flex; flex-direction: column; gap: 5px; }
+.ui-aia .ui-aia__follow-btn { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--ui-aia-border);
+  border-radius: var(--jk-radius-s, 8px); background: var(--ui-aia-surface); color: var(--ui-aia-ink); font: inherit; font-size: var(--jk-text-small, 12.5px);
   text-align: left; cursor: pointer; }
 .ui-aia .ui-aia__follow-btn:hover { background: var(--ui-aia-soft); border-color: color-mix(in srgb, var(--ui-aia-primary) 45%, var(--ui-aia-border)); }
 .ui-aia .ui-aia__follow-btn:focus-visible { outline: 2px solid var(--ui-aia-focus); outline-offset: 1px; }
@@ -134,17 +134,17 @@ const AIA_CSS = `
 .ui-aia .ui-aia__cite { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px;
   padding: 0 3px; margin: 0 2px; border: 0; border-radius: var(--jk-radius-pill, 999px);
   background: color-mix(in srgb, var(--ui-aia-primary) 14%, transparent); color: var(--ui-aia-focus);
-  font: inherit; font-size: 12px; font-weight: 650; line-height: 1; vertical-align: 2px; cursor: pointer; }
+  font: inherit; font-size: var(--jk-text-caption, 11px); font-weight: 650; line-height: 1; vertical-align: 2px; cursor: pointer; }
 .ui-aia .ui-aia__cite:hover, .ui-aia .ui-aia__cite:focus-visible { background: color-mix(in srgb, var(--ui-aia-focus) 26%, transparent);
   outline: none; }
 .ui-aia__pop { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; z-index: 20;
-  display: flex; flex-direction: column; gap: 3px; width: 260px; padding: 10px 12px; border: 1px solid var(--ui-aia-border);
+  display: flex; flex-direction: column; gap: 3px; width: 260px; padding: 7px 10px; border: 1px solid var(--ui-aia-border);
   border-radius: var(--jk-radius, 10px); background: var(--ui-aia-surface); box-shadow: 0 8px 24px color-mix(in srgb, var(--ui-aia-ink) 14%, transparent);
   animation: ui-aia-in 140ms ease; }
-.ui-aia__pop-name { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 650; }
+.ui-aia__pop-name { display: flex; align-items: center; gap: 5px; font-size: var(--jk-text-small, 12.5px); font-weight: 650; }
 .ui-aia__pop-name svg { width: 13px; height: 13px; color: var(--ui-aia-muted); }
-.ui-aia__pop-title { font-size: 13.5px; font-weight: 550; }
-.ui-aia__pop-snip { color: var(--ui-aia-muted); font-size: 12.5px; display: -webkit-box;
+.ui-aia__pop-title { font-size: var(--jk-text-small, 12.5px); font-weight: 550; }
+.ui-aia__pop-snip { color: var(--ui-aia-muted); font-size: var(--jk-text-caption, 11px); display: -webkit-box;
   -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .ui-aia__caret--idle, .ui-aia__reasons, .ui-aia__pop { animation: none; }
@@ -295,7 +295,7 @@ function keepInView(pop: HTMLElement | null) {
   if (!pop) return;
   const box = pop.getBoundingClientRect();
   const shift = box.left < 8 ? 8 - box.left : Math.min(0, document.documentElement.clientWidth - 8 - box.right);
-  pop.style.marginLeft = `${shift}px`;
+  pop.style.marginLeft = `${shift / (pop.currentCSSZoom ?? 1)}px`;
 }
 
 /**

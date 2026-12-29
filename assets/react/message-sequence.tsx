@@ -128,14 +128,14 @@ const ASEQ_CSS = `
   background: var(--ui-aseq-surface);
   border: 1px solid var(--ui-aseq-border);
   border-radius: var(--jk-radius-xl, 16px);
-  padding: 14px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 .ui-aseq__head { display: flex; align-items: baseline; gap: 10px; }
-.ui-aseq__title { font-weight: 700; font-size: 15px; }
-.ui-aseq__summary { font-size: 12.5px; color: var(--ui-aseq-muted); }
+.ui-aseq__title { font-weight: 700; font-size: var(--jk-text-ui, 13.5px); }
+.ui-aseq__summary { font-size: var(--jk-text-small, 12.5px); color: var(--ui-aseq-muted); }
 .ui-aseq__chips { display: flex; box-sizing: border-box; padding-block: 3px; margin-inline: auto; }
 .ui-aseq__col { flex: none; display: flex; justify-content: center; padding: 0 4px; box-sizing: border-box; }
 .ui-aseq__chipname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -150,9 +150,9 @@ const ASEQ_CSS = `
   min-width: 0;
   max-width: 100%;
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: var(--jk-radius-pill, 999px);
   border: 1px solid var(--ui-aseq-border);
   background: var(--ui-aseq-surface);
@@ -175,16 +175,16 @@ const ASEQ_CSS = `
   from { opacity: 1; }
   to { opacity: 0.55; }
 }
-.ui-aseq__chiplogo { display: inline-flex; font-size: 12.5px; line-height: 1; }
+.ui-aseq__chiplogo { display: inline-flex; font-size: var(--jk-text-small, 12.5px); line-height: 1; }
 .ui-aseq__diagram { overflow-x: auto; }
 .ui-aseq__svg { display: block; margin-inline: auto; }
 .ui-aseq__lifeline { stroke: var(--ui-aseq-border); stroke-width: 1; stroke-dasharray: 3 4; }
 .ui-aseq__msg { cursor: pointer; }
 .ui-aseq__msg:hover .ui-aseq__msgline { stroke-width: 2; }
 .ui-aseq__msgline { fill: none; stroke-width: 1.5; }
-.ui-aseq__msglabel { font-size: 12px; fill: var(--ui-aseq-ink); }
-.ui-aseq__timelabel { font-size: 11.5px; fill: var(--ui-aseq-muted); }
-.ui-aseq__frametag { font-size: 11px; fill: var(--ui-aseq-muted); }
+.ui-aseq__msglabel { font-size: var(--jk-text-caption, 11px); fill: var(--ui-aseq-ink); }
+.ui-aseq__timelabel { font-size: var(--jk-text-caption, 11px); fill: var(--ui-aseq-muted); }
+.ui-aseq__frametag { font-size: var(--jk-text-caption, 11px); fill: var(--ui-aseq-muted); }
 .ui-aseq__framebox { fill: color-mix(in srgb, var(--ui-aseq-muted) 6%, transparent); stroke: var(--ui-aseq-border); stroke-width: 1; rx: 6; }
 .ui-aseq__msg--draw { animation: ui-aseq-draw 0.35s ease both; }
 @keyframes ui-aseq-draw {
@@ -209,11 +209,11 @@ const ASEQ_CSS = `
   display: flex;
   flex-direction: column;
   gap: 5px;
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
 }
 .ui-aseq__cardtitle { font-weight: 650; display: flex; align-items: center; gap: 6px; }
 .ui-aseq__cardtag {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   padding: 1px 6px;
   border-radius: var(--jk-radius-pill, 999px);
@@ -221,13 +221,13 @@ const ASEQ_CSS = `
   color: var(--ui-aseq-muted);
 }
 .ui-aseq__carddetail {
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
   color: var(--ui-aseq-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
   white-space: pre-wrap;
   word-break: break-word;
 }
-.ui-aseq__cardtime { font-size: 12px; color: var(--ui-aseq-muted); }
+.ui-aseq__cardtime { font-size: var(--jk-text-caption, 11px); color: var(--ui-aseq-muted); }
 @media (prefers-reduced-motion: reduce) {
   .ui-aseq__mark--twinkle { animation: none; }
   .ui-aseq__bar--shimmer { animation: none; }
@@ -281,7 +281,7 @@ function SeqMark({
 
 const GUT = 60;
 const COL_W = 148;
-const ROW_H = 48;
+const ROW_H = 40;
 const TOP = 24;
 
 type Sel = { kind: "msg" | "part"; id: string } | null;

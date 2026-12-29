@@ -69,7 +69,7 @@ function rklPixelRows(seed: string): boolean[] {
 
 const RKL_CSS = `
 .ui-rkl, .ui-rkl * { box-sizing: border-box; }
-:where(.ui-rkl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-rkl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-rkl {
   width: 100%;
@@ -89,7 +89,7 @@ const RKL_CSS = `
 .ui-rkl {
   --ui-rkl-rel-bg: color-mix(in srgb, var(--ui-rkl-focus) 75%, var(--ui-rkl-surface));
   --ui-rkl-kept-bg: color-mix(in srgb, var(--ui-rkl-muted) 8%, transparent);
-  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-rkl-ink); font-size: 13px;
+  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-rkl-ink); font-size: var(--jk-text-small, 12.5px);
   max-width: 640px;
   width: 100%;
   container-type: inline-size;
@@ -98,11 +98,11 @@ const RKL_CSS = `
   border: 1px solid var(--ui-rkl-border); border-radius: var(--jk-radius-l, 12px);
   background: var(--ui-rkl-surface); overflow: hidden;
 }
-.ui-rkl__head { display: flex; align-items: center; gap: 9px; padding: 11px 14px 9px; }
+.ui-rkl__head { display: flex; align-items: center; gap: 7px; padding: 7px 12px 6px; }
 .ui-rkl__mark { display: grid; grid-template-columns: repeat(5, 3px); gap: 1px; flex: none; }
 .ui-rkl__px { width: 3px; height: 3px; }
-.ui-rkl__name { font-size: 15px; font-weight: 700; }
-.ui-rkl__sub { font-size: 12px; color: var(--ui-rkl-muted); }
+.ui-rkl__name { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
+.ui-rkl__sub { font-size: var(--jk-text-caption, 11px); color: var(--ui-rkl-muted); }
 .ui-rkl__nav { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; }
 .ui-rkl .ui-rkl__navbtn {
   width: 24px; height: 24px; border-radius: var(--jk-radius-xs, 6px); border: 1px solid var(--ui-rkl-border);
@@ -113,42 +113,42 @@ const RKL_CSS = `
 .ui-rkl .ui-rkl__navbtn:focus-visible { outline: 2px solid var(--ui-rkl-focus); outline-offset: 1px; }
 .ui-rkl .ui-rkl__navbtn:disabled { opacity: 0.4; cursor: default; }
 .ui-rkl__qbar {
-  padding: 8px 14px; border-top: 1px solid var(--ui-rkl-border);
+  padding: 6px 12px; border-top: 1px solid var(--ui-rkl-border);
   border-bottom: 1px solid var(--ui-rkl-border);
-  background: var(--ui-rkl-kept-bg); font-size: 12.5px; font-weight: 600;
+  background: var(--ui-rkl-kept-bg); font-size: var(--jk-text-caption, 11px); font-weight: 600;
 }
-.ui-rkl__qmeta { font-size: 12px; font-weight: 500; color: var(--ui-rkl-muted); }
-.ui-rkl__list { list-style: none; margin: 0; display: flex; flex-direction: column; padding: 6px 8px 10px; gap: 3px; }
+.ui-rkl__qmeta { font-size: var(--jk-text-caption, 11px); font-weight: 500; color: var(--ui-rkl-muted); }
+.ui-rkl__list { list-style: none; margin: 0; display: flex; flex-direction: column; padding: 4px 7px 7px; gap: 3px; }
 .ui-rkl__chunk {
-  display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: var(--jk-radius-s, 8px);
+  display: flex; align-items: center; gap: 7px; padding: 5px 7px; border-radius: var(--jk-radius-s, 8px);
   transition: background 0.25s ease;
 }
 .ui-rkl__chunk--in { background: var(--ui-rkl-kept-bg); }
 .ui-rkl__chunk--out { color: var(--ui-rkl-muted); }
 .ui-rkl__rank {
-  width: 18px; text-align: center; flex: none; font-size: 12px; font-weight: 700;
+  width: 18px; text-align: center; flex: none; font-size: var(--jk-text-caption, 11px); font-weight: 700;
   color: var(--ui-rkl-muted); font-variant-numeric: tabular-nums;
 }
 .ui-rkl__body { min-width: 0; flex: 1; }
 .ui-rkl__title { display: block; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-rkl__snip { display: block;
-  font-size: 12px; color: var(--ui-rkl-muted); overflow: hidden;
+  font-size: var(--jk-text-caption, 11px); color: var(--ui-rkl-muted); overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap;
 }
-.ui-rkl__src { font-size: 12px; color: var(--ui-rkl-muted); flex: none; }
+.ui-rkl__src { font-size: var(--jk-text-caption, 11px); color: var(--ui-rkl-muted); flex: none; }
 .ui-rkl__scores { display: flex; flex-direction: column; gap: 3px; flex: none; width: 142px; }
-.ui-rkl__score { display: flex; align-items: center; gap: 5px; }
-.ui-rkl__skind { font-size: 11px; width: 46px; color: var(--ui-rkl-muted); flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-rkl__score { display: flex; align-items: center; gap: 4px; }
+.ui-rkl__skind { font-size: var(--jk-text-caption, 11px); width: 46px; color: var(--ui-rkl-muted); flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ui-rkl__strack { flex: 1; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ui-rkl-muted) 16%, transparent); overflow: hidden; }
 .ui-rkl__sfill { display: block; height: 100%; border-radius: 2px; background: var(--ui-rkl-muted); transition: width 0.4s ease; }
 .ui-rkl__sfill--rel { background: var(--ui-rkl-rel-bg); }
-.ui-rkl__sval { font-size: 11px; width: 26px; text-align: right; color: var(--ui-rkl-muted); font-variant-numeric: tabular-nums; }
+.ui-rkl__sval { font-size: var(--jk-text-caption, 11px); width: 26px; text-align: right; color: var(--ui-rkl-muted); font-variant-numeric: tabular-nums; }
 .ui-rkl__cut {
-  display: flex; align-items: center; gap: 8px; padding: 0 8px; margin: 3px 0;
-  font-size: 11px; font-weight: 700; color: var(--ui-rkl-muted);
+  display: flex; align-items: center; gap: 6px; padding: 0 7px; margin: 3px 0;
+  font-size: var(--jk-text-caption, 11px); font-weight: 700; color: var(--ui-rkl-muted);
 }
 .ui-rkl__cutline { flex: 1; border-top: 1.5px dashed color-mix(in srgb, var(--ui-rkl-muted) 45%, transparent); }
-.ui-rkl__empty { padding: 12px 14px; font-size: 12.5px; color: var(--ui-rkl-muted); }
+.ui-rkl__empty { padding: 8px 12px; font-size: var(--jk-text-caption, 11px); color: var(--ui-rkl-muted); }
 @container (max-width: 460px) {
   .ui-rkl__chunk { flex-wrap: wrap; }
   .ui-rkl__scores { width: 100%; padding-left: 27px; }

@@ -60,7 +60,7 @@ function largestRemainder(values: number[], sum: number) {
 
 const ATS_CSS = `
 .ui-ats, .ui-ats * { box-sizing: border-box; }
-:where(.ui-ats :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-ats :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-ats {
   width: 100%;
@@ -81,26 +81,26 @@ const ATS_CSS = `
   display: flex; flex-direction: column;
 }
 .ui-ats__head {
-  display: flex; align-items: center; gap: 8px; padding: 12px 14px 8px;
+  display: flex; align-items: center; gap: 6px; padding: 8px 12px 6px;
 }
 .ui-ats__icon { display: inline-flex; width: 16px; height: 16px; color: var(--ui-ats-muted); flex: none; }
 .ui-ats__icon svg { width: 100%; height: 100%; }
-.ui-ats__title { font-size: 15px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-ats__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-ats .ui-ats__action {
-  margin-left: auto; flex: none; border: 1px solid var(--ui-ats-border); border-radius: var(--jk-radius-s, 8px);
-  min-height: 28px; padding: 0 10px; font: inherit; font-size: 12.5px; cursor: pointer;
+  margin-left: auto; flex: none; border: 1px solid var(--ui-ats-border); border-radius: var(--jk-radius-xs, 6px);
+  min-height: 24px; padding: 0 8px; font: inherit; font-size: var(--jk-text-small, 12.5px); cursor: pointer;
   background: var(--ui-ats-surface); color: var(--ui-ats-ink);
 }
 .ui-ats .ui-ats__action:hover { background: color-mix(in srgb, var(--ui-ats-ink) 6%, transparent); }
 .ui-ats__strip {
-  display: flex; gap: 2px; height: 28px; box-sizing: content-box; padding: 4px 14px 12px; align-items: stretch;
+  display: flex; gap: 2px; height: 24px; box-sizing: content-box; padding: 4px 12px 8px; align-items: stretch;
 }
 .ui-ats__tick { flex: 1 1 0; min-width: 1px; border-radius: 1px; }
 .ui-ats__rows { display: flex; flex-direction: column; border-top: 1px solid var(--ui-ats-border); }
 .ui-ats__row {
-  display: flex; align-items: center; gap: 8px; padding: 7px 14px;
+  display: flex; align-items: center; gap: 6px; padding: 5px 12px;
   border-bottom: 1px solid color-mix(in srgb, var(--ui-ats-border) 55%, transparent);
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
 }
 .ui-ats__row:last-child { border-bottom: none; }
 .ui-ats__dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }

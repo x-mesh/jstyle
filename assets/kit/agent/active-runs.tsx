@@ -16,7 +16,7 @@ export default function Demo() {
   const [opened, setOpened] = useState("");
   const set = (id: string, state: RunningTask["state"]) => setTasks((all) => all.map((task) => (task.id === id ? { ...task, state } : task)));
   return (
-    <div style={{ minHeight: 330 }}>
+    <div style={{ minHeight: 280 }}>
       <ActiveRuns tasks={tasks} defaultOpen align="start" onPause={(id) => set(id, "paused")} onResume={(id) => set(id, "running")} onOpen={(id) => setOpened(tasks.find((task) => task.id === id)?.title ?? "")} labels={labels} />
       <span role="status" style={{ marginLeft: 10, fontSize: 13 }}>{opened && `열림: ${opened}`}</span>
     </div>

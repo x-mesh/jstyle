@@ -104,7 +104,7 @@ const BAR_RANK: Record<RecapKind, number> = { done: 0, needs: 1, failed: 2 };
 
 const AGR_CSS = `
 .ui-arcp, .ui-arcp * { box-sizing: border-box; }
-:where(.ui-arcp :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-arcp :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-arcp {
   width: 100%;
@@ -152,18 +152,18 @@ const AGR_CSS = `
 .ui-arcp__head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: 8px;
+  padding: 8px 12px;
 }
-.ui-arcp__title { font-size: 15px; font-weight: 700; }
-.ui-arcp__range { font-size: 12px; color: var(--ui-arcp-muted); }
+.ui-arcp__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
+.ui-arcp__range { font-size: var(--jk-text-caption, 11px); color: var(--ui-arcp-muted); }
 .ui-arcp__chart {
   position: relative;
   display: flex;
   align-items: flex-end;
   gap: 2px;
-  height: 44px;
-  padding: 0 16px 10px;
+  height: 36px;
+  padding: 0 12px 7px;
 }
 .ui-arcp__bar {
   flex: 1;
@@ -178,8 +178,8 @@ const AGR_CSS = `
 .ui-arcp__board {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
-  gap: 10px;
-  padding: 4px 16px 16px;
+  gap: 8px;
+  padding: 4px 12px 12px;
 }
 .ui-arcp__lane {
   border: 0;
@@ -191,34 +191,34 @@ const AGR_CSS = `
 .ui-arcp__lanehead {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 12px 2px;
+  gap: 5px;
+  padding: 7px 10px 2px;
   border-bottom: 0;
-  font-size: 13px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
 }
 .ui-arcp__lanecount {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   color: var(--ui-arcp-muted);
   border: 0;
   border-radius: var(--jk-radius-pill, 999px);
-  padding: 0;
+  padding: 0 0;
 }
 .ui-arcp__lane--needs .ui-arcp__lanecount { color: var(--ui-arcp-needs); }
 .ui-arcp__lane--failed .ui-arcp__lanecount { color: var(--ui-arcp-red);  }
 .ui-arcp__cards {
   list-style: none;
   margin: 0;
-  padding: 8px;
+  padding: 6px 7px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 .ui-arcp__card {
   border: 1px solid var(--ui-arcp-border);
   border-radius: var(--jk-radius-s, 8px);
-  padding: 8px 9px;
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
   gap: 4px; background: var(--ui-arcp-surface);
@@ -228,28 +228,28 @@ const AGR_CSS = `
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
-.ui-arcp__cardhead { display: flex; align-items: center; gap: 6px; }
+.ui-arcp__cardhead { display: flex; align-items: center; gap: 5px; }
 .ui-arcp__logo { flex: none; display: inline-flex; width: 14px; height: 14px; }
 .ui-arcp__ctitle {
   flex: 1;
   min-width: 0;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 550;
   overflow-wrap: anywhere;
 }
 .ui-arcp__count {
   flex: none;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-arcp-muted);
   font-variant-numeric: tabular-nums;
 }
-.ui-arcp__detail { font-size: 12px; color: var(--ui-arcp-muted); }
-.ui-arcp__foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
-.ui-arcp__error { flex-basis: 100%; font-size: 11.5px; color: var(--ui-arcp-red); }
-.ui-arcp__empty { padding: 4px 2px; font-size: 12px; color: var(--ui-arcp-muted); }
-.ui-arcp__time { font-size: 11px; color: var(--ui-arcp-muted); }
+.ui-arcp__detail { font-size: var(--jk-text-caption, 11px); color: var(--ui-arcp-muted); }
+.ui-arcp__foot { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+.ui-arcp__error { flex-basis: 100%; font-size: var(--jk-text-caption, 11px); color: var(--ui-arcp-red); }
+.ui-arcp__empty { padding: 4px 2px; font-size: var(--jk-text-caption, 11px); color: var(--ui-arcp-muted); }
+.ui-arcp__time { font-size: var(--jk-text-caption, 11px); color: var(--ui-arcp-muted); }
 .ui-arcp__acted {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-arcp-green);
   display: inline-flex;
   align-items: center;
@@ -259,15 +259,15 @@ const AGR_CSS = `
   margin-left: auto;
   border: 1px solid var(--ui-arcp-border);
   background: none;
-  border-radius: var(--jk-radius-s, 8px);
-  min-height: 28px; padding: 0 10px;
+  border-radius: var(--jk-radius-xs, 6px);
+  min-height: 24px; padding: 0 8px;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   cursor: pointer;
   color: inherit;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 .ui-arcp .ui-arcp__btn:hover:not(:disabled) { border-color: var(--ui-arcp-muted); }
 .ui-arcp .ui-arcp__btn:disabled { opacity: 0.55; cursor: default; }
@@ -287,7 +287,7 @@ const AGR_CSS = `
   background: none;
   padding: 2px 4px;
   font-family: inherit;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-arcp-muted);
   cursor: pointer;
   border-radius: 4px;
@@ -302,7 +302,7 @@ const AGR_CSS = `
   padding: 2px 4px;
   background: none;
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-arcp-muted);
   cursor: pointer;
 }

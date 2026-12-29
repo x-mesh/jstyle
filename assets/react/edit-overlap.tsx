@@ -84,7 +84,7 @@ function markCells(id: string): number[] {
 
 const CR_CSS = `
 .ui-cdr, .ui-cdr * { box-sizing: border-box; }
-:where(.ui-cdr :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-cdr :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-cdr {
   width: 100%;
@@ -134,14 +134,14 @@ const CR_CSS = `
   overflow: hidden;
 }
 .ui-cdr__bar {
-  display: flex; align-items: center; gap: 10px;
-  padding: 11px 14px; border-bottom: 1px solid var(--ui-cdr-border);
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-bottom: 1px solid var(--ui-cdr-border);
 }
-.ui-cdr__title { font-size: 15px; font-weight: 700; }
-.ui-cdr__barmeta { font-size: 12px; color: var(--ui-cdr-muted); }
+.ui-cdr__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
+.ui-cdr__barmeta { font-size: var(--jk-text-caption, 11px); color: var(--ui-cdr-muted); }
 .ui-cdr .ui-cdr__merge {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12.5px; font-weight: 600; border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 12px;
+  margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
+  font-size: var(--jk-text-small, 12.5px); font-weight: 600; border-radius: var(--jk-radius-xs, 6px); min-height: 24px; padding: 0 10px;
   border: 1px solid var(--ui-cdr-border); background: var(--ui-cdr-soft); color: var(--ui-cdr-muted);
   cursor: not-allowed;
 }
@@ -151,43 +151,43 @@ const CR_CSS = `
 .ui-cdr__merge svg { width: 13px; height: 13px; }
 .ui-cdr__grid { display: grid; overflow-x: auto; }
 .ui-cdr__hcell {
-  display: flex; align-items: center; gap: 6px; padding: 8px 10px;
+  display: flex; align-items: center; gap: 5px; padding: 6px 8px;
   border-bottom: 1px solid var(--ui-cdr-border); background: var(--ui-cdr-soft);
-  font-size: 12px; font-weight: 650; min-width: 0;
+  font-size: var(--jk-text-caption, 11px); font-weight: 650; min-width: 0;
 }
 .ui-cdr__hcell--corner {
-  font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: var(--jk-text-caption, 11px); font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em;
   color: var(--ui-cdr-muted);
 }
 .ui-cdr__pix { display: grid; grid-template-columns: repeat(4, 3px); grid-auto-rows: 3px; gap: 1px; flex: none; }
 .ui-cdr__pix i { border-radius: 0.5px; }
 .ui-cdr__hname { flex: none; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-cdr__hsub { font-size: 11px; font-weight: 500; color: var(--ui-cdr-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-cdr__hsub { font-size: var(--jk-text-caption, 11px); font-weight: 500; color: var(--ui-cdr-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-cdr__hdot { width: 6px; height: 6px; border-radius: var(--jk-radius-pill, 999px); flex: none; background: var(--ui-cdr-muted); }
 .ui-cdr__hdot--running { background: var(--ui-cdr-blue); animation: ui-cdr-pulse 1.4s ease-in-out infinite; }
 @keyframes ui-cdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .ui-cdr__row { display: contents; }
 .ui-cdr__cell {
-  padding: 7px 10px; border-bottom: 1px solid var(--ui-cdr-border);
+  padding: 5px 8px; border-bottom: 1px solid var(--ui-cdr-border);
   min-width: 0; display: flex; flex-direction: column; gap: 4px; justify-content: center;
 }
 .ui-cdr__row:last-child .ui-cdr__cell { border-bottom: none; }
 .ui-cdr__path {
-  font-family: inherit; font-size: 12px; overflow: hidden;
+  font-family: inherit; font-size: var(--jk-text-caption, 11px); overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap;
 }
 .ui-cdr__row--conflict .ui-cdr__cell { background: var(--ui-cdr-amber-soft); }
 .ui-cdr .ui-cdr__edit {
   display: flex; flex-direction: column; gap: 3px; width: 100%;
-  border: 1px solid var(--ui-cdr-border); border-radius: var(--jk-radius-s, 8px); padding: 5px 8px;
+  border: 1px solid var(--ui-cdr-border); border-radius: var(--jk-radius-s, 8px); padding: 4px 7px;
   background: var(--ui-cdr-surface); text-align: left; cursor: default;
   font: inherit; color: inherit;
 }
 .ui-cdr .ui-cdr__row--conflict .ui-cdr__edit { cursor: pointer; }
 .ui-cdr .ui-cdr__edit:hover { border-color: color-mix(in srgb, var(--ui-cdr-primary) 45%, var(--ui-cdr-border)); }
 .ui-cdr .ui-cdr__edit:focus-visible { outline: 2px solid var(--ui-cdr-focus); outline-offset: 1px; }
-.ui-cdr__lines { font-family: inherit; font-size: 11.5px; font-weight: 650; color: var(--ui-cdr-muted); }
-.ui-cdr__sum { font-size: 12px; line-height: 1.4; }
+.ui-cdr__lines { font-family: inherit; font-size: var(--jk-text-caption, 11px); font-weight: 650; color: var(--ui-cdr-muted); }
+.ui-cdr__sum { font-size: var(--jk-text-caption, 11px); line-height: 1.4; }
 .ui-cdr__sum--shim {
   color: transparent; border-radius: 3px;
   background: linear-gradient(90deg, var(--ui-cdr-soft) 25%, var(--ui-cdr-border) 50%, var(--ui-cdr-soft) 75%);
@@ -195,15 +195,15 @@ const CR_CSS = `
 }
 @keyframes ui-cdr-shim { to { background-position: -200% 0; } }
 .ui-cdr__pick {
-  display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 650;
+  display: inline-flex; align-items: center; gap: 4px; font-size: var(--jk-text-caption, 11px); font-weight: 650;
   color: var(--ui-cdr-green);
 }
 .ui-cdr__pick svg { width: 11px; height: 11px; }
 .ui-cdr .ui-cdr__edit--picked { border-color: color-mix(in srgb, var(--ui-cdr-green-fill) 55%, var(--ui-cdr-border)); background: var(--ui-cdr-green-soft); }
-.ui-cdr__empty { font-size: 12px; color: var(--ui-cdr-muted);  }
+.ui-cdr__empty { font-size: var(--jk-text-caption, 11px); color: var(--ui-cdr-muted);  }
 .ui-cdr__foot {
-  display: flex; align-items: center; gap: 8px; padding: 9px 14px;
-  border-top: 1px solid var(--ui-cdr-border); font-size: 12px; color: var(--ui-cdr-muted);
+  display: flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-top: 1px solid var(--ui-cdr-border); font-size: var(--jk-text-caption, 11px); color: var(--ui-cdr-muted);
 }
 .ui-cdr__footdot { width: 6px; height: 6px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-cdr-amber-fill); flex: none; }
 .ui-cdr__footdot--ok { background: var(--ui-cdr-green-fill); }

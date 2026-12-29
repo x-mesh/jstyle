@@ -82,7 +82,7 @@ function lrGeom(points: LatencyPoint[], target: number, width: number): LrGeom {
 
 const LR_CSS = `
 .ui-lr, .ui-lr * { box-sizing: border-box; }
-:where(.ui-lr :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-lr :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-lr {
   width: 100%;
@@ -115,10 +115,10 @@ const LR_CSS = `
 
 .ui-lr__frame {
   border: 1px solid var(--ui-lr-border); border-radius: var(--jk-radius-l, 12px);
-  background: var(--ui-lr-surface); padding: 10px 12px;
+  background: var(--ui-lr-surface); padding: 7px 10px;
 }
 .ui-lr__bar {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; margin-bottom: 8px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 8px;
 }
 .ui-lr__icon {
   display: inline-flex; align-items: center; justify-content: center;
@@ -126,15 +126,15 @@ const LR_CSS = `
   background: var(--ui-lr-red-tint);
   color: var(--ui-lr-red);
 }
-.ui-lr__title { font-size: 15px; font-weight: 700; }
+.ui-lr__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
 .ui-lr__readout {
-  margin-left: auto; font-size: 12px; color: var(--ui-lr-muted);
+  margin-left: auto; font-size: var(--jk-text-caption, 11px); color: var(--ui-lr-muted);
   font-variant-numeric: tabular-nums;
 }
 .ui-lr__readout b { color: var(--ui-lr-ink); font-weight: 650; }
 .ui-lr .ui-lr__action {
-  cursor: pointer; border: 1px solid var(--ui-lr-border); border-radius: var(--jk-radius-s, 8px);
-  min-height: 28px; padding: 0 10px; font: inherit; font-size: 12.5px;
+  cursor: pointer; border: 1px solid var(--ui-lr-border); border-radius: var(--jk-radius-xs, 6px);
+  min-height: 24px; padding: 0 8px; font: inherit; font-size: var(--jk-text-small, 12.5px);
   background: var(--ui-lr-surface); color: var(--ui-lr-ink);
   flex: 0 0 auto;
 }
@@ -148,7 +148,7 @@ const LR_CSS = `
   stroke-dasharray: 4 3; opacity: 0.75;
 }
 .ui-lr__targetlabel {
-  font-size: 11px; fill: var(--ui-lr-red); font-weight: 650;
+  font-size: var(--jk-text-caption, 11px); fill: var(--ui-lr-red); font-weight: 650;
 }
 .ui-lr__barrect { rx: 5; }
 .ui-lr__barrect--hot { fill: var(--ui-lr-red-fill); }
@@ -157,13 +157,13 @@ const LR_CSS = `
 .ui-lr__dot--now { stroke-width: 2; }
 .ui-lr__hit { fill: transparent; cursor: pointer; }
 .ui-lr__lab {
-  font-size: 11px; fill: var(--ui-lr-muted);
+  font-size: var(--jk-text-caption, 11px); fill: var(--ui-lr-muted);
   text-anchor: middle; font-variant-numeric: tabular-nums;
 }
 .ui-lr__lab--now { font-weight: 700; fill: var(--ui-lr-ink); }
 .ui-lr__nowval {
   paint-order: stroke; stroke: var(--ui-lr-surface); stroke-width: 4px;
-  font-size: 11px; font-weight: 700; text-anchor: middle;
+  font-size: var(--jk-text-caption, 11px); font-weight: 700; text-anchor: middle;
   fill: var(--ui-lr-ink); font-variant-numeric: tabular-nums;
 }
 .ui-lr__hover .ui-lr__barrect { opacity: 0.85; }

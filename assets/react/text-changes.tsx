@@ -111,7 +111,7 @@ function wordDiff(a: string, b: string): DiffSegment[] {
 
 const IDF_CSS = `
 .ui-idf, .ui-idf * { box-sizing: border-box; }
-:where(.ui-idf :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-idf :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-idf {
   width: 100%;
@@ -149,10 +149,10 @@ const IDF_CSS = `
 }
 
 .ui-idf__tray {
-  display: flex; align-items: center; gap: 8px;
-  padding: 5px 10px; margin-bottom: 6px;
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 8px; margin-bottom: 6px;
   border-radius: var(--jk-radius-s, 8px); background: color-mix(in srgb, var(--ui-idf-ink) 5%, transparent);
-  font-size: 12px; color: var(--ui-idf-muted);
+  font-size: var(--jk-text-caption, 11px); color: var(--ui-idf-muted);
 }
 .ui-idf__traydot {
   width: 6px; height: 6px; border-radius: 50%;
@@ -164,7 +164,7 @@ const IDF_CSS = `
   background: var(--ui-idf-surface);
 }
 .ui-idf__body {
-  padding: 14px 16px; font-size: 14px; line-height: 1.7;
+  padding: 10px 12px; font-size: var(--jk-text-ui, 13.5px); line-height: 1.7;
   white-space: pre-wrap; overflow-wrap: break-word;
 }
 .ui-idf__equal { color: inherit; }
@@ -193,15 +193,15 @@ const IDF_CSS = `
 .ui-idf__change[role="button"] { cursor: pointer; }
 .ui-idf__change:focus-visible { outline: 2px solid var(--ui-idf-focus); outline-offset: 2px; border-radius: 3px; }
 .ui-idf__pick {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-  padding: 8px 14px; border-top: 1px solid var(--ui-idf-border);
-  font-size: 12px; color: var(--ui-idf-muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  padding: 6px 12px; border-top: 1px solid var(--ui-idf-border);
+  font-size: var(--jk-text-caption, 11px); color: var(--ui-idf-muted);
 }
-.ui-idf__pickbtns { margin-left: auto; display: inline-flex; gap: 6px; }
+.ui-idf__pickbtns { margin-left: auto; display: inline-flex; gap: 5px; }
 .ui-idf .ui-idf__popbtn {
   display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
-  border: 1px solid var(--ui-idf-border); border-radius: var(--jk-radius-s, 8px);
-  min-height: 28px; padding: 0 10px; font: inherit; font-size: 12.5px;
+  border: 1px solid var(--ui-idf-border); border-radius: var(--jk-radius-xs, 6px);
+  min-height: 24px; padding: 0 8px; font: inherit; font-size: var(--jk-text-caption, 11px);
   background: var(--ui-idf-surface); color: var(--ui-idf-ink);
 }
 .ui-idf .ui-idf__popbtn:hover { background: color-mix(in srgb, var(--ui-idf-ink) 6%, transparent); }
@@ -209,27 +209,27 @@ const IDF_CSS = `
 .ui-idf .ui-idf__popbtn--rej { color: var(--ui-idf-red); border-color: color-mix(in srgb, var(--ui-idf-red-fill) 45%, var(--ui-idf-border)); }
 .ui-idf__key {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
-  font-size: 11px; padding: 0 4px; border-radius: 3px;
+  font-size: var(--jk-text-caption, 11px); padding: 0 4px; border-radius: 3px;
   border: 1px solid var(--ui-idf-border); color: var(--ui-idf-muted);
 }
 
 .ui-idf .ui-idf__popbtn:focus-visible { outline: 2px solid var(--ui-idf-focus); outline-offset: 1px; }
 .ui-idf__foot {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-  padding: 8px 14px; border-top: 1px solid var(--ui-idf-border);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+  padding: 6px 12px; border-top: 1px solid var(--ui-idf-border);
 }
-.ui-idf__count { font-size: 12px; color: var(--ui-idf-muted); }
+.ui-idf__count { font-size: var(--jk-text-caption, 11px); color: var(--ui-idf-muted); }
 .ui-idf .ui-idf__btn {
   display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
-  border: 1px solid var(--ui-idf-border); border-radius: var(--jk-radius-s, 8px);
-  min-height: 28px; padding: 0 10px; font: inherit; font-size: 12.5px;
+  border: 1px solid var(--ui-idf-border); border-radius: var(--jk-radius-xs, 6px);
+  min-height: 24px; padding: 0 8px; font: inherit; font-size: var(--jk-text-caption, 11px);
   background: var(--ui-idf-surface); color: var(--ui-idf-ink);
 }
 .ui-idf .ui-idf__btn:hover { border-color: var(--ui-idf-primary); color: var(--ui-idf-focus); }
 .ui-idf .ui-idf__btn:disabled { opacity: 0.45; cursor: default; }
 .ui-idf .ui-idf__btn:disabled:hover { border-color: var(--ui-idf-border); color: var(--ui-idf-ink); }
 .ui-idf .ui-idf__btn:focus-visible { outline: 2px solid var(--ui-idf-focus); outline-offset: 1px; }
-.ui-idf__footbtns { margin-left: auto; display: inline-flex; gap: 6px; }
+.ui-idf__footbtns { margin-left: auto; display: inline-flex; gap: 5px; }
 `;
 
 function idfText(

@@ -341,6 +341,15 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       assert.equal(await evaluate("document.querySelector('.doc-groups [aria-current=page]').parentElement.querySelectorAll('ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
       if (file === "agent") {
         assert.match(await text("#run-approval .doc-code code"), /from "@\/components\/ui\/run-approval"/);
+        const zoom = "getComputedStyle(document.querySelector('#run-approval .doc-stack')).zoom";
+        assert.equal(await evaluate(zoom), "1");
+        await click('[data-doc-size-switch] button[value="l"]');
+        assert.equal(await evaluate(zoom), "1.28");
+        await cdp("Page.reload");
+        await waitFor("document.readyState === 'complete' && !!document.querySelector('#run-approval .ui-apc__btn--primary')");
+        assert.equal(await evaluate(zoom), "1.28");
+        assert.equal(await attr('[data-doc-size-switch] button[value="l"]', "aria-pressed"), "true");
+        await click('[data-doc-size-switch] button[value="s"]');
         await click("#run-approval .ui-apc__btn--primary");
         await waitFor("document.querySelector('#run-approval').textContent.includes('승인함')");
         await click('[data-doc-theme-switch] [value="indigo"]');

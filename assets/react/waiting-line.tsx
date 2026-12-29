@@ -37,7 +37,7 @@ export type WaitingLineProps = {
 
 const TL_CSS = `
 .ui-tl, .ui-tl * { box-sizing: border-box; }
-:where(.ui-tl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-tl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-tl {
   --ui-tl-surface: var(--jk-surface, #ffffff);
@@ -66,10 +66,10 @@ const TL_CSS = `
   --ui-tl-icon: 15px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   box-sizing: border-box;
   height: var(--ui-tl-h);
-  padding: 0 15px 0 12px;
+  padding: 0 12px 0 10px;
   border-radius: var(--jk-radius-pill, 999px);
   background: var(--ui-tl-bg);
   box-shadow: inset 0 0 0 1px var(--ui-tl-line);
@@ -87,11 +87,11 @@ const TL_CSS = `
   --ui-tl-h: 28px;
   --ui-tl-fs: 13px;
   --ui-tl-icon: 13px;
-  gap: 7px;
-  padding: 0 12px 0 10px;
+  gap: 6px;
+  padding: 0 10px 0 8px;
 }
 .ui-tl[data-variant="plain"] {
-  padding: 0;
+  padding: 0 0;
   background: none;
   box-shadow: none;
 }

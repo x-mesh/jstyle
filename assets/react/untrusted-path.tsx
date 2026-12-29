@@ -40,7 +40,7 @@ export interface TaintMessage {
 
 const TAINT_CSS = `
 .ui-taint, .ui-taint * { box-sizing: border-box; }
-:where(.ui-taint :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-taint :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-taint {
   width: 100%;
@@ -78,25 +78,25 @@ const TAINT_CSS = `
 .ui-taint__head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 14px;
+  gap: 6px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--ui-taint-border);
 }
 .ui-taint__title {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 .ui-taint__run {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
+  gap: 4px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   color: var(--ui-taint-muted);
   border: 1px solid var(--ui-taint-border);
   border-radius: var(--jk-radius-pill, 999px);
-  padding: 2px 8px;
+  padding: 2px 7px;
 }
 .ui-taint__rundot {
   width: 6px;
@@ -112,7 +112,7 @@ const TAINT_CSS = `
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
 }
-.ui-taint__cols { padding: 14px 14px 16px; overflow-x: auto; }
+.ui-taint__cols { padding: 10px 12px 12px; overflow-x: auto; }
 .ui-taint__inner { min-width: calc(var(--taint-n) * 110px); }
 .ui-taint__lifehead {
   display: grid;
@@ -123,15 +123,15 @@ const TAINT_CSS = `
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
   text-align: center;
 }
 .ui-taint__icon {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: var(--jk-radius-s, 8px);
   border: 1px solid var(--ui-taint-border);
   background: var(--ui-taint-surface);
@@ -146,16 +146,16 @@ const TAINT_CSS = `
   color: var(--ui-taint-red);
 }
 .ui-taint__name {
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ui-taint__tag { font-size: 11px; font-weight: 650; color: var(--ui-taint-red); }
-.ui-taint__rows { list-style: none; margin: 0; padding: 0; }
-.ui-taint__msg { position: relative; padding: 8px 0; }
+.ui-taint__tag { font-size: var(--jk-text-caption, 11px); font-weight: 650; color: var(--ui-taint-red); }
+.ui-taint__rows { list-style: none; margin: 0; padding: 0 0; }
+.ui-taint__msg { position: relative; padding: 6px 0; }
 .ui-taint__life {
   position: absolute;
   top: 0;
@@ -207,9 +207,9 @@ const TAINT_CSS = `
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 3px 6px;
-  padding: 0 8px 3px;
-  font-size: 13.5px;
+  gap: 3px 5px;
+  padding: 0 7px 3px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 550;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -219,7 +219,7 @@ const TAINT_CSS = `
   color: var(--ui-taint-red);
 }
 .ui-taint__chip {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   color: var(--ui-taint-muted);
   border: 1px solid var(--ui-taint-border);
@@ -230,11 +230,11 @@ const TAINT_CSS = `
 .ui-taint__detail {
   flex-basis: 100%;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-taint-muted);
   background: color-mix(in srgb, var(--ui-taint-border) 45%, var(--ui-taint-surface));
   border-radius: var(--jk-radius-xs, 6px);
-  padding: 3px 7px;
+  padding: 3px 6px;
   overflow-wrap: anywhere;
 }
 .ui-taint__label[data-taint="1"] .ui-taint__detail {
@@ -244,15 +244,15 @@ const TAINT_CSS = `
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 5px;
   margin: 4px 0 0;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   line-height: 1.4;
   color: var(--ui-taint-red);
   background: var(--ui-taint-red-tint);
   border: 1px solid color-mix(in srgb, var(--ui-taint-red-fill) 35%, transparent);
   border-radius: var(--jk-radius-s, 8px);
-  padding: 5px 9px;
+  padding: 4px 8px;
 }
 .ui-taint__blocked svg {
   width: 13px;

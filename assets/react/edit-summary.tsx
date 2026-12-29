@@ -126,7 +126,7 @@ const DashIcon = () => (
 
 const CS_CSS = `
 .ui-cs, .ui-cs * { box-sizing: border-box; }
-:where(.ui-cs :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-cs :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-cs {
   --ui-cs-surface: var(--jk-surface, #ffffff);
@@ -160,7 +160,7 @@ const CS_CSS = `
   /* Like the Chat Composer: a gray tray with the heading, the white card sits on top of it */
   background: var(--ui-cs-soft);
   /* The gray tray frames the white card on every side */
-  padding: 6px;
+  padding: 4px;
   border-radius: var(--jk-radius-xl, 16px);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
   color: var(--ui-cs-ink);
@@ -172,24 +172,24 @@ const CS_CSS = `
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 11px 18px 10px;
-  font-size: 14px;
-  line-height: 20px;
+  gap: 8px;
+  padding: 7px 14px 7px;
+  font-size: var(--jk-text-ui, 13.5px);
+  line-height: 18px;
 }
 .ui-cs__title {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
   font-weight: 700;
-  color: var(--ui-cs-blue); font-size: 15px; }
+  color: var(--ui-cs-blue); font-size: var(--jk-text-ui, 13.5px); }
 .ui-cs__icon { display: grid; place-items: center; flex: none; width: 16px; height: 16px; overflow: hidden; }
 /* A custom icon – an image too – fits the 16px tile */
 .ui-cs__icon > :is(img, svg) { display: block; width: 16px; height: 16px; object-fit: contain; }
 .ui-cs__title-text { min-width: 0; overflow-wrap: anywhere; }
 /* The period shortens before it squeezes the title */
-.ui-cs__period { flex: 0 1 auto; min-width: 0; max-width: 50%; overflow: hidden; font-size: 13.5px; white-space: nowrap; text-overflow: ellipsis; color: var(--ui-cs-muted); }
+.ui-cs__period { flex: 0 1 auto; min-width: 0; max-width: 50%; overflow: hidden; font-size: var(--jk-text-small, 12.5px); white-space: nowrap; text-overflow: ellipsis; color: var(--ui-cs-muted); }
 
 .ui-cs__card {
   margin: 0;
@@ -203,9 +203,9 @@ const CS_CSS = `
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
-  gap: 16px;
-  min-height: 52px;
-  padding: 0 20px;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 14px;
   animation: ui-cs-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
   transition: background-color 140ms ease;
 }
@@ -213,9 +213,9 @@ const CS_CSS = `
 .ui-cs__row:hover { background: color-mix(in srgb, var(--ui-cs-soft) 60%, transparent); }
 .ui-cs__label {
   overflow: hidden;
-  font-size: 14px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 500;
-  line-height: 20px;
+  line-height: 18px;
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow-wrap: anywhere;
@@ -225,22 +225,22 @@ const CS_CSS = `
   display: flex;
   position: relative;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
   margin: 0;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--jk-text-ui, 13.5px);
+  line-height: 18px;
   color: var(--ui-cs-muted);
 }
 /* The change keeps its numbers: it wraps up to three lines instead of being cut off */
 .ui-cs__text { display: -webkit-box; overflow: hidden; white-space: pre-line; overflow-wrap: anywhere; text-align: start; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 /* Narrow: each metric stacks above its change, so the text wraps instead of being cut off */
 @container (max-width: 400px) {
-  .ui-cs__row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 11px 16px; }
+  .ui-cs__row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 7px 12px; }
   .ui-cs__label { white-space: normal; }
   .ui-cs__change { align-items: flex-start; }
 }
-.ui-cs__empty { margin: 0; padding: 14px 20px; font-size: 13.5px; color: var(--ui-cs-muted); }
+.ui-cs__empty { margin: 0; padding: 10px 14px; font-size: var(--jk-text-small, 12.5px); color: var(--ui-cs-muted); }
 .ui-cs__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui-cs__trend {
   display: grid;

@@ -113,7 +113,7 @@ function closure(
 
 const ALGL_CSS = `
 .ui-algl, .ui-algl * { box-sizing: border-box; }
-:where(.ui-algl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-algl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-algl {
   width: 100%;
@@ -148,21 +148,21 @@ const ALGL_CSS = `
 .ui-algl__bar {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  padding: 12px 16px;
+  gap: 6px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--ui-algl-border);
 }
-.ui-algl__title { font-size: 15px; font-weight: 700; }
-.ui-algl__agent { font-size: 12.5px; color: var(--ui-algl-muted); }
-.ui-algl__count { margin-left: auto; font-size: 12.5px; color: var(--ui-algl-muted); }
+.ui-algl__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
+.ui-algl__agent { font-size: var(--jk-text-caption, 11px); color: var(--ui-algl-muted); }
+.ui-algl__count { margin-left: auto; font-size: var(--jk-text-caption, 11px); color: var(--ui-algl-muted); }
 .ui-algl__list { display: flex; flex-direction: column; }
 .ui-algl__row {
   position: relative;
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr) auto;
-  gap: 10px;
+  gap: 8px;
   align-items: start;
-  padding: 11px 16px;
+  padding: 7px 12px;
   border-bottom: 1px solid var(--ui-algl-border);
 }
 .ui-algl__row:last-child { border-bottom: none; border-radius: 0 0 var(--jk-radius-l, 12px) var(--jk-radius-l, 12px); }
@@ -185,48 +185,48 @@ const ALGL_CSS = `
 .ui-algl__icon {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: var(--jk-radius-s, 8px);
   border: 1px solid var(--ui-algl-border);
   background: var(--ui-algl-surface);
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   color: var(--ui-algl-muted);
 }
 .ui-algl__main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.ui-algl__action { font-size: 13.5px; font-weight: 600; }
-.ui-algl__target { font-size: 12.5px; color: var(--ui-algl-muted); }
-.ui-algl__change { display: flex; align-items: center; gap: 6px; font-size: 12.5px; flex-wrap: wrap; }
+.ui-algl__action { font-size: var(--jk-text-small, 12.5px); font-weight: 600; }
+.ui-algl__target { font-size: var(--jk-text-caption, 11px); color: var(--ui-algl-muted); }
+.ui-algl__change { display: flex; align-items: center; gap: 5px; font-size: var(--jk-text-caption, 11px); flex-wrap: wrap; }
 .ui-algl__before { color: var(--ui-algl-muted); text-decoration: line-through; }
 .ui-algl__after { font-weight: 550; }
 .ui-algl__arrow { color: var(--ui-algl-muted); }
-.ui-algl__detail { font-size: 12.5px; color: var(--ui-algl-muted); }
-.ui-algl__sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ui-algl__detail { font-size: var(--jk-text-caption, 11px); color: var(--ui-algl-muted); }
+.ui-algl__sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .ui-algl__sys {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: var(--jk-radius-pill, 999px);
   border: 1px solid var(--ui-algl-border);
   color: var(--ui-algl-muted);
 }
-.ui-algl__when { font-size: 12px; color: var(--ui-algl-muted); font-variant-numeric: tabular-nums; }
+.ui-algl__when { font-size: var(--jk-text-caption, 11px); color: var(--ui-algl-muted); font-variant-numeric: tabular-nums; }
 .ui-algl__badge {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   padding: 1px 6px;
   border-radius: var(--jk-radius-pill, 999px);
   color: var(--ui-algl-muted);
   border: 1px dashed var(--ui-algl-border);
 }
-.ui-algl__cant { font-size: 12px; color: var(--ui-algl-red); }
-.ui-algl__acts { display: flex; align-items: center; gap: 6px; }
+.ui-algl__cant { font-size: var(--jk-text-caption, 11px); color: var(--ui-algl-red); }
+.ui-algl__acts { display: flex; align-items: center; gap: 5px; }
 .ui-algl .ui-algl__btn {
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
-  min-height: 28px; padding: 0 10px;
-  border-radius: var(--jk-radius-s, 8px);
+  min-height: 24px; padding: 0 8px;
+  border-radius: var(--jk-radius-xs, 6px);
   cursor: pointer;
   border: 1px solid var(--ui-algl-border);
   background: var(--ui-algl-surface);
@@ -246,12 +246,12 @@ const ALGL_CSS = `
   pointer-events: none;
   width: max-content;
   max-width: 340px;
-  padding: 6px 10px;
+  padding: 4px 8px;
   border: 1px solid var(--ui-algl-border);
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-algl-surface);
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-algl-muted);
   line-height: 1.45;
 }

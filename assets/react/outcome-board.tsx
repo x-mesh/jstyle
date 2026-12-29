@@ -490,7 +490,7 @@ const css = `
   --ui-ab-grey: color-mix(in srgb, var(--ui-ab-ink) 34%, var(--ui-ab-surface));
   --ui-ab-fill: color-mix(in srgb, var(--ui-ab-ink) 4%, var(--ui-ab-surface));
   width: 100%; overflow-x: auto; color: var(--ui-ab-ink);
-  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: 13.5px; line-height: 18px;
+  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: var(--jk-text-small, 12.5px); line-height: 16px;
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-ab {
   --ui-ab-surface: var(--jk-surface, #1b1b1e);
@@ -505,51 +505,51 @@ const css = `
 }
 .ui-ab *, .ui-ab *::before, .ui-ab *::after { box-sizing: border-box; }
 .ui-ab__canvas { position: relative; display: grid; gap: 72px; padding: 4px; }
-.ui-ab .ui-ab__row { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ui-ab .ui-ab__row { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 8px; margin: 0; padding: 0 0; list-style: none; }
 .ui-ab__card {
-  position: relative; min-width: 0; padding: 12px; border: 1px solid var(--ui-ab-border); border-radius: var(--jk-radius-l, 14px);
+  position: relative; min-width: 0; padding: 8px 10px; border: 1px solid var(--ui-ab-border); border-radius: var(--jk-radius-l, 14px);
   background: var(--ui-ab-surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); transition: opacity 200ms, border-color 200ms;
 }
-.ui-ab__card[data-kind="project"] { display: flex; flex-direction: column; padding: 13px 6px 9px; }
+.ui-ab__card[data-kind="project"] { display: flex; flex-direction: column; padding: 9px 6px 6px; }
 .ui-ab__card[data-faded] { opacity: 0.4; }
 .ui-ab__card--needs { border-color: var(--ui-ab-needs-line); }
 .ui-ab__card:has(.ui-ab__open):hover { border-color: color-mix(in srgb, var(--ui-ab-ink) 24%, var(--ui-ab-surface)); }
-.ui-ab__top { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+.ui-ab__top { display: flex; align-items: center; gap: 8px; min-height: 30px; }
 [data-kind="project"] > .ui-ab__top { padding: 0 6px; }
 .ui-ab__mark { flex: none; display: grid; place-items: center; width: 22px; height: 22px; }
 .ui-ab__mark > svg { display: block; width: 100%; height: 100%; }
-.ui-ab__initial { display: grid; place-items: center; width: 100%; height: 100%; border-radius: var(--jk-radius-xs, 7px); background: var(--ui-ab-fill); color: var(--ui-ab-muted); font-size: 12px; font-weight: 600; line-height: 1; }
+.ui-ab__initial { display: grid; place-items: center; width: 100%; height: 100%; border-radius: var(--jk-radius-xs, 7px); background: var(--ui-ab-fill); color: var(--ui-ab-muted); font-size: var(--jk-text-caption, 11px); font-weight: 600; line-height: 1; }
 .ui-ab__initial[style] { border-radius: 50%; background: var(--tone); color: var(--ui-ab-on-tone); }
 .ui-ab__text { flex: 1; display: grid; min-width: 0; }
 .ui-ab__name, .ui-ab__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-ab__name { font-weight: 550; }
-.ui-ab__sub { color: var(--ui-ab-muted); font-size: 12.5px; line-height: 16px; font-variant-numeric: tabular-nums; }
+.ui-ab__sub { color: var(--ui-ab-muted); font-size: var(--jk-text-caption, 11px); line-height: 16px; font-variant-numeric: tabular-nums; }
 .ui-ab__ref { color: color-mix(in srgb, var(--ui-ab-ink) 78%, var(--ui-ab-surface)); }
 /* Buttons repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
-.ui-ab .ui-ab__open { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 550; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; outline: none; }
+.ui-ab .ui-ab__open { display: block; width: 100%; margin: 0; padding: 0 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 550; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; outline: none; }
 .ui-ab .ui-ab__open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .ui-ab__card:has(.ui-ab__open:focus-visible) { outline: 2px solid var(--ui-ab-focus); outline-offset: 1px; }
 .ui-ab__status { flex: none; align-self: center; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: var(--ui-ab-grey); opacity: 0.7; transition: background-color 300ms, box-shadow 300ms; }
 .ui-ab__status[data-status="active"] { background: var(--ui-ab-active); opacity: 1; box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--ui-ab-active) 24%, transparent); animation: ui-ab-breathe 2s ease-in-out infinite; }
 .ui-ab__hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.ui-ab__note { flex: 1; min-height: 76px; margin: 12px 0 10px; padding: 9px 10px; border: 1px solid var(--ui-ab-border); border-radius: var(--jk-radius-s, 9px); background: var(--ui-ab-fill); }
+.ui-ab__note { flex: 1; min-height: 76px; margin: 12px 0 10px; padding: 6px 8px; border: 1px solid var(--ui-ab-border); border-radius: var(--jk-radius-s, 9px); background: var(--ui-ab-fill); }
 .ui-ab__note--needs { display: grid; align-content: start; justify-items: start; gap: 2px; border-color: var(--ui-ab-needs-line); background: var(--ui-ab-needs-tint); }
 .ui-ab__latest { display: grid; }
-.ui-ab__who { overflow: hidden; color: color-mix(in srgb, var(--tone) 78%, var(--ui-ab-ink)); font-size: 12.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-.ui-ab__needs-who { color: var(--ui-ab-needs); font-size: 12.5px; font-weight: 500; }
+.ui-ab__who { overflow: hidden; color: color-mix(in srgb, var(--tone) 78%, var(--ui-ab-ink)); font-size: var(--jk-text-caption, 11px); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.ui-ab__needs-who { color: var(--ui-ab-needs); font-size: var(--jk-text-caption, 11px); font-weight: 500; }
 .ui-ab__said { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
-.ui-ab .ui-ab__review { position: relative; z-index: 1; height: 24px; margin: 5px 0 0; padding: 0 9px; border: 0; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ab-primary); color: var(--ui-ab-on-primary); font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer; }
+.ui-ab .ui-ab__review { position: relative; z-index: 1; height: 24px; margin: 5px 0 0; padding: 0 8px; border: 0; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ab-primary); color: var(--ui-ab-on-primary); font: inherit; font-size: var(--jk-text-caption, 11px); font-weight: 550; cursor: pointer; }
 .ui-ab .ui-ab__review:hover { background: var(--ui-ab-primary-hover); }
 .ui-ab .ui-ab__review:focus-visible { outline: 2px solid var(--ui-ab-focus); outline-offset: 2px; }
 .ui-ab__strip { display: flex; gap: 3px; padding: 0 6px; }
 .ui-ab__strip i { flex: 1; height: 15px; border-radius: 2.5px; background: color-mix(in srgb, var(--ui-ab-ink) 6%, var(--ui-ab-surface)); }
 .ui-ab__strip i[data-on] { opacity: 0.78; animation: ui-ab-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
-.ui-ab__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; margin-top: 9px; padding: 0 6px; }
+.ui-ab__foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 24px; margin-top: 9px; padding: 0 6px; }
 .ui-ab__people { display: flex; }
 .ui-ab__person { display: grid; place-items: center; width: 24px; height: 24px; margin-left: -6px; border: 1px solid var(--ui-ab-border); border-radius: 50%; background: var(--ui-ab-surface); animation: ui-ab-pop 420ms backwards; }
 .ui-ab__person:first-child { margin-left: 0; }
 .ui-ab__person .ui-ab__mark { width: 14px; height: 14px; }
-.ui-ab__person .ui-ab__initial { font-size: 11px; }
+.ui-ab__person .ui-ab__initial { font-size: var(--jk-text-caption, 11px); }
 .ui-ab__fresh { animation: ui-ab-fresh 520ms ease-out backwards; }
 .ui-ab__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .ui-ab__line { fill: none; stroke-width: 1.5; opacity: 0.5; transition: opacity 200ms; animation: ui-ab-in 500ms backwards; }

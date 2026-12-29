@@ -272,7 +272,7 @@ export function ModelDownload({
 
 const MPU_CSS = `
 .ui-mpu, .ui-mpu * { box-sizing: border-box; }
-:where(.ui-mpu :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-mpu :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-mpu {
   width: 100%;
@@ -316,21 +316,21 @@ const MPU_CSS = `
 .ui-mpu {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
-  padding: 16px;
+  padding: 12px 12px;
   border: 1px solid var(--ui-mpu-border);
   border-radius: var(--jk-radius-l, 12px);
   background: var(--ui-mpu-surface);
   color: var(--ui-mpu-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
 }
 
 .ui-mpu__head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .ui-mpu__icon {
@@ -350,30 +350,30 @@ const MPU_CSS = `
   overflow: hidden;
   font-weight: 700;
   text-overflow: ellipsis;
-  white-space: nowrap; font-size: 15px; }
+  white-space: nowrap; font-size: var(--jk-text-ui, 13.5px); }
 
 .ui-mpu__sub {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
   color: var(--ui-mpu-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
 }
 
 .ui-mpu__detail {
   padding: 0 5px;
   border: 1px solid var(--ui-mpu-border);
   border-radius: var(--jk-radius-pill, 999px);
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
 }
 
 .ui-mpu__badge {
   flex-shrink: 0;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: var(--jk-radius-pill, 999px);
   background: color-mix(in srgb, var(--ui-mpu-muted) 12%, transparent);
   color: var(--ui-mpu-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
 }
 
@@ -406,17 +406,17 @@ const MPU_CSS = `
   display: flex;
   gap: 4px;
   margin: 0;
-  padding: 0;
+  padding: 0 0;
   list-style: none;
 }
 
 .ui-mpu__step {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex: 1;
   color: var(--ui-mpu-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
 }
 
 .ui-mpu__step-dot {
@@ -458,16 +458,16 @@ const MPU_CSS = `
 .ui-mpu__layers {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   margin: 0;
-  padding: 0;
+  padding: 0 0;
   list-style: none;
 }
 
 .ui-mpu__layer {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .ui-mpu__layer-icon {
@@ -487,14 +487,14 @@ const MPU_CSS = `
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
 .ui-mpu__layer-name {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -507,21 +507,21 @@ const MPU_CSS = `
   border: 1px solid var(--ui-mpu-border);
   border-radius: var(--jk-radius-pill, 999px);
   color: var(--ui-mpu-muted);
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
 }
 
 .ui-mpu__layer-digest {
   overflow: hidden;
   color: var(--ui-mpu-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   text-overflow: ellipsis;
 }
 
 .ui-mpu__layer-size {
   flex-shrink: 0;
   color: var(--ui-mpu-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -571,8 +571,8 @@ const MPU_CSS = `
 .ui-mpu__foot {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 26px;
+  gap: 8px;
+  min-height: 24px;
   padding-top: 10px;
   border-top: 1px solid var(--ui-mpu-border);
 }
@@ -580,9 +580,9 @@ const MPU_CSS = `
 .ui-mpu__stat {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   color: var(--ui-mpu-muted);
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -594,10 +594,10 @@ const MPU_CSS = `
 .ui-mpu__load {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex: 1;
   color: var(--ui-mpu-muted);
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -609,22 +609,22 @@ const MPU_CSS = `
 .ui-mpu__error {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex: 1;
   min-width: 0;
   color: var(--ui-mpu-red);
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
 }
 
 .ui-mpu .ui-mpu__btn {
   flex-shrink: 0;
-  min-height: 28px; padding: 0 14px;
+  min-height: 24px; padding: 0 12px;
   border: 0;
-  border-radius: var(--jk-radius-s, 8px);
+  border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-mpu-primary);
   color: var(--ui-mpu-on-primary);
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   cursor: pointer;
   transition: opacity 150ms ease;

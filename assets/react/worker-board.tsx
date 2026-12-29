@@ -190,7 +190,7 @@ const AQ_CSS = `
 }
 .ui-aq {
   border: 1px solid var(--ui-aq-border);
-  border-radius: var(--jk-radius-xl, 16px);
+  border-radius: var(--jk-radius-l, 12px);
   background: var(--ui-aq-surface);
   color: var(--ui-aq-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
@@ -201,15 +201,15 @@ const AQ_CSS = `
 .ui-aq__head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: 8px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--ui-aq-border);
 }
-.ui-aq__title { font-size: 15px; font-weight: 700; }
-.ui-aq__name { font-size: 12.5px; color: var(--ui-aq-muted); }
+.ui-aq__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 600; }
+.ui-aq__name { font-size: var(--jk-text-caption, 11px); color: var(--ui-aq-muted); }
 .ui-aq__count {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-aq-muted);
   display: flex;
   gap: 8px;
@@ -219,8 +219,8 @@ const AQ_CSS = `
   display: flex;
   align-items: flex-end;
   gap: 2px;
-  height: 56px;
-  padding: 8px 16px 4px;
+  height: 44px;
+  padding: 8px 12px 4px;
 }
 .ui-aq__bar {
   flex: 1;
@@ -231,48 +231,48 @@ const AQ_CSS = `
 .ui-aq__bar--max { background: var(--ui-aq-blue-soft); }
 .ui-aq__bp {
   position: absolute;
-  left: 16px;
-  right: 16px;
+  left: 12px;
+  right: 12px;
   border-top: 1px dashed var(--ui-aq-amber);
 }
 .ui-aq__bp span {
   position: absolute;
   right: 0;
   top: 1px;
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-aq-amber);
 }
 .ui-aq__workers {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 8px;
-  padding: 8px 16px 12px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 6px;
+  padding: 6px 12px 10px;
   border-bottom: 1px solid var(--ui-aq-border);
 }
 .ui-aq__slot {
   border: 1px solid var(--ui-aq-border);
-  border-radius: var(--jk-radius, 10px);
-  padding: 8px 10px;
+  border-radius: var(--jk-radius-s, 8px);
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
 }
 .ui-aq__slot--free { border-style: dashed;  }
 .ui-aq__wname {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
 }
-.ui-aq__wjob { font-size: 12px; color: var(--ui-aq-muted); min-width: 0; }
+.ui-aq__wjob { font-size: var(--jk-text-caption, 11px); color: var(--ui-aq-muted); min-width: 0; }
 .ui-aq__wjobtext {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ui-aq__prog {
-  height: 4px;
+  height: 3px;
   border-radius: var(--jk-radius-pill, 999px);
   background: var(--ui-aq-border);
   overflow: hidden;
@@ -283,24 +283,28 @@ const AQ_CSS = `
   background: var(--ui-aq-blue);
 }
 .ui-aq__slot--paused .ui-aq__progfill { background: var(--ui-aq-amber-fill); }
-.ui-aq__cd { font-size: 11.5px; color: var(--ui-aq-amber); }
+.ui-aq__cd { font-size: var(--jk-text-caption, 11px); color: var(--ui-aq-amber); }
 .ui-aq__list {
   list-style: none;
   margin: 0;
-  padding: 8px 16px 12px;
+  padding: 8px 12px 10px;
   display: flex;
   flex-direction: column;
   gap: 4px;
   max-height: 320px;
   overflow-y: auto;
 }
+.ui-aq__item { flex: none; border: 1px solid var(--ui-aq-border); border-radius: var(--jk-radius-xs, 6px); }
+.ui-aq__item:hover { border-color: var(--ui-aq-muted); }
+.ui-aq .ui-aq__item--open { border-color: var(--ui-aq-primary); }
 .ui-aq .ui-aq__job {
   display: flex;
   align-items: center;
-  gap: 10px;
-  border: 1px solid var(--ui-aq-border);
-  border-radius: var(--jk-radius-s, 8px);
-  padding: 7px 10px;
+  gap: 8px;
+  min-height: 28px;
+  border: 0;
+  border-radius: var(--jk-radius-xs, 6px);
+  padding: 3px 8px;
   cursor: pointer;
   background: none;
   font-family: inherit;
@@ -308,33 +312,33 @@ const AQ_CSS = `
   width: 100%;
   color: inherit;
 }
-.ui-aq .ui-aq__job:hover { border-color: var(--ui-aq-muted); }
-.ui-aq .ui-aq__job--open { border-color: var(--ui-aq-primary); }
+.ui-aq .ui-aq__job:focus-visible { outline: 2px solid var(--ui-aq-primary); outline-offset: 1px; }
 .ui-aq__jname {
   flex: 1;
   min-width: 0;
-  font-size: 13.5px;
-  font-weight: 550;
+  font-size: var(--jk-text-small, 12.5px);
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ui-aq__kind {
   flex: none;
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 2px 6px;
-  border-radius: 5px;
+  padding: 0 5px;
+  line-height: 16px;
+  border-radius: 4px;
   border: 1px solid var(--ui-aq-border);
   color: var(--ui-aq-muted);
 }
-.ui-aq__prio { flex: none; font-size: 11.5px; color: var(--ui-aq-amber); font-weight: 600; padding: 1px 7px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-aq-amber-tint); }
+.ui-aq__prio { flex: none; font-size: var(--jk-text-caption, 11px); color: var(--ui-aq-amber); font-weight: 600; padding: 0 6px; line-height: 18px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-aq-amber-tint); }
 .ui-aq__jstatus {
   color: var(--ui-aq-muted);
   flex: none;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -343,8 +347,8 @@ const AQ_CSS = `
 .ui-aq__jstatus--done { color: var(--ui-aq-green); }
 .ui-aq__jstatus--failed { color: var(--ui-aq-red); }
 .ui-aq__dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: var(--jk-radius-pill, 999px);
   background: currentColor;
 }
@@ -355,23 +359,24 @@ const AQ_CSS = `
 }
 .ui-aq__detail {
   border-top: 1px solid var(--ui-aq-border);
-  padding: 10px 16px;
+  margin: 0 8px;
+  padding: 6px 0 8px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 12.5px;
+  gap: 4px;
+  font-size: var(--jk-text-caption, 11px);
 }
 .ui-aq__detrow { display: flex; gap: 14px; flex-wrap: wrap; color: var(--ui-aq-muted); }
-.ui-aq__detrow b { color: var(--ui-aq-ink); font-weight: 550; }
+.ui-aq__detrow b { color: var(--ui-aq-ink); font-weight: 500; }
 .ui-aq__err { color: var(--ui-aq-red); }
 .ui-aq__acts { display: flex; gap: 6px; }
 .ui-aq .ui-aq__act {
   border: 1px solid var(--ui-aq-border);
   background: none;
-  border-radius: var(--jk-radius-s, 8px);
-  min-height: 28px; padding: 0 10px;
+  border-radius: var(--jk-radius-xs, 6px);
+  min-height: 24px; padding: 0 8px;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-aq-ink);
   cursor: pointer;
 }
@@ -380,16 +385,16 @@ const AQ_CSS = `
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 6px 12px;
   border-top: 1px solid var(--ui-aq-border);
 }
 .ui-aq .ui-aq__pause {
   border: 1px solid var(--ui-aq-border);
   background: none;
-  border-radius: var(--jk-radius-s, 8px);
-  min-height: 28px; padding: 0 11px;
+  border-radius: var(--jk-radius-xs, 6px);
+  min-height: 24px; padding: 0 8px;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   cursor: pointer;
   color: inherit;
 }
@@ -401,21 +406,21 @@ const AQ_CSS = `
   gap: 2px;
 }
 .ui-aq__conc button {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border: 1px solid var(--ui-aq-border);
   background: none;
   border-radius: var(--jk-radius-xs, 6px);
   cursor: pointer;
   color: var(--ui-aq-muted);
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
 }
 .ui-aq__conc button:hover:not(:disabled) { color: var(--ui-aq-ink); }
 .ui-aq__conc button:disabled { opacity: 0.4; cursor: default; }
 .ui-aq__concv {
-  min-width: 28px;
+  min-width: 24px;
   text-align: center;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-variant-numeric: tabular-nums;
 }
 .ui-aq__prio[data-level="low"] { color: var(--ui-aq-muted); background: color-mix(in srgb, var(--ui-aq-muted) 12%, transparent); }
@@ -479,8 +484,6 @@ export function WorkerBoard({
   const peak = Math.max(...depths);
   const maxDepth = Math.max(1, peak, backpressure ?? 0);
 
-  const openJob = jobs.find((j) => j.id === open);
-
   return (
     <div className={cn("ui-aq", className)}>
       <style href="ui-aq" precedence="default">
@@ -511,7 +514,7 @@ export function WorkerBoard({
         {backpressure !== undefined && (
           <span
             className="ui-aq__bp"
-            style={{ bottom: `${4 + (backpressure / maxDepth) * 44}px` }}
+            style={{ bottom: `${4 + (backpressure / maxDepth) * 32}px` }}
           >
             <span>{backpressure}</span>
           </span>
@@ -565,13 +568,10 @@ export function WorkerBoard({
       </div>
       <ul className="ui-aq__list" aria-label={text.jobs}>
         {[...queued, ...running, ...finished].map((j) => (
-          <li key={j.id}>
+          <li key={j.id} className={cn("ui-aq__item", open === j.id && "ui-aq__item--open")}>
             <button
               type="button"
-              className={cn(
-                "ui-aq__job",
-                open === j.id && "ui-aq__job--open",
-              )}
+              className="ui-aq__job"
               aria-expanded={open === j.id}
               onClick={() => setOpen(open === j.id ? null : j.id)}
             >
@@ -600,68 +600,68 @@ export function WorkerBoard({
                 {text.status[j.status]}
               </span>
             </button>
+            {open === j.id && (
+              <div className="ui-aq__detail">
+                <div className="ui-aq__detrow">
+                  <span>
+                    {text.waited} <b>{text.time((leftQueueAt(j) ?? now) - j.enqueuedAt)}</b>
+                  </span>
+                  {j.startedAt !== undefined && (
+                    <span>
+                      {text.started} <b>{text.time(now - j.startedAt)}</b>
+                    </span>
+                  )}
+                  {j.estimate !== undefined && (
+                    <span>
+                      {text.estimate} <b>{text.time(j.estimate)}</b>
+                    </span>
+                  )}
+                  {j.worker !== undefined && (
+                    <span>
+                      {text.worker}{" "}
+                      <b>{workers.find((w) => w.id === j.worker)?.name ?? j.worker}</b>
+                    </span>
+                  )}
+                  {j.attempt !== undefined && (
+                    <span>
+                      {text.attempt} <b>{j.attempt}{j.maxAttempts !== undefined ? `/${j.maxAttempts}` : ""}</b>
+                    </span>
+                  )}
+                </div>
+                {j.detail !== undefined && (
+                  <span className="ui-aq__wjob">{j.detail}</span>
+                )}
+                {j.error !== undefined && (
+                  <span className="ui-aq__err">{j.error}</span>
+                )}
+                {(onPromote !== undefined || onCancel !== undefined) && (
+                  <div className="ui-aq__acts">
+                    {onPromote !== undefined && j.status === "queued" && (
+                      <button
+                        type="button"
+                        className="ui-aq__act"
+                        onClick={() => onPromote(j)}
+                      >
+                        {text.promote}
+                      </button>
+                    )}
+                    {onCancel !== undefined &&
+                      (j.status === "queued" || j.status === "running") && (
+                        <button
+                          type="button"
+                          className="ui-aq__act"
+                          onClick={() => onCancel(j)}
+                        >
+                          {text.cancel}
+                        </button>
+                      )}
+                  </div>
+                )}
+              </div>
+            )}
           </li>
         ))}
       </ul>
-      {openJob !== undefined && (
-        <div className="ui-aq__detail">
-          <div className="ui-aq__detrow">
-            <span>
-              {text.waited} <b>{text.time((leftQueueAt(openJob) ?? now) - openJob.enqueuedAt)}</b>
-            </span>
-            {openJob.startedAt !== undefined && (
-              <span>
-                {text.started} <b>{text.time(now - openJob.startedAt)}</b>
-              </span>
-            )}
-            {openJob.estimate !== undefined && (
-              <span>
-                {text.estimate} <b>{text.time(openJob.estimate)}</b>
-              </span>
-            )}
-            {openJob.worker !== undefined && (
-              <span>
-                {text.worker}{" "}
-                <b>{workers.find((w) => w.id === openJob.worker)?.name ?? openJob.worker}</b>
-              </span>
-            )}
-            {openJob.attempt !== undefined && (
-              <span>
-                {text.attempt} <b>{openJob.attempt}{openJob.maxAttempts !== undefined ? `/${openJob.maxAttempts}` : ""}</b>
-              </span>
-            )}
-          </div>
-          {openJob.detail !== undefined && (
-            <span className="ui-aq__wjob">{openJob.detail}</span>
-          )}
-          {openJob.error !== undefined && (
-            <span className="ui-aq__err">{openJob.error}</span>
-          )}
-          {(onPromote !== undefined || onCancel !== undefined) && (
-            <div className="ui-aq__acts">
-              {onPromote !== undefined && openJob.status === "queued" && (
-                <button
-                  type="button"
-                  className="ui-aq__act"
-                  onClick={() => onPromote(openJob)}
-                >
-                  {text.promote}
-                </button>
-              )}
-              {onCancel !== undefined &&
-                (openJob.status === "queued" || openJob.status === "running") && (
-                  <button
-                    type="button"
-                    className="ui-aq__act"
-                    onClick={() => onCancel(openJob)}
-                  >
-                    {text.cancel}
-                  </button>
-                )}
-            </div>
-          )}
-        </div>
-      )}
       {(onPausedChange || onConcurrencyChange) && <div className="ui-aq__tray">
         {onPausedChange !== undefined && (
           <button

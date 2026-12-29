@@ -54,7 +54,7 @@ function taaColor(tool: ActivityTool, i: number) {
 
 const TAA_CSS = `
 .ui-taa, .ui-taa * { box-sizing: border-box; }
-:where(.ui-taa :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-taa :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-taa {
   width: 100%;
@@ -83,12 +83,12 @@ const TAA_CSS = `
   background: var(--ui-taa-surface);
   color: var(--ui-taa-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  padding: 12px 14px;
+  padding: 8px 12px;
 }
 .ui-taa__head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 12px;
 }
 .ui-taa__icon {
@@ -101,18 +101,18 @@ const TAA_CSS = `
   height: 15px;
 }
 .ui-taa__title {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
 }
 .ui-taa .ui-taa__act {
   margin-left: auto;
   border: 1px solid var(--ui-taa-border);
-  border-radius: var(--jk-radius-s, 8px);
+  border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-taa-surface);
   color: var(--ui-taa-ink);
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 550;
-  min-height: 28px; padding: 0 10px;
+  min-height: 24px; padding: 0 8px;
   cursor: pointer;
 }
 .ui-taa .ui-taa__act:hover {
@@ -121,7 +121,7 @@ const TAA_CSS = `
 .ui-taa__grid {
   display: grid;
   grid-template-columns: minmax(64px, auto) 1fr;
-  gap: 6px 10px;
+  gap: 5px 8px;
   align-items: center;
   overflow-x: auto;
   padding: 2px;
@@ -138,8 +138,8 @@ const TAA_CSS = `
   box-shadow: -2px 0 0 var(--ui-taa-surface), 10px 0 0 var(--ui-taa-surface);
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-taa-muted);
   white-space: nowrap;
 }
@@ -170,13 +170,13 @@ const TAA_CSS = `
   align-items: center;
   justify-content: space-between;
   margin-top: 10px;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-taa-muted);
 }
 .ui-taa__today {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .ui-taa__tdot {
   width: 7px;

@@ -78,7 +78,7 @@ const TAM_TONE: Record<string, string> = {
 
 const TAM_CSS = `
 .ui-tam, .ui-tam * { box-sizing: border-box; }
-:where(.ui-tam :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-tam :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-tam {
   width: 100%;
@@ -113,16 +113,16 @@ const TAM_CSS = `
   background: var(--ui-tam-surface);
   color: var(--ui-tam-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  padding: 12px 14px;
+  padding: 8px 12px;
 }
 .ui-tam__bar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 12px;
 }
 .ui-tam__title {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
 }
 .ui-tam__tabs {
@@ -134,14 +134,14 @@ const TAM_CSS = `
 .ui-tam .ui-tam__tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   border: 1px solid var(--ui-tam-border);
-  border-radius: var(--jk-radius-s, 8px);
+  border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-tam-surface);
   color: var(--ui-tam-muted);
-  font-size: 12.5px;
-  padding: 3px 10px;
-  cursor: pointer; min-height: 28px;
+  font-size: var(--jk-text-caption, 11px);
+  padding: 3px 8px;
+  cursor: pointer; min-height: 24px;
 }
 .ui-tam .ui-tam__tab[data-sel] {
   border-color: var(--ui-tam-primary);
@@ -151,23 +151,23 @@ const TAM_CSS = `
 .ui-tam__map {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: 16px;
+  gap: 12px;
   position: relative;
 }
 .ui-tam__side {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
 }
 .ui-tam .ui-tam__tool {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   border: 1px solid var(--ui-tam-border);
   border-radius: var(--jk-radius, 10px);
   background: var(--ui-tam-surface);
-  padding: 6px 10px;
+  padding: 4px 8px;
   cursor: pointer;
   text-align: left;
   font: inherit;
@@ -187,8 +187,8 @@ const TAM_CSS = `
 .ui-tam__ticon {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--jk-radius-xs, 6px);
   background: color-mix(in srgb, var(--tam-c, var(--ui-tam-muted)) 14%, var(--ui-tam-surface));
   color: var(--tam-c, var(--ui-tam-muted));
@@ -204,7 +204,7 @@ const TAM_CSS = `
 }
 .ui-tam__tname {
   display: block;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 550;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -212,7 +212,7 @@ const TAM_CSS = `
 }
 .ui-tam__tsub {
   display: block;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tam-muted);
   overflow-wrap: anywhere;
 }
@@ -231,19 +231,19 @@ const TAM_CSS = `
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   border: 1px solid var(--ui-tam-border);
   border-radius: var(--jk-radius-xl, 16px);
   background: var(--ui-tam-surface);
-  padding: 14px 18px;
+  padding: 10px 14px;
   min-width: 150px;
   text-align: center;
 }
 .ui-tam__atile {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--jk-radius-l, 12px);
   background: color-mix(in srgb, var(--tam-c, var(--ui-tam-blue)) 14%, var(--ui-tam-surface));
   color: var(--tam-c, var(--ui-tam-blue));
@@ -253,26 +253,26 @@ const TAM_CSS = `
   height: 20px;
 }
 .ui-tam__aname {
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 650;
 }
 .ui-tam__ameta {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tam-muted);
 }
 .ui-tam__badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   border-radius: var(--jk-radius-pill, 999px);
-  padding: 1px 8px;
+  padding: 1px 7px;
   color: color-mix(in srgb, var(--tam-c) 50%, var(--ui-tam-ink));
   background: color-mix(in srgb, var(--tam-c) 14%, transparent);
 }
 .ui-tam__task {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tam-muted);
   max-width: 160px;
 }
@@ -305,9 +305,9 @@ const TAM_CSS = `
 .ui-tam__dhead {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 8px;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
 }
 .ui-tam .ui-tam__dclose {
@@ -323,12 +323,12 @@ const TAM_CSS = `
 .ui-tam__calls {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 .ui-tam__call {
   border: 1px solid var(--ui-tam-border);
   border-radius: var(--jk-radius-s, 8px);
-  padding: 6px 10px;
+  padding: 4px 8px;
 }
 .ui-tam__call[data-run] {
   border-color: var(--ui-tam-blue);
@@ -336,8 +336,8 @@ const TAM_CSS = `
 .ui-tam__calltop {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: 6px;
+  font-size: var(--jk-text-caption, 11px);
 }
 .ui-tam__cstat {
   display: inline-flex;
@@ -359,11 +359,11 @@ const TAM_CSS = `
   align-items: center;
   gap: 4px;
   border: 1px solid var(--ui-tam-border);
-  border-radius: var(--jk-radius-s, 8px);
+  border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-tam-surface);
   color: var(--ui-tam-ink);
-  font-size: 12.5px;
-  min-height: 28px; padding: 0 10px;
+  font-size: var(--jk-text-caption, 11px);
+  min-height: 24px; padding: 0 8px;
   cursor: pointer;
 }
 .ui-tam__replay svg {
@@ -373,14 +373,14 @@ const TAM_CSS = `
 .ui-tam__body {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 6px;
   margin-top: 6px;
 }
 .ui-tam__block {
   min-width: 0;
 }
 .ui-tam__blabel {
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ui-tam-muted);
@@ -389,11 +389,11 @@ const TAM_CSS = `
 .ui-tam__code {
   margin: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   background: color-mix(in srgb, var(--ui-tam-muted) 8%, var(--ui-tam-surface));
   border: 1px solid var(--ui-tam-border);
   border-radius: var(--jk-radius-xs, 6px);
-  padding: 5px 7px;
+  padding: 4px 6px;
   overflow: auto;
   max-height: 120px;
   white-space: pre-wrap;
@@ -405,12 +405,12 @@ const TAM_CSS = `
 .ui-tam .ui-tam__ed {
   width: 100%;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   border: 1px solid var(--ui-tam-border);
   border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-tam-surface);
   color: var(--ui-tam-ink);
-  padding: 5px 7px;
+  padding: 4px 6px;
   min-height: 60px;
   resize: vertical;
 }
@@ -419,10 +419,10 @@ const TAM_CSS = `
   outline-offset: 1px;
 }
 .ui-tam .ui-tam__replay:disabled { opacity: 0.5; cursor: default; }
-.ui-tam__btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.ui-tam__empty { font-size: 12.5px; color: var(--ui-tam-muted); }
+.ui-tam__btns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.ui-tam__empty { font-size: var(--jk-text-caption, 11px); color: var(--ui-tam-muted); }
 @container (max-width: 560px) {
-  .ui-tam__map { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ui-tam__map { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .ui-tam__center { order: -1; }
   .ui-tam__wires { display: none; }
   .ui-tam__body { grid-template-columns: minmax(0, 1fr); }
@@ -560,14 +560,15 @@ export function ToolPermissions({
     const map = mapRef.current?.getBoundingClientRect();
     const hub = agentRef.current?.getBoundingClientRect();
     if (!map || !hub) return;
+    const zoom = mapRef.current?.currentCSSZoom ?? 1;
     const next: Record<string, string> = {};
     for (const el of mapRef.current?.querySelectorAll<HTMLElement>("[data-tool]") ?? []) {
       const box = el.getBoundingClientRect();
       const onLeft = box.left < hub.left;
-      const x1 = (onLeft ? box.right : box.left) - map.left;
-      const y1 = box.top + box.height / 2 - map.top;
-      const x2 = (onLeft ? hub.left : hub.right) - map.left;
-      const y2 = hub.top + hub.height / 2 - map.top;
+      const x1 = ((onLeft ? box.right : box.left) - map.left) / zoom;
+      const y1 = (box.top + box.height / 2 - map.top) / zoom;
+      const x2 = ((onLeft ? hub.left : hub.right) - map.left) / zoom;
+      const y2 = (hub.top + hub.height / 2 - map.top) / zoom;
       const mid = (x1 + x2) / 2;
       next[el.dataset.tool ?? ""] = `M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`;
     }

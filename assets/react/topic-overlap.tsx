@@ -127,7 +127,7 @@ function badgeAt(sides: AgentEntry[]): { x: number; y: number } {
 
 const AOM_CSS = `
 .ui-aom, .ui-aom * { box-sizing: border-box; }
-:where(.ui-aom :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-aom :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-aom {
   width: 100%;
@@ -173,12 +173,12 @@ const AOM_CSS = `
 .ui-aom__head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: 8px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--ui-aom-border);
 }
-.ui-aom__title { font-size: 15px; font-weight: 700; }
-.ui-aom__sub { font-size: 12px; color: var(--ui-aom-muted); }
+.ui-aom__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
+.ui-aom__sub { font-size: var(--jk-text-caption, 11px); color: var(--ui-aom-muted); }
 .ui-aom__canvas {
   position: relative;
   min-height: 280px;
@@ -207,15 +207,15 @@ const AOM_CSS = `
   position: absolute;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   max-width: min(150px, 26%);
-  padding: 5px 10px;
+  padding: 4px 8px;
   border: 1px solid var(--ui-aom-border);
   border-radius: var(--jk-radius-pill, 999px);
   background: var(--ui-aom-surface);
   color: inherit;
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -239,7 +239,7 @@ const AOM_CSS = `
   flex: none;
   border-radius: 5px;
   background: color-mix(in srgb, var(--ui-aom-ink) 8%, transparent);
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   overflow: hidden;
 }
 .ui-aom__chiplead img { width: 100%; height: 100%; object-fit: contain; }
@@ -251,14 +251,14 @@ const AOM_CSS = `
   position: absolute;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   max-width: min(200px, 34%);
-  padding: 3px 9px;
+  padding: 3px 8px;
   border: 1px solid var(--ui-aom-border);
   border-radius: var(--jk-radius-pill, 999px);
   background: var(--ui-aom-surface);
   font-family: inherit;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -286,23 +286,23 @@ const AOM_CSS = `
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  padding: 10px 16px;
+  gap: 5px;
+  padding: 7px 12px;
   border-top: 1px solid var(--ui-aom-border);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-aom-muted);
 }
 .ui-aom .ui-aom__syncchip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  gap: 4px;
+  padding: 3px 8px;
   border: 1px dashed var(--ui-aom-border);
   border-radius: var(--jk-radius-pill, 999px);
   background: var(--ui-aom-surface);
   color: inherit;
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   cursor: pointer;
 }
 .ui-aom .ui-aom__syncchip:focus-visible {
@@ -311,15 +311,15 @@ const AOM_CSS = `
 }
 .ui-aom__card {
   border-top: 1px solid var(--ui-aom-border);
-  padding: 12px 16px;
+  padding: 8px 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .ui-aom__cardhead {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .ui-aom__cardbadge {
   flex: none;
@@ -327,15 +327,15 @@ const AOM_CSS = `
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: var(--jk-radius-pill, 999px);
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
 }
 .ui-aom__cardbadge--high { background: var(--ui-aom-red-tint); color: var(--ui-aom-red); }
 .ui-aom__cardbadge--medium { background: var(--ui-aom-amber-tint); color: var(--ui-aom-amber); }
 .ui-aom__cardbadge--low { background: var(--ui-aom-soft); color: var(--ui-aom-muted); }
-.ui-aom__cardtitle { min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+.ui-aom__cardtitle { min-width: 0; font-size: var(--jk-text-small, 12.5px); font-weight: 600; line-height: 1.45; }
 .ui-aom .ui-aom__cardclose {
   flex: none;
   margin-left: auto;
@@ -345,34 +345,34 @@ const AOM_CSS = `
   padding: 2px 6px;
   border-radius: var(--jk-radius-xs, 6px);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-aom-muted);
   cursor: pointer;
 }
 .ui-aom .ui-aom__cardclose:hover { color: var(--ui-aom-ink); }
-.ui-aom__sides { display: flex; flex-wrap: wrap; gap: 8px; }
+.ui-aom__sides { display: flex; flex-wrap: wrap; gap: 6px; }
 .ui-aom .ui-aom__side {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 28px; padding: 0 10px;
+  gap: 5px;
+  min-height: 24px; padding: 0 8px;
   border: 1px solid var(--ui-aom-border);
-  border-radius: var(--jk-radius-s, 8px);
+  border-radius: var(--jk-radius-xs, 6px);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: inherit;
   background: var(--ui-aom-surface);
   cursor: pointer;
 }
-.ui-aom__sideperson { color: var(--ui-aom-muted); font-size: 11.5px; }
-.ui-aom__note { font-size: 12px; color: var(--ui-aom-muted); }
+.ui-aom__sideperson { color: var(--ui-aom-muted); font-size: var(--jk-text-caption, 11px); }
+.ui-aom__note { font-size: var(--jk-text-caption, 11px); color: var(--ui-aom-muted); }
 .ui-aom .ui-aom__linkconf {
   border: 0;
   background: none;
-  padding: 0;
+  padding: 0 0;
   text-align: left;
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-aom-blue);
   text-decoration: underline;
   cursor: pointer;

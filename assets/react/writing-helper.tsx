@@ -85,7 +85,7 @@ const recognizer = () => {
 
 const WA_CSS = `
 .ui-wa, .ui-wa * { box-sizing: border-box; }
-:where(.ui-wa :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-wa :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-wa {
   width: 100%;
@@ -127,8 +127,8 @@ const WA_CSS = `
 .ui-wa__head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 16px 12px;
+  gap: 8px;
+  padding: 10px 12px 8px;
   border-bottom: 1px solid var(--ui-wa-border);
 }
 
@@ -136,8 +136,8 @@ const WA_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: var(--jk-radius-s, 8px);
   background: color-mix(in srgb, var(--ui-wa-ink) 8%, var(--ui-wa-surface));
   color: var(--ui-wa-ink);
@@ -152,13 +152,13 @@ const WA_CSS = `
 }
 
 .ui-wa__name {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .ui-wa__tagline {
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-wa-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -168,11 +168,11 @@ const WA_CSS = `
 .ui-wa__feed {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   min-height: 220px;
   max-height: 320px;
   overflow-y: auto;
-  padding: 14px 16px;
+  padding: 10px 12px;
   scrollbar-width: thin;
 }
 
@@ -181,13 +181,13 @@ const WA_CSS = `
   flex: 1;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
-  padding: 8px 4px;
+  gap: 10px;
+  padding: 6px 4px;
 }
 
 .ui-wa__greeting {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--jk-text-body, 15px);
   font-weight: 640;
   letter-spacing: -0.015em;
 }
@@ -195,7 +195,7 @@ const WA_CSS = `
 .ui-wa__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .ui-wa .ui-wa__chip {
@@ -204,8 +204,8 @@ const WA_CSS = `
   background: var(--ui-wa-surface);
   color: var(--ui-wa-ink);
   font: inherit;
-  font-size: 12.5px;
-  padding: 6px 12px;
+  font-size: var(--jk-text-caption, 11px);
+  padding: 4px 10px;
   cursor: pointer;
   transition: border-color 140ms ease, background 140ms ease;
 }
@@ -217,7 +217,7 @@ const WA_CSS = `
 
 .ui-wa__msg {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: flex-start;
   max-width: 92%;
 }
@@ -247,8 +247,8 @@ const WA_CSS = `
 .ui-wa__msg-text {
   margin: 0;
   border-radius: var(--jk-radius-l, 12px);
-  padding: 8px 12px;
-  font-size: 13px;
+  padding: 6px 10px;
+  font-size: var(--jk-text-small, 12.5px);
   line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -284,7 +284,7 @@ const WA_CSS = `
 .ui-wa__dots {
   display: inline-flex;
   gap: 4px;
-  padding: 11px 13px;
+  padding: 7px 10px;
   border: 1px solid var(--ui-wa-border);
   border-radius: var(--jk-radius-l, 12px);
   border-bottom-left-radius: 4px;
@@ -310,8 +310,8 @@ const WA_CSS = `
 .ui-wa__composer {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
-  padding: 10px 12px 12px;
+  gap: 5px;
+  padding: 7px 10px 8px;
   border-top: 1px solid var(--ui-wa-border);
 }
 
@@ -324,9 +324,9 @@ const WA_CSS = `
   background: var(--ui-wa-surface);
   color: inherit;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--jk-text-small, 12.5px);
   line-height: 1.5;
-  padding: 8px 10px;
+  padding: 6px 8px;
   max-height: 96px;
   field-sizing: content;
 }
@@ -345,8 +345,8 @@ const WA_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border: 1px solid var(--ui-wa-border);
   border-radius: var(--jk-radius, 10px);
   background: var(--ui-wa-surface);
@@ -400,8 +400,8 @@ const WA_CSS = `
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
+  gap: 6px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-wa-red);
 }
 

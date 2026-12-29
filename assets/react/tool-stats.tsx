@@ -160,7 +160,7 @@ function tclensPixelRows(seed: string, n: number): boolean[] {
 
 const TCLENS_CSS = `
 .ui-tclens, .ui-tclens * { box-sizing: border-box; }
-:where(.ui-tclens :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-tclens :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-tclens {
   width: 100%;
@@ -195,13 +195,13 @@ const TCLENS_CSS = `
   background: var(--ui-tclens-surface);
   color: var(--ui-tclens-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  padding: 14px 16px;
+  padding: 10px 12px;
 }
 .ui-tclens__head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 12px;
 }
 .ui-tclens__mark {
@@ -222,11 +222,11 @@ const TCLENS_CSS = `
   min-width: 0;
 }
 .ui-tclens__title {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
 }
 .ui-tclens__sub {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tclens-muted);
 }
 .ui-tclens__ranges {
@@ -242,9 +242,9 @@ const TCLENS_CSS = `
   border-radius: var(--jk-radius-xs, 6px);
   background: transparent;
   color: var(--ui-tclens-muted);
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
-  padding: 0 10px;
+  padding: 0 8px;
   cursor: pointer; min-height: 24px;
 }
 .ui-tclens .ui-tclens__range[data-sel] {
@@ -290,14 +290,14 @@ const TCLENS_CSS = `
   display: flex;
   justify-content: space-between;
   margin-top: 4px;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tclens-muted);
 }
 .ui-tclens__legend {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   margin-top: 8px;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tclens-muted);
 }
 .ui-tclens__litem {
@@ -313,26 +313,26 @@ const TCLENS_CSS = `
 .ui-tclens__stats {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   margin-top: 12px;
 }
 .ui-tclens__big {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 .ui-tclens__bigunit {
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 550;
   color: var(--ui-tclens-muted);
   margin-left: 2px;
 }
 .ui-tclens__bignum {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tclens-muted);
 }
 .ui-tclens__delta {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
 }
 .ui-tclens__delta[data-up] {
@@ -344,20 +344,20 @@ const TCLENS_CSS = `
 .ui-tclens__rows {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  gap: 6px;
+  gap: 5px;
   margin-top: 10px;
 }
 .ui-tclens__row {
   border: 1px solid var(--ui-tclens-border);
   border-radius: var(--jk-radius-xs, 6px);
-  padding: 6px 8px;
+  padding: 4px 7px;
 }
 .ui-tclens__k {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tclens-muted);
 }
 .ui-tclens__v {
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 650;
   margin-top: 1px;
 }
@@ -365,14 +365,14 @@ const TCLENS_CSS = `
   margin-top: 12px;
   border: 1px solid var(--ui-tclens-border);
   border-radius: var(--jk-radius-s, 8px);
-  padding: 10px 12px;
+  padding: 7px 10px;
 }
 .ui-tclens__phead {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  gap: 6px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
 }
 .ui-tclens__pspan {
@@ -386,7 +386,7 @@ const TCLENS_CSS = `
   border: 0;
   background: transparent;
   color: var(--ui-tclens-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 5px;
@@ -397,7 +397,7 @@ const TCLENS_CSS = `
 }
 .ui-tclens__expl {
   margin-top: 6px;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   line-height: 1.5;
   color: var(--ui-tclens-muted);
 }

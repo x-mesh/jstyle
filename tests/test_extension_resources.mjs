@@ -125,9 +125,10 @@ test("a full redesign studies the past and records the decision", () => {
   const template = system.match(/^```markdown\n([\s\S]*?)^```$/m)[1];
   const headings = [...template.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   assert.deepEqual(["결정 기록", "기준 시스템"].filter((name) => !headings.includes(name)), []);
-  assert.deepEqual(sectionNames(redesign), ["과거 찾기", "바꾼 이유와 요소 나누기", "세 안 비교", "결정 기록"]);
+  assert.deepEqual(sectionNames(redesign), ["과거 찾기", "바꾼 이유와 요소 나누기", "시안 비교", "결정 기록"]);
   const text = fs.readFileSync(path.join(ROOT, redesign), "utf8");
-  for (const marker of ["- 지킬 것:", "- 되살릴 것:", "- 버릴 것:", "- 새로 풀 것:", "이유 모름", '"baseline": true']) assert.ok(text.includes(marker), marker);
+  for (const marker of ["- 지킬 조건:", "- 버릴 것:", "- 새로 풀 것:", "이유 모름", '"baseline": true']) assert.ok(text.includes(marker), marker);
+  assert.ok(!/^\d+\. .*되살린/m.test(text), "a restored past must not be a required option");
 });
 
 test("a new product finishes the front before the backend", () => {

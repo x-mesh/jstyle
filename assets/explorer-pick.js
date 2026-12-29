@@ -15,10 +15,10 @@
   const MASK_COVER_RATIO = 0.8;
   const UI = "data-jstyle-ui";
   const ACCENT = "#0d99ff";
-  const SWALLOWED = ["mousedown", "mouseup", "auxclick", "dblclick", "submit", "touchstart", "touchend"];
+  const SWALLOWED = ["mousedown", "mouseup", "auxclick", "submit", "touchstart", "touchend", "dragstart"];
   // Direct edits: the explorer owns the list and sends it whole; this frame only shows it, so a
   // preview that was removed and built again comes back with the same edits.
-  const EDIT_PROPS = ["color", "background-color", "font-size", "font-weight", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "border-radius", "display"];
+  const EDIT_PROPS = ["color", "background-color", "font-size", "font-weight", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "border-radius", "display", "translate"];
   const EDIT_TEXT_MAX = 2000;
   const COLORS_MAX = 12;
   let on = false;
@@ -28,6 +28,9 @@
   let restores = [];
   // From the deepest element at the last click up to body, for the inner and outer steps.
   let chain = [];
+  let drag = null;
+  // The click that ends a drag must not pick again.
+  let dragged = false;
   let marks = [];
   let lastMarks = [];
   // The explorer shows this frame scaled down; outlines and labels grow by 1/scale so they stay readable.
@@ -184,6 +187,18 @@
     while (restores.length) restores.pop()();
   }
 
+  function holdStyle(node, prop, value) {
+    const old = [node.style.getPropertyValue(prop), node.style.getPropertyPriority(prop)];
+    restores.push(() => (old[0] ? node.style.setProperty(prop, ...old) : node.style.removeProperty(prop)));
+    node.style.setProperty(prop, value, "important");
+  }
+
+  // translate has no effect on an inline box, and a transition would make the element trail the pointer.
+  function readyToMove(node, keepDisplay) {
+    holdStyle(node, "transition", "none");
+    if (!keepDisplay && getComputedStyle(node).display === "inline") holdStyle(node, "display", "inline-block");
+  }
+
   function applyEdits() {
     clearEdits();
     // Every target is found before the first change, so one edit cannot move another one's element.
@@ -204,6 +219,7 @@
             const value = node.style.getPropertyValue(prop);
             const priority = node.style.getPropertyPriority(prop);
             restores.push(() => (value ? node.style.setProperty(prop, value, priority) : node.style.removeProperty(prop)));
+            if (prop === "translate") readyToMove(node, item.edits.some((edit) => edit.prop === "display"));
             node.style.setProperty(prop, after, "important");
           }
         }
@@ -256,13 +272,25 @@
     return [...found.values()].filter(({ value, css }) => value.length <= 200 && css.length <= 200);
   }
 
+  // The edit that already covers this element, directly or through "all like it".
+  const ownerOf = (el, path) => editItems.findLast((item) => item.path === path) ?? editItems.findLast((item) => {
+    const first = item.scope === "same" && find(item.path);
+    return first && alike(first).includes(el);
+  });
+
+  // The translate of an element in px; a percentage counts against its own size.
+  function offsetOf(el) {
+    const value = getComputedStyle(el).translate;
+    if (!value || value === "none") return [0, 0];
+    const parts = value.match(/calc\([^)]*\)|\S+/g) ?? [];
+    return [el.offsetWidth ?? 0, el.offsetHeight ?? 0].map((size, i) => [...(parts[i] ?? "").matchAll(/([+-]?)\s*([\d.]+)(px|%)/g)]
+      .reduce((sum, [, sign, n, unit]) => sum + (sign === "-" ? -1 : 1) * n * (unit === "%" ? size / 100 : 1), 0));
+  }
+
   function editInfo(el) {
     const path = elementPath(el);
     if (el === document.body || path.length > 2000) return undefined;
-    const owner = editItems.findLast((item) => item.path === path) ?? editItems.findLast((item) => {
-      const first = item.scope === "same" && find(item.path);
-      return first && alike(first).includes(el);
-    });
+    const owner = ownerOf(el, path);
     // "before" is the draft's own value, so the edits step aside while it is read. A running
     // transition would still report the edited value.
     clearEdits();
@@ -271,6 +299,7 @@
     const cs = getComputedStyle(el);
     const info = {
       values: Object.fromEntries(EDIT_PROPS.map((prop) => [prop, cs.getPropertyValue(prop)])),
+      offset: offsetOf(el),
       text: isTextLeaf(el) && el.textContent.length <= EDIT_TEXT_MAX ? el.textContent.replace(/\s+/g, " ").trim() : undefined,
       gap: /flex|grid/.test(cs.display),
       media: REPLACED_TAGS.has(el.tagName.toLowerCase()) && !["BUTTON", "INPUT", "SELECT", "TEXTAREA"].includes(el.tagName),
@@ -286,10 +315,117 @@
     return info;
   }
 
-  function pick(el) {
+  function pick(el, moved) {
     // The explorer keeps comment mode on and anchors its note bubble to this box.
     const r = el.getBoundingClientRect();
-    post({ type: "picked", element: summary(el), rect: { x: r.left, y: r.top, w: r.width, h: r.height }, edit: editInfo(el) });
+    post({ type: "picked", element: summary(el), rect: { x: r.left, y: r.top, w: r.width, h: r.height }, edit: editInfo(el), moved });
+  }
+
+  function chainFrom(x, y) {
+    chain = [];
+    for (let cur = hitAt(x, y); cur && cur !== document.body; cur = cur.parentElement) chain.push(cur);
+  }
+
+  const edges = (r) => ({ x: [r.left, (r.left + r.right) / 2, r.right], y: [r.top, (r.top + r.bottom) / 2, r.bottom] });
+
+  // A press inside the selected element moves that one, so an inner or outer element can be moved too.
+  function pressDrag(event) {
+    drag = null;
+    dragged = false;
+    if (event.button !== 0 || !event.isPrimary) return;
+    const hit = hitAt(event.clientX, event.clientY);
+    const el = selected && hit && selected.el.contains(hit) ? selected.el : unitAt(event.clientX, event.clientY);
+    if (!el || el === document.body || el === document.documentElement) return;
+    drag = { el, id: event.pointerId, x: event.clientX, y: event.clientY };
+  }
+
+  function startDrag() {
+    const { el } = drag;
+    const path = elementPath(el);
+    const owner = ownerOf(el, path);
+    const first = owner?.scope === "same" ? find(owner.path) : null;
+    drag.all = first ? alike(first) : [el];
+    drag.item = owner ?? { path, edits: [] };
+    drag.base = offsetOf(el);
+    drag.rect = el.getBoundingClientRect();
+    const near = [...(el.parentElement?.children ?? [])].filter((node) => !drag.all.includes(node) && !node.hasAttribute(UI)).map((node) => node.getBoundingClientRect()).filter((r) => r.width && r.height);
+    if (el.parentElement) near.push(el.parentElement.getBoundingClientRect());
+    drag.lines = [drag.rect, ...near].map((r) => ({ r, at: edges(r) }));
+    drag.guides = ["x", "y"].map(() => {
+      const node = document.createElement("div");
+      node.setAttribute(UI, "");
+      node.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;background:#f0268c;display:none";
+      document.documentElement.append(node);
+      return node;
+    });
+    drag.all.forEach((node) => readyToMove(node, false));
+    drag.all.forEach((node) => holdStyle(node, "translate", drag.base.map((n) => `${n}px`).join(" ")));
+    drag.started = true;
+    chainFrom(drag.x, drag.y);
+    setHover(null);
+    setSelected(path);
+    document.documentElement.style.cursor = "grabbing";
+    post({ type: "drag", on: true });
+  }
+
+  function moveDrag(event) {
+    let delta = [event.clientX - drag.x, event.clientY - drag.y];
+    if (!drag.started) {
+      if (Math.hypot(...delta) * scale < 4) return;
+      startDrag();
+    }
+    if (event.shiftKey) delta = Math.abs(delta[0]) > Math.abs(delta[1]) ? [delta[0], 0] : [0, delta[1]];
+    const free = event.altKey;
+    const snapped = ["x", "y"].map((axis, i) => {
+      const mine = edges(drag.rect)[axis];
+      let best = null;
+      if (!free && !(event.shiftKey && delta[i] === 0)) {
+        for (const line of drag.lines) for (const to of line.at[axis]) for (const from of mine) {
+          const gap = to - from - delta[i];
+          if (Math.abs(gap) * scale <= 4 && (!best || Math.abs(gap) < Math.abs(best.gap))) best = { gap, to, r: line.r };
+        }
+      }
+      delta[i] = best ? delta[i] + best.gap : Math.round(delta[i]);
+      return best;
+    });
+    drag.value = drag.base.map((n, i) => Math.round(n + delta[i]));
+    drag.all.forEach((node) => node.style.setProperty("translate", drag.value.map((n) => `${n}px`).join(" "), "important"));
+    const now = drag.el.getBoundingClientRect();
+    snapped.forEach((best, i) => {
+      const node = drag.guides[i];
+      if (!best) {
+        node.style.display = "none";
+        return;
+      }
+      const [from, to] = i === 0 ? [Math.min(now.top, best.r.top), Math.max(now.bottom, best.r.bottom)] : [Math.min(now.left, best.r.left), Math.max(now.right, best.r.right)];
+      Object.assign(node.style, i === 0
+        ? { display: "block", left: `${best.to}px`, top: `${from}px`, width: px(1), height: `${to - from}px` }
+        : { display: "block", left: `${from}px`, top: `${best.to}px`, width: `${to - from}px`, height: px(1) });
+    });
+    replace();
+  }
+
+  function endDrag(keep) {
+    const done = drag;
+    drag = null;
+    if (!done?.started) return;
+    dragged = true;
+    done.guides.forEach((node) => node.remove());
+    document.documentElement.style.cursor = on ? "crosshair" : "";
+    post({ type: "drag", on: false });
+    if (done.late) editItems = done.late;
+    if (!keep || !done.value) {
+      applyEdits();
+      replace();
+      return;
+    }
+    // Shown here at once; the explorer answers with the same edit in its own list.
+    const after = done.value.map((n) => `${n}px`).join(" ");
+    const owner = editItems.find((old) => old.path === done.item.path);
+    const item = { ...done.item, edits: [...(owner ?? done.item).edits.filter((edit) => edit.prop !== "translate"), { prop: "translate", after }] };
+    editItems = [...editItems.filter((old) => old !== owner), item];
+    pick(done.el, done.value);
+    replace();
   }
 
   function setHover(el) {
@@ -307,7 +443,10 @@
   function setOn(value) {
     on = value;
     document.documentElement.style.cursor = on ? "crosshair" : "";
-    if (!on) setHover(null);
+    if (!on) {
+      endDrag(false);
+      setHover(null);
+    }
   }
 
   const swallow = (event) => {
@@ -316,16 +455,40 @@
     event.stopPropagation();
   };
   SWALLOWED.forEach((type) => addEventListener(type, swallow, true));
+  addEventListener("pointerdown", (event) => {
+    if (!on) return;
+    swallow(event);
+    pressDrag(event);
+    if (drag) document.documentElement.setPointerCapture(event.pointerId);
+  }, true);
   addEventListener("pointermove", (event) => {
-    if (on) setHover(unitAt(event.clientX, event.clientY));
+    if (!on) return;
+    if (drag && event.pointerId === drag.id) moveDrag(event);
+    if (drag?.started) return;
+    const inside = selected && selected.el.contains(hitAt(event.clientX, event.clientY) ?? null);
+    document.documentElement.style.cursor = inside ? "move" : "crosshair";
+    setHover(inside ? null : unitAt(event.clientX, event.clientY));
+  }, true);
+  addEventListener("pointerup", (event) => {
+    if (drag && event.pointerId === drag.id) endDrag(true);
+  }, true);
+  addEventListener("pointercancel", () => endDrag(false), true);
+  // A double click goes to the innermost element, such as the title inside a card.
+  addEventListener("dblclick", (event) => {
+    if (!on) return;
+    swallow(event);
+    if (!dragged && chain[0]) pick(chain[0]);
   }, true);
   addEventListener("click", (event) => {
     if (!on) return;
     swallow(event);
+    if (dragged) {
+      dragged = false;
+      return;
+    }
     const el = unitAt(event.clientX, event.clientY);
     if (!el) return;
-    chain = [];
-    for (let cur = hitAt(event.clientX, event.clientY); cur && cur !== document.body; cur = cur.parentElement) chain.push(cur);
+    chainFrom(event.clientX, event.clientY);
     pick(el);
   }, true);
   // A srcdoc document resolves "#..." against the explorer's own address, so following such a link
@@ -405,7 +568,13 @@
       lastMarks = event.data.items.filter((item) => typeof item?.path === "string");
       drawMarks(lastMarks);
     } else if (event.data.type === "edits" && Array.isArray(event.data.items)) {
-      editItems = event.data.items.filter((item) => typeof item?.path === "string" && Array.isArray(item.edits));
+      const items = event.data.items.filter((item) => typeof item?.path === "string" && Array.isArray(item.edits));
+      // A list that arrives while the pointer holds an element waits for the release.
+      if (drag?.started) {
+        drag.late = items;
+        return;
+      }
+      editItems = items;
       applyEdits();
       setSelected(event.data.selected);
       if (selected) setHover(null);

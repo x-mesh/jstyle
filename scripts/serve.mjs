@@ -122,7 +122,7 @@ function candidateNumber(data, candidate) {
 
 const COMMENT_KINDS = new Set(["keep", "change"]);
 
-const EDIT_PROPS = new Set(["text", "color", "background-color", "font-size", "font-weight", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "border-radius", "display"]);
+const EDIT_PROPS = new Set(["text", "color", "background-color", "font-size", "font-weight", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "border-radius", "display", "translate"]);
 
 // Direct edits of one element. undefined means the comment has none, null means they are refused.
 function commentEdits(comment, kind) {

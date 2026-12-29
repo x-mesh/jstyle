@@ -157,7 +157,11 @@ try{
   const at=click.result.value;
   if(at){
    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:at[0],y:at[1]},sessionId);
-   for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x:at[0],y:at[1],button:'left',clickCount:1},sessionId);
+   const mouse=(type,x,y)=>send('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons:type==='mouseReleased'?0:1,clickCount:1},sessionId);
+   await mouse('mousePressed',at[0],at[1]);
+   // Four numbers drag from the first point to the second.
+   if(at.length===4)for(let step=1;step<=5;step++)await mouse('mouseMoved',at[0]+(at[2]-at[0])*step/5,at[1]+(at[3]-at[1])*step/5);
+   await mouse('mouseReleased',at.at(-2),at.at(-1));
   }
   await new Promise(resolve=>setTimeout(resolve,50));
  }
@@ -756,7 +760,9 @@ test("direct edits show in the draft, survive a rebuilt preview, undo and reach 
  out.item=document.querySelector('#review .what').textContent;
  // The preview is thrown away and built again; the edits come back with it.
  mode.value='on-demand';mode.dispatchEvent(new Event('change'));await sleep(200);
+ document.querySelector('#comment-mode').click();
  out.liveAfterEdit=[...document.querySelectorAll('#grid iframe')].map(n=>n.closest('.stage').dataset.id);
+ document.querySelector('#comment-mode').click();
  document.querySelector('#grid .stage[data-id="a"] iframe').remove();mode.dispatchEvent(new Event('change'));
  await wait(()=>document.querySelector('#grid .stage[data-id="a"].ready iframe'));await sleep(400);
  // The second button carries the shared style but keeps its text, and clicking it reopens the edit.
@@ -815,6 +821,78 @@ test("direct edits show in the draft, survive a rebuilt preview, undo and reach 
   assert.equal(comment.element.path, "body > main > button:nth-of-type(1)");
   assert.deepEqual(comment.edits, [{ prop: "font-size", before: "16px", after: "14.5px" }]);
   assert.ok(!("scope" in comment));
+});
+
+test("an element can be dragged anywhere in the draft and nudged by keys", { skip: CHROME_SKIP("drag checks") }, async (t) => {
+  const f = new Fixture(t);
+  const style = "<style>body{margin:0}main{position:absolute;left:0;top:0;width:800px;height:600px}.box{position:absolute;left:100px;top:100px;width:200px;height:80px;background:#ddd;transition:all .5s}.far{position:absolute;left:500px;top:400px;width:100px;height:60px;background:#abc}</style>";
+  writeText(f.source, `<!doctype html><html><head>${style}</head><body><main><div class="box"><span>Inner</span></div><div class="far">Far</div></main></body></html>`);
+  f.data.lang = "ko";
+  f.data.candidates[0].nativeViewport = "1280x900";
+  f.save();
+  f.build(true);
+  const ko = i18nTable().ko;
+  const probe = String.raw`<script>
+(async()=>{
+ const picks=[];addEventListener('message',e=>{if(e.data&&e.data.type==='picked')picks.push(e.data);});
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms)),wait=async test=>{for(let i=0;i<120&&!test();i++)await sleep(50);return test();};
+ const T=${JSON.stringify(ko)},bubble=document.querySelector('#bubble'),out={};
+ try{
+ document.querySelector('#grid .card .comment-here').click();
+ out.pressed=[...document.querySelectorAll('.comment-here,#comment-mode')].map(b=>b.getAttribute('aria-pressed'));
+ await wait(()=>document.querySelector('#grid .stage.ready iframe'));await sleep(300);
+ const point=(x,y)=>{const n=document.querySelector('#grid iframe'),r=n.getBoundingClientRect(),k=r.width/n.offsetWidth;return[r.left+x*k,r.top+y*k];};
+ const drag=async(from,to)=>{const n=picks.length;window.__probeClick=[...point(...from),...point(...to)];await wait(()=>picks.length>n);await sleep(150);};
+ const moved=()=>[T.editMoveX,T.editMoveY].map(n=>Number(bubble.querySelector('input[aria-label="'+n+'"]').value));
+ // Nothing is within reach of a snap line here.
+ await drag([200,140],[340,290]);
+ out.first=moved();out.label=picks.at(-1).element.label;out.compact=bubble.hasAttribute('data-compact');out.count=picks.length;
+ const key=(key,shiftKey)=>document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key,shiftKey,bubbles:true,cancelable:true}));
+ key('ArrowRight');key('ArrowUp',true);out.keys=moved();
+ // Dragged again from where it is now, to a place whose left edge almost meets the other box.
+ const x=100+out.keys[0]+100,y=100+out.keys[1]+40;
+ await drag([x,y],[x+(500-100-out.keys[0])+2,y-60]);
+ out.snapped=moved();
+ bubble.querySelector('[data-save]').click();await sleep(100);
+ out.item=document.querySelector('#review .what').textContent;
+ document.querySelector('#send-choice').click();const toast=()=>document.querySelector('#toast b').textContent;await wait(toast);out.toast=toast();
+ }catch(e){out.error=String(e&&e.stack);}
+ const result=document.createElement('pre');result.id='drag-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</script>`;
+  writeText(f.output, f.page().replaceAll("</body></html>", () => probe + "</body></html>"));
+  const child = spawn(process.execPath, [path.join(ROOT, "bin", "jstyle.mjs"), "serve", f.output, "--wait", "--no-open", "--port", "0"], { env: { ...process.env, NO_COLOR: "1" } });
+  t.after(() => child.kill("SIGKILL"));
+  let stdout = "";
+  let stderr = "";
+  child.stdout.on("data", (data) => { stdout += data; });
+  const exit = new Promise((resolve) => child.on("exit", (code) => resolve(code)));
+  const url = await new Promise((resolve, reject) => {
+    child.stderr.on("data", (data) => {
+      stderr += data;
+      const match = / at (http:\/\/\S+\?t=[0-9a-f]+)/.exec(stderr);
+      if (match) resolve(match[1]);
+    });
+    child.on("exit", (code) => reject(new Error(`exited ${code}: ${stderr}`)));
+  });
+  const probed = f.runBrowserProbe("drag-result", "chrome-drag", url, "1400,900");
+  assert.equal(probed.status, 0, probed.stderr);
+  const seen = JSON.parse(probed.stdout);
+  assert.equal(seen.error, undefined);
+  assert.deepEqual([...new Set(seen.pressed)], ["true"]);
+  assert.equal(seen.label, "div.box");
+  assert.equal(seen.compact, true);
+  assert.equal(seen.count, 1);
+  almostEqual(seen.first[0], 140, 3);
+  almostEqual(seen.first[1], 150, 3);
+  assert.deepEqual(seen.keys, [seen.first[0] + 1, seen.first[1] - 10]);
+  assert.equal(seen.snapped[0], 400);
+  almostEqual(seen.snapped[1], seen.keys[1] - 60, 12);
+  assert.match(seen.item, new RegExp(`${ko.editMove} ${ko.editRight} 400px, ${ko.editDown} `));
+  assert.equal(seen.toast, ko.sent);
+  assert.equal(await exit, 0);
+  const [comment] = JSON.parse(stdout.trim().split("\n").at(-1)).comments;
+  assert.deepEqual(comment.edits, [{ prop: "translate", before: "none", after: `400px ${seen.snapped[1]}px` }]);
 });
 
 test("the board zooms with shift+wheel around the pointer and by keys", { skip: CHROME_SKIP("board zoom checks") }, async (t) => {
@@ -2116,7 +2194,7 @@ test("on-demand previews use snapshots and limit live frames", { skip: CHROME_SK
   const observed = f.runBrowserProbe("preview-result", "chrome-preview");
   assert.equal(observed.status, 0, observed.stderr);
   assert.deepEqual(JSON.parse(observed.stdout), {
-    mode: "on-demand", snapshot: true, initial: 0, hover: 1, leave: 0, reviewLeave: 1, reviewClosed: 0, always: 6, reset: 0, single: 1, film: 0,
+    mode: "on-demand", snapshot: true, initial: 0, hover: 1, leave: 0, reviewLeave: 2, reviewClosed: 0, always: 6, reset: 0, single: 1, film: 0,
   });
 });
 

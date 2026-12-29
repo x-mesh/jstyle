@@ -71,6 +71,9 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 .loupe-toolbar .loupe-modes{display:flex;gap:2px;margin-inline:auto}
 .loupe-toolbar button{min-height:30px;padding:4px 9px;border-radius:5px;font-size:13px;color:var(--soft);white-space:nowrap}
 .loupe-toolbar button:hover:not(:disabled),.loupe-toolbar button[aria-pressed=true]{background:var(--chip);color:var(--text)}
+.comment-here{flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 8px;border-radius:6px;background:var(--note);color:#fff;font-size:13px;font-weight:600;white-space:nowrap}.comment-here:hover{background:#6d28d9}.comment-here svg{width:15px;height:15px;flex:none}.comment-here[aria-pressed=true]{background:#5b21b6;box-shadow:0 0 0 2px #a78bfa}
+@container (max-width:400px){.cap .size{display:none}}@container (max-width:300px){.cap .comment-here{padding:5px 7px}.cap .comment-here span{display:none}}
+.loupe-toolbar .comment-here,.loupe-toolbar .comment-here:hover:not(:disabled),.loupe-toolbar .comment-here[aria-pressed=true]{padding-inline:8px 10px;background:var(--note);color:#fff}
 .loupe-toolbar .nav{font-size:17px;min-width:32px}.loupe-toolbar .nav:disabled{opacity:.35;cursor:default}
 .film{position:relative;display:flex;align-items:stretch;gap:4px;padding:8px 12px;overflow-x:auto;background:var(--surface);border-top:1px solid var(--line-2)}.film .film-all{flex:none;display:flex;align-items:center;gap:6px;padding:7px 12px;margin-right:6px;border-radius:8px;font-size:13px;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line-2)}.film .film-all:hover{color:var(--text)}
 .film-ind{position:absolute;left:0;top:0;width:0;height:0;border-radius:8px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);transition:transform var(--snap-d) var(--snap),width var(--snap-d) var(--snap),height var(--snap-d) var(--snap)}
@@ -108,6 +111,7 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 .edit input[type=number],.edit select,.bubble .edit textarea{font:inherit;font-size:12.5px;color:var(--text);background:var(--canvas);border:0;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line-2)}.edit select{height:26px;padding:0 6px}.bubble .edit textarea{min-height:30px;padding:5px 8px;line-height:1.5;field-sizing:content;max-height:120px}
 .edit-num{display:flex;align-items:center;gap:2px}.edit-num input{width:42px;height:26px;padding:0 2px;text-align:center;appearance:textfield}.edit-num input::-webkit-inner-spin-button{display:none}.edit-num button{width:22px;height:26px;border-radius:6px;color:var(--soft);font-size:14px}.edit-num button:hover{background:var(--well);color:var(--text)}
 .edit-colors{display:flex;flex-wrap:wrap;gap:4px}.edit-colors button,.edit-colors label{position:relative;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--line-2),inset 0 0 0 1px #00000026;overflow:hidden}.edit-colors [aria-pressed=true],.edit-colors [data-on]{outline:2px solid var(--note);outline-offset:1px}.edit-colors .none{background:linear-gradient(135deg,#fff 46%,#d33 46% 54%,#fff 54%)}.edit-colors label{display:grid;place-items:center;cursor:pointer;background:conic-gradient(#e5484d,#f5d90a,#30a46c,#0091ff,#8e4ec6,#e5484d)}.edit-colors label input{position:absolute;inset:0;opacity:0;cursor:pointer}.edit-colors label:focus-within{outline:2px solid var(--text);outline-offset:1px}
+.edit-hint{margin:0;font-size:11.5px;line-height:1.5;color:var(--soft)}.bubble[data-away]{visibility:hidden}.bubble:focus{outline:none}.bubble .more{display:none;margin-right:auto}.bubble[data-compact] .more{display:block}.bubble[data-compact]>:is(.kinds,textarea,.input-shortcuts),.bubble[data-compact] .edit>:not(.edit-pair),.bubble[data-compact] .edit-row:not([data-move]){display:none}.bubble[data-compact] .edit{padding-top:0;border-top:0}
 .edit-seg{display:flex;flex-wrap:wrap;gap:4px}
 .edits{display:grid;gap:1px;margin-top:3px;font-size:12px;color:var(--soft)}.edits i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:3px;box-shadow:inset 0 0 0 1px #00000040;vertical-align:-1px}.edits b{font-weight:600;color:var(--text)}
 .edit-tools{display:flex;gap:6px}
@@ -218,6 +222,7 @@ html[data-vt=reshape]::view-transition-new(*):only-child{animation:vt-in .3s .08
     <button type="button" data-loupe-zoom="actual" aria-pressed="false" data-i18n-aria-label="actual" data-i18n-title="actual">100%</button>
    </div>
    <button type="button" id="loupe-focus" aria-pressed="false" aria-keyshortcuts="F" data-i18n="focusView"></button>
+   <span id="loupe-comment" class="loupe-comment"></span>
   </div>
   <div id="screen-tabs" class="screen-tabs" role="group" data-i18n-aria-label="screenTabs" hidden></div>
   <div id="surface" class="surface"><div id="track" class="track"></div></div>
@@ -321,7 +326,7 @@ const I18N = {
     "relaySaved": "선택은 저장됐습니다. 세션 연결을 확인해 주세요.",
     "staleChoice": "보드가 바뀌었습니다. 이 선택을 복사하거나 최신 보드에서 다시 골라 주세요.",
     "commentMode": "의견 달기",
-    "commentHint": "의견을 남길 요소를 누르세요. Esc를 누르면 끝납니다.",
+    "commentHint": "요소를 누르면 고치고, 끌면 옮깁니다. Esc를 누르면 끝납니다.",
     "commentKind": "의견 성격",
     "kindKeep": "좋음",
     "kindChange": "고침",
@@ -335,6 +340,15 @@ const I18N = {
     "editPadY": "상하 여백",
     "editGap": "간격",
     "editRadius": "모서리",
+    "editMoreFields": "더 고치기",
+    "editMove": "옮기기",
+    "editMoveX": "좌우 이동",
+    "editMoveY": "상하 이동",
+    "editLeft": "왼쪽",
+    "editRight": "오른쪽",
+    "editUp": "위",
+    "editDown": "아래",
+    "editMoveHint": "끌어서 옮기기 · 방향키 1px, Shift 10px · 두 번 누르면 안쪽 요소",
     "editDisplay": "숨기기",
     "editHidden": "숨김",
     "editNone": "없음",
@@ -460,7 +474,7 @@ const I18N = {
     "relaySaved": "Choice saved. Check the session connection.",
     "staleChoice": "The board changed. Copy this choice or select again on the latest board.",
     "commentMode": "Comment",
-    "commentHint": "Click the element you want to comment on. Press Esc to stop.",
+    "commentHint": "Click an element to edit or comment, drag it to move. Press Esc to stop.",
     "commentKind": "Comment type",
     "kindKeep": "Keep",
     "kindChange": "Change",
@@ -474,6 +488,15 @@ const I18N = {
     "editPadY": "Top/bottom padding",
     "editGap": "Gap",
     "editRadius": "Corners",
+    "editMoreFields": "More",
+    "editMove": "Move",
+    "editMoveX": "Move X",
+    "editMoveY": "Move Y",
+    "editLeft": "left",
+    "editRight": "right",
+    "editUp": "up",
+    "editDown": "down",
+    "editMoveHint": "Drag to move · arrow keys 1px, Shift 10px · double-click for the inner element",
     "editDisplay": "Hide",
     "editHidden": "Hidden",
     "editNone": "None",
@@ -585,6 +608,7 @@ function t(key, values={}) {
   {label:()=>t('editText'),props:['text']},
   {label:()=>t('editColor'),props:['color'],type:'color',text:true},
   {label:()=>t('editBackground'),props:['background-color'],type:'color'},
+  {label:()=>t('editMove'),props:['translate'],type:'move'},
   {label:()=>t('editFontSize'),props:['font-size'],type:'px',step:.5,min:1,text:true},
   {label:()=>t('editWeight'),props:['font-weight'],type:'weight',text:true},
   {label:()=>t('editPadX'),props:['padding-left','padding-right'],type:'px',step:1,min:0},
@@ -592,6 +616,9 @@ function t(key, values={}) {
   {label:()=>t('editGap'),props:['row-gap','column-gap'],type:'px',step:1,min:0,gap:true},
   {label:()=>t('editRadius'),props:['border-radius'],type:'px',step:1,min:0},
   {label:()=>t('editDisplay'),props:['display'],type:'hide'}];
+ const MOVE_FIELD=EDIT_FIELDS.find(f=>f.type==='move');
+ // A moved element keeps its place in the layout; the value is an offset in px.
+ const offsetPx=v=>{const m=/^(-?[\d.]+)px (-?[\d.]+)px$/.exec(v);return m?[+m[1],+m[2]]:null;};
  const EDIT_PROPS=EDIT_FIELDS.flatMap(f=>f.props);
  const ICONS={
   comment:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>',
@@ -702,7 +729,7 @@ function t(key, values={}) {
    if(image.getAttribute('src')!==snapshot)image.src=snapshot;
   }else image?.remove();
   const role=s.dataset.role;
-  const live=st.preview==='always'||(role==='slide'&&st.layout==='loupe'&&s.dataset.id===st.current)||(role==='board'&&st.layout==='compare'&&(hoveredStage===s||(pending&&s.contains(pending.frame))||editItems(s.dataset.id,s.dataset.screen).length>0));
+  const live=st.preview==='always'||(role==='slide'&&st.layout==='loupe'&&s.dataset.id===st.current)||(role==='board'&&st.layout==='compare'&&(hoveredStage===s||(commenting&&VIEWS.length<=8&&reviewable(viewOf(s)))||(pending&&s.contains(pending.frame))||editItems(s.dataset.id,s.dataset.screen).length>0));
   let frame=s.querySelector('iframe');
   if(!live){
    frame?.remove();s.classList.remove('ready','offline');
@@ -799,13 +826,20 @@ function t(key, values={}) {
   const dl=el('dl','spec');const row=(k,v)=>{dl.append(el('dt',null,k),el('dd',null,v));};
   if(c.typography)row(t('fonts'),c.typography);if(c.traits?.length)row(t('traits'),c.traits.join(' · '));return dl.children.length?dl:null;
  }
+ // Sits on the draft it works on; the top bar button and C do the same.
+ function commentButton(c){
+  const b=el('button','comment-here');b.type='button';b.title=`${t('commentMode')} (C)`;b.setAttribute('aria-pressed',String(commenting));b.append(icon('comment'),el('span',null,t('commentMode')));
+  b.addEventListener('click',()=>{setCommenting(!commenting);const s=commenting&&b.closest('.card')?.querySelector('.stage[data-review]');if(s)showHover(s);});
+  return b;
+ }
+ const commentButtons=c=>REVIEW&&(SCREENS?SCREENS.some(x=>cellOf(c,x)&&reviewable(cellOf(c,x))):reviewable(c))?[commentButton(c)]:[];
  function pickButton(c){const b=el('button','pick');b.type='button';b.dataset.pick=c.id;b.addEventListener('click',()=>choose(c.id));return b;}
  function card(c,i){
   const a=el('article','card');a.dataset.id=c.id;a.style.setProperty('--i',i);a.setAttribute('aria-label',c.name);
   const frame=el('div','frame');frame.style.viewTransitionName=vtName(c);const s=stage(c,'board');
   const hit=el('button','hit');hit.type='button';hit.setAttribute('aria-label',t('viewDirection',{name:c.name}));hit.addEventListener('click',()=>commenting&&reviewable(c)?showHover(s):setLayout('loupe',c.id));
   s.append(hit);frame.append(s,el('span','pick-mark',t('selected')),el('span','peek',t('peek')));
-  const cap=el('div','cap');cap.style.viewTransitionName=`cap-${C.indexOf(c)}`;cap.append(el('span',c.baseline?'no base':'no',no(c)),el('h2','name',c.name));const mini=stripMini(c);if(mini)cap.append(mini);const sz=sizeOf(c);cap.append(el('span','size',`${sz.w}×${sz.h}`),pickButton(c));
+  const cap=el('div','cap');cap.style.viewTransitionName=`cap-${C.indexOf(c)}`;cap.append(el('span',c.baseline?'no base':'no',no(c)),el('h2','name',c.name));const mini=stripMini(c);if(mini)cap.append(mini);const sz=sizeOf(c);cap.append(el('span','size',`${sz.w}×${sz.h}`),...commentButtons(c),pickButton(c));
   a.append(cap,frame);if(c.concept){const lede=el('p','lede',c.concept);lede.title=c.concept;lede.style.viewTransitionName=`lede-${C.indexOf(c)}`;a.append(lede);}return a;
  }
  function rowHeads(){
@@ -816,7 +850,7 @@ function t(key, values={}) {
  // A matrix column is one direction: its head carries the pick, and each page below is a cell or an empty place.
  function matrixCard(c,i){
   const a=el('article','card');a.dataset.id=c.id;a.style.setProperty('--i',i);a.setAttribute('aria-label',c.name);
-  const cap=el('div','cap');cap.style.viewTransitionName=`cap-${C.indexOf(c)}`;cap.append(el('span',c.baseline?'no base':'no',no(c)),el('h2','name',c.name));const mini=stripMini(c);if(mini)cap.append(mini);cap.append(pickButton(c));
+  const cap=el('div','cap');cap.style.viewTransitionName=`cap-${C.indexOf(c)}`;cap.append(el('span',c.baseline?'no base':'no',no(c)),el('h2','name',c.name));const mini=stripMini(c);if(mini)cap.append(mini);cap.append(...commentButtons(c),pickButton(c));
   const cells=el('div','cells');
   for(const screen of SCREENS){
    const slot=el('div','slot');slot.dataset.screen=screen;slot.append(el('span','slot-label',screen));cells.append(slot);
@@ -850,6 +884,7 @@ function t(key, values={}) {
   if(!dir)track.style.transition='none';
   track.style.transform=`translateX(${-i*100}%)`;
   if(!dir){track.offsetWidth;track.style.transition='';}
+  $('#loupe-comment').replaceChildren(...commentButtons(byId[st.current]));
   $$('.slide').forEach(sl=>{const on=sl.dataset.id===st.current;sl.classList.toggle('is-current',on);sl.inert=!on;sl.dataset.zoom=loupeZoom;sl.firstElementChild.style.viewTransitionName=on?vtName(byId[sl.dataset.id],st.screen):'none';});
   $('#prev').disabled=i<=0;$('#next').disabled=i>=list.length-1;
   $$('#film button[data-id]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===st.current)));
@@ -895,8 +930,10 @@ function t(key, values={}) {
  const syncFrames=()=>frames().forEach(syncFrame);
  function setCommenting(on){
   commenting=on;root.classList.toggle('commenting',on);
-  const b=$('#comment-mode');b.setAttribute('aria-pressed',String(on));
-  if(!on){leaveBubble();clearHover();}syncFrames();renderPanel();
+  const b=$('#comment-mode');b.setAttribute('aria-pressed',String(on));$$('.comment-here').forEach(x=>x.setAttribute('aria-pressed',String(on)));
+  if(!on){leaveBubble();clearHover();}
+  // A press on a preview that is still loading would be lost, so a small board loads them all now.
+  syncPreviews();fitAll();syncFrames();renderPanel();
  }
  // Interactive and live candidates can post their own "picked" messages, so only the fields and
  // limits jstyle serve accepts are kept; anything else would make sending or copying fail later.
@@ -914,7 +951,7 @@ function t(key, values={}) {
   const str=(x,n)=>typeof x==='string'&&x.length<=n;
   if(!v||typeof v!=='object'||!v.values||typeof v.values!=='object')return null;
   const values={};for(const p of EDIT_PROPS)if(p!=='text'&&str(v.values[p],200))values[p]=v.values[p];
-  return {values,text:str(v.text,2000)?v.text:undefined,gap:!!v.gap,media:!!v.media,same:Number.isInteger(v.same)&&v.same>1?v.same:1,inner:!!v.inner,outer:!!v.outer,edited:str(v.edited,2000)?v.edited:null,
+  return {values,text:str(v.text,2000)?v.text:undefined,gap:!!v.gap,offset:Array.isArray(v.offset)&&v.offset.length===2&&v.offset.every(Number.isFinite)?v.offset:[0,0],media:!!v.media,same:Number.isInteger(v.same)&&v.same>1?v.same:1,inner:!!v.inner,outer:!!v.outer,edited:str(v.edited,2000)?v.edited:null,
    colors:Array.isArray(v.colors)?v.colors.filter(c=>c&&str(c.value,200)&&str(c.css,200)).slice(0,12).map(c=>({value:c.value,css:c.css})):[]};
  }
  function cleanEdits(v){
@@ -929,7 +966,12 @@ function t(key, values={}) {
   const view=viewOf(frame.closest('.stage'));
   if(!reviewable(view)||(view.kind==='url'&&e.origin!==new URL(view.content).origin))return;
   if(d.type==='ready')syncFrame(frame);
-  else if(d.type==='picked'&&commenting){const element=cleanElement(d.element);if(element){leaveBubble();openBubble({id:idOf(frame),screen:frame.closest('.stage').dataset.screen,element,rect:d.rect,frame,info:cleanEditInfo(d.edit)});}}
+  else if(d.type==='picked'&&commenting){const element=cleanElement(d.element);if(element){
+   const moved=Array.isArray(d.moved)&&d.moved.length===2&&d.moved.every(n=>Number.isFinite(n)&&Math.abs(n)<1e5)?d.moved:null;
+   if(moved&&pending?.move&&pending.frame===frame&&pending.path===element.path){pending.rect=d.rect;pending.move(moved);placeBubble();$('#bubble').focus({preventScroll:true});}
+   else{leaveBubble();openBubble({id:idOf(frame),screen:frame.closest('.stage').dataset.screen,element,path:element.path,rect:d.rect,frame,info:cleanEditInfo(d.edit)});if(moved&&pending?.move){$('#bubble').dataset.compact='';pending.move(moved);placeBubble();$('#bubble').focus({preventScroll:true});}}
+  }}
+  else if(d.type==='drag')$('#bubble').toggleAttribute('data-away',d.on===true);
   else if(d.type==='cancel'){if(pending)cancelBubble();else setCommenting(false);}
   else if(d.type==='wheel'&&st.layout==='compare'&&frame.closest('#grid')){const r=frame.getBoundingClientRect(),k=r.width/(frame.offsetWidth||1);boardWheel(Number(d.dx)||0,Number(d.dy)||0,Boolean(d.ctrl),r.left+(Number(d.x)||0)*k,r.top+(Number(d.y)||0)*k);}
  });
@@ -1013,14 +1055,33 @@ function t(key, values={}) {
    changed();
   };
   const back=()=>{if(!steps.length)return;[pending.edits,pending.scope]=JSON.parse(steps.pop());if(pending.scope===null)pending.scope=undefined;lastField=null;changed();};
+  pending.undo=back;
   const head=el('div','edit-head'),undo=act(t('editUndo'),back),inner=act(t('editInner'),()=>tell(pending.frame,{type:'step',inner:true})),outer=act(t('editOuter'),()=>tell(pending.frame,{type:'step',inner:false}));
   inner.disabled=!info.inner;outer.disabled=!info.outer;head.append(el('span',null,t('editTitle')),inner,outer,undo);box.append(head);
   const row=field=>{const r=el('div','edit-row');r.append(el('span',null,field.label()));paints.push(()=>r.toggleAttribute('data-changed',field.props.some(p=>pending.edits[p])));return r;};
   const pair=el('div','edit-pair');
+  // The offset shown is the distance from where the draft puts the element.
+  const moveBy=()=>{const v=offsetPx(same(MOVE_FIELD));return v?v.map((n,i)=>Math.round((n-info.offset[i])*100)/100):[0,0];};
+  const moveTo=by=>set(MOVE_FIELD,[by[0]||by[1]?by.map((n,i)=>`${Math.round((n+info.offset[i])*100)/100}px`).join(' '):info.values.translate]);
+  if(info.values.translate!==undefined){
+   pending.move=at=>moveTo(at.map((n,i)=>n-info.offset[i]));
+   pending.nudge=(x,y)=>{const now=moveBy();moveTo([now[0]+x,now[1]+y]);};
+  }
   for(const f of EDIT_FIELDS){
    const prop=f.props[0];
    if(prop==='text'?info.text===undefined:info.values[prop]===undefined)continue;
    if((f.text&&info.media)||(f.gap&&!info.gap)||(f.type==='px'&&info.values[prop].includes('%')))continue;
+   if(f.type==='move'){
+    [t('editMoveX'),t('editMoveY')].forEach((name,i)=>{
+     const r=el('div','edit-row'),num=el('div','edit-num'),input=el('input');r.dataset.move='';input.type='number';input.step=1;input.setAttribute('aria-label',name);
+     const put=n=>{const by=moveBy();by[i]=n;moveTo(by);};
+     const by=(d,text,word)=>{const b=el('button',null,text);b.type='button';b.setAttribute('aria-label',`${name} ${word}`);b.addEventListener('click',()=>put(moveBy()[i]+d));return b;};
+     input.addEventListener('input',()=>{if(Number.isFinite(input.valueAsNumber))put(input.valueAsNumber);});
+     paints.push(()=>{const n=moveBy()[i];r.toggleAttribute('data-changed',n!==0);if(document.activeElement!==input)input.value=String(n);});
+     num.append(by(-1,'\u2212',t('editLess')),input,by(1,'+',t('editMore')));r.append(el('span',null,name),num);pair.append(r);
+    });
+    continue;
+   }
    const r=row(f),label=f.label();
    if(prop==='text'){
     const input=el('textarea');input.rows=1;input.maxLength=2000;input.setAttribute('aria-label',label);
@@ -1057,7 +1118,7 @@ function t(key, values={}) {
    }
    if(f.type==='px'||f.type==='weight'||f.type==='hide'){if(f.type==='hide')r.firstChild.remove();pair.append(r);}else box.append(r);
   }
-  box.append(pair);
+  box.append(pair);if(pending.move)box.append(el('p','edit-hint',t('editMoveHint')));
   if(info.same>1){
    const r=el('div','edit-row'),seg=el('div','edit-seg');r.append(el('span',null,t('editScope')),seg);
    for(const [scope,text] of [[undefined,t('editOne')],['same',t('editSame',{n:info.same})]]){
@@ -1086,7 +1147,7 @@ function t(key, values={}) {
  }
  function openBubble(p){
   // An element that already has direct edits opens them again instead of starting a second set.
-  const index=p.info?.edited?comments.findLastIndex(x=>x.edits&&x.id===p.id&&x.screen===p.screen&&x.element.path===p.info.edited):-1,old=comments[index];
+  const at=p.info&&(p.info.edited||p.element.path),index=p.info?comments.findLastIndex(x=>x.edits&&x.id===p.id&&x.screen===p.screen&&x.element.path===at):-1,old=comments[index];
   pending={...p,kind:'change',note:old?.note||'',edits:Object.fromEntries((old?.edits||[]).map(({prop,before,after})=>[prop,{before,after}])),scope:old?.scope,matches:p.info?.same,...(old?{index,element:old.element}:{})};
   // Reached through "all like it": the text belongs to the element the edit was made on.
   if(old&&old.element.path!==p.element.path)p.info.text=undefined;
@@ -1100,13 +1161,26 @@ function t(key, values={}) {
   add.addEventListener('click',()=>{if(!savePending()){box.focus();return;}closeBubble();renderPanel();});
   cancel.addEventListener('click',cancelBubble);
   const edit=p.info?editor():null;if(edit)dragBubble(title);
-  row.append(cancel,add);b.replaceChildren(title,kinds,box,shortcutHint(box,'element-note-shortcuts',t('shortcutAdd')),...(edit?[edit]:[]),row);b.hidden=false;placeBubble();box.focus({preventScroll:true});
-  if(edit)syncFrames();
+  const more=el('button','tool more',t('editMoreFields'));more.type='button';more.addEventListener('click',()=>{b.removeAttribute('data-compact');placeBubble();box.focus({preventScroll:true});});
+  b.removeAttribute('data-compact');row.append(more,cancel,add);b.replaceChildren(title,kinds,box,shortcutHint(box,'element-note-shortcuts',t('shortcutAdd')),...(edit?[edit]:[]),row);b.hidden=false;placeBubble();box.focus({preventScroll:true});
+  b.tabIndex=-1;if(edit)syncFrames();
  }
  function closeBubble(){
   if(!pending)return;
-  pending=null;const b=$('#bubble');b.hidden=true;b.replaceChildren();showEdits();
+  pending=null;const b=$('#bubble');b.hidden=true;b.removeAttribute('data-away');b.replaceChildren();showEdits();
  }
+ // Arrow keys move the open element unless the key has a use where the focus is.
+ $('#bubble').addEventListener('keydown',e=>{
+  const by={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],at=e.target;
+  if(!by||!pending?.nudge||pending.kind!=='change'||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||at.matches('select,input')||(at.matches('textarea')&&at.value))return;
+  e.preventDefault();e.stopPropagation();pending.nudge(...by.map(n=>n*(e.shiftKey?10:1)));
+ },true);
+ // After a drag the bubble itself has the focus, so its keys work without a click.
+ $('#bubble').addEventListener('keydown',e=>{
+  if(e.target!==e.currentTarget||!pending)return;
+  if(e.key==='Enter'){e.preventDefault();$('#bubble .row [data-save]').click();}
+  else if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){e.preventDefault();e.stopPropagation();pending.undo?.();}
+ });
  function cancelBubble(){closeBubble();updateSendButton();}
  document.addEventListener('keydown',e=>{
   if(!(e.metaKey||e.ctrlKey)||e.shiftKey||e.altKey||e.key.toLowerCase()!=='z'||pending||!past.length||e.target.closest?.('textarea,input'))return;
@@ -1117,6 +1191,10 @@ function t(key, values={}) {
   return EDIT_FIELDS.map(f=>[f,x.edits.find(e=>f.props.includes(e.prop))]).filter(([,e])=>e).map(([f,e])=>{
    const li=el('span'),side=v=>{const s=el('span');if(f.type==='color'&&!clearColor(v)&&!v.startsWith('var(')){const i=el('i');i.style.backgroundColor=v;s.append(i);}s.append(document.createTextNode(clearColor(v)?t('editNone'):v.length>40?`${v.slice(0,40)}…`:v));return s;};
    if(f.type==='hide')li.append(el('b',null,t('editHidden')));
+   else if(f.type==='move'){
+    const to=offsetPx(e.after)||[0,0],from=offsetPx(e.before)||[0,0],by=to.map((n,i)=>Math.round((n-from[i])*100)/100);
+    li.append(document.createTextNode(`${f.label()} `),el('b',null,[by[0]&&`${by[0]>0?t('editRight'):t('editLeft')} ${Math.abs(by[0])}px`,by[1]&&`${by[1]>0?t('editDown'):t('editUp')} ${Math.abs(by[1])}px`].filter(Boolean).join(', ')));
+   }
    else{const after=el('b');after.append(side(e.after));li.append(document.createTextNode(`${f.label()} `),side(e.before),document.createTextNode(' → '),after);}
    return li;
   });
@@ -1177,9 +1255,8 @@ function t(key, values={}) {
    review.append(shortcutHint(box,'review-note-shortcuts',t('shortcutSend')));
    box.addEventListener('keydown',e=>submitOnEnter(e,()=>sendB.click()));
   }
-  const mode=el('button','comment-toggle');mode.type='button';mode.setAttribute('aria-pressed',String(commenting));mode.append(...commentLabel());mode.addEventListener('click',()=>setCommenting(!commenting));
   const copyB=el('button',TOKEN?'tool copy-msg':'pick copy-msg',t('copyForAgent'));copyB.type='button';copyB.title=t('copyForAgentTitle');copyB.addEventListener('click',()=>{leaveBubble();return copy(st.chosen&&!comments.length&&!notes.trim()?copyText():agentMessage());});
-  sendB.addEventListener('click',()=>send());foot.append(...(REVIEW?[mode]:[]),...(TOKEN?[sendB]:[]),copyB);updateSendButton();
+  sendB.addEventListener('click',()=>send());foot.append(...(TOKEN?[sendB]:[]),copyB);updateSendButton();
   if(fresh>=0){$('#review li.fresh')?.scrollIntoView({block:'nearest'});fresh=-1;}
   relayout();
  }

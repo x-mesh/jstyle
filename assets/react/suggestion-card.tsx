@@ -6,6 +6,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as Rea
  * Smart Recommendation – a suggestion card with a confidence signal, alternatives and one-click accept, in a single
  * self-contained file. Fold it away, pick an alternative instead, accept and undo.
  * The styles are injected below, so no extra files are needed.
+ *
+ * Adapted from affectUI (https://www.affectui.com). MIT License, Copyright (c) affectUI.
  */
 
 export type Recommendation = {

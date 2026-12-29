@@ -6,6 +6,8 @@ import { useState } from "react";
  * Decision Inbox – open decisions with two quick actions each, in a gray tray with a white card, in a single self-contained file.
  * Answering a decision confirms it briefly, then folds it away and the count goes down.
  * The styles are injected below, so no extra files are needed.
+ *
+ * Adapted from affectUI (https://www.affectui.com). MIT License, Copyright (c) affectUI.
  */
 
 export type Decision = {

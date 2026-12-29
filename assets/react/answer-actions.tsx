@@ -30,6 +30,8 @@ async function writeClipboard(text: string): Promise<void> {
  * The bar stays quiet (faded) until the message is hovered or something inside it is focused.
  * MessageText (also exported) crossfades the message itself when the version changes.
  * The styles are injected below, so no extra files are needed.
+ *
+ * Adapted from affectUI (https://www.affectui.com). MIT License, Copyright (c) affectUI.
  */
 
 export type MessageActionKey = "copy" | "regenerate" | "feedback" | "speak";

@@ -9,6 +9,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
  * rolls in, and the pill glides to its new width. When done, the spinner turns into a check
  * and the label settles on "Thought for 6s".
  * The styles are injected below, so no extra files are needed.
+ *
+ * Adapted from affectUI (https://www.affectui.com). MIT License, Copyright (c) affectUI.
  */
 
 export type WaitingLineProps = {

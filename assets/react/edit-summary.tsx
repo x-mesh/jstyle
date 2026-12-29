@@ -5,6 +5,8 @@ import { type ReactNode } from "react";
 /*
  * Change Summary – what moved since last time, one metric per row, in a gray tray with a white card, in a single self-contained file.
  * The styles are injected below, so no extra files are needed.
+ *
+ * Adapted from affectUI (https://www.affectui.com). MIT License, Copyright (c) affectUI.
  */
 
 export type MetricChange = {

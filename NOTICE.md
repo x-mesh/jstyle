@@ -59,6 +59,34 @@ Portions of `references/eval/visual.md`, `references/eval/responsive.md`, `refer
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
 
+## affectUI free components (MIT)
+
+Portions of these files in `assets/react/`, and of the generated `assets/kit/agent*.js`, are adapted from the free components of affectUI (https://www.affectui.com):
+`tool-step.tsx`, `answer-actions.tsx`, `suggestion-card.tsx`, `waiting-line.tsx`, `quick-decisions.tsx`, `edit-summary.tsx`.
+affectUI states that these items are free and open source under the MIT license in https://www.affectui.com/llms.txt.
+
+    MIT License
+
+    Copyright (c) affectUI
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
 ## Lucide (ISC)
 
 Icons in `assets/react/*.tsx` and in the generated `assets/kit/agent*.js` are copied from Lucide (https://github.com/lucide-icons/lucide), some of them derived from Feather.

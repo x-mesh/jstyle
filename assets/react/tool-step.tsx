@@ -21,6 +21,8 @@ import {
  * capped with a fade and "Show all". Errors show the message and a white Retry button.
  * ToolStepGroup folds several cards into one quiet line: "Used 3 tools · 2.4s".
  * The styles are injected below, so no extra files are needed.
+ *
+ * Adapted from affectUI (https://www.affectui.com). MIT License, Copyright (c) affectUI.
  */
 
 export type ToolCallStatus = "running" | "success" | "error";

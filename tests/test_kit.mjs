@@ -48,6 +48,17 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       }
       assert.fail(`Condition not reached: ${expression}`);
     };
+    // This check fails now and then in CI. The message tells a page that has not reloaded yet from a saved value that was lost.
+    const assertScheme = async (expected) => {
+      const state = await evaluate(`({
+        scheme: document.documentElement.dataset.jkScheme,
+        saved: localStorage.getItem("jk-doc-scheme"),
+        beforeReload: window.beforeReload === true,
+        readyState: document.readyState,
+        url: location.href,
+      })`);
+      assert.equal(state.scheme, expected, `expected the ${expected} scheme: ${JSON.stringify(state)}`);
+    };
     const click = async (selector) => {
       const point = await evaluate(`(async () => {
         const element = document.querySelector(${JSON.stringify(selector)});
@@ -324,9 +335,10 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       await evaluate(`localStorage.setItem("jk-doc-scheme", "${scheme}")`);
       for (const width of [390, 340]) {
         await cdp("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: 2, mobile: true });
+        await evaluate("window.beforeReload = true");
         await cdp("Page.reload");
         await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0");
-        assert.equal(await evaluate("document.documentElement.dataset.jkScheme"), scheme);
+        await assertScheme(scheme);
         assert.equal(await evaluate("document.documentElement.scrollWidth"), width);
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.doc-main *')].filter((element) => element.getBoundingClientRect().right > innerWidth + 1 && !element.closest('.jk-table-wrap, .jk-grid-wrap, .jk-org-wrap, .jk-shell-nav ul, .jk-fx, .jk-lp-marquee, .jk-lp-app, .doc-code pre, .jk-tabs')).map((element) => element.className)"), [], `Overflow at ${width}px in ${scheme}`);
       }
@@ -358,9 +370,10 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
       for (const scheme of ["dark", "light"]) {
         await evaluate(`localStorage.setItem("jk-doc-scheme", "${scheme}")`);
         await cdp("Emulation.setDeviceMetricsOverride", { width: 340, height: 844, deviceScaleFactor: 2, mobile: true });
+        await evaluate("window.beforeReload = true");
         await cdp("Page.reload");
         await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0 && [...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
-        assert.equal(await evaluate("document.documentElement.dataset.jkScheme"), scheme);
+        await assertScheme(scheme);
         assert.equal(await evaluate("document.documentElement.scrollWidth"), 340, `${file}.html overflow in ${scheme}`);
       }
     }

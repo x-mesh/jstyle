@@ -157,7 +157,11 @@ try{
   const at=click.result.value;
   if(at){
    await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:at[0],y:at[1]},sessionId);
-   for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x:at[0],y:at[1],button:'left',clickCount:1},sessionId);
+   const mouse=(type,x,y)=>send('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons:type==='mouseReleased'?0:1,clickCount:1},sessionId);
+   await mouse('mousePressed',at[0],at[1]);
+   // Four numbers drag from the first point to the second.
+   if(at.length===4)for(let step=1;step<=5;step++)await mouse('mouseMoved',at[0]+(at[2]-at[0])*step/5,at[1]+(at[3]-at[1])*step/5);
+   await mouse('mouseReleased',at.at(-2),at.at(-1));
   }
   await new Promise(resolve=>setTimeout(resolve,50));
  }
@@ -431,6 +435,18 @@ test("rendered native viewports fit cards, loupe and actual size", { skip: CHROM
       });
     }
   }
+});
+
+test("the review tools keep to one type, corner and shadow scale", () => {
+  const css = between(readText(TEMPLATE), "<style>", "</style>");
+  const used = (prop) => [...new Set(Array.from(css.matchAll(new RegExp(`(?<![\\w-])${prop}:([^;}]+)`, "g")), (match) => match[1].trim()))];
+  const outside = (prop, allowed) => used(prop).filter((value) => !allowed.includes(value));
+  assert.deepEqual(outside("font-size", ["11px", "12px", "13px", "14px", "16px", "20px", "36px", "48px"]), []);
+  assert.deepEqual(outside("border-radius", ["0", "4px", "6px", "8px", "12px", "99px", "50%", "0 0 4px 4px", "6px 6px 0 0"]), []);
+  // A soft shadow is one of the named steps; a literal shadow is only a ring without blur.
+  const parts = used("box-shadow").flatMap((value) => value.split(/,(?![^(]*\))/)).map((part) => part.trim());
+  const step = /^var\(--(?:lift-[123]|lift-side|sheet|sheet-up)\)$/, ring = /^(?:inset )?0 0 0 \d+px \S+$/;
+  assert.deepEqual(parts.filter((part) => part !== "none" && !step.test(part) && !ring.test(part)), []);
 });
 
 test("interface strings are complete and centralized", () => {
@@ -717,6 +733,312 @@ test("comment mode collects element comments across candidates and sends them wi
   assert.equal(picked.comments[0].element.size, "200x40");
 });
 
+test("direct edits show in the draft, survive a rebuilt preview, undo and reach the agent as values", { skip: CHROME_SKIP("direct edit checks") }, async (t) => {
+  const f = new Fixture(t);
+  const style = "<style>:root{--brand:#0a7d4b}body{margin:0}main{position:absolute;left:0;top:0;width:600px}button{display:block;width:200px;height:40px;padding:0 10px;border:0;background:#ddd;color:#111;font-size:16px;transition:background .3s}</style>";
+  writeText(f.source, `<!doctype html><html><head>${style}</head><body><main><button class="go">First</button><button class="go">Second</button></main></body></html>`);
+  f.data.lang = "ko";
+  f.data.candidates[0].nativeViewport = "1280x900";
+  f.data.candidates.push({ ...f.data.candidates[0], id: "b", name: "두 번째 안" });
+  f.save();
+  f.build(true);
+  const ko = i18nTable().ko;
+  const probe = String.raw`<script>
+(async()=>{
+ const picks=[];addEventListener('message',e=>{if(e.data&&e.data.type==='picked')picks.push(e.data);});
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const wait=async test=>{for(let i=0;i<120&&!test();i++)await sleep(50);return test();};
+ const T=${JSON.stringify(ko)},bubble=document.querySelector('#bubble');
+ const mode=document.querySelector('#preview-mode');mode.value='always';mode.dispatchEvent(new Event('change'));
+ await wait(()=>document.querySelectorAll('#grid .stage.ready').length===2);
+ document.querySelector('#comment-mode').click();await sleep(300);
+ const click=async(x,y)=>{
+  const frame=document.querySelector('#grid .stage[data-id="a"] iframe');frame.scrollIntoView({block:'start',inline:'nearest'});await sleep(200);
+  const r=frame.getBoundingClientRect(),k=r.width/frame.offsetWidth,n=picks.length;
+  window.__probeClick=[r.left+x*k,r.top+y*k];await wait(()=>picks.length>n);await sleep(150);
+ };
+ const button=(text,root=bubble)=>[...root.querySelectorAll('button')].find(b=>b.textContent===text||b.getAttribute('aria-label')===text||b.title===text);
+ const field=name=>bubble.querySelector('.edit [aria-label="'+name+'"]');
+ const out={};
+ await click(100,20);
+ out.colors=picks.at(-1).edit.colors.map(c=>c.value).slice(0,1);
+ // The swatches are one tab stop; an arrow walks them and leaves the element where it is.
+ const swatches=[...field(T.editBackground).querySelectorAll('button,input')],arrow=new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true});
+ swatches[0].focus();swatches[0].dispatchEvent(arrow);
+ out.swatches=[swatches.filter(n=>n.tabIndex===0).length,document.activeElement===swatches[1],arrow.defaultPrevented,!!bubble.querySelector('.edit-row[data-move][data-changed]')];
+ button('var(--brand)',field(T.editBackground)).click();
+ for(let i=0;i<2;i++)button(T.editPadX+' '+T.editMore).click();
+ button(T.editRadius+' '+T.editMore).click();button(T.editUndo).click();
+ const text=field(T.editText);text.value='Start';text.dispatchEvent(new Event('input'));
+ button(T.editSame.replace('{n}','2')).click();
+ out.sendReady=!document.querySelector('#send-choice').disabled;
+ button(T.addComment).click();await sleep(100);
+ out.item=document.querySelector('#review .what').textContent;
+ // Each change is a name and its values, in two columns.
+ out.lines=[...document.querySelectorAll('#review .edit-line')].map(n=>[...n.children].map(c=>c.className).join());
+ // The preview is thrown away and built again; the edits come back with it.
+ mode.value='on-demand';mode.dispatchEvent(new Event('change'));await sleep(200);
+ document.querySelector('#comment-mode').click();
+ out.liveAfterEdit=[...document.querySelectorAll('#grid iframe')].map(n=>n.closest('.stage').dataset.id);
+ document.querySelector('#comment-mode').click();
+ document.querySelector('#grid .stage[data-id="a"] iframe').remove();mode.dispatchEvent(new Event('change'));
+ await wait(()=>document.querySelector('#grid .stage[data-id="a"].ready iframe'));await sleep(400);
+ // The second button carries the shared style but keeps its text, and clicking it reopens the edit.
+ await click(100,60);
+ const second=picks.at(-1);out.second=[second.element.text,second.element.styles['background-color'],second.element.styles['padding-left'],second.edit.values['background-color'],bubble.querySelector('code').textContent,!!field(T.editText)];
+ button(T.cancel).click();await sleep(100);
+ // The first button shows its new text; its own values stay the original ones.
+ await click(100,20);
+ const first=picks.at(-1);out.first=[first.element.text,first.edit.text,field(T.editText).value];
+ bubble.querySelector('[data-save]').click();await sleep(100);
+ const count=()=>document.querySelectorAll('#review .rv-group .n').length;
+ document.querySelector('#undo-edit').click();out.undone=count();
+ // What was undone comes back, by the button and by the keys, and goes away again.
+ const z=shiftKey=>document.dispatchEvent(new KeyboardEvent('keydown',{key:shiftKey?'Z':'z',metaKey:true,shiftKey,bubbles:true,cancelable:true}));
+ document.querySelector('#redo-edit').click();out.redo=[count()];z(false);out.redo.push(count());z(true);out.redo.push(count(),document.querySelector('#redo-edit').disabled);z(false);
+ // Without edits the board has no reason to keep this preview running, so it is turned on again.
+ mode.value='always';mode.dispatchEvent(new Event('change'));await wait(()=>document.querySelectorAll('#grid .stage.ready iframe').length===2);await sleep(200);
+ // An edit made before the comment becomes "keep" is left out; the server takes edits only with a change.
+ await click(100,60);button(T.editFontSize+' '+T.editLess).click();
+ bubble.querySelector('[data-kind="keep"]').click();
+ const kept=bubble.querySelector('textarea');kept.value='Keep this';kept.dispatchEvent(new Event('input'));
+ bubble.querySelector('[data-save]').click();await sleep(100);
+ out.kept=[count(),document.querySelectorAll('#review .edit-line').length];
+ await click(100,20);out.afterUndo=picks.at(-1).element.text;
+ for(let i=0;i<3;i++)button(T.editFontSize+' '+T.editLess).click();
+ // Sending with the editor still open keeps what it shows.
+ document.querySelector('#send-choice').click();
+ const toast=()=>document.querySelector('#toast b').textContent;await wait(toast);out.toast=toast();
+ const result=document.createElement('pre');result.id='edit-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</script>`;
+  writeText(f.output, f.page().replaceAll("</body></html>", () => probe + "</body></html>"));
+  const child = spawn(process.execPath, [path.join(ROOT, "bin", "jstyle.mjs"), "serve", f.output, "--wait", "--no-open", "--port", "0"], { env: { ...process.env, NO_COLOR: "1" } });
+  t.after(() => child.kill("SIGKILL"));
+  let stdout = "";
+  let stderr = "";
+  child.stdout.on("data", (data) => { stdout += data; });
+  const exit = new Promise((resolve) => child.on("exit", (code) => resolve(code)));
+  const url = await new Promise((resolve, reject) => {
+    child.stderr.on("data", (data) => {
+      stderr += data;
+      const match = / at (http:\/\/\S+\?t=[0-9a-f]+)/.exec(stderr);
+      if (match) resolve(match[1]);
+    });
+    child.on("exit", (code) => reject(new Error(`exited ${code}: ${stderr}`)));
+  });
+  const probed = f.runBrowserProbe("edit-result", "chrome-edit", url, "1400,900");
+  assert.equal(probed.status, 0, probed.stderr);
+  const seen = JSON.parse(probed.stdout);
+  assert.deepEqual(seen.colors, ["var(--brand)"]);
+  assert.deepEqual(seen.swatches, [1, true, true, false]);
+  assert.equal(seen.sendReady, true);
+  assert.match(seen.item, /First → Start/);
+  assert.match(seen.item, /10px → 12px/);
+  assert.doesNotMatch(seen.item, new RegExp(ko.editRadius));
+  assert.equal(seen.lines.length, 3);
+  assert.deepEqual([...new Set(seen.lines)], ["ek,ev"]);
+  assert.deepEqual(seen.liveAfterEdit, ["a"]);
+  assert.deepEqual(seen.second, ["Second", "rgb(10, 125, 75)", "12px", "rgb(221, 221, 221)", "button.go", false]);
+  assert.deepEqual(seen.first, ["Start", "First", "Start"]);
+  assert.equal(seen.undone, 0);
+  assert.deepEqual(seen.redo, [1, 0, 1, true]);
+  assert.deepEqual(seen.kept, [1, 0]);
+  assert.equal(seen.afterUndo, "First");
+  assert.equal(seen.toast, ko.sent);
+  assert.equal(await exit, 0);
+  const [kept, comment, ...rest] = JSON.parse(stdout.trim().split("\n").at(-1)).comments;
+  assert.deepEqual(rest, []);
+  assert.deepEqual([kept.kind, kept.note, "edits" in kept], ["keep", "Keep this", false]);
+  assert.equal(comment.note, "");
+  assert.equal(comment.element.path, "body > main > button:nth-of-type(1)");
+  assert.deepEqual(comment.edits, [{ prop: "font-size", before: "16px", after: "14.5px" }]);
+  assert.ok(!("scope" in comment));
+});
+
+test("one table gives the keys, the shortcut sheet, the command list and the hints", { skip: CHROME_SKIP("shortcut checks") }, async (t) => {
+  const f = new Fixture(t);
+  f.data.lang = "ko";
+  f.save();
+  f.build(true);
+  const ko = i18nTable().ko;
+  const probe = String.raw`<script>
+(async()=>{
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms)),T=${JSON.stringify(ko)};
+ const key=(key,more={})=>{const e=new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true,...more});document.dispatchEvent(e);return e.defaultPrevented;};
+ const commenting=()=>document.querySelector('#comment-mode').getAttribute('aria-pressed')==='true';
+ const sheet=()=>document.querySelector('#overlay').hidden?null:document.querySelector('#sheet').dataset.kind;
+ const rows=()=>[...document.querySelectorAll('#cmd-list .cmd-row span:first-child')].map(n=>n.textContent);
+ const out={};
+ // A Hangul layout reports its own letter, so the physical key decides.
+ key('\u314a',{code:'KeyC'});out.hangul=commenting();key('c',{code:'KeyC'});out.latin=commenting();
+ // Cmd+C is the browser's, not the comment key.
+ out.copyKept=[key('c',{metaKey:true}),commenting()];
+ key('?');out.sheet=sheet();out.listed=[...document.querySelectorAll('#sheet .keys-row')].map(r=>r.firstChild.textContent);
+ // An open sheet takes every key, so nothing under it fires.
+ key('c');key('f');key('p');out.under=[commenting(),sheet()];
+ key('Escape');out.closed=sheet();
+ key('k',{metaKey:true});out.palette=[sheet(),document.activeElement.className,rows().includes(T.cmdLoupe),rows().includes(T.cmdBoard)];
+ const input=document.querySelector('#sheet input');input.value=T.cmdLoupe;input.dispatchEvent(new Event('input'));out.found=rows();
+ key('Enter',{isComposing:true});out.composing=sheet();
+ key('Enter');await sleep(400);out.ran=[sheet(),document.querySelector('#loupe').hidden];
+ key('k',{ctrlKey:true});out.inLoupe=[rows().includes(T.cmdBoard),rows().includes(T.selectTitle)];
+ key('ArrowUp');out.wrapped=document.querySelector('#cmd-list [aria-selected=true] span').textContent;key('Escape');
+ key('Escape');await sleep(400);out.back=document.querySelector('#loupe').hidden;
+ // The hint takes the native title aside and shows the key from the same table.
+ const hover=n=>n.dispatchEvent(new PointerEvent('pointerover',{bubbles:true,pointerType:'mouse'})),tip=document.querySelector('#tip');
+ const theme=document.querySelector('#theme-toggle');hover(theme);out.title=[theme.title,theme.dataset.tip===theme.getAttribute('aria-label')];
+ const zoom=document.querySelector('#zoom-in');hover(zoom);await sleep(700);
+ out.tip=[tip.hidden,tip.textContent,zoom.getAttribute('aria-keyshortcuts'),document.querySelector('#open-commands').getAttribute('aria-keyshortcuts')];
+ const result=document.createElement('pre');result.id='keys-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</script>`;
+  writeText(f.output, f.page().replaceAll("</body></html>", () => probe + "</body></html>"));
+  const probed = f.runBrowserProbe("keys-result", "chrome-keys", asUri(f.output), "1400,900");
+  assert.equal(probed.status, 0, probed.stderr);
+  const seen = JSON.parse(probed.stdout);
+  assert.deepEqual([seen.hangul, seen.latin], [true, false]);
+  assert.deepEqual(seen.copyKept, [false, false]);
+  assert.equal(seen.sheet, "keys");
+  for (const label of [ko.cmdPalette, ko.commentMode, ko.editUndo, ko.editRedo, ko.zoomFit, ko.previous, ko.keysNudge]) assert.ok(seen.listed.includes(label), label);
+  assert.deepEqual(seen.under, [false, "keys"]);
+  assert.equal(seen.closed, null);
+  assert.deepEqual(seen.palette, ["palette", "cmd-input", true, false]);
+  assert.deepEqual(seen.found, [ko.cmdLoupe]);
+  assert.equal(seen.composing, "palette");
+  assert.deepEqual(seen.ran, [null, false]);
+  assert.deepEqual(seen.inLoupe, [true, true]);
+  assert.equal(seen.wrapped, ko.cmdOpenDraft.replace("{name}", () => seen.wrapped.replace(/ \S+$/u, "")));
+  assert.equal(seen.back, true);
+  assert.deepEqual(seen.title, ["", true]);
+  assert.equal(seen.tip[0], false);
+  assert.ok(seen.tip[1].startsWith(ko.zoomIn) && seen.tip[1].endsWith("+"), seen.tip[1]);
+  assert.match(seen.tip[3], /^(?:Meta|Control)\+K$/);
+  assert.equal(seen.tip[2], "+");
+});
+
+test("the picker leaves another pointer and a text box's own key alone", { skip: CHROME_SKIP("pointer checks") }, async (t) => {
+  const f = new Fixture(t);
+  const host = path.join(f.folder, "pointers.html");
+  const inner = `<!doctype html><style>body{margin:0}.box{position:absolute;left:100px;top:100px;width:200px;height:80px;background:#ddd}</style><div class="box">Box</div><input style="position:absolute;left:100px;top:300px"><script src="${asUri(path.join(ROOT, "assets", "explorer-pick.js"))}"></scr` + `ipt>`;
+  writeText(host, String.raw`<!doctype html><html><body style="margin:0"><iframe style="width:800px;height:600px;border:0"></iframe><script>
+(async()=>{
+ const out={},got=[],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ try{
+ addEventListener('message',e=>{if(e.data&&e.data.type)got.push(e.data);});
+ const frame=document.querySelector('iframe');frame.srcdoc=${JSON.stringify(inner).replaceAll("</", "<\\/")};
+ await new Promise(r=>frame.addEventListener('load',r,{once:true}));
+ const w=frame.contentWindow,box=w.document.querySelector('.box');
+ w.postMessage({jstyle:'explorer',type:'pick',on:true},'*');await sleep(100);
+ // Scripted pointers have no capture to take, so the capture error of each press is expected.
+ const fire=(type,id,x,y,isPrimary=true)=>box.dispatchEvent(new w.PointerEvent(type,{pointerId:id,isPrimary,clientX:x,clientY:y,button:0,buttons:type==='pointerup'?0:1,pointerType:'touch',bubbles:true,cancelable:true}));
+ const moves=()=>got.filter(m=>m.type==='picked'&&m.moved).length;
+ fire('pointerdown',1,150,140);fire('pointermove',1,170,160);
+ fire('pointerdown',2,400,400,false);fire('pointercancel',2,400,400,false);
+ fire('pointermove',1,190,180);fire('pointerup',1,190,180);await sleep(100);
+ out.kept=[moves(),box.style.translate!==''];
+ // Its own cancel puts the element back.
+ const before=box.style.translate;
+ fire('pointerdown',1,200,190);fire('pointermove',1,260,250);fire('pointercancel',1,260,250);await sleep(100);
+ out.cancelled=[moves(),box.style.translate===before];
+ // In a text box on a Mac, Ctrl+K deletes to the end of the line; elsewhere and with Cmd it opens the command list.
+ const asked=async(target,init)=>{const n=got.length;target.dispatchEvent(new w.KeyboardEvent('keydown',{code:'KeyK',key:'k',bubbles:true,cancelable:true,...init}));await sleep(50);return got.slice(n).filter(m=>m.type==='command').length;};
+ const input=w.document.querySelector('input');
+ out.mac=/Mac|iPhone|iPad/.test(navigator.platform);
+ out.keys=[await asked(input,{ctrlKey:true}),await asked(input,{metaKey:true}),await asked(box,{ctrlKey:true})];
+ }catch(e){out.error=String(e&&e.stack);}
+ const result=document.createElement('pre');result.id='pointer-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</scr` + `ipt></body></html>`);
+  const probed = f.runBrowserProbe("pointer-result", "chrome-pointer", asUri(host), "1000,800");
+  assert.equal(probed.status, 0, probed.stderr);
+  const seen = JSON.parse(probed.stdout);
+  assert.equal(seen.error, undefined);
+  assert.deepEqual(seen.kept, [1, true]);
+  assert.deepEqual(seen.cancelled, [1, true]);
+  assert.deepEqual(seen.keys, [seen.mac ? 0 : 1, 1, 1]);
+});
+
+test("an element can be dragged anywhere in the draft and nudged by keys", { skip: CHROME_SKIP("drag checks") }, async (t) => {
+  const f = new Fixture(t);
+  const style = "<style>body{margin:0}main{position:absolute;left:0;top:0;width:800px;height:600px}.box{position:absolute;left:100px;top:100px;width:200px;height:80px;background:#ddd;transition:all .5s}.far{position:absolute;left:500px;top:400px;width:100px;height:60px;background:#abc}</style>";
+  writeText(f.source, `<!doctype html><html><head>${style}</head><body><main><div class="box"><span>Inner</span></div><div class="far">Far</div></main></body></html>`);
+  f.data.lang = "ko";
+  f.data.candidates[0].nativeViewport = "1280x900";
+  f.save();
+  f.build(true);
+  const ko = i18nTable().ko;
+  const probe = String.raw`<script>
+(async()=>{
+ const picks=[];addEventListener('message',e=>{if(e.data&&e.data.type==='picked')picks.push(e.data);});
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms)),wait=async test=>{for(let i=0;i<120&&!test();i++)await sleep(50);return test();};
+ const T=${JSON.stringify(ko)},bubble=document.querySelector('#bubble'),out={};
+ try{
+ document.querySelector('#grid .card .comment-here').click();
+ out.pressed=[...document.querySelectorAll('.comment-here,#comment-mode')].map(b=>b.getAttribute('aria-pressed'));
+ await wait(()=>document.querySelector('#grid .stage.ready iframe'));await sleep(300);
+ const point=(x,y)=>{const n=document.querySelector('#grid iframe'),r=n.getBoundingClientRect(),k=r.width/n.offsetWidth;return[r.left+x*k,r.top+y*k];};
+ const drag=async(from,to)=>{const n=picks.length;window.__probeClick=[...point(...from),...point(...to)];await wait(()=>picks.length>n);await sleep(150);};
+ const moved=()=>[T.editMoveX,T.editMoveY].map(n=>Number(bubble.querySelector('input[aria-label="'+n+'"]').value));
+ // Nothing is within reach of a snap line here.
+ await drag([200,140],[340,290]);
+ out.first=moved();out.label=picks.at(-1).element.label;out.compact=bubble.hasAttribute('data-compact');out.count=picks.length;
+ const key=(key,shiftKey)=>document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key,shiftKey,bubbles:true,cancelable:true}));
+ key('ArrowRight');key('ArrowUp',true);out.keys=moved();
+ // A field's name is a handle, 3px a step, and Shift with an arrow is ten steps. Both end where they began.
+ const field=bubble.querySelector('input[aria-label="'+T.editMoveX+'"]');
+ const scrub=async dx=>{const r=field.closest('.edit-row').firstChild.getBoundingClientRect(),was=moved()[0];window.__probeClick=[r.left+4,r.top+r.height/2,r.left+4+dx,r.top+r.height/2];await wait(()=>!window.__probeClick&&moved()[0]!==was);let last,still=0;while(still<4){await sleep(80);const now=moved()[0];still=now===last?still+1:0;last=now;}return last;};
+ out.scrub=[await scrub(30),await scrub(-30)];
+ const ten=key=>{const e=new KeyboardEvent('keydown',{key,shiftKey:true,bubbles:true,cancelable:true});field.dispatchEvent(e);return [e.defaultPrevented,moved()[0]];};
+ out.tenfold=[ten('ArrowUp'),ten('ArrowDown')];
+ // Dragged again from where it is now, to a place whose left edge almost meets the other box.
+ const x=100+out.keys[0]+100,y=100+out.keys[1]+40;
+ await drag([x,y],[x+(500-100-out.keys[0])+2,y-60]);
+ out.snapped=moved();
+ bubble.querySelector('[data-save]').click();await sleep(100);
+ out.item=document.querySelector('#review .what').textContent;
+ document.querySelector('#send-choice').click();const toast=()=>document.querySelector('#toast b').textContent;await wait(toast);out.toast=toast();
+ }catch(e){out.error=String(e&&e.stack);}
+ const result=document.createElement('pre');result.id='drag-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</script>`;
+  writeText(f.output, f.page().replaceAll("</body></html>", () => probe + "</body></html>"));
+  const child = spawn(process.execPath, [path.join(ROOT, "bin", "jstyle.mjs"), "serve", f.output, "--wait", "--no-open", "--port", "0"], { env: { ...process.env, NO_COLOR: "1" } });
+  t.after(() => child.kill("SIGKILL"));
+  let stdout = "";
+  let stderr = "";
+  child.stdout.on("data", (data) => { stdout += data; });
+  const exit = new Promise((resolve) => child.on("exit", (code) => resolve(code)));
+  const url = await new Promise((resolve, reject) => {
+    child.stderr.on("data", (data) => {
+      stderr += data;
+      const match = / at (http:\/\/\S+\?t=[0-9a-f]+)/.exec(stderr);
+      if (match) resolve(match[1]);
+    });
+    child.on("exit", (code) => reject(new Error(`exited ${code}: ${stderr}`)));
+  });
+  const probed = f.runBrowserProbe("drag-result", "chrome-drag", url, "1400,900");
+  assert.equal(probed.status, 0, probed.stderr);
+  const seen = JSON.parse(probed.stdout);
+  assert.equal(seen.error, undefined);
+  assert.deepEqual([...new Set(seen.pressed)], ["true"]);
+  assert.equal(seen.label, "div.box");
+  assert.equal(seen.compact, true);
+  assert.equal(seen.count, 1);
+  almostEqual(seen.first[0], 140, 3);
+  almostEqual(seen.first[1], 150, 3);
+  assert.deepEqual(seen.keys, [seen.first[0] + 1, seen.first[1] - 10]);
+  assert.deepEqual(seen.scrub, [seen.keys[0] + 10, seen.keys[0]]);
+  assert.deepEqual(seen.tenfold, [[true, seen.keys[0] + 10], [true, seen.keys[0]]]);
+  assert.equal(seen.snapped[0], 400);
+  almostEqual(seen.snapped[1], seen.keys[1] - 60, 12);
+  assert.match(seen.item, new RegExp(`${ko.editMove} ${ko.editRight} 400px, ${ko.editDown} `));
+  assert.equal(seen.toast, ko.sent);
+  assert.equal(await exit, 0);
+  const [comment] = JSON.parse(stdout.trim().split("\n").at(-1)).comments;
+  assert.deepEqual(comment.edits, [{ prop: "translate", before: "none", after: `400px ${seen.snapped[1]}px` }]);
+});
+
 test("the board zooms with shift+wheel around the pointer and by keys", { skip: CHROME_SKIP("board zoom checks") }, async (t) => {
   const f = new Fixture(t);
   writeText(f.source, "<html><head></head><body>Sample</body></html>");
@@ -911,6 +1233,44 @@ test("a long element id is clipped to what the server accepts", { skip: CHROME_S
   const probed = f.runBrowserProbe("clip-result", "chrome-clip");
   assert.equal(probed.status, 0, probed.stderr);
   assert.deepEqual(JSON.parse(probed.stdout), { length: 300, end: "…" });
+});
+
+test("a row of the review list points at its element without moving the view", { skip: CHROME_SKIP("review row checks") }, async (t) => {
+  const f = new Fixture(t);
+  writeText(f.source, '<!doctype html><html><head><style>body{margin:0}button{position:absolute;left:0;top:0;width:300px;height:80px}</style></head><body><button>Go</button></body></html>');
+  f.data.candidates[0].nativeViewport = "1280x900";
+  f.save();
+  f.build(true);
+  const probe = String.raw`<script>
+(async()=>{
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));const wait=async test=>{for(let i=0;i<120&&!test();i++)await sleep(50);return test();};
+ const out={};
+ try{
+ const stage=document.querySelector('#grid .stage[data-id]'),live=()=>!!stage.querySelector('iframe'),mode=document.querySelector('#comment-mode');
+ mode.click();await wait(()=>stage.classList.contains('ready'));await sleep(200);
+ const frame=stage.querySelector('iframe');scrollBy(0,frame.getBoundingClientRect().top-document.querySelector('#bar').offsetHeight-40);await sleep(150);
+ const rect=frame.getBoundingClientRect(),scale=rect.width/frame.offsetWidth;window.__probeClick=[rect.left+100*scale,rect.top+30*scale];
+ const bubble=document.querySelector('#bubble');await wait(()=>!bubble.hidden);
+ const note=bubble.querySelector('textarea');note.value='Too tight';note.dispatchEvent(new Event('input',{bubbles:true}));
+ bubble.querySelector('[data-save]').click();await sleep(100);
+ // With comments off and nothing changed in it, the card goes back to its snapshot.
+ mode.click();await wait(()=>!live());
+ const row=document.querySelector('#review li'),what=row.querySelector('.what'),at=()=>[scrollX,scrollY,document.querySelector('[data-layout][aria-pressed=true]').dataset.layout].join();
+ const view=at();
+ out.idle=live();
+ row.dispatchEvent(new PointerEvent('pointerenter'));await wait(()=>stage.classList.contains('ready'));out.pointed=live();
+ row.dispatchEvent(new PointerEvent('pointerleave'));await wait(()=>!live());out.left=live();
+ what.focus();await wait(live);out.focused=live();
+ what.blur();await wait(()=>!live());out.blurred=live();
+ out.still=at()===view;
+ }catch(e){out.error=String(e&&e.stack);}
+ const result=document.createElement('pre');result.id='row-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</script>`;
+  writeText(f.output, f.page().replaceAll("</body></html>", () => probe + "</body></html>"));
+  const probed = f.runBrowserProbe("row-result", "chrome-row");
+  assert.equal(probed.status, 0, probed.stderr);
+  assert.deepEqual(JSON.parse(probed.stdout), { idle: false, pointed: true, left: false, focused: true, blurred: false, still: true });
 });
 
 test("the discovery hint closes and stays closed", { skip: CHROME_SKIP("hint checks") }, async (t) => {
@@ -1352,8 +1712,8 @@ test("shell secondary text meets body contrast", async (t) => {
     }
   }
   // jstyle's own tools redefine the tokens on a dark ground.
-  const toolRule = template.match(/:is\(\.bar,\.panel,\.dock,\.bubble\)\{([^}]*)\}/)[1];
-  const tool = Object.fromEntries(Array.from(toolRule.matchAll(/--(surface|raised|well|faint|soft|text|accent):(#[0-9a-f]{6})/g), (match) => [match[1], match[2]]));
+  const toolRule = template.match(/:is\(\.bar,\.panel,\.dock,\.bubble,\.sheet\)\{([^}]*)\}/)[1];
+  const tool = Object.fromEntries(Array.from(toolRule.matchAll(/--(surface|raised|well|faint|soft|text|accent|ring):(#[0-9a-f]{6})/g), (match) => [match[1], match[2]]));
   for (const text of ["faint", "soft", "text"]) {
     for (const ground of ["surface", "raised", "well"]) {
       await t.test(`tool text=${text} ground=${ground}`, () => {
@@ -1366,6 +1726,13 @@ test("shell secondary text meets body contrast", async (t) => {
     const [high, low] = [1, luminance(tool.accent)];
     assert.ok((high + 0.05) / (low + 0.05) >= 4.5, tool.accent);
   });
+  // A focus ring is a graphic, so it needs 3:1 against the surface it sits on.
+  for (const ground of ["surface", "raised", "well"]) {
+    await t.test(`tool focus ring ground=${ground}`, () => {
+      const [high, low] = [luminance(tool.ring), luminance(tool[ground])].sort((a, b) => b - a);
+      assert.ok((high + 0.05) / (low + 0.05) >= 3, `${tool.ring} on ${tool[ground]}`);
+    });
+  }
 });
 
 test("resource examples in text, comments and scripts stay unchanged", (t) => {
@@ -2016,7 +2383,7 @@ test("on-demand previews use snapshots and limit live frames", { skip: CHROME_SK
   const observed = f.runBrowserProbe("preview-result", "chrome-preview");
   assert.equal(observed.status, 0, observed.stderr);
   assert.deepEqual(JSON.parse(observed.stdout), {
-    mode: "on-demand", snapshot: true, initial: 0, hover: 1, leave: 0, reviewLeave: 1, reviewClosed: 0, always: 6, reset: 0, single: 1, film: 0,
+    mode: "on-demand", snapshot: true, initial: 0, hover: 1, leave: 0, reviewLeave: 2, reviewClosed: 0, always: 6, reset: 0, single: 1, film: 0,
   });
 });
 

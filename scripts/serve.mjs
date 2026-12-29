@@ -122,6 +122,23 @@ function candidateNumber(data, candidate) {
 
 const COMMENT_KINDS = new Set(["keep", "change"]);
 
+const EDIT_PROPS = new Set(["text", "color", "background-color", "font-size", "font-weight", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "border-radius", "display", "translate"]);
+
+// Direct edits of one element. undefined means the comment has none, null means they are refused.
+function commentEdits(comment, kind) {
+  const { edits, scope, matches } = comment;
+  if (edits === undefined) return scope === undefined && matches === undefined ? undefined : null;
+  if (kind !== "change" || !Array.isArray(edits) || !edits.length || edits.length > EDIT_PROPS.size) return null;
+  const seen = new Set();
+  for (const edit of edits) {
+    const limit = edit?.prop === "text" ? MAX_COMMENT : 200;
+    if (!EDIT_PROPS.has(edit?.prop) || seen.has(edit.prop) || !shortText(edit.before, limit) || !shortText(edit.after, limit) || !edit.after.trim()) return null;
+    seen.add(edit.prop);
+  }
+  if (scope === undefined ? matches !== undefined : scope !== "same" || !Number.isInteger(matches) || matches < 2) return null;
+  return { edits: edits.map(({ prop, before, after }) => ({ prop, before, after })), ...(scope ? { scope, matches } : {}) };
+}
+
 // id null sends comments without picking a direction.
 function choiceRecord(data, body) {
   const candidate = body.id === null ? null : data.candidates.find((item) => item.id === body.id);
@@ -133,10 +150,12 @@ function choiceRecord(data, body) {
     const target = data.candidates.find((item) => item.id === comment?.id);
     const element = elementRef(comment?.element);
     const kind = comment?.kind ?? "change";
-    if (!target || !element || !COMMENT_KINDS.has(kind) || !shortText(comment.note, MAX_COMMENT) || !comment.note.trim()) return null;
+    if (!target || !element || !COMMENT_KINDS.has(kind) || !shortText(comment.note, MAX_COMMENT)) return null;
+    const edited = commentEdits(comment, kind);
+    if (edited === null || (!edited && !comment.note.trim())) return null;
     const screen = comment.screen;
     if (matrix ? !(target.screens ?? []).some((cell) => cell.screen === screen) : screen !== undefined) return null;
-    comments.push({ id: target.id, number: candidateNumber(data, target), name: target.name, ...(matrix ? { screen } : {}), kind, note: comment.note, element });
+    comments.push({ id: target.id, number: candidateNumber(data, target), name: target.name, ...(matrix ? { screen } : {}), kind, note: comment.note, element, ...edited });
   }
   return {
     round: data.round ?? "",

@@ -437,6 +437,18 @@ test("rendered native viewports fit cards, loupe and actual size", { skip: CHROM
   }
 });
 
+test("the review tools keep to one type, corner and shadow scale", () => {
+  const css = between(readText(TEMPLATE), "<style>", "</style>");
+  const used = (prop) => [...new Set(Array.from(css.matchAll(new RegExp(`(?<![\\w-])${prop}:([^;}]+)`, "g")), (match) => match[1].trim()))];
+  const outside = (prop, allowed) => used(prop).filter((value) => !allowed.includes(value));
+  assert.deepEqual(outside("font-size", ["11px", "12px", "13px", "14px", "16px", "20px", "36px", "48px"]), []);
+  assert.deepEqual(outside("border-radius", ["0", "4px", "6px", "8px", "12px", "99px", "50%", "0 0 4px 4px", "6px 6px 0 0"]), []);
+  // A soft shadow is one of the named steps; a literal shadow is only a ring without blur.
+  const parts = used("box-shadow").flatMap((value) => value.split(/,(?![^(]*\))/)).map((part) => part.trim());
+  const step = /^var\(--(?:lift-[123]|lift-side|sheet|sheet-up)\)$/, ring = /^(?:inset )?0 0 0 \d+px \S+$/;
+  assert.deepEqual(parts.filter((part) => part !== "none" && !step.test(part) && !ring.test(part)), []);
+});
+
 test("interface strings are complete and centralized", () => {
   const template = readText(TEMPLATE);
   const tableText = between(template, "const I18N = ", ";\n");

@@ -239,7 +239,8 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     assert.equal(await attr("#fx-trail", "data-playing"), "true");
     assert.equal(await text("#fx-trail [data-jk-fx-label]"), "정지");
     assert.equal(await text("#fx-trail [data-jk-fx-icon]"), "Ⅱ");
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('#fx-trail .jk-fx-trail-card'), '::before').animationPlayState"), "running");
+    // An effect stays paused until the page learns that it scrolled into view, and that notice arrives a frame or more later.
+    await waitFor("getComputedStyle(document.querySelector('#fx-trail .jk-fx-trail-card'), '::before').animationPlayState === 'running'");
     await click("#fx-trail .jk-fx-control");
     assert.equal(await attr("#fx-trail", "data-playing"), "false");
     await click("#fx-stagger .jk-fx-control");

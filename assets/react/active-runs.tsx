@@ -214,7 +214,6 @@ export function ActiveRuns({
       >
         <span className={cn("ui-rnz__dot", needs > 0 ? "ui-rnz__dot--needs" : run > 0 && "ui-rnz__dot--live")} />
         {summary}
-        {needs > 0 && <span className="ui-rnz__badge">{L.needsYouBadge}</span>}
       </button>
       {isOpen && (
         <div className={cn("ui-rnz__pop", `ui-rnz__pop--${align}`)}>

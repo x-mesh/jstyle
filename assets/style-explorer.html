@@ -1419,7 +1419,8 @@ function t(key, values={}) {
  },true);
  document.addEventListener('keydown',e=>{
   if(overlay||e.isComposing)return;
-  const name=chord(e),typing=typingIn(e.target),c=COMMANDS.find(x=>x.run&&x.keys?.includes(name)&&usable(x)&&(x.anywhere||!typing)&&(!x.when||x.when()));
+  // In a text box on a Mac, Ctrl+K deletes to the end of the line, so only Cmd+K opens the list there.
+  const name=chord(e),typing=typingIn(e.target),own=MAC&&!e.metaKey,c=COMMANDS.find(x=>x.run&&x.keys?.includes(name)&&usable(x)&&(typing?x.anywhere&&!own:true)&&(!x.when||x.when()));
   if(!c)return;
   if(!c.keep)e.preventDefault();
   c.run();

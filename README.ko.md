@@ -16,7 +16,7 @@ jstyle은 화면을 만들고 다듬는 AI 에이전트를 위한 스킬입니�
 
 ## 설치
 
-모든 프로젝트에서 쓸 스킬과 `jstyle` 명령을 한 번에 설치하려면 다음 명령을 실행합니다. Node 22 이상이 필요하고, `PATH`에 `claude`나 `codex`가 있어야 합니다.
+모든 프로젝트에서 쓸 스킬과 `jstyle` 명령을 한 번에 설치하려면 다음 명령을 실행합니다. Node 22 이상이 필요하고, `PATH`에 `claude`, `codex`, `agy`(Antigravity CLI 1.5.16 이상) 중 하나가 있어야 합니다.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/x-mesh/jstyle/main/install.sh | bash

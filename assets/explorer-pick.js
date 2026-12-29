@@ -14,7 +14,8 @@
   const MASK_MIN_SIZE = 24;
   const MASK_COVER_RATIO = 0.8;
   const UI = "data-jstyle-ui";
-  const ACCENT = "#0d99ff";
+  // One color for every mark: a thin line while hovering, a thick one when selected, a numbered badge when saved.
+  const ACCENT = "#7c3aed";
   const SWALLOWED = ["mousedown", "mouseup", "auxclick", "submit", "touchstart", "touchend", "dragstart"];
   // Direct edits: the explorer owns the list and sends it whole; this frame only shows it, so a
   // preview that was removed and built again comes back with the same edits.
@@ -130,14 +131,16 @@
   function tag(text, color) {
     const node = document.createElement("span");
     node.textContent = text;
-    node.style.cssText = `position:absolute;left:${px(-2)};top:${px(-20)};padding:${px(1)} ${px(6)};border-radius:${px(3)};background:${color};color:#fff;font:600 ${px(11)}/${px(16)} ui-monospace,Menlo,Consolas,monospace;white-space:nowrap`;
+    node.style.cssText = /^\d+$/.test(text)
+      ? `position:absolute;left:${px(-9)};top:${px(-9)};min-width:${px(18)};padding:0 ${px(5)};box-sizing:border-box;border-radius:${px(9)};background:${color};color:#fff;font:700 ${px(11)}/${px(18)} system-ui,sans-serif;text-align:center`
+      : `position:absolute;left:${px(-2)};top:${px(-20)};padding:${px(1)} ${px(6)};border-radius:${px(3)};background:${color};color:#fff;font:600 ${px(11)}/${px(16)} ui-monospace,Menlo,Consolas,monospace;white-space:nowrap`;
     return node;
   }
 
-  function box(color, label, fill = true) {
+  function box(color, label, fill = true, line = 2) {
     const node = document.createElement("div");
     node.setAttribute(UI, "");
-    node.style.cssText = `position:fixed;z-index:2147483647;pointer-events:none;box-sizing:border-box;border:${px(2)} solid ${color};border-radius:${px(2)};background:${fill ? `${color}14` : "none"}`;
+    node.style.cssText = `position:fixed;z-index:2147483647;pointer-events:none;box-sizing:border-box;border:${px(line)} solid ${color};border-radius:${px(2)};background:${fill ? `${color}14` : "none"}`;
     if (label) node.append(tag(label, color));
     document.documentElement.append(node);
     return node;
@@ -161,7 +164,7 @@
     marks = [];
     for (const item of items) {
       const el = find(item.path);
-      if (el) marks.push({ el, node: box("#7c3aed", String(item.n), !item.edited) });
+      if (el) marks.push({ el, node: box(ACCENT, String(item.n), false, 1) });
     }
     marks.forEach((mark) => place(mark.node, mark.el));
   }
@@ -330,6 +333,8 @@
 
   // A press inside the selected element moves that one, so an inner or outer element can be moved too.
   function pressDrag(event) {
+    // A release that never arrived leaves a drag open; the next press closes it.
+    endDrag(false);
     drag = null;
     dragged = false;
     if (event.button !== 0 || !event.isPrimary) return;
@@ -354,7 +359,8 @@
     drag.guides = ["x", "y"].map(() => {
       const node = document.createElement("div");
       node.setAttribute(UI, "");
-      node.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;background:#f0268c;display:none";
+      node.style.cssText = "position:fixed;z-index:2147483647;pointer-events:none;display:none";
+      node.style.background = ACCENT;
       document.documentElement.append(node);
       return node;
     });
@@ -436,7 +442,7 @@
     }
     if (hover?.el === el) return;
     hover?.node.remove();
-    hover = { node: box(ACCENT, describe(el)), el };
+    hover = { node: box(ACCENT, describe(el), true, 1), el };
     place(hover.node, el);
   }
 
@@ -463,7 +469,8 @@
   }, true);
   addEventListener("pointermove", (event) => {
     if (!on) return;
-    if (drag && event.pointerId === drag.id) moveDrag(event);
+    if (drag?.started && event.pointerId === drag.id && event.buttons === 0) endDrag(true);
+    else if (drag && event.pointerId === drag.id) moveDrag(event);
     if (drag?.started) return;
     const inside = selected && selected.el.contains(hitAt(event.clientX, event.clientY) ?? null);
     document.documentElement.style.cursor = inside ? "move" : "crosshair";

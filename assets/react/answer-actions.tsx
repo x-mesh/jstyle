@@ -2,6 +2,25 @@
 
 import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
 
+/** Copies on pages served over plain http, which have no navigator.clipboard. */
+function copyByHand(text: string): boolean {
+  const back = document.activeElement;
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.style.cssText = "position:fixed;opacity:0";
+  document.body.append(field);
+  field.select();
+  const copied = document.execCommand("copy");
+  field.remove();
+  if (back instanceof HTMLElement) back.focus({ preventScroll: true });
+  return copied;
+}
+
+async function writeClipboard(text: string): Promise<void> {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text);
+  if (!copyByHand(text)) throw new Error("copy failed");
+}
+
 /*
  * Message Actions – the small bar under an AI chat message, in one self-contained file.
  *   · Copy: the icon turns into a check and the tooltip says "Copied"
@@ -283,7 +302,7 @@ export function AnswerActions({
     onCopy?.(text);
     if (text !== undefined) {
       try {
-        await navigator.clipboard.writeText(text);
+        await writeClipboard(text);
       } catch {
         setCopied(0);
         setCopyFailed(Date.now());

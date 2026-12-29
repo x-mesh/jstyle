@@ -65,14 +65,13 @@ body { margin: 0; background: var(--jk-p-f4f4f5); }
 /* minmax(0, 1fr): a nowrap row inside must not widen the column past the demo on narrow screens. */
 .doc-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .doc-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; }
-.doc-code { border-top: 1px solid var(--jk-line-soft); background: var(--jk-p-fbfbfc); }
+.doc-code { position: relative; border-top: 1px solid var(--jk-line-soft); background: var(--jk-p-fbfbfc); }
 .doc-code summary { display: flex; align-items: center; gap: 6px; padding: 10px var(--doc-inset); color: var(--jk-sub); font-size: 12.5px; font-weight: 600; cursor: pointer; list-style: none; }
 .doc-code summary::-webkit-details-marker { display: none; }
 .doc-code summary::before { content: ""; width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform var(--jk-fast); }
-.doc-code[open] summary::before { transform: rotate(45deg); }
-.doc-code-body { position: relative; }
+.doc-code details[open] summary::before { transform: rotate(45deg); }
 .doc-code pre { max-height: 360px; margin: 0; padding: 4px var(--doc-inset) 18px; overflow: auto; color: var(--jk-p-2f3439); font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 2; }
-.doc-copy { position: absolute; top: -34px; right: var(--doc-inset); }
+.doc-copy { position: absolute; top: 5px; right: var(--doc-inset); }
 .doc-boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
 .doc-boards > .doc-example { margin: 0; }
 .doc-board-wide { grid-column: 1 / -1; }

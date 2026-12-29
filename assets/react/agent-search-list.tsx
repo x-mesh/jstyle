@@ -2,6 +2,25 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type SVGProps } from "react";
 
+/** Copies on pages served over plain http, which have no navigator.clipboard. */
+function copyByHand(text: string): boolean {
+  const back = document.activeElement;
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.style.cssText = "position:fixed;opacity:0";
+  document.body.append(field);
+  field.select();
+  const copied = document.execCommand("copy");
+  field.remove();
+  if (back instanceof HTMLElement) back.focus({ preventScroll: true });
+  return copied;
+}
+
+async function writeClipboard(text: string): Promise<void> {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text);
+  if (!copyByHand(text)) throw new Error("copy failed");
+}
+
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 const Icon = ({ size, ...props }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props} />
@@ -473,7 +492,7 @@ export function AgentSearchList({
   };
   const copy = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(text);
+      await writeClipboard(text);
       setSaid(words.copied);
     } catch {
       setSaid(words.copyFailed);

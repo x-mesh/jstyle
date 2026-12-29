@@ -2,6 +2,25 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+/** Copies on pages served over plain http, which have no navigator.clipboard. */
+function copyByHand(text: string): boolean {
+  const back = document.activeElement;
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.style.cssText = "position:fixed;opacity:0";
+  document.body.append(field);
+  field.select();
+  const copied = document.execCommand("copy");
+  field.remove();
+  if (back instanceof HTMLElement) back.focus({ preventScroll: true });
+  return copied;
+}
+
+async function writeClipboard(text: string): Promise<void> {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text);
+  if (!copyByHand(text)) throw new Error("copy failed");
+}
+
 /*
  * Prompt Library – a single self-contained file.
  * Saved prompt templates with variables: pick one from the list, type straight into the sentence, watch the finished
@@ -202,7 +221,7 @@ export function PromptShelf({
     if (!prompt) return;
     onCopy?.(prompt);
     const ok = await Promise.resolve()
-      .then(() => navigator.clipboard.writeText(prompt))
+      .then(() => writeClipboard(prompt))
       .then(() => true, () => false);
     setCopied(ok);
   }

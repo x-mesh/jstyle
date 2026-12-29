@@ -6,25 +6,39 @@
     const indent = Math.min(...lines.filter((line) => line.trim()).map((line) => line.match(/^ */)[0].length));
     return lines.map((line) => line.slice(indent)).join("\n");
   };
+  // Pages served over plain http have no navigator.clipboard.
+  const copyText = async (text) => {
+    if (navigator.clipboard) return navigator.clipboard.writeText(text);
+    const back = document.activeElement;
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.style.cssText = "position:fixed;opacity:0";
+    document.body.append(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    back?.focus({ preventScroll: true });
+    if (!copied) throw new Error("copy failed");
+  };
   let codes = 0;
   const addCode = (example) => {
     const demo = example.querySelector(".doc-demo");
     const code = example.dataset.docSource ?? dedent(demo.innerHTML).replace(/ data-doc-[a-z-]+="[^"]*"/g, "");
-    const details = document.createElement("details");
-    details.className = "doc-code";
-    details.innerHTML = `<summary>코드 보기</summary><div class="doc-code-body"><button type="button" class="jk-btn doc-copy">복사</button><pre><code id="doc-code-${codes++}"></code></pre></div>`;
-    details.querySelector("code").textContent = code;
-    details.querySelector(".doc-copy").addEventListener("click", async (event) => {
+    const block = document.createElement("div");
+    block.className = "doc-code";
+    block.innerHTML = `<details><summary>코드 보기</summary><pre><code id="doc-code-${codes++}"></code></pre></details><button type="button" class="jk-btn doc-copy">복사</button>`;
+    block.querySelector("code").textContent = code;
+    block.querySelector(".doc-copy").addEventListener("click", async (event) => {
       const button = event.currentTarget;
       try {
-        await navigator.clipboard.writeText(code);
+        await copyText(code);
         button.textContent = "복사됨";
       } catch {
         button.textContent = "복사 실패";
       }
       setTimeout(() => { button.textContent = "복사"; }, 1600);
     });
-    example.append(details);
+    example.append(block);
   };
   document.querySelectorAll(".doc-example:not([data-doc-nocode])").forEach(addCode);
 

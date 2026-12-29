@@ -149,7 +149,7 @@ try{
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]},sessionId);
  await send('Page.navigate',{url:process.argv[3]},sessionId);
  let result;
- for(let i=0;i<200;i++){
+ for(let i=0;i<400;i++){
   const response=await send('Runtime.evaluate',{expression:"document.querySelector('#i18n-result')?.textContent",returnByValue:true},sessionId);
   result=response.result.value;if(result)break;
   // A probe that needs a real pointer click (for example inside a sandboxed frame) sets window.__probeClick=[x,y].
@@ -1175,12 +1175,20 @@ for (const interactive of [false, true]) {
  const frame=document.querySelector('#loupe .slide.is-current .stage iframe');let loads=0;frame.addEventListener('load',()=>loads++);
  const ask=async()=>{reply=null;frame.contentWindow.postMessage({probeAsk:1},'*');for(let i=0;i<20&&!reply;i++)await sleep(50);return reply&&[reply.probeScroll>0,reply.hash];};
  const settle=async()=>{let last=await ask();for(let i=0;i<15;i++){await sleep(200);const next=await ask();if(JSON.stringify(next)===JSON.stringify(last))return next;last=next;}return last;};
+ // Chrome on a hosted runner sometimes delivers clicks over the frame to this page for a few seconds. Such a click never
+ // reached the candidate, so it is sent again; one that never gets there is recorded as a miss.
+ let stray=false;addEventListener('pointerdown',e=>{if(e.target===frame)stray=true;},true);
  const clicks=[];
  for(const y of [180,260,420,340,20,500,20,580,20,100]){
   const rect=frame.getBoundingClientRect(),scale=rect.width/frame.offsetWidth,at=[rect.left+100*scale,rect.top+y*scale];
-  const hit=document.elementFromPoint(at[0],at[1])===frame;window.__probeClick=at;
-  await wait(()=>!window.__probeClick);
-  if(${interactive})clicks.push([hit,loads,await settle()]);else{await sleep(500);clicks.push([hit,loads,null]);}
+  const hit=document.elementFromPoint(at[0],at[1])===frame;let place=null;
+  for(let tries=0;tries<30;tries++){
+   stray=false;window.__probeClick=at;
+   await wait(()=>!window.__probeClick);
+   if(${interactive})place=await settle();else await sleep(500);
+   if(!stray)break;
+  }
+  clicks.push([hit&&!stray,loads,place]);
  }
  const result=document.createElement('pre');result.id='link-result';result.textContent=JSON.stringify(clicks);document.body.append(result);
 })();

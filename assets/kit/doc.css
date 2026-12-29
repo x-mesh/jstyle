@@ -70,7 +70,13 @@ body { margin: 0; background: var(--jk-p-f4f4f5); }
 .doc-code summary::-webkit-details-marker { display: none; }
 .doc-code summary::before { content: ""; width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform var(--jk-fast); }
 .doc-code details[open] summary::before { transform: rotate(45deg); }
-.doc-code pre { max-height: 360px; margin: 0; padding: 4px var(--doc-inset) 18px; overflow: auto; color: var(--jk-p-2f3439); font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 2; }
+.doc-code pre { max-height: 360px; margin: 0; padding: 14px var(--doc-inset) 18px; overflow: auto; border-top: 1px solid var(--jk-line-soft); border-radius: 0 0 13px 13px; background: var(--jk-fill); color: var(--jk-ink); font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 2; }
+.doc-section .doc-code pre code { padding: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
+.doc-tok-comment { color: var(--jk-hint); }
+.doc-tok-string { color: var(--jk-green-text); }
+.doc-tok-keyword { color: var(--jk-pink); }
+.doc-tok-tag, .doc-tok-call { color: var(--jk-blue); }
+.doc-tok-attr, .doc-tok-number { color: var(--jk-warm-text); }
 .doc-copy { position: absolute; top: 5px; right: var(--doc-inset); }
 .doc-boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
 .doc-boards > .doc-example { margin: 0; }

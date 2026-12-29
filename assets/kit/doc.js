@@ -20,6 +20,30 @@
     back?.focus({ preventScroll: true });
     if (!copied) throw new Error("copy failed");
   };
+  // One named group per color; text no group matches stays plain.
+  const HTML_TOKENS = /(?<comment><!--[\s\S]*?-->)|(?<tag><\/?[A-Za-z][\w-]*|\/?>)|(?<string>(?<==)"[^"]*")|(?<attr>[\w:-]+(?=="))/g;
+  const TSX_TOKENS = new RegExp([
+    String.raw`(?<comment>\/\*[\s\S]*?\*\/|(?<!:)\/\/[^\n]*)`,
+    String.raw`(?<string>"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\`(?:\\[\s\S]|\$\{(?:[^{}]|\{[^{}]*\})*\}|[^\`\\])*\`)`,
+    String.raw`(?<tag>(?<![\w)\]])<\/?[A-Za-z][\w.]*|<\/?>|\/>)`,
+    String.raw`(?<keyword>(?<![\w.$-])(?:import|from|export|default|const|let|function|return|if|else|for|of|in|while|switch|case|break|continue|new|typeof|instanceof|type|interface|extends|as|async|await|try|catch|finally|throw|void|null|undefined|true|false)(?![\w$-]|\s*[:=](?![=>])))`,
+    String.raw`(?<attr>(?<![\w.$-])[A-Za-z][\w-]*(?==["{]))`,
+    String.raw`(?<number>(?<![\w.$#-])\d[\d_]*(?:\.\d+)?(?![\w$]))`,
+    String.raw`(?<call>(?<![\w$])[A-Za-z_$][\w$]*(?=\())`,
+  ].join("|"), "g");
+  const highlight = (element) => {
+    const code = element.textContent;
+    const parts = [];
+    let end = 0;
+    for (const match of code.matchAll(code.startsWith("<") ? HTML_TOKENS : TSX_TOKENS)) {
+      const span = document.createElement("span");
+      span.className = `doc-tok-${Object.keys(match.groups).find((name) => match.groups[name] !== undefined)}`;
+      span.textContent = match[0];
+      parts.push(code.slice(end, match.index), span);
+      end = match.index + match[0].length;
+    }
+    element.replaceChildren(...parts, code.slice(end));
+  };
   let codes = 0;
   const addCode = (example) => {
     const demo = example.querySelector(".doc-demo");
@@ -28,6 +52,7 @@
     block.className = "doc-code";
     block.innerHTML = `<details><summary>코드 보기</summary><pre><code id="doc-code-${codes++}"></code></pre></details><button type="button" class="jk-btn doc-copy">복사</button>`;
     block.querySelector("code").textContent = code;
+    block.querySelector("details").addEventListener("toggle", () => highlight(block.querySelector("code")), { once: true });
     block.querySelector(".doc-copy").addEventListener("click", async (event) => {
       const button = event.currentTarget;
       try {

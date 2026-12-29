@@ -77,6 +77,11 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     assert.equal(await evaluate("document.querySelectorAll('.doc-nav ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
     assert.ok(await evaluate("document.querySelectorAll('#doc-icon-grid figure').length") > 40);
     assert.equal(await evaluate("[...document.querySelectorAll('.doc-code code')].some((code) => /data-doc-|doc-result/.test(code.textContent))"), false);
+    const snippet = await evaluate("document.querySelector('.doc-code code').textContent");
+    await click(".doc-code summary");
+    await waitFor("document.querySelector('.doc-code .doc-tok-tag') !== null");
+    assert.equal(await evaluate("document.querySelector('.doc-code code').textContent"), snippet);
+    await click(".doc-code summary");
 
     await click("#tab-job");
     assert.equal(await attr("#tab-job", "aria-selected"), "true");

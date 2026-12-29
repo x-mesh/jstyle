@@ -647,9 +647,9 @@ function t(key, values={}) {
   fit(s);
  }
  const syncPreviews=()=>$$('.stage').forEach(syncPreview);
- function fit(s){
+ function fit(s,again=true){
   if(!s.isConnected)return;
-  const view=viewOf(s),native=view.nativeViewport,size=native?{w:native.width,h:native.height}:SIZES[st.viewport],box=s.parentElement;
+  const view=viewOf(s),native=view.nativeViewport,size=native?{w:native.width,h:native.height}:SIZES[st.viewport],box=s.parentElement,boxWidth=box.clientWidth;
   let r,height=size.h;
   if(box.classList.contains('slide')){
    const cs=getComputedStyle(box),w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
@@ -662,6 +662,8 @@ function t(key, values={}) {
   else r=Math.min(box.clientWidth/size.w,1);
   if(!(r>0))return;
   s.style.width=`${size.w*r}px`;s.style.height=`${height*r}px`;s.querySelectorAll('iframe,img').forEach(m=>{m.style.width=`${size.w}px`;m.style.height=`${m.tagName==='IFRAME'?height:size.h}px`;m.style.transform=`scale(${r})`;});
+  // Resizing can add or remove the slide's own scrollbar, which changes the width measured above.
+  if(again&&box.classList.contains('slide')&&box.clientWidth!==boxWidth)fit(s,false);
  }
  // The picker inside a frame sizes its outlines by this scale; fit() itself stays free of comment state.
  function scaleNote(s){const m=s.querySelector('iframe');if(!REVIEW||!m)return;m.dataset.k=parseFloat(m.style.transform.slice(6))||1;tell(m,{type:'scale',k:Number(m.dataset.k)});}

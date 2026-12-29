@@ -55,6 +55,7 @@ usage   jstyle <command> [options]
   serve    파일이나 폴더를 캐시 없는 로컬 서버로 띄웁니다
   kit      컴포넌트 키트를 엽니다
   library  패턴 라이브러리를 엽니다
+  add      에이전트 화면용 React 컴포넌트를 프로젝트로 복사합니다
   hub      여러 페이지의 비교 화면을 한 서버로 모아 띄웁니다
   daemon   모든 프로젝트를 띄우는 데몬 (보통 open·hub·explore·serve가 자동으로 띄움)
 
@@ -1238,6 +1239,8 @@ async function main(argv) {
       return serveCommand(rest, "assets/kit/index.html");
     case "library":
       return serveCommand(rest, "assets/extended/index.html");
+    case "add":
+      return runScript("add.mjs", rest);
     case "hub":
       return hubCommand(rest);
     case "daemon":
@@ -1263,7 +1266,7 @@ async function main(argv) {
     case "update":
       return updateCommand(rest);
     default: {
-      const names = ["explore", "hub", "ps", "stop", "open", "serve", "kit", "library", "shoot", "media", "image", "measure", "check", "eval", "doctor", "update", "version"];
+      const names = ["explore", "hub", "ps", "stop", "open", "serve", "kit", "library", "add", "shoot", "media", "image", "measure", "check", "eval", "doctor", "update", "version"];
       const near = names.find((name) => name.startsWith(command.slice(0, 2)));
       fail(`알 수 없는 명령: ${command}`);
       if (near) hint("try", `jstyle ${near}`);

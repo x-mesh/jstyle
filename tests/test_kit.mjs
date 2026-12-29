@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createChrome } from "../scripts/chrome.mjs";
+import { pages as agentPages } from "../scripts/build_agent_page.mjs";
 
 const pageUrl = new URL("../assets/kit/index.html", import.meta.url).href;
 
@@ -73,9 +74,14 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });
     await cdp("Page.navigate", { url: pageUrl });
     await waitFor("document.readyState === 'complete' && window.jk && document.querySelectorAll('.doc-code').length > 0");
-    assert.equal(await evaluate("document.querySelectorAll('.doc-nav a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
+    assert.equal(await evaluate("document.querySelectorAll('.doc-nav ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
     assert.ok(await evaluate("document.querySelectorAll('#doc-icon-grid figure').length") > 40);
     assert.equal(await evaluate("[...document.querySelectorAll('.doc-code code')].some((code) => /data-doc-|doc-result/.test(code.textContent))"), false);
+    const snippet = await evaluate("document.querySelector('.doc-code code').textContent");
+    await click(".doc-code summary");
+    await waitFor("document.querySelector('.doc-code .doc-tok-tag') !== null");
+    assert.equal(await evaluate("document.querySelector('.doc-code code').textContent"), snippet);
+    await click(".doc-code summary");
 
     await click("#tab-job");
     assert.equal(await attr("#tab-job", "aria-selected"), "true");
@@ -217,19 +223,19 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     assert.ok(phrases.includes(await text("#kit-prompt [data-jk-typing-text]")), "pausing shows the current phrase in full");
     const heroPrimary = "getComputedStyle(document.querySelector('#kit-service-hero')).getPropertyValue('--jk-primary').trim()";
     assert.equal(await evaluate(heroPrimary), "#0abe3a");
-    await click('#decor [data-doc-theme-switch] [value="graphite"]');
+    await click('.doc-nav [data-doc-theme-switch] [value="graphite"]');
     assert.equal(await evaluate(heroPrimary), "#454f5e");
-    await click('#decor [data-doc-theme-switch] [value="indigo"]');
+    await click('.doc-nav [data-doc-theme-switch] [value="indigo"]');
     assert.equal(await evaluate(heroPrimary), "#4d48a7");
-    await click('#decor [data-doc-theme-switch] [value=""]');
+    await click('.doc-nav [data-doc-theme-switch] [value=""]');
     assert.equal(await evaluate(heroPrimary), "#0abe3a");
-    await click('#decor [data-doc-theme-switch] [value="orange"]');
+    await click('.doc-nav [data-doc-theme-switch] [value="orange"]');
     assert.equal(await evaluate("document.documentElement.dataset.jkTheme"), "orange");
-    assert.equal(await attr('#foundations [data-doc-theme-switch] [value="orange"]', "aria-pressed"), "true");
+    assert.equal(await attr('.doc-nav [data-doc-theme-switch] [value="orange"]', "aria-pressed"), "true");
     assert.equal(await evaluate("getComputedStyle(document.querySelector('#layout .jk-shell-brand i')).backgroundColor"), "rgb(255, 100, 50)");
     await waitFor("getComputedStyle(document.querySelector('#doc-theme-preview .jk-check input:checked')).backgroundColor === 'rgb(255, 100, 50)'");
     assert.equal(await evaluate("getComputedStyle(document.querySelector('#doc-theme-preview .jk-badge-done')).backgroundColor"), "rgb(10, 190, 58)");
-    await click('#foundations [data-doc-theme-switch] [value=""]');
+    await click('.doc-nav [data-doc-theme-switch] [value=""]');
 
     await click("#lp-menu-button");
     assert.equal(await evaluate("document.getElementById('lp-menu').hidden"), false);
@@ -301,13 +307,15 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
     // The default theme keeps white primary button text in both schemes.
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.jk-btn-primary')).color"), "rgb(255, 255, 255)");
     const primaryText = "getComputedStyle(document.documentElement).getPropertyValue('--jk-primary-text').trim()";
-    await click('#foundations [data-doc-theme-switch] [value="indigo"]');
+    await click('.doc-nav [data-doc-theme-switch] [value="indigo"]');
     assert.equal(await evaluate(primaryText), "#c3bdff");
-    await click('#foundations [data-doc-theme-switch] [value="graphite"]');
+    await click('.doc-nav [data-doc-theme-switch] [value="graphite"]');
     assert.equal(await evaluate(primaryText), "#c5cfdd");
-    await click('#foundations [data-doc-theme-switch] [value=""]');
     await cdp("Page.reload");
     await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0");
+    assert.equal(await evaluate(primaryText), "#c5cfdd");
+    assert.equal(await attr('.doc-nav [data-doc-theme-switch] [value="graphite"]', "aria-pressed"), "true");
+    await click('.doc-nav [data-doc-theme-switch] [value=""]');
     assert.equal(await evaluate("document.documentElement.dataset.jkScheme"), "dark");
     assert.equal(await attr('[data-doc-scheme] button[value="dark"]', "aria-pressed"), "true");
 
@@ -323,6 +331,60 @@ test("component kit: behaviors, keyboard, focus, and narrow reflow", { timeout: 
         assert.deepEqual(await evaluate("[...document.querySelectorAll('.doc-main *')].filter((element) => element.getBoundingClientRect().right > innerWidth + 1 && !element.closest('.jk-table-wrap, .jk-grid-wrap, .jk-org-wrap, .jk-shell-nav ul, .jk-fx, .jk-lp-marquee, .jk-lp-app, .doc-code pre, .jk-tabs')).map((element) => element.className)"), [], `Overflow at ${width}px in ${scheme}`);
       }
     }
+
+    for (const { file } of agentPages) {
+      await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+      await cdp("Page.navigate", { url: pageUrl.replace("index.html", `${file}.html`) });
+      await waitFor("document.readyState === 'complete' && window.jk && document.querySelectorAll('.doc-code').length === document.querySelectorAll('.doc-section').length");
+      assert.equal(await evaluate("document.querySelectorAll('.doc-nav ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
+      await waitFor("[...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
+      assert.equal(await evaluate("document.querySelector('.doc-groups [aria-current=page]').parentElement.querySelectorAll('ol a').length"), await evaluate("document.querySelectorAll('.doc-section').length"));
+      if (file === "agent") {
+        assert.match(await text("#run-approval .doc-code code"), /from "@\/components\/ui\/run-approval"/);
+        await click("#run-approval .ui-apc__btn--primary");
+        await waitFor("document.querySelector('#run-approval').textContent.includes('승인함')");
+        await click('[data-doc-theme-switch] [value="indigo"]');
+        await waitFor("getComputedStyle(document.querySelector('#run-approval .ui-apc__btn--primary')).backgroundColor === 'rgb(77, 72, 167)'");
+      }
+      for (const scheme of ["dark", "light"]) {
+        await evaluate(`localStorage.setItem("jk-doc-scheme", "${scheme}")`);
+        await cdp("Emulation.setDeviceMetricsOverride", { width: 340, height: 844, deviceScaleFactor: 2, mobile: true });
+        await cdp("Page.reload");
+        await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0 && [...document.querySelectorAll('[data-agent-demo] .doc-stack')].every((stack) => stack.childElementCount > 0)");
+        assert.equal(await evaluate("document.documentElement.dataset.jkScheme"), scheme);
+        assert.equal(await evaluate("document.documentElement.scrollWidth"), 340, `${file}.html overflow in ${scheme}`);
+      }
+    }
+
+    // Scrolling past the end of a group adds the next one, up to the last, and the sidebar follows.
+    await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await cdp("Page.navigate", { url: pageUrl.replace("index.html", `${agentPages.at(-3).file}.html`) });
+    await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0");
+    for (const page of agentPages.slice(-2)) {
+      const added = `document.querySelector('[data-agent-demo="${page.items.at(-1).name}"]')`;
+      assert.equal(await evaluate(`${added} === null`), true);
+      await evaluate("scrollTo(0, document.documentElement.scrollHeight)");
+      await waitFor(`${added}?.querySelector('.doc-stack').childElementCount > 0 && ${added}.querySelector('.doc-code') !== null`);
+      await evaluate(`document.getElementById("${page.items[0].name}").scrollIntoView()`);
+      await waitFor(`document.querySelector('.doc-groups [aria-current=page]').getAttribute('href') === '${page.file}.html' && document.querySelectorAll('.doc-groups ol:not([hidden]) a').length === ${page.items.length}`);
+    }
+    await click(`.doc-groups a[href="${agentPages.at(-3).file}.html"]`);
+    await waitFor("scrollY < 100 && document.querySelectorAll('[data-doc-group]').length === 2");
+
+    // The sidebar search covers the kit page and every agent page from either side.
+    const find = (value) => evaluate(`(() => { const input = document.querySelector('.doc-search input'); input.value = ${JSON.stringify(value)}; input.dispatchEvent(new InputEvent('input', { bubbles: true })); return [...document.querySelectorAll('.doc-results a')].map((link) => link.getAttribute('href')); })()`);
+    await cdp("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await cdp("Page.navigate", { url: pageUrl });
+    await waitFor("document.readyState === 'complete' && document.querySelectorAll('.doc-code').length > 0 && location.pathname.endsWith('index.html')");
+    assert.equal((await find("run approval"))[0], "agent.html#run-approval");
+    assert.equal((await find("버튼"))[0], "index.html#buttons");
+    assert.deepEqual(await find("없는컴포넌트"), []);
+    assert.equal(await text(".doc-results p"), "맞는 컴포넌트가 없습니다.");
+    await find("confidence trail");
+    await click(".doc-search input");
+    await key("Enter");
+    await waitFor("location.pathname.endsWith('agent-trace.html') && location.hash === '#confidence-trail'");
+    await waitFor("document.readyState === 'complete' && Math.abs(document.querySelector('#confidence-trail').getBoundingClientRect().top) < 40");
 
     assert.deepEqual(exceptions, []);
   } finally {

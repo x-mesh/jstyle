@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jstyle kit · 변경과 비교</title>
+<meta name="description" content="에이전트가 무엇을 바꿨고 어느 결과가 나은지 보여 주는 React 컴포넌트입니다.">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Set the scheme and theme before the stylesheets paint so a visitor never sees a flash of the default look.
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem("jk-doc-scheme"); } catch { /* Storage may be blocked; fall back to the system setting. */ }
+    const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.jkScheme = dark ? "dark" : "light";
+    let theme = null;
+    try { theme = localStorage.getItem("jk-doc-theme"); } catch { /* Storage may be blocked; keep the default theme. */ }
+    if (theme) document.documentElement.dataset.jkTheme = theme;
+  })();
+</script>
+<link rel="stylesheet" href="kit.css?v=green-default">
+<link rel="stylesheet" href="doc.css?v=code">
+<script src="agent-react.js" defer></script>
+<script src="agent-change.js" defer></script>
+<script src="agent-search.js" defer></script>
+<script src="doc.js?v=code" defer></script>
+<script src="kit.js" defer></script>
+</head>
+<body class="jk">
+<div class="doc">
+<nav class="doc-nav" aria-label="에이전트 컴포넌트">
+  <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
+  <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <div class="doc-theme-switch" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main"><button type="button" value="" data-jk-theme="green" aria-pressed="true" aria-label="Green (Default)" title="Green (Default)"></button><button type="button" value="graphite" data-jk-theme="graphite" aria-pressed="false" aria-label="Graphite" title="Graphite"></button><button type="button" value="indigo" data-jk-theme="indigo" aria-pressed="false" aria-label="Indigo" title="Indigo"></button><button type="button" value="blue" data-jk-theme="blue" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" value="purple" data-jk-theme="purple" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" value="lime" data-jk-theme="lime" aria-pressed="false" aria-label="Lime" title="Lime"></button><button type="button" value="yellow" data-jk-theme="yellow" aria-pressed="false" aria-label="Yellow" title="Yellow"></button><button type="button" value="orange" data-jk-theme="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button></div>
+  <div class="doc-search" role="search">
+    <label class="jk-search"><svg class="jk-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="jk-sr">컴포넌트 검색</span><input type="search" placeholder="컴포넌트 검색" autocomplete="off" spellcheck="false" aria-keyshortcuts="/" aria-controls="doc-results"></label>
+    <div class="doc-results" id="doc-results" hidden><p role="status"></p><ul></ul></div>
+  </div>
+  <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
+  <ul class="doc-groups">
+    <li><a href="agent.html">기본 구성 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-status.html">실행 현황 <small aria-label="12개">12</small></a></li>
+    <li><a href="agent-decision.html">판단과 승인 <small aria-label="12개">12</small></a></li>
+    <li><a href="agent-answer.html">대화와 답변 <small aria-label="11개">11</small></a></li>
+    <li><a href="agent-resource.html">모델, 비용, 기억 <small aria-label="14개">14</small></a></li>
+    <li><a href="agent-usage.html">모델 선택과 한도 <small aria-label="8개">8</small></a></li>
+    <li><a href="agent-flow.html">흐름도 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-trace.html">추적 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-team.html">협업 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-progress.html">조직과 진행 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-change.html" aria-current="page">변경과 비교 <small aria-label="10개">10</small></a>
+      <ol>
+        <li><a href="#text-changes">고친 글을 하나씩 확인</a></li>
+        <li><a href="#change-timeline">언제 무엇을 고쳤나</a></li>
+        <li><a href="#commit-path">커밋 기록</a></li>
+        <li><a href="#file-map">누가 어느 파일에 있나</a></li>
+        <li><a href="#edit-summary">기간별로 달라진 점</a></li>
+        <li><a href="#side-by-side-tries">같은 일을 여러 방법으로</a></li>
+        <li><a href="#answer-playoff">둘씩 견줘 고르기</a></li>
+        <li><a href="#ab-result">두 안의 실험 결과</a></li>
+        <li><a href="#extracted-fields">뽑아낸 값 확인</a></li>
+        <li><a href="#batch-grid">한꺼번에 나눠 하는 일</a></li>
+      </ol>
+    </li>
+    <li><a href="agent-runtime.html">실행 환경과 도구 <small aria-label="7개">7</small></a></li>
+    <li><a href="agent-assist.html">글쓰기와 자료 찾기 <small aria-label="7개">7</small></a></li>
+  </ul>
+</nav>
+
+<main class="doc-main" id="kit-main">
+  <header class="doc-intro">
+    <h1>변경과 비교</h1>
+    <p>에이전트가 무엇을 바꿨고 어느 결과가 나은지 보여 주는 React 컴포넌트입니다. React 19 이상이 필요하고 다른 패키지는 쓰지 않습니다. React를 쓰지 않는 화면에는 <a href="index.html#layout">업무 화면 컴포넌트</a>를 씁니다.</p>
+    <p>묶음: <a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <a href="agent-decision.html">판단과 승인</a> · <a href="agent-answer.html">대화와 답변</a> · <a href="agent-resource.html">모델, 비용, 기억</a> · <a href="agent-usage.html">모델 선택과 한도</a> · <a href="agent-flow.html">흐름도</a> · <a href="agent-trace.html">추적</a> · <a href="agent-team.html">협업</a> · <a href="agent-progress.html">조직과 진행</a> · <b aria-current="page">변경과 비교</b> · <a href="agent-runtime.html">실행 환경과 도구</a> · <a href="agent-assist.html">글쓰기와 자료 찾기</a></p>
+    <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
+  </header>
+
+  <section class="doc-section" id="text-changes" aria-labelledby="text-changes-title">
+    <h2 id="text-changes-title">고친 글을 하나씩 확인</h2>
+    <p>지운 글과 새 글을 한자리에 보여 줍니다. 바뀐 곳을 누르고 반영할지 고릅니다. 키보드로는 A와 R을 씁니다.</p>
+    <div class="doc-example" data-agent-demo="text-changes">
+      <h3><code>jstyle add text-changes</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="change-timeline" aria-labelledby="change-timeline-title">
+    <h2 id="change-timeline-title">언제 무엇을 고쳤나</h2>
+    <p>파일을 고친 시점을 시간 축에 찍습니다. 점을 누르면 고친 내용이 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="change-timeline">
+      <h3><code>jstyle add change-timeline</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="commit-path" aria-labelledby="commit-path-title">
+    <h2 id="commit-path-title">커밋 기록</h2>
+    <p>사람과 에이전트가 올린 커밋을 이어서 보여 줍니다. 누르면 설명과 고친 양이 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="commit-path">
+      <h3><code>jstyle add commit-path</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="file-map" aria-labelledby="file-map-title">
+    <h2 id="file-map-title">누가 어느 파일에 있나</h2>
+    <p>파일 크기만큼 칸을 나누고 에이전트가 있는 곳을 표시합니다. 같은 파일을 함께 고치면 알려 줍니다.</p>
+    <div class="doc-example" data-agent-demo="file-map">
+      <h3><code>jstyle add file-map</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="edit-summary" aria-labelledby="edit-summary-title">
+    <h2 id="edit-summary-title">기간별로 달라진 점</h2>
+    <p>지표마다 무엇이 얼마나 바뀌었고 좋아졌는지 한 줄씩 보여 줍니다.</p>
+    <div class="doc-example" data-agent-demo="edit-summary">
+      <h3><code>jstyle add edit-summary</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="side-by-side-tries" aria-labelledby="side-by-side-tries-title">
+    <h2 id="side-by-side-tries-title">같은 일을 여러 방법으로</h2>
+    <p>한 문제를 여러 방법으로 풀게 한 뒤 점수를 보고 하나를 고릅니다.</p>
+    <div class="doc-example" data-agent-demo="side-by-side-tries">
+      <h3><code>jstyle add side-by-side-tries</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="answer-playoff" aria-labelledby="answer-playoff-title">
+    <h2 id="answer-playoff-title">둘씩 견줘 고르기</h2>
+    <p>답을 둘씩 견줘 올려 보냅니다. 왜 이겼는지도 함께 나옵니다.</p>
+    <div class="doc-example" data-agent-demo="answer-playoff">
+      <h3><code>jstyle add answer-playoff</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="ab-result" aria-labelledby="ab-result-title">
+    <h2 id="ab-result-title">두 안의 실험 결과</h2>
+    <p>지표별로 어느 안이 나은지 막대로 보여 주고, 고른 안을 적용합니다.</p>
+    <div class="doc-example" data-agent-demo="ab-result">
+      <h3><code>jstyle add ab-result</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="extracted-fields" aria-labelledby="extracted-fields-title">
+    <h2 id="extracted-fields-title">뽑아낸 값 확인</h2>
+    <p>문서에서 뽑은 값과 그 근거 문장을 나란히 보여 줍니다. 틀린 값은 깃발을 눌러 사례로 남깁니다.</p>
+    <div class="doc-example" data-agent-demo="extracted-fields">
+      <h3><code>jstyle add extracted-fields</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="batch-grid" aria-labelledby="batch-grid-title">
+    <h2 id="batch-grid-title">한꺼번에 나눠 하는 일</h2>
+    <p>많은 일을 작은 칸으로 보여 줍니다. 상태를 누르면 해당하는 일을 차례로 엽니다.</p>
+    <div class="doc-example" data-agent-demo="batch-grid">
+      <h3><code>jstyle add batch-grid</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

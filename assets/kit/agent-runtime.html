@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jstyle kit · 실행 환경과 도구</title>
+<meta name="description" content="에이전트가 어디서 언제 어떤 도구로 일하는지 보여 주는 React 컴포넌트입니다.">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Set the scheme and theme before the stylesheets paint so a visitor never sees a flash of the default look.
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem("jk-doc-scheme"); } catch { /* Storage may be blocked; fall back to the system setting. */ }
+    const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.jkScheme = dark ? "dark" : "light";
+    let theme = null;
+    try { theme = localStorage.getItem("jk-doc-theme"); } catch { /* Storage may be blocked; keep the default theme. */ }
+    if (theme) document.documentElement.dataset.jkTheme = theme;
+  })();
+</script>
+<link rel="stylesheet" href="kit.css?v=green-default">
+<link rel="stylesheet" href="doc.css?v=code">
+<script src="agent-react.js" defer></script>
+<script src="agent-runtime.js" defer></script>
+<script src="agent-search.js" defer></script>
+<script src="doc.js?v=code" defer></script>
+<script src="kit.js" defer></script>
+</head>
+<body class="jk">
+<div class="doc">
+<nav class="doc-nav" aria-label="에이전트 컴포넌트">
+  <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
+  <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <div class="doc-theme-switch" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main"><button type="button" value="" data-jk-theme="green" aria-pressed="true" aria-label="Green (Default)" title="Green (Default)"></button><button type="button" value="graphite" data-jk-theme="graphite" aria-pressed="false" aria-label="Graphite" title="Graphite"></button><button type="button" value="indigo" data-jk-theme="indigo" aria-pressed="false" aria-label="Indigo" title="Indigo"></button><button type="button" value="blue" data-jk-theme="blue" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" value="purple" data-jk-theme="purple" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" value="lime" data-jk-theme="lime" aria-pressed="false" aria-label="Lime" title="Lime"></button><button type="button" value="yellow" data-jk-theme="yellow" aria-pressed="false" aria-label="Yellow" title="Yellow"></button><button type="button" value="orange" data-jk-theme="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button></div>
+  <div class="doc-search" role="search">
+    <label class="jk-search"><svg class="jk-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="jk-sr">컴포넌트 검색</span><input type="search" placeholder="컴포넌트 검색" autocomplete="off" spellcheck="false" aria-keyshortcuts="/" aria-controls="doc-results"></label>
+    <div class="doc-results" id="doc-results" hidden><p role="status"></p><ul></ul></div>
+  </div>
+  <p class="doc-switch"><a href="index.html#layout">← 업무 화면 컴포넌트</a></p>
+  <ul class="doc-groups">
+    <li><a href="agent.html">기본 구성 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-status.html">실행 현황 <small aria-label="12개">12</small></a></li>
+    <li><a href="agent-decision.html">판단과 승인 <small aria-label="12개">12</small></a></li>
+    <li><a href="agent-answer.html">대화와 답변 <small aria-label="11개">11</small></a></li>
+    <li><a href="agent-resource.html">모델, 비용, 기억 <small aria-label="14개">14</small></a></li>
+    <li><a href="agent-usage.html">모델 선택과 한도 <small aria-label="8개">8</small></a></li>
+    <li><a href="agent-flow.html">흐름도 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-trace.html">추적 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-team.html">협업 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-progress.html">조직과 진행 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-change.html">변경과 비교 <small aria-label="10개">10</small></a></li>
+    <li><a href="agent-runtime.html" aria-current="page">실행 환경과 도구 <small aria-label="7개">7</small></a>
+      <ol>
+        <li><a href="#screen-control">에이전트가 쓰는 화면</a></li>
+        <li><a href="#tool-permissions">누가 어떤 도구를 쓰나</a></li>
+        <li><a href="#run-calendar">한 주에 나눠 담는 일</a></li>
+        <li><a href="#run-hours">실행할 시간 고르기</a></li>
+        <li><a href="#run-route">어디까지 옮겼나</a></li>
+        <li><a href="#untrusted-path">믿을 수 없는 글이 퍼진 길</a></li>
+        <li><a href="#source-lookup">값마다 근거 찾기</a></li>
+      </ol>
+    </li>
+    <li><a href="agent-assist.html">글쓰기와 자료 찾기 <small aria-label="7개">7</small></a></li>
+  </ul>
+</nav>
+
+<main class="doc-main" id="kit-main">
+  <header class="doc-intro">
+    <h1>실행 환경과 도구</h1>
+    <p>에이전트가 어디서 언제 어떤 도구로 일하는지 보여 주는 React 컴포넌트입니다. React 19 이상이 필요하고 다른 패키지는 쓰지 않습니다. React를 쓰지 않는 화면에는 <a href="index.html#layout">업무 화면 컴포넌트</a>를 씁니다.</p>
+    <p>묶음: <a href="agent.html">기본 구성</a> · <a href="agent-status.html">실행 현황</a> · <a href="agent-decision.html">판단과 승인</a> · <a href="agent-answer.html">대화와 답변</a> · <a href="agent-resource.html">모델, 비용, 기억</a> · <a href="agent-usage.html">모델 선택과 한도</a> · <a href="agent-flow.html">흐름도</a> · <a href="agent-trace.html">추적</a> · <a href="agent-team.html">협업</a> · <a href="agent-progress.html">조직과 진행</a> · <a href="agent-change.html">변경과 비교</a> · <b aria-current="page">실행 환경과 도구</b> · <a href="agent-assist.html">글쓰기와 자료 찾기</a></p>
+    <p>프로젝트 폴더에서 <code>jstyle add 이름</code>을 실행하면 컴포넌트 파일이 <code>src/components/ui</code>에 복사됩니다. <code>kit.css</code>가 있으면 키트의 색과 테마, 다크 모드를 따르고, 없으면 자체 색을 씁니다. 기본 글자는 영어이며 <code>labels</code>로 바꿉니다.</p>
+  </header>
+
+  <section class="doc-section" id="screen-control" aria-labelledby="screen-control-title">
+    <h2 id="screen-control-title">에이전트가 쓰는 화면</h2>
+    <p>에이전트가 보는 화면과 지금 누르는 곳, 단계를 함께 보여 줍니다. 직접 하기를 누르면 사람이 이어서 조작합니다.</p>
+    <div class="doc-example" data-agent-demo="screen-control">
+      <h3><code>jstyle add screen-control</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="tool-permissions" aria-labelledby="tool-permissions-title">
+    <h2 id="tool-permissions-title">누가 어떤 도구를 쓰나</h2>
+    <p>에이전트마다 쓸 수 있는 도구와 호출 결과를 보여 줍니다. 입력을 고쳐 다시 실행할 수도 있습니다.</p>
+    <div class="doc-example" data-agent-demo="tool-permissions">
+      <h3><code>jstyle add tool-permissions</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="run-calendar" aria-labelledby="run-calendar-title">
+    <h2 id="run-calendar-title">한 주에 나눠 담는 일</h2>
+    <p>요일과 시간마다 쓸 수 있는 양에 맞춰 일을 놓습니다. 끌거나, 카드를 고른 뒤 칸을 누릅니다.</p>
+    <div class="doc-example" data-agent-demo="run-calendar">
+      <h3><code>jstyle add run-calendar</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="run-hours" aria-labelledby="run-hours-title">
+    <h2 id="run-hours-title">실행할 시간 고르기</h2>
+    <p>하루 중 실행할 시간을 막대로 정합니다. 막대나 양 끝을 끌고, 키보드로는 방향키를 씁니다.</p>
+    <div class="doc-example" data-agent-demo="run-hours">
+      <h3><code>jstyle add run-hours</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="run-route" aria-labelledby="run-route-title">
+    <h2 id="run-route-title">어디까지 옮겼나</h2>
+    <p>출발한 곳과 도착할 곳 사이에서 지금 어디쯤인지 보여 줍니다.</p>
+    <div class="doc-example" data-agent-demo="run-route">
+      <h3><code>jstyle add run-route</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="untrusted-path" aria-labelledby="untrusted-path-title">
+    <h2 id="untrusted-path-title">믿을 수 없는 글이 퍼진 길</h2>
+    <p>외부 글이 누구를 거쳐 어디까지 갔고 어디서 막혔는지 보여 줍니다.</p>
+    <div class="doc-example" data-agent-demo="untrusted-path">
+      <h3><code>jstyle add untrusted-path</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+
+  <section class="doc-section" id="source-lookup" aria-labelledby="source-lookup-title">
+    <h2 id="source-lookup-title">값마다 근거 찾기</h2>
+    <p>문서에서 뽑은 값을 누르면 본문에서 근거가 되는 부분을 표시합니다.</p>
+    <div class="doc-example" data-agent-demo="source-lookup">
+      <h3><code>jstyle add source-lookup</code></h3>
+      <div class="doc-demo doc-demo-canvas"><div class="doc-stack doc-width-l"></div></div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

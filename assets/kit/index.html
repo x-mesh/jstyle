@@ -7,18 +7,22 @@
 <meta name="description" content="시스템 운영 대시보드에 쓰는 정적 컴포넌트 키트">
 <meta name="color-scheme" content="light dark">
 <script>
-  // Set the scheme before the stylesheets paint so a dark visitor never sees a light flash.
+  // Set the scheme and theme before the stylesheets paint so a visitor never sees a flash of the default look.
   (() => {
     let saved = null;
     try { saved = localStorage.getItem("jk-doc-scheme"); } catch { /* Storage may be blocked; fall back to the system setting. */ }
     const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.dataset.jkScheme = dark ? "dark" : "light";
+    let theme = null;
+    try { theme = localStorage.getItem("jk-doc-theme"); } catch { /* Storage may be blocked; keep the default theme. */ }
+    if (theme) document.documentElement.dataset.jkTheme = theme;
   })();
 </script>
 <link rel="stylesheet" href="kit.css?v=green-default">
 <link rel="stylesheet" href="decor.css">
-<link rel="stylesheet" href="doc.css?v=global-theme">
-<script src="doc.js?v=global-theme" defer></script>
+<link rel="stylesheet" href="doc.css?v=code">
+<script src="agent-search.js" defer></script>
+<script src="doc.js?v=code" defer></script>
 <script src="kit.js" defer></script>
 </head>
 <body class="jk">
@@ -112,6 +116,12 @@
 <nav class="doc-nav" aria-label="컴포넌트">
   <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">업무 화면 컴포넌트</span></div>
   <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <div class="doc-theme-switch" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main"><button type="button" value="" data-jk-theme="green" aria-pressed="true" aria-label="Green (Default)" title="Green (Default)"></button><button type="button" value="graphite" data-jk-theme="graphite" aria-pressed="false" aria-label="Graphite" title="Graphite"></button><button type="button" value="indigo" data-jk-theme="indigo" aria-pressed="false" aria-label="Indigo" title="Indigo"></button><button type="button" value="blue" data-jk-theme="blue" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" value="purple" data-jk-theme="purple" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" value="lime" data-jk-theme="lime" aria-pressed="false" aria-label="Lime" title="Lime"></button><button type="button" value="yellow" data-jk-theme="yellow" aria-pressed="false" aria-label="Yellow" title="Yellow"></button><button type="button" value="orange" data-jk-theme="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button></div>
+  <div class="doc-search" role="search">
+    <label class="jk-search"><svg class="jk-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="jk-sr">컴포넌트 검색</span><input type="search" placeholder="컴포넌트 검색" autocomplete="off" spellcheck="false" aria-keyshortcuts="/" aria-controls="doc-results"></label>
+    <div class="doc-results" id="doc-results" hidden><p role="status"></p><ul></ul></div>
+  </div>
+  <p class="doc-switch"><a href="agent.html">에이전트 컴포넌트 →</a></p>
   <ol>
     <li><a href="#foundations">기초</a></li>
     <li><a href="#layout">레이아웃</a></li>
@@ -158,6 +168,7 @@
     <p>서비스 상태, 운영 지표, 이벤트, 설정을 다루는 시스템 대시보드용 컴포넌트입니다. 빌드 없이 <code>kit.css</code>와 <code>kit.js</code>를 붙이고, 컴포넌트를 담는 요소에 <code>class="jk"</code>를 줍니다. 아이콘은 이 페이지의 SVG 스프라이트를 문서 안에 그대로 옮겨 씁니다.</p>
     <p>동작은 <code>data-jk</code> 속성으로 켭니다. 값은 <code>tabs</code>, <code>disclosure</code>, <code>pressed</code>, <code>tokens</code>, <code>listbox</code>, <code>count</code>, <code>dialog</code>이고, 전체 선택은 <code>data-jk-checkall</code>, 선택한 행 수에 따라 나타나는 막대는 <code>data-jk-bulk</code>입니다. 상태가 바뀌면 <code>jk:change</code> 이벤트가 올라오고, 나중에 넣은 마크업은 <code>jk.init(요소)</code>로 연결합니다.</p>
     <p><code>&lt;html&gt;</code>이나 <code>class="jk"</code> 요소에 <code>data-jk-scheme="dark"</code>를 주면 다크 모드가 됩니다. 메뉴 위의 자동·밝게·어둡게 스위치로 이 페이지에서 바로 확인할 수 있습니다.</p>
+    <p>AI 에이전트의 실행 기록, 승인, 대화 화면에 쓰는 React 컴포넌트는 <a href="agent.html">에이전트 컴포넌트</a>에 있습니다.</p>
   </header>
 
   <section class="doc-section" id="foundations" aria-labelledby="foundations-title">
@@ -313,17 +324,8 @@
     <div class="doc-example" data-doc-nocode>
       <h3>테마 적용 미리보기</h3>
       <div class="doc-demo">
+        <p class="doc-board-note">왼쪽 위에서 테마를 고르면 이 페이지 전체에 적용됩니다.</p>
         <div class="doc-stack">
-          <div class="jk-segment" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main">
-            <button type="button" aria-pressed="true" value="">Green (Default)</button>
-            <button type="button" aria-pressed="false" value="graphite">Graphite</button>
-            <button type="button" aria-pressed="false" value="indigo">Indigo</button>
-            <button type="button" aria-pressed="false" value="blue">Blue</button>
-            <button type="button" aria-pressed="false" value="purple">Purple</button>
-            <button type="button" aria-pressed="false" value="lime">Lime</button>
-            <button type="button" aria-pressed="false" value="yellow">Yellow</button>
-            <button type="button" aria-pressed="false" value="orange">Orange</button>
-          </div>
           <div class="doc-theme-preview" id="doc-theme-preview">
             <div class="doc-row">
               <button type="button" class="jk-btn jk-btn-primary jk-btn-l"><svg class="jk-i" aria-hidden="true"><use href="#i-check"/></svg> 저장</button>
@@ -652,16 +654,6 @@
     <div class="doc-example">
       <h3>11 서비스 히어로 · 테마 색</h3>
       <div class="doc-demo">
-        <div class="jk-segment" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main" style="margin-bottom:16px">
-          <button type="button" aria-pressed="true" value="">Green (Default)</button>
-          <button type="button" aria-pressed="false" value="graphite">Graphite</button>
-          <button type="button" aria-pressed="false" value="indigo">Indigo</button>
-          <button type="button" aria-pressed="false" value="blue">Blue</button>
-          <button type="button" aria-pressed="false" value="purple">Purple</button>
-          <button type="button" aria-pressed="false" value="lime">Lime</button>
-          <button type="button" aria-pressed="false" value="yellow">Yellow</button>
-          <button type="button" aria-pressed="false" value="orange">Orange</button>
-        </div>
         <section class="jk-lp jk-hero-service" id="kit-service-hero" aria-label="서비스 히어로">
           <span class="jk-lp-eyebrow"><svg class="jk-i" aria-hidden="true"><use href="#i-calendar"/></svg> 시스템 모니터링</span>
           <h3 class="jk-lp-title">서비스 상태와<br>최근 변경을 확인하세요</h3>

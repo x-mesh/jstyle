@@ -189,9 +189,6 @@ const AQ_CSS = `
   --ui-aq-amber-tint: var(--jk-warm-tint, #332a12);
 }
 .ui-aq {
-  --ui-aq-line: var(--jk-line, color-mix(in srgb, var(--ui-aq-ink) 8%, transparent));
-  --ui-aq-soft: color-mix(in srgb, var(--ui-aq-ink) 3%, transparent);
-  container-type: inline-size;
   border: 1px solid var(--ui-aq-border);
   border-radius: var(--jk-radius-l, 12px);
   background: var(--ui-aq-surface);
@@ -203,17 +200,16 @@ const AQ_CSS = `
 }
 .ui-aq__head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
-  min-height: 48px;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--ui-aq-line);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ui-aq-border);
 }
-.ui-aq__title { font-size: var(--jk-text-body, 15px); font-weight: 600; }
-.ui-aq__name { font-size: var(--jk-text-small, 12.5px); color: var(--ui-aq-muted); }
+.ui-aq__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 600; }
+.ui-aq__name { font-size: var(--jk-text-caption, 11px); color: var(--ui-aq-muted); }
 .ui-aq__count {
   margin-left: auto;
-  font-size: var(--jk-text-small, 12.5px);
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-aq-muted);
   display: flex;
   gap: 8px;
@@ -223,9 +219,8 @@ const AQ_CSS = `
   display: flex;
   align-items: flex-end;
   gap: 2px;
-  height: 64px;
-  margin: 12px 16px 0;
-  border-bottom: 1px solid var(--ui-aq-line);
+  height: 44px;
+  padding: 8px 12px 4px;
 }
 .ui-aq__bar {
   flex: 1;
@@ -236,8 +231,8 @@ const AQ_CSS = `
 .ui-aq__bar--max { background: var(--ui-aq-blue-soft); }
 .ui-aq__bp {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 12px;
+  right: 12px;
   border-top: 1px dashed var(--ui-aq-amber);
 }
 .ui-aq__bp span {
@@ -249,38 +244,35 @@ const AQ_CSS = `
 }
 .ui-aq__workers {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 8px;
-  padding: 12px 16px 16px;
-  border-bottom: 1px solid var(--ui-aq-line);
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 6px;
+  padding: 6px 12px 10px;
+  border-bottom: 1px solid var(--ui-aq-border);
 }
 .ui-aq__slot {
   border: 1px solid var(--ui-aq-border);
   border-radius: var(--jk-radius-s, 8px);
-  padding: 8px 12px 12px;
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 .ui-aq__slot--free { border-style: dashed;  }
 .ui-aq__wname {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--jk-text-ui, 13.5px);
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
 }
-.ui-aq__wjob { font-size: var(--jk-text-small, 12.5px); color: var(--ui-aq-muted); min-width: 0; }
-.ui-aq__wpct { margin-left: auto; font-size: var(--jk-text-small, 12.5px); font-weight: 500; color: var(--ui-aq-muted); font-variant-numeric: tabular-nums; }
+.ui-aq__wjob { font-size: var(--jk-text-caption, 11px); color: var(--ui-aq-muted); min-width: 0; }
 .ui-aq__wjobtext {
-  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ui-aq__prog {
-  margin-top: 4px;
-  height: 4px;
+  height: 3px;
   border-radius: var(--jk-radius-pill, 999px);
   background: var(--ui-aq-border);
   overflow: hidden;
@@ -291,31 +283,28 @@ const AQ_CSS = `
   background: var(--ui-aq-blue);
 }
 .ui-aq__slot--paused .ui-aq__progfill { background: var(--ui-aq-amber-fill); }
-.ui-aq__cd { font-size: var(--jk-text-small, 12.5px); color: var(--ui-aq-amber); }
+.ui-aq__cd { font-size: var(--jk-text-caption, 11px); color: var(--ui-aq-amber); }
 .ui-aq__list {
   list-style: none;
   margin: 0;
-  padding: 12px 16px 16px;
+  padding: 8px 12px 10px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  max-height: 400px;
+  gap: 4px;
+  max-height: 320px;
   overflow-y: auto;
 }
-.ui-aq__item {
-  flex: none;
-  border: 1px solid var(--ui-aq-border);
-  border-radius: var(--jk-radius-s, 8px);
-  overflow: hidden;
-}
+.ui-aq__item { flex: none; border: 1px solid var(--ui-aq-border); border-radius: var(--jk-radius-xs, 6px); }
+.ui-aq__item:hover { border-color: var(--ui-aq-muted); }
+.ui-aq .ui-aq__item--open { border-color: var(--ui-aq-primary); }
 .ui-aq .ui-aq__job {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 36px;
+  gap: 8px;
+  min-height: 28px;
   border: 0;
-  border-radius: calc(var(--jk-radius-s, 8px) - 1px);
-  padding: 4px 12px;
+  border-radius: var(--jk-radius-xs, 6px);
+  padding: 3px 8px;
   cursor: pointer;
   background: none;
   font-family: inherit;
@@ -323,13 +312,11 @@ const AQ_CSS = `
   width: 100%;
   color: inherit;
 }
-.ui-aq .ui-aq__job:hover { background: var(--ui-aq-soft); }
-.ui-aq .ui-aq__job:focus-visible { outline: 2px solid var(--ui-aq-primary); outline-offset: -2px; }
-.ui-aq__item--open { background: var(--ui-aq-soft); }
+.ui-aq .ui-aq__job:focus-visible { outline: 2px solid var(--ui-aq-primary); outline-offset: 1px; }
 .ui-aq__jname {
   flex: 1;
   min-width: 0;
-  font-size: var(--jk-text-ui, 13.5px);
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -337,25 +324,28 @@ const AQ_CSS = `
 }
 .ui-aq__kind {
   flex: none;
-  min-width: 60px;
-  font-size: var(--jk-text-small, 12.5px);
+  font-size: var(--jk-text-caption, 11px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0 5px;
+  line-height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-aq-border);
   color: var(--ui-aq-muted);
 }
-.ui-aq__prio { flex: none; font-size: var(--jk-text-small, 12.5px); color: var(--ui-aq-amber); font-weight: 600; padding: 1px 7px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-aq-amber-tint); }
+.ui-aq__prio { flex: none; font-size: var(--jk-text-caption, 11px); color: var(--ui-aq-amber); font-weight: 600; padding: 0 6px; line-height: 18px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-aq-amber-tint); }
 .ui-aq__jstatus {
   color: var(--ui-aq-muted);
   flex: none;
-  min-width: 56px;
-  font-size: var(--jk-text-small, 12.5px);
-  font-weight: 500;
+  font-size: var(--jk-text-caption, 11px);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 .ui-aq__jstatus--running { color: var(--ui-aq-blue); }
 .ui-aq__jstatus--done { color: var(--ui-aq-green); }
 .ui-aq__jstatus--failed { color: var(--ui-aq-red); }
-.ui-aq__jtime { flex: none; min-width: 32px; font-size: var(--jk-text-small, 12.5px); text-align: right; color: var(--ui-aq-muted); font-variant-numeric: tabular-nums; }
 .ui-aq__dot {
   width: 6px;
   height: 6px;
@@ -368,25 +358,25 @@ const AQ_CSS = `
   50% { opacity: 0.4; }
 }
 .ui-aq__detail {
-  margin: 0 12px;
-  border-top: 1px solid var(--ui-aq-line);
-  padding: 8px 0 12px;
+  border-top: 1px solid var(--ui-aq-border);
+  margin: 0 8px;
+  padding: 6px 0 8px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: var(--jk-text-small, 12.5px);
+  gap: 4px;
+  font-size: var(--jk-text-caption, 11px);
 }
 .ui-aq__detrow { display: flex; gap: 14px; flex-wrap: wrap; color: var(--ui-aq-muted); }
 .ui-aq__detrow b { color: var(--ui-aq-ink); font-weight: 500; }
 .ui-aq__err { color: var(--ui-aq-red); }
-.ui-aq__acts { display: flex; gap: 8px; margin-top: 4px; }
+.ui-aq__acts { display: flex; gap: 6px; }
 .ui-aq .ui-aq__act {
   border: 1px solid var(--ui-aq-border);
-  background: var(--ui-aq-surface);
-  border-radius: var(--jk-radius-s, 8px);
-  min-height: 28px; padding: 0 12px;
+  background: none;
+  border-radius: var(--jk-radius-xs, 6px);
+  min-height: 24px; padding: 0 8px;
   font-family: inherit;
-  font-size: var(--jk-text-small, 12.5px);
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-aq-ink);
   cursor: pointer;
 }
@@ -395,17 +385,16 @@ const AQ_CSS = `
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-top: 1px solid var(--ui-aq-line);
+  padding: 6px 12px;
+  border-top: 1px solid var(--ui-aq-border);
 }
 .ui-aq .ui-aq__pause {
   border: 1px solid var(--ui-aq-border);
   background: none;
-  border-radius: var(--jk-radius-s, 8px);
-  min-height: 28px; padding: 0 12px;
+  border-radius: var(--jk-radius-xs, 6px);
+  min-height: 24px; padding: 0 8px;
   font-family: inherit;
-  font-size: var(--jk-text-small, 12.5px);
+  font-size: var(--jk-text-caption, 11px);
   cursor: pointer;
   color: inherit;
 }
@@ -417,38 +406,28 @@ const AQ_CSS = `
   gap: 2px;
 }
 .ui-aq__conc button {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border: 1px solid var(--ui-aq-border);
   background: none;
-  border-radius: var(--jk-radius-s, 8px);
+  border-radius: var(--jk-radius-xs, 6px);
   cursor: pointer;
   color: var(--ui-aq-muted);
-  font-size: var(--jk-text-small, 12.5px);
+  font-size: var(--jk-text-caption, 11px);
 }
 .ui-aq__conc button:hover:not(:disabled) { color: var(--ui-aq-ink); }
 .ui-aq__conc button:disabled { opacity: 0.4; cursor: default; }
 .ui-aq__concv {
-  min-width: 28px;
+  min-width: 24px;
   text-align: center;
-  font-size: var(--jk-text-small, 12.5px);
+  font-size: var(--jk-text-caption, 11px);
   font-variant-numeric: tabular-nums;
-}
-@container (max-width: 420px) {
-  .ui-aq .ui-aq__job { gap: 8px; }
-  .ui-aq__kind { min-width: 0; }
-  .ui-aq__jtime { display: none; }
 }
 .ui-aq__prio[data-level="low"] { color: var(--ui-aq-muted); background: color-mix(in srgb, var(--ui-aq-muted) 12%, transparent); }
 @media (prefers-reduced-motion: reduce) {
   .ui-aq__dot--live { animation: none; }
 }
 `;
-
-function timeInStatus(job: QueueJob, now: number) {
-  if (job.status === "queued") return now - job.enqueuedAt;
-  return (job.endedAt ?? now) - (job.startedAt ?? job.enqueuedAt);
-}
 
 export function WorkerBoard({
   jobs,
@@ -535,7 +514,7 @@ export function WorkerBoard({
         {backpressure !== undefined && (
           <span
             className="ui-aq__bp"
-            style={{ bottom: `${(backpressure / maxDepth) * 100}%` }}
+            style={{ bottom: `${4 + (backpressure / maxDepth) * 32}px` }}
           >
             <span>{backpressure}</span>
           </span>
@@ -561,9 +540,6 @@ export function WorkerBoard({
               <span className="ui-aq__wname">
                 {w.icon}
                 {w.name}
-                {job?.progress !== undefined && (
-                  <span className="ui-aq__wpct">{Math.round(job.progress * 100)}%</span>
-                )}
               </span>
               {job !== undefined ? (
                 <>
@@ -623,7 +599,6 @@ export function WorkerBoard({
                 />
                 {text.status[j.status]}
               </span>
-              <span className="ui-aq__jtime">{text.time(timeInStatus(j, now))}</span>
             </button>
             {open === j.id && (
               <div className="ui-aq__detail">

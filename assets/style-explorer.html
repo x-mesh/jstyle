@@ -118,7 +118,7 @@ const DATA = /*__JSTYLE_DATA__*/ null;
 .edit-group-body{display:grid;gap:4px;padding:0 0 4px 14px}.edit-group[data-folded]>.edit-group-body{display:none}
 .bubble:has(.edit)>textarea{min-height:34px;max-height:140px;field-sizing:content}.bubble[data-away]{visibility:hidden}.bubble:focus{outline:none}.bubble .more{display:none;margin-right:auto}.bubble[data-compact] .more{display:block}.bubble[data-compact]>:is(.kinds,textarea,.input-shortcuts),.bubble[data-compact] .edit>:not([data-group=place]),.bubble[data-compact] .edit-group-head{display:none}.bubble[data-compact] .edit{padding-top:0;border-top:0}.bubble[data-compact] .edit-group[data-group=place]>.edit-group-body{display:grid;padding:0}
 .edit-seg{display:flex;flex-wrap:wrap;gap:4px}
-.edits{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;margin-top:3px;font-size:12px;color:var(--soft)}.edit-line{display:contents}.edit-line.full,.edits>span:not(.edit-line){display:block;grid-column:1/-1}.edits .ek{color:var(--faint)}.edits .ev{min-width:0;overflow-wrap:anywhere}.edits .ev.long>span:first-child{display:block}.edits i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--hair);vertical-align:-1px}.edits b{font-weight:600;color:var(--text)}
+.edits{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;margin-top:3px;font-size:12px;color:var(--soft)}.edit-line{display:contents}.edit-line.full,.edits>span:not(.edit-line){display:block;grid-column:1/-1}.edits .ek{color:var(--faint)}.edits .ev{display:flex;flex-wrap:wrap;column-gap:4px;min-width:0}.edits .ev>*{min-width:0;overflow-wrap:anywhere}.edits i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--hair);vertical-align:-1px}.edits b{font-weight:600;color:var(--text)}
 .edit-tools{display:flex;gap:6px}
 .input-shortcuts{color:var(--soft);font-size:12px;line-height:1.5}.input-shortcuts kbd{font:inherit;font-family:var(--mono);color:var(--text);white-space:nowrap}
 .dock{position:fixed;left:calc((100vw - var(--panel-w,0px)) / 2);bottom:18px;z-index:15;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--line-2),var(--lift-2)}
@@ -1197,10 +1197,14 @@ function t(key, values={}) {
   // A field's name is a handle: dragging it sideways changes the number, 3px a step.
   // A draft is another frame and would take the pointer as it crosses, even from a capture, so a cover lies over the page for the drag.
   const scrub=(name,input,read,write,unit)=>{
-   let from=null;const cover=el('div','scrub-cover');name.dataset.scrub='';name.dataset.tip=t('editScrub');
-   name.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();name.setPointerCapture(e.pointerId);document.body.append(cover);from={x:e.clientX,n:read()};});
-   name.addEventListener('pointermove',e=>{if(!from)return;write(from.n+Math.round((e.clientX-from.x)/3)*unit*(e.shiftKey?10:1));input.value=shown(read());});
-   for(const type of ['pointerup','pointercancel','lostpointercapture'])name.addEventListener(type,()=>{from=null;cover.remove();});
+   let from=null;const cover=el('div','scrub-cover'),end=()=>{from=null;cover.remove();};name.dataset.scrub='';name.dataset.tip=t('editScrub');
+   name.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();name.setPointerCapture(e.pointerId);document.body.append(cover);from={x:e.clientX,steps:0};});
+   // Shift counts for the steps taken while it is held, so pressing it mid-drag does not jump.
+   name.addEventListener('pointermove',e=>{if(!from)return;const steps=Math.round((e.clientX-from.x)/3),d=steps-from.steps;if(!d)return;from.steps=steps;write(read()+d*unit*(e.shiftKey?10:1));input.value=shown(read());});
+   for(const type of ['pointerup','pointercancel','lostpointercapture'])name.addEventListener(type,end);
+   // A panel closed mid-drag takes the name away with the capture; the cover then gets the pointer and clears itself.
+   for(const type of ['pointerup','pointercancel','pointerdown'])cover.addEventListener(type,end);
+   cover.addEventListener('pointermove',e=>{if(!e.buttons)end();});
   };
   // Plain arrows are the number input's own; with Shift they move ten steps.
   const tenfold=(input,read,write,unit)=>input.addEventListener('keydown',e=>{
@@ -1291,7 +1295,7 @@ function t(key, values={}) {
   box.addEventListener('keydown',e=>{
    if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();e.target.blur();back();}
    else if(e.key==='Escape'&&!e.isComposing){e.preventDefault();cancelBubble();}
-   else if(e.target.matches('textarea,input'))submitOnEnter(e,()=>$('#bubble .row [data-save]').click());
+   else if(e.target.matches('textarea,input:not([type=color])'))submitOnEnter(e,()=>$('#bubble .row [data-save]').click());
    e.stopPropagation();
   });
   paint();
@@ -1494,8 +1498,6 @@ function t(key, values={}) {
  for(const type of ['pointerdown','keydown','focusout','scroll'])document.addEventListener(type,hideTip,true);
  document.documentElement.addEventListener('pointerleave',hideTip);
  // Saved edits in words for the panel, and in CSS terms for the agent.
- // Hangul and other full-width letters take two columns of the panel's line.
- const wide=text=>[...text].reduce((n,c)=>n+(c>'\u2e7f'?2:1),0);
  function editLines(x){
   return EDIT_FIELDS.map(f=>[f,x.edits.find(e=>f.props.includes(e.prop))]).filter(([,e])=>e).map(([f,e])=>{
    const line=el('span','edit-line'),value=el('span','ev'),side=v=>{const s=el('span');if(f.type==='color'&&!clearColor(v)&&!v.startsWith('var(')){const i=el('i');i.style.backgroundColor=v;s.append(i);}s.append(document.createTextNode(clearColor(v)?t('editNone'):v.length>40?`${v.slice(0,40)}…`:v));return s;};
@@ -1504,7 +1506,7 @@ function t(key, values={}) {
     const to=offsetPx(e.after)||[0,0],from=offsetPx(e.before)||[0,0],by=to.map((n,i)=>Math.round((n-from[i])*100)/100);
     value.append(el('b',null,[by[0]&&`${by[0]>0?t('editRight'):t('editLeft')} ${Math.abs(by[0])}px`,by[1]&&`${by[1]>0?t('editDown'):t('editUp')} ${Math.abs(by[1])}px`].filter(Boolean).join(', ')));
    }
-   else{const after=el('b');after.append(side(e.after));value.append(side(e.before),document.createTextNode(' → '),after);value.classList.toggle('long',wide(e.before)+wide(e.after)>34);}
+   else{const after=el('b'),to=el('span');after.append(side(e.after));to.append(document.createTextNode(' → '),after);value.append(side(e.before),to);}
    line.append(el('span','ek',`${f.label()} `),value);
    return line;
   });

@@ -767,6 +767,8 @@ async function run(plan, opts, log) {
     const page = new Page(cdp, sessionId);
     for (const domain of ["Page", "Runtime", "Log", "Network"]) await page.send(`${domain}.enable`);
     await page.send("Network.setCacheDisabled", { cacheDisabled: true });
+    // Tabbing past the last element can take focus off the page. Focus styles then never apply, and every element would be reported as having no focus indicator.
+    await page.send("Emulation.setFocusEmulationEnabled", { enabled: true });
 
     const collected = new Set();
     const quick = plan.mode === "quick";

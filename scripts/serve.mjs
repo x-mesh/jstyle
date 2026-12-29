@@ -135,7 +135,7 @@ function commentEdits(comment, kind) {
     if (!EDIT_PROPS.has(edit?.prop) || seen.has(edit.prop) || !shortText(edit.before, limit) || !shortText(edit.after, limit) || !edit.after.trim()) return null;
     seen.add(edit.prop);
   }
-  if (scope !== undefined && (scope !== "same" || !Number.isInteger(matches) || matches < 2)) return null;
+  if (scope === undefined ? matches !== undefined : scope !== "same" || !Number.isInteger(matches) || matches < 2) return null;
   return { edits: edits.map(({ prop, before, after }) => ({ prop, before, after })), ...(scope ? { scope, matches } : {}) };
 }
 

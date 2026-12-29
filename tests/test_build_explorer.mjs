@@ -798,6 +798,12 @@ test("direct edits show in the draft, survive a rebuilt preview, undo and reach 
  document.querySelector('#redo-edit').click();out.redo=[count()];z(false);out.redo.push(count());z(true);out.redo.push(count(),document.querySelector('#redo-edit').disabled);z(false);
  // Without edits the board has no reason to keep this preview running, so it is turned on again.
  mode.value='always';mode.dispatchEvent(new Event('change'));await wait(()=>document.querySelectorAll('#grid .stage.ready iframe').length===2);await sleep(200);
+ // An edit made before the comment becomes "keep" is left out; the server takes edits only with a change.
+ await click(100,60);button(T.editFontSize+' '+T.editLess).click();
+ bubble.querySelector('[data-kind="keep"]').click();
+ const kept=bubble.querySelector('textarea');kept.value='Keep this';kept.dispatchEvent(new Event('input'));
+ bubble.querySelector('[data-save]').click();await sleep(100);
+ out.kept=[count(),document.querySelectorAll('#review .edit-line').length];
  await click(100,20);out.afterUndo=picks.at(-1).element.text;
  for(let i=0;i<3;i++)button(T.editFontSize+' '+T.editLess).click();
  // Sending with the editor still open keeps what it shows.
@@ -837,11 +843,13 @@ test("direct edits show in the draft, survive a rebuilt preview, undo and reach 
   assert.deepEqual(seen.first, ["Start", "First", "Start"]);
   assert.equal(seen.undone, 0);
   assert.deepEqual(seen.redo, [1, 0, 1, true]);
+  assert.deepEqual(seen.kept, [1, 0]);
   assert.equal(seen.afterUndo, "First");
   assert.equal(seen.toast, ko.sent);
   assert.equal(await exit, 0);
-  const [comment, ...rest] = JSON.parse(stdout.trim().split("\n").at(-1)).comments;
+  const [kept, comment, ...rest] = JSON.parse(stdout.trim().split("\n").at(-1)).comments;
   assert.deepEqual(rest, []);
+  assert.deepEqual([kept.kind, kept.note, "edits" in kept], ["keep", "Keep this", false]);
   assert.equal(comment.note, "");
   assert.equal(comment.element.path, "body > main > button:nth-of-type(1)");
   assert.deepEqual(comment.edits, [{ prop: "font-size", before: "16px", after: "14.5px" }]);
@@ -907,6 +915,48 @@ test("one table gives the keys, the shortcut sheet, the command list and the hin
   assert.ok(seen.tip[1].startsWith(ko.zoomIn) && seen.tip[1].endsWith("+"), seen.tip[1]);
   assert.match(seen.tip[3], /^(?:Meta|Control)\+K$/);
   assert.equal(seen.tip[2], "+");
+});
+
+test("the picker leaves another pointer and a text box's own key alone", { skip: CHROME_SKIP("pointer checks") }, async (t) => {
+  const f = new Fixture(t);
+  const host = path.join(f.folder, "pointers.html");
+  const inner = `<!doctype html><style>body{margin:0}.box{position:absolute;left:100px;top:100px;width:200px;height:80px;background:#ddd}</style><div class="box">Box</div><input style="position:absolute;left:100px;top:300px"><script src="${asUri(path.join(ROOT, "assets", "explorer-pick.js"))}"></scr` + `ipt>`;
+  writeText(host, String.raw`<!doctype html><html><body style="margin:0"><iframe style="width:800px;height:600px;border:0"></iframe><script>
+(async()=>{
+ const out={},got=[],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ try{
+ addEventListener('message',e=>{if(e.data&&e.data.type)got.push(e.data);});
+ const frame=document.querySelector('iframe');frame.srcdoc=${JSON.stringify(inner).replaceAll("</", "<\\/")};
+ await new Promise(r=>frame.addEventListener('load',r,{once:true}));
+ const w=frame.contentWindow,box=w.document.querySelector('.box');
+ w.postMessage({jstyle:'explorer',type:'pick',on:true},'*');await sleep(100);
+ // Scripted pointers have no capture to take, so the capture error of each press is expected.
+ const fire=(type,id,x,y,isPrimary=true)=>box.dispatchEvent(new w.PointerEvent(type,{pointerId:id,isPrimary,clientX:x,clientY:y,button:0,buttons:type==='pointerup'?0:1,pointerType:'touch',bubbles:true,cancelable:true}));
+ const moves=()=>got.filter(m=>m.type==='picked'&&m.moved).length;
+ fire('pointerdown',1,150,140);fire('pointermove',1,170,160);
+ fire('pointerdown',2,400,400,false);fire('pointercancel',2,400,400,false);
+ fire('pointermove',1,190,180);fire('pointerup',1,190,180);await sleep(100);
+ out.kept=[moves(),box.style.translate!==''];
+ // Its own cancel puts the element back.
+ const before=box.style.translate;
+ fire('pointerdown',1,200,190);fire('pointermove',1,260,250);fire('pointercancel',1,260,250);await sleep(100);
+ out.cancelled=[moves(),box.style.translate===before];
+ // In a text box on a Mac, Ctrl+K deletes to the end of the line; elsewhere and with Cmd it opens the command list.
+ const asked=async(target,init)=>{const n=got.length;target.dispatchEvent(new w.KeyboardEvent('keydown',{code:'KeyK',key:'k',bubbles:true,cancelable:true,...init}));await sleep(50);return got.slice(n).filter(m=>m.type==='command').length;};
+ const input=w.document.querySelector('input');
+ out.mac=/Mac|iPhone|iPad/.test(navigator.platform);
+ out.keys=[await asked(input,{ctrlKey:true}),await asked(input,{metaKey:true}),await asked(box,{ctrlKey:true})];
+ }catch(e){out.error=String(e&&e.stack);}
+ const result=document.createElement('pre');result.id='pointer-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</scr` + `ipt></body></html>`);
+  const probed = f.runBrowserProbe("pointer-result", "chrome-pointer", asUri(host), "1000,800");
+  assert.equal(probed.status, 0, probed.stderr);
+  const seen = JSON.parse(probed.stdout);
+  assert.equal(seen.error, undefined);
+  assert.deepEqual(seen.kept, [1, true]);
+  assert.deepEqual(seen.cancelled, [1, true]);
+  assert.deepEqual(seen.keys, [seen.mac ? 0 : 1, 1, 1]);
 });
 
 test("an element can be dragged anywhere in the draft and nudged by keys", { skip: CHROME_SKIP("drag checks") }, async (t) => {

@@ -404,7 +404,7 @@ test("an explorer page posts the pick back only with its token and a JSON body",
   }
   const edit = { prop: "color", before: "rgb(0, 0, 0)", after: "var(--ink)" };
   for (const bad of [{ edits: [] }, { edits: [edit, edit] }, { edits: [{ ...edit, prop: "position" }] }, { edits: [{ ...edit, after: "" }] }, { edits: [{ ...edit, after: "x".repeat(201) }] },
-    { edits: [null] }, { edits: "color" }, { edits: [edit], kind: "keep" }, { edits: [edit], scope: "all", matches: 3 }, { edits: [edit], scope: "same", matches: 1 }, { note: "x", scope: "same", matches: 3 }]) {
+    { edits: [null] }, { edits: "color" }, { edits: [edit], kind: "keep" }, { edits: [edit], scope: "all", matches: 3 }, { edits: [edit], scope: "same", matches: 1 }, { edits: [edit], matches: 3 }, { note: "x", scope: "same", matches: 3 }]) {
     assert.equal((await post(auth, JSON.stringify({ id: "candidate-1", comments: [{ id: "candidate-1", note: "", element, ...bad }] }))).status, 400, JSON.stringify(bad));
   }
   // A null comment used to throw inside the request handler and end the whole server.

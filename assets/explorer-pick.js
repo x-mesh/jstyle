@@ -22,6 +22,7 @@
   const EDIT_PROPS = ["color", "background-color", "font-size", "font-weight", "padding-top", "padding-right", "padding-bottom", "padding-left", "row-gap", "column-gap", "border-radius", "display", "translate"];
   const EDIT_TEXT_MAX = 2000;
   const COLORS_MAX = 12;
+  const RULES_MAX = 20000;
   let on = false;
   let hover = null;
   let selected = null;
@@ -243,23 +244,33 @@
     }
   }
 
-  function walkRules(list, names) {
-    for (const rule of list) {
-      if (rule.style) for (const name of rule.style) if (name.startsWith("--")) names.add(name);
-      if (rule.cssRules) walkRules(rule.cssRules, names);
-    }
-  }
-
-  // The draft's own colors: custom properties first, then the colors its elements use most.
-  function pageColors() {
+  // Custom property names are read once per set of stylesheets and within a rule budget, so a large design system does not stall every pick.
+  let customNames = { sheets: -1, names: [] };
+  function readCustomNames() {
+    if (customNames.sheets === document.styleSheets.length) return customNames.names;
     const names = new Set();
+    let budget = RULES_MAX;
+    const walk = (list) => {
+      for (const rule of list) {
+        if (--budget < 0) return;
+        if (rule.style) for (const name of rule.style) if (name.startsWith("--")) names.add(name);
+        if (rule.cssRules) walk(rule.cssRules);
+      }
+    };
     for (const sheet of document.styleSheets) {
       try {
-        walkRules(sheet.cssRules, names);
+        walk(sheet.cssRules);
       } catch {
         // A stylesheet from another origin cannot be read; the used colors below still cover it.
       }
     }
+    customNames = { sheets: document.styleSheets.length, names: [...names] };
+    return customNames.names;
+  }
+
+  // The draft's own colors: custom properties first, then the colors its elements use most.
+  function pageColors() {
+    const names = readCustomNames();
     const root = getComputedStyle(document.documentElement);
     const probe = document.createElement("i");
     probe.setAttribute(UI, "");
@@ -346,11 +357,13 @@
 
   // A press inside the selected element moves that one, so an inner or outer element can be moved too.
   function pressDrag(event) {
+    // Another finger or pen leaves the drag in progress alone.
+    if (!event.isPrimary) return;
     // A release that never arrived leaves a drag open; the next press closes it.
     endDrag(false);
     drag = null;
     dragged = false;
-    if (event.button !== 0 || !event.isPrimary) return;
+    if (event.button !== 0) return;
     const hit = hitAt(event.clientX, event.clientY);
     const el = selected && hit && selected.el.contains(hit) ? selected.el : unitAt(event.clientX, event.clientY);
     if (!el || el === document.body || el === document.documentElement) return;
@@ -478,7 +491,7 @@
     if (!on) return;
     swallow(event);
     pressDrag(event);
-    if (drag) document.documentElement.setPointerCapture(event.pointerId);
+    if (drag?.id === event.pointerId) document.documentElement.setPointerCapture(event.pointerId);
   }, true);
   addEventListener("pointermove", (event) => {
     if (!on) return;
@@ -492,7 +505,9 @@
   addEventListener("pointerup", (event) => {
     if (drag && event.pointerId === drag.id) endDrag(true);
   }, true);
-  addEventListener("pointercancel", () => endDrag(false), true);
+  addEventListener("pointercancel", (event) => {
+    if (drag && event.pointerId === drag.id) endDrag(false);
+  }, true);
   // A double click goes to the innermost element, such as the title inside a card.
   addEventListener("dblclick", (event) => {
     if (!on) return;
@@ -565,7 +580,9 @@
       return;
     }
     // The explorer's command list opens from inside a draft too. Every other key stays with the draft.
-    if ((event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.code === "KeyK") {
+    // In a text box on a Mac, Ctrl+K deletes to the end of the line, so only Cmd+K opens the list there.
+    const own = !event.metaKey && /Mac|iPhone|iPad/.test(navigator.platform) && event.target?.closest?.("textarea,input,select,[contenteditable]");
+    if (!own && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.code === "KeyK") {
       event.preventDefault();
       post({ type: "command" });
     }

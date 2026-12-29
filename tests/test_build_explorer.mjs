@@ -717,6 +717,106 @@ test("comment mode collects element comments across candidates and sends them wi
   assert.equal(picked.comments[0].element.size, "200x40");
 });
 
+test("direct edits show in the draft, survive a rebuilt preview, undo and reach the agent as values", { skip: CHROME_SKIP("direct edit checks") }, async (t) => {
+  const f = new Fixture(t);
+  const style = "<style>:root{--brand:#0a7d4b}body{margin:0}main{position:absolute;left:0;top:0;width:600px}button{display:block;width:200px;height:40px;padding:0 10px;border:0;background:#ddd;color:#111;font-size:16px;transition:background .3s}</style>";
+  writeText(f.source, `<!doctype html><html><head>${style}</head><body><main><button class="go">First</button><button class="go">Second</button></main></body></html>`);
+  f.data.lang = "ko";
+  f.data.candidates[0].nativeViewport = "1280x900";
+  f.data.candidates.push({ ...f.data.candidates[0], id: "b", name: "두 번째 안" });
+  f.save();
+  f.build(true);
+  const ko = i18nTable().ko;
+  const probe = String.raw`<script>
+(async()=>{
+ const picks=[];addEventListener('message',e=>{if(e.data&&e.data.type==='picked')picks.push(e.data);});
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const wait=async test=>{for(let i=0;i<120&&!test();i++)await sleep(50);return test();};
+ const T=${JSON.stringify(ko)},bubble=document.querySelector('#bubble');
+ const mode=document.querySelector('#preview-mode');mode.value='always';mode.dispatchEvent(new Event('change'));
+ await wait(()=>document.querySelectorAll('#grid .stage.ready').length===2);
+ document.querySelector('#comment-mode').click();await sleep(300);
+ const click=async(x,y)=>{
+  const frame=document.querySelector('#grid .stage[data-id="a"] iframe');frame.scrollIntoView({block:'start',inline:'nearest'});await sleep(200);
+  const r=frame.getBoundingClientRect(),k=r.width/frame.offsetWidth,n=picks.length;
+  window.__probeClick=[r.left+x*k,r.top+y*k];await wait(()=>picks.length>n);await sleep(150);
+ };
+ const button=(text,root=bubble)=>[...root.querySelectorAll('button')].find(b=>b.textContent===text||b.getAttribute('aria-label')===text||b.title===text);
+ const field=name=>bubble.querySelector('.edit [aria-label="'+name+'"]');
+ const out={};
+ await click(100,20);
+ out.colors=picks.at(-1).edit.colors.map(c=>c.value).slice(0,1);
+ button('var(--brand)',field(T.editBackground)).click();
+ for(let i=0;i<2;i++)button(T.editPadX+' '+T.editMore).click();
+ button(T.editRadius+' '+T.editMore).click();button(T.editUndo).click();
+ const text=field(T.editText);text.value='Start';text.dispatchEvent(new Event('input'));
+ button(T.editSame.replace('{n}','2')).click();
+ out.sendReady=!document.querySelector('#send-choice').disabled;
+ button(T.addComment).click();await sleep(100);
+ out.item=document.querySelector('#review .what').textContent;
+ // The preview is thrown away and built again; the edits come back with it.
+ mode.value='on-demand';mode.dispatchEvent(new Event('change'));await sleep(200);
+ out.liveAfterEdit=[...document.querySelectorAll('#grid iframe')].map(n=>n.closest('.stage').dataset.id);
+ document.querySelector('#grid .stage[data-id="a"] iframe').remove();mode.dispatchEvent(new Event('change'));
+ await wait(()=>document.querySelector('#grid .stage[data-id="a"].ready iframe'));await sleep(400);
+ // The second button carries the shared style but keeps its text, and clicking it reopens the edit.
+ await click(100,60);
+ const second=picks.at(-1);out.second=[second.element.text,second.element.styles['background-color'],second.element.styles['padding-left'],second.edit.values['background-color'],bubble.querySelector('code').textContent,!!field(T.editText)];
+ button(T.cancel).click();await sleep(100);
+ // The first button shows its new text; its own values stay the original ones.
+ await click(100,20);
+ const first=picks.at(-1);out.first=[first.element.text,first.edit.text,field(T.editText).value];
+ bubble.querySelector('[data-save]').click();await sleep(100);
+ const count=()=>document.querySelectorAll('#review .rv-group .n').length;
+ document.querySelector('#undo-edit').click();out.undone=count();
+ // Without edits the board has no reason to keep this preview running, so it is turned on again.
+ mode.value='always';mode.dispatchEvent(new Event('change'));await wait(()=>document.querySelectorAll('#grid .stage.ready iframe').length===2);await sleep(200);
+ await click(100,20);out.afterUndo=picks.at(-1).element.text;
+ for(let i=0;i<3;i++)button(T.editFontSize+' '+T.editLess).click();
+ // Sending with the editor still open keeps what it shows.
+ document.querySelector('#send-choice').click();
+ const toast=()=>document.querySelector('#toast b').textContent;await wait(toast);out.toast=toast();
+ const result=document.createElement('pre');result.id='edit-result';result.textContent=JSON.stringify(out);document.body.append(result);
+})();
+</script>`;
+  writeText(f.output, f.page().replaceAll("</body></html>", () => probe + "</body></html>"));
+  const child = spawn(process.execPath, [path.join(ROOT, "bin", "jstyle.mjs"), "serve", f.output, "--wait", "--no-open", "--port", "0"], { env: { ...process.env, NO_COLOR: "1" } });
+  t.after(() => child.kill("SIGKILL"));
+  let stdout = "";
+  let stderr = "";
+  child.stdout.on("data", (data) => { stdout += data; });
+  const exit = new Promise((resolve) => child.on("exit", (code) => resolve(code)));
+  const url = await new Promise((resolve, reject) => {
+    child.stderr.on("data", (data) => {
+      stderr += data;
+      const match = / at (http:\/\/\S+\?t=[0-9a-f]+)/.exec(stderr);
+      if (match) resolve(match[1]);
+    });
+    child.on("exit", (code) => reject(new Error(`exited ${code}: ${stderr}`)));
+  });
+  const probed = f.runBrowserProbe("edit-result", "chrome-edit", url, "1400,900");
+  assert.equal(probed.status, 0, probed.stderr);
+  const seen = JSON.parse(probed.stdout);
+  assert.deepEqual(seen.colors, ["var(--brand)"]);
+  assert.equal(seen.sendReady, true);
+  assert.match(seen.item, /First → Start/);
+  assert.match(seen.item, /10px → 12px/);
+  assert.doesNotMatch(seen.item, new RegExp(ko.editRadius));
+  assert.deepEqual(seen.liveAfterEdit, ["a"]);
+  assert.deepEqual(seen.second, ["Second", "rgb(10, 125, 75)", "12px", "rgb(221, 221, 221)", "button.go", false]);
+  assert.deepEqual(seen.first, ["Start", "First", "Start"]);
+  assert.equal(seen.undone, 0);
+  assert.equal(seen.afterUndo, "First");
+  assert.equal(seen.toast, ko.sent);
+  assert.equal(await exit, 0);
+  const [comment, ...rest] = JSON.parse(stdout.trim().split("\n").at(-1)).comments;
+  assert.deepEqual(rest, []);
+  assert.equal(comment.note, "");
+  assert.equal(comment.element.path, "body > main > button:nth-of-type(1)");
+  assert.deepEqual(comment.edits, [{ prop: "font-size", before: "16px", after: "14.5px" }]);
+  assert.ok(!("scope" in comment));
+});
+
 test("the board zooms with shift+wheel around the pointer and by keys", { skip: CHROME_SKIP("board zoom checks") }, async (t) => {
   const f = new Fixture(t);
   writeText(f.source, "<html><head></head><body>Sample</body></html>");

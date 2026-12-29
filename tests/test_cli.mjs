@@ -402,6 +402,11 @@ test("an explorer page posts the pick back only with its token and a JSON body",
     Array.from({ length: 51 }, () => ({ id: "candidate-1", note: "x", element }))]) {
     assert.equal((await post(auth, JSON.stringify({ id: "candidate-1", comments }))).status, 400, JSON.stringify(comments).slice(0, 80));
   }
+  const edit = { prop: "color", before: "rgb(0, 0, 0)", after: "var(--ink)" };
+  for (const bad of [{ edits: [] }, { edits: [edit, edit] }, { edits: [{ ...edit, prop: "position" }] }, { edits: [{ ...edit, after: "" }] }, { edits: [{ ...edit, after: "x".repeat(201) }] },
+    { edits: [null] }, { edits: "color" }, { edits: [edit], kind: "keep" }, { edits: [edit], scope: "all", matches: 3 }, { edits: [edit], scope: "same", matches: 1 }, { note: "x", scope: "same", matches: 3 }]) {
+    assert.equal((await post(auth, JSON.stringify({ id: "candidate-1", comments: [{ id: "candidate-1", note: "", element, ...bad }] }))).status, 400, JSON.stringify(bad));
+  }
   // A null comment used to throw inside the request handler and end the whole server.
   assert.equal((await post(auth, JSON.stringify({ id: "candidate-1", comments: [null] }))).status, 400);
   assert.equal((await fetch(port, "GET", "/style-explorer.html")).status, 200);
@@ -421,6 +426,12 @@ test("an explorer page posts the pick back only with its token and a JSON body",
       comments: [{ id: "candidate-1", number: "01", name: "Direction a", kind: "change", note: "Header too dense", element }] });
   assert.match(saved.fingerprint, /^[0-9a-f]{24}$/);
   assert.deepEqual(picks, [saved]);
+  // Direct edits need no note, and only the known fields are kept.
+  const edited = await post(auth, JSON.stringify({ id: null, comments: [{ id: "candidate-2", note: "", element, edits: [{ ...edit, extra: 1 }], scope: "same", matches: 3 }] }));
+  assert.equal(edited.status, 200);
+  const [savedEdit] = JSON.parse(fs.readFileSync(path.join(folder, CHOICE_FILE), "utf8")).comments;
+  assert.deepEqual(savedEdit, { id: "candidate-2", number: "02", name: "Direction b", kind: "change", note: "", element, edits: [edit], scope: "same", matches: 3 });
+
   // Comments can go without a picked direction.
   const only = await post(auth, JSON.stringify({ id: null, comments: [{ id: "candidate-2", kind: "keep", note: "Keep the list", element }] }));
   assert.equal(only.status, 200);

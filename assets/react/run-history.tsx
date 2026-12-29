@@ -469,7 +469,7 @@ const css = `
   --ui-aal-danger: var(--jk-red-text, #c8360a);
   --ui-aal-danger-tint: var(--jk-pink-tint, #fde8ee);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  font-size: 13.5px; line-height: 24px; color: var(--ui-aal-text);
+  font-size: var(--jk-text-ui, 13.5px); line-height: 24px; color: var(--ui-aal-text);
   background: var(--ui-aal-bg); border: 1px solid var(--ui-aal-border);
   border-radius: var(--jk-radius-l, 12px); overflow: hidden;
 }
@@ -490,10 +490,10 @@ const css = `
   --ui-aal-danger: var(--jk-red-text, #ff6c47);
   --ui-aal-danger-tint: var(--jk-pink-tint, #3b2c30);
 }
-.ui-aal__head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--ui-aal-line); }
-.ui-aal__title { font-size: 15px; font-weight: 700; color: var(--ui-aal-ink); }
-.ui-aal__subtitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; color: var(--ui-aal-muted); }
-.ui-aal__count { flex: none; margin-left: auto; font-size: 12.5px; color: var(--ui-aal-muted); font-variant-numeric: tabular-nums; }
+.ui-aal__head { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 16px; border-bottom: 1px solid var(--ui-aal-line); }
+.ui-aal__title { font-size: var(--jk-text-body, 15px); font-weight: 600; color: var(--ui-aal-ink); }
+.ui-aal__subtitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--jk-text-ui, 13.5px); color: var(--ui-aal-muted); }
+.ui-aal__count { flex: none; margin-left: auto; font-size: var(--jk-text-small, 12.5px); color: var(--ui-aal-muted); font-variant-numeric: tabular-nums; }
 /* Buttons repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-aal .ui-aal__replay {
   flex: none; align-self: center; display: grid; place-items: center; width: 28px; height: 28px; margin: 0 -4px 0 0; padding: 0;
@@ -512,11 +512,11 @@ const css = `
 .ui-aal__entry[data-heading]:first-child { --y: 46px; }
 .ui-aal__entry[data-merge]:not([data-heading]) { --y: 26px; padding-top: 14px; }
 .ui-aal__entry[data-fork] { padding-bottom: 12px; }
-.ui-aal__group { height: 24px; margin: 12px 0 4px; font-size: 12.5px; font-weight: 500; color: var(--ui-aal-muted); }
+.ui-aal__group { height: 24px; margin: 12px 0 4px; font-size: var(--jk-text-small, 12.5px); font-weight: 500; color: var(--ui-aal-muted); }
 .ui-aal__entry:first-child .ui-aal__group { margin-top: 0; }
 .ui-aal__rail { position: absolute; inset: 0 auto 0 0; }
-.ui-aal__seg { position: absolute; width: 1.5px; margin-left: -0.75px; background: var(--ui-aal-rail); opacity: .75; }
-.ui-aal__curve { position: absolute; overflow: visible; fill: none; stroke: var(--ui-aal-rail); stroke-width: 1.5; opacity: .75; }
+.ui-aal__seg { position: absolute; width: 1.5px; margin-left: -0.75px; background: var(--ui-aal-border); }
+.ui-aal__curve { position: absolute; overflow: visible; fill: none; stroke: var(--ui-aal-border); stroke-width: 1.5; }
 .ui-aal__dot {
   position: absolute; top: var(--y); width: 6px; height: 6px; margin: -3px 0 0 -3px;
   border-radius: 50%; background: var(--ui-aal-rail); box-shadow: 0 0 0 2.5px var(--ui-aal-bg);
@@ -530,37 +530,36 @@ const css = `
 .ui-aal__mark, .ui-aal__person { display: inline-block; margin: 0 7px 0 1px; vertical-align: -2px; }
 .ui-aal__person {
   width: 17px; height: 17px; margin: 0 6px 0 0; border-radius: 50%; background: var(--ui-aal-text);
-  color: var(--ui-aal-bg); font-size: 11.5px; font-weight: 600; line-height: 17px; text-align: center; vertical-align: 1px;
+  color: var(--ui-aal-bg); font-size: var(--jk-text-caption, 11px); font-weight: 600; line-height: 17px; text-align: center; vertical-align: 1px;
 }
 .ui-aal__who { font-weight: 600; color: var(--ui-aal-ink); }
 .ui-aal__chip, .ui-aal__badge {
   display: inline-flex; align-items: center; gap: 5px; max-width: 100%; height: 22px; padding: 0 8px;
   border-radius: var(--jk-radius-xs, 6px); background: var(--ui-aal-fill); color: var(--ui-aal-ink); text-decoration: none; vertical-align: middle; position: relative; top: -1px;
 }
-.ui-aal__chip { margin-block: 1px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace; font-size: 12.5px; }
+.ui-aal__chip { margin-block: 1px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace; font-size: var(--jk-text-small, 12.5px); }
 .ui-aal__chip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-aal__chip-icon { flex: none; display: grid; place-items: center; }
 .ui-aal__chip-icon svg { width: 13px; height: 13px; }
 a.ui-aal__chip:hover { background: var(--ui-aal-fill-hover); }
 a.ui-aal__chip:focus-visible, .ui-aal .ui-aal__ask button:focus-visible { outline: 2px solid var(--ui-aal-focus); outline-offset: 1px; }
 .ui-aal__after { font-variant-numeric: tabular-nums; }
-.ui-aal__badge { font-size: 12.5px; font-weight: 550; }
+.ui-aal__badge { font-size: var(--jk-text-small, 12.5px); font-weight: 500; }
 [data-state="failed"] .ui-aal__badge { color: var(--ui-aal-danger); background: var(--ui-aal-danger-tint); }
 .ui-aal__badge[data-answer="approved"] { color: var(--ui-aal-ok); background: var(--ui-aal-ok-tint); }
 .ui-aal__quote {
-  width: fit-content; margin: 6px 0 2px; padding: 7px 12px;
+  width: fit-content; margin: 4px 0; padding: 0 12px;
   border-left: 2px solid var(--ui-aal-border);
-  border-radius: 0 var(--jk-radius-s, 8px) var(--jk-radius-s, 8px) 0;
-  background: var(--ui-aal-fill); color: var(--ui-aal-ink); font-size: 13px; line-height: 19px;
+  color: var(--ui-aal-ink); font-size: var(--jk-text-ui, 13.5px); line-height: 20px;
 }
 .ui-aal__mention { color: var(--ui-aal-accent); }
 .ui-aal__ask { display: flex; gap: 8px; margin: 8px 0 2px; }
-.ui-aal .ui-aal__ask button { min-height: 28px; padding: 0 12px; border-radius: var(--jk-radius-s, 8px); font: inherit; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; }
+.ui-aal .ui-aal__ask button { min-height: 28px; padding: 0 12px; border-radius: var(--jk-radius-s, 8px); font: inherit; font-size: var(--jk-text-ui, 13.5px); font-weight: 600; line-height: 1; cursor: pointer; }
 .ui-aal .ui-aal__approve { border: 1px solid transparent; background: var(--ui-aal-primary); color: var(--ui-aal-on-primary); }
 .ui-aal .ui-aal__approve:hover { background: var(--ui-aal-primary-hover); }
 .ui-aal .ui-aal__notnow { border: 1px solid var(--ui-aal-border); background: var(--ui-aal-bg); color: var(--ui-aal-ink); }
 .ui-aal .ui-aal__notnow:hover { background: var(--ui-aal-fill); }
-.ui-aal__time { flex: none; font-size: 12.5px; color: var(--ui-aal-muted); font-variant-numeric: tabular-nums; }
+.ui-aal__time { flex: none; font-size: var(--jk-text-small, 12.5px); color: var(--ui-aal-muted); font-variant-numeric: tabular-nums; }
 [data-replay] .ui-aal__seg { transform-origin: top; animation: ui-aal-grow both; }
 [data-replay] .ui-aal__curve path { stroke-dasharray: 1; animation: ui-aal-trace both; }
 [data-replay] .ui-aal__dot { transition: background-color 300ms; animation: ui-aal-pop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--ui-aal-wait, 0ms) both; }

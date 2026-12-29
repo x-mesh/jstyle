@@ -614,7 +614,7 @@ const css = `
   min-width: 0;
   color: var(--ui-tcl-ink);
   font-family: var(--jk-font, "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
-  font-size: 13px;
+  font-size: var(--jk-text-ui, 13.5px);
   line-height: 20px;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -643,10 +643,10 @@ const css = `
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  min-height: 44px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 12px;
   border-radius: var(--jk-radius-l, 12px);
   cursor: pointer;
   transition: background-color 160ms ease, border-radius 0ms linear 380ms;
@@ -696,7 +696,7 @@ const css = `
   overflow: hidden;
   color: var(--ui-tcl-strong);
   font-family: var(--ui-tcl-mono);
-  font-size: 12px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 500;
   letter-spacing: 0;
   text-overflow: ellipsis;
@@ -717,7 +717,7 @@ const css = `
   gap: 6px;
   flex: none;
   color: var(--ui-tcl-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-small, 12.5px);
   line-height: 16px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -764,9 +764,9 @@ const css = `
 .ui-tcl__clip { min-height: 0; overflow: hidden; }
 .ui-tcl__sections {
   display: grid;
-  gap: 14px;
-  padding: 12px 14px 14px;
-  border-top: 0.5px solid var(--ui-tcl-line);
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px solid var(--ui-tcl-line);
 }
 
 .ui-tcl__section { display: grid; gap: 6px; min-width: 0; }
@@ -780,13 +780,11 @@ const css = `
 /* Tiny uppercase labels: "ARGUMENTS", "RESULT" */
 .ui-tcl__label {
   color: var(--ui-tcl-muted);
-  font-size: 11px;
+  font-size: var(--jk-text-small, 12.5px);
   line-height: 16px;
   font-weight: 500;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
 }
-.ui-tcl__pending { margin: 0; color: var(--ui-tcl-muted); font-size: 12px; line-height: 16px; }
+.ui-tcl__pending { margin: 0; color: var(--ui-tcl-muted); font-size: var(--jk-text-small, 12.5px); line-height: 16px; }
 
 /* Copy: a small white icon button with the card's hairline */
 .ui-tcl .ui-tcl__copy {
@@ -796,9 +794,8 @@ const css = `
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: var(--jk-radius-xs, 6px);
-  background: var(--ui-tcl-card);
-  box-shadow: var(--ui-tcl-shadow);
+  border-radius: var(--jk-radius-s, 8px);
+  background: none;
   color: var(--ui-tcl-icon);
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease;
@@ -828,10 +825,9 @@ const css = `
   overflow: hidden;
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-tcl-code);
-  box-shadow: inset 0 0 0 0.5px var(--ui-tcl-line);
   color: var(--ui-tcl-muted);
   font-family: var(--ui-tcl-mono);
-  font-size: 12px;
+  font-size: var(--jk-text-small, 12.5px);
   line-height: 20px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -866,7 +862,7 @@ const css = `
   margin-left: -4px;
   border-radius: var(--jk-radius-xs, 6px);
   color: var(--ui-tcl-text);
-  font-size: 12px;
+  font-size: var(--jk-text-small, 12.5px);
   line-height: 16px;
   font-weight: 500;
   cursor: pointer;
@@ -882,7 +878,6 @@ const css = `
   padding: 8px 8px 8px 12px;
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-tcl-red-bg);
-  box-shadow: inset 0 0 0 0.5px var(--ui-tcl-red-line);
 }
 .ui-tcl__error > .ui-tcl__err { flex: none; align-self: flex-start; width: 16px; height: 16px; margin-top: 6px; }
 .ui-tcl__error-text {
@@ -894,7 +889,7 @@ const css = `
   overflow-y: auto;
   white-space: pre-line;
   color: var(--ui-tcl-red);
-  font-size: 13px;
+  font-size: var(--jk-text-ui, 13.5px);
   line-height: 20px;
   overflow-wrap: anywhere;
 }
@@ -906,12 +901,12 @@ const css = `
   gap: 6px;
   flex: none;
   height: 28px;
-  padding: 0 10px 0 6px;
-  border-radius: var(--jk-radius-xs, 6px);
+  padding: 0 10px 0 8px;
+  border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-tcl-card);
   box-shadow: var(--ui-tcl-shadow);
   color: var(--ui-tcl-strong);
-  font-size: 13px;
+  font-size: var(--jk-text-ui, 13.5px);
   line-height: 20px;
   font-weight: 500;
   cursor: pointer;

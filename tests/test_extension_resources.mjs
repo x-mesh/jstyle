@@ -108,6 +108,8 @@ const linked = (doc) => [...fs.readFileSync(path.join(ROOT, doc), "utf8").matchA
   .filter(([, target]) => !target.includes("://"))
   .map(([, target]) => path.resolve(ROOT, path.dirname(doc), target.split("#")[0]));
 
+const sectionNames = (doc) => [...fs.readFileSync(path.join(ROOT, doc), "utf8").replace(/^```[\s\S]*?^```$/gm, "").matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+
 test("a full redesign studies the past and records the decision", () => {
   const redesign = "references/extended/redesign.md";
   for (const [doc, targets] of [
@@ -123,6 +125,9 @@ test("a full redesign studies the past and records the decision", () => {
   const template = system.match(/^```markdown\n([\s\S]*?)^```$/m)[1];
   const headings = [...template.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   assert.deepEqual(["결정 기록", "기준 시스템"].filter((name) => !headings.includes(name)), []);
+  assert.deepEqual(sectionNames(redesign), ["과거 찾기", "바꾼 이유와 요소 나누기", "세 안 비교", "결정 기록"]);
+  const text = fs.readFileSync(path.join(ROOT, redesign), "utf8");
+  for (const marker of ["- 지킬 것:", "- 되살릴 것:", "- 버릴 것:", "- 새로 풀 것:", "이유 모름", '"baseline": true']) assert.ok(text.includes(marker), marker);
 });
 
 test("a new product finishes the front before the backend", () => {
@@ -134,6 +139,9 @@ test("a new product finishes the front before the backend", () => {
   const template = fs.readFileSync(path.join(ROOT, system), "utf8").match(/^```markdown\n([\s\S]*?)^```$/m)[1];
   assert.ok(!/^## .*화면 계약/m.test(template));
   assert.ok(fs.readFileSync(path.join(ROOT, front), "utf8").includes("screen-contract.md"));
+  assert.deepEqual(sectionNames(front), ["그리기 전에", "화면 완성", "승인", "화면 계약", "백엔드를 붙인 뒤"]);
+  const contract = fs.readFileSync(path.join(ROOT, front), "utf8").match(/^```markdown\n([\s\S]*?)^```$/m)[1];
+  for (const field of ["데이터", "빈 값", "권한", "동작", "실패", "백엔드가 정할 것"]) assert.ok(contract.includes(`- ${field}:`), field);
 });
 
 test("screen layouts pair a good layout with a common failure", () => {

@@ -83,7 +83,7 @@ const passCost = (n: number) => `$${n.toFixed(2)}`;
 const PALETTE = ["#3b82f6", "#a855f7", "#f97316", "#22b573", "#ec4899", "#06b6d4"];
 const SPEEDS = [1, 1.5, 2, 4];
 const LOG_ROWS = 5;
-const ROW = 32;
+const ROW = 26;
 
 /** One solid shape per member, in the order they are given. */
 const SHAPES = [
@@ -221,7 +221,7 @@ export function PassAlong({
           })}
         </div>
       </div>
-      <div ref={log} className="ui-pass__log" role="log" aria-label={words.log} style={{ height: Math.min(LOG_ROWS, steps.length) * ROW + 16 }} tabIndex={0}>
+      <div ref={log} className="ui-pass__log" role="log" aria-label={words.log} style={{ height: Math.min(LOG_ROWS, steps.length) * ROW + 12 }} tabIndex={0}>
         {visible.map((e, i) => {
           const by = indexOf(e.next ?? e.by);
           return (
@@ -272,7 +272,7 @@ const css = `
   --ui-pass-green: var(--jk-green-text, #15803d);
   --ui-pass-red: var(--jk-red-text, #dc2626);
   width: 100%; max-width: 400px; overflow: hidden; border: 1px solid var(--ui-pass-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-pass-surface);
-  color: var(--ui-pass-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: 13px; line-height: 20px;
+  color: var(--ui-pass-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: var(--jk-text-small, 12.5px); line-height: 20px;
 }
 :where(.dark, [data-theme="dark"], [data-jk-scheme="dark"]) .ui-pass {
   --ui-pass-surface: var(--jk-surface, #1b1b1e);
@@ -286,12 +286,12 @@ const css = `
 }
 .ui-pass *, .ui-pass *::before, .ui-pass *::after { box-sizing: border-box; }
 .ui-pass b { font-weight: 500; }
-.ui-pass__bar { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px 0; }
+.ui-pass__bar { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px 0; }
 .ui-pass__heading { flex: 1; min-width: 0; }
 .ui-pass__title { font-weight: 500; }
-.ui-pass__task, .ui-pass__meta, .ui-pass__role, .ui-pass__steptime, .ui-pass__stepcost { color: var(--ui-pass-muted); font-size: 12px; }
+.ui-pass__task, .ui-pass__meta, .ui-pass__role, .ui-pass__steptime, .ui-pass__stepcost { color: var(--ui-pass-muted); font-size: var(--jk-text-caption, 11px); }
 .ui-pass__meta, .ui-pass__steptime, .ui-pass__stepcost { flex: none; font-variant-numeric: tabular-nums; }
-.ui-pass__relay { padding: 28px 8px 26px; overflow-x: auto; border-bottom: 1px solid var(--ui-pass-border); }
+.ui-pass__relay { padding: 18px 8px 16px; overflow-x: auto; border-bottom: 1px solid var(--ui-pass-border); }
 .ui-pass__members { display: grid; }
 .ui-pass__tile { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0 4px; }
 .ui-pass__tilebox { position: relative; display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 9px; border: 1px solid var(--ui-pass-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-pass-surface); box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-pass-ink) 6%, transparent); transition: border-color 300ms; }
@@ -300,7 +300,7 @@ const css = `
 .ui-pass__mark { display: block; width: 16px; height: 16px; fill: var(--tone); transition: fill 400ms; }
 .ui-pass__mark[data-live] { animation: ui-pass-breathe 1.8s ease-in-out infinite; }
 .ui-pass__tile:not([data-reached]), .ui-pass__steptile[data-quiet] { --tone: color-mix(in srgb, var(--ui-pass-muted) 48%, var(--ui-pass-surface)) !important; }
-.ui-pass__name, .ui-pass__role { max-width: 100%; font-size: 12px; line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-pass__name, .ui-pass__role { max-width: 100%; font-size: var(--jk-text-caption, 11px); line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-pass__name { color: var(--ui-pass-muted); font-weight: 500; transition: color 300ms; }
 [data-reached] > .ui-pass__name { color: var(--ui-pass-ink); }
 [data-held] > .ui-pass__name { background: linear-gradient(90deg, var(--ui-pass-ink) 40%, color-mix(in srgb, var(--ui-pass-ink) 30%, var(--ui-pass-surface)) 50%, var(--ui-pass-ink) 60%) 100% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ui-pass-shine 1.9s linear infinite; }
@@ -310,10 +310,10 @@ const css = `
 .ui-pass__link[data-filled]::before { transform: scaleX(1); }
 .ui-pass__link i { position: absolute; top: 0; bottom: 0; left: -60%; width: 60%; opacity: 0; background: linear-gradient(90deg, transparent, var(--ui-pass-line) 80%, transparent); animation: ui-pass-pass 750ms ease-in-out; }
 .ui-pass__link[data-back] i { animation-direction: reverse; background: linear-gradient(270deg, transparent, var(--ui-pass-line) 80%, transparent); }
-.ui-pass__log { padding: 8px 16px; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: none; outline: none; }
+.ui-pass__log { padding: 6px 12px; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: none; outline: none; }
 .ui-pass__log:focus-visible { box-shadow: inset 0 0 0 2px var(--ui-pass-blue); }
 .ui-pass__log::-webkit-scrollbar { display: none; }
-.ui-pass__step { display: flex; align-items: center; gap: 10px; height: 32px; animation: ui-pass-in 340ms ease-out backwards; }
+.ui-pass__step { display: flex; align-items: center; gap: 8px; height: 26px; animation: ui-pass-in 340ms ease-out backwards; }
 .ui-pass__steptile { flex: none; display: grid; place-items: center; width: 20px; height: 20px; overflow: hidden; border: 1px solid var(--ui-pass-border); border-radius: var(--jk-radius-xs, 6px); background: var(--ui-pass-surface); }
 .ui-pass__steptile > svg { width: 12px; height: 12px; }
 .ui-pass__steptile .ui-pass__mark { width: 10px; height: 10px; }
@@ -322,15 +322,15 @@ const css = `
 .ui-pass__steptext [data-soft] { color: var(--ui-pass-muted); }
 .ui-pass__arrow { display: inline-grid; width: 14px; height: 14px; margin: 0 6px; color: color-mix(in srgb, var(--ui-pass-muted) 70%, var(--ui-pass-surface)); vertical-align: -2.5px; }
 .ui-pass__stepcost { opacity: 0.75; }
-.ui-pass__pill { display: inline-block; padding: 0 6px; border-radius: var(--jk-radius-xs, 6px); background: color-mix(in srgb, var(--ui-pass-green) 13%, var(--ui-pass-surface)); color: var(--ui-pass-green); font-size: 11px; line-height: 18px; }
+.ui-pass__pill { display: inline-block; padding: 0 6px; border-radius: var(--jk-radius-xs, 6px); background: color-mix(in srgb, var(--ui-pass-green) 13%, var(--ui-pass-surface)); color: var(--ui-pass-green); font-size: var(--jk-text-caption, 11px); line-height: 18px; }
 .ui-pass__pill[data-end="failed"] { background: color-mix(in srgb, var(--ui-pass-red) 11%, var(--ui-pass-surface)); color: var(--ui-pass-red); }
-.ui-pass__footer { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 7px 8px 7px 16px; border-top: 1px solid var(--ui-pass-border); }
+.ui-pass__footer { display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 5px 7px 5px 12px; border-top: 1px solid var(--ui-pass-border); }
 .ui-pass__state { flex: 1; min-width: 0; overflow: hidden; color: color-mix(in srgb, var(--ui-pass-ink) 76%, var(--ui-pass-surface)); text-overflow: ellipsis; white-space: nowrap; animation: ui-pass-in 300ms ease-out backwards; }
 .ui-pass__state b { color: var(--ui-pass-ink); }
 .ui-pass__statemark { display: inline-block; margin: -2px 9px 0 0; vertical-align: middle; }
 .ui-pass__statemark .ui-pass__mark { width: 12px; height: 12px; }
-.ui-pass .ui-pass__btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; margin: 0; padding: 0 10px; border: 1px solid var(--ui-pass-border); border-radius: var(--jk-radius-s, 8px); background: var(--ui-pass-surface); color: var(--ui-pass-ink); font: inherit; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
-.ui-pass .ui-pass__btn--bare { min-width: 28px; padding: 0 6px; border-color: transparent; color: var(--ui-pass-muted); font-weight: 400; }
+.ui-pass .ui-pass__btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 24px; margin: 0; padding: 0 10px; border: 1px solid var(--ui-pass-border); border-radius: var(--jk-radius-s, 8px); background: var(--ui-pass-surface); color: var(--ui-pass-ink); font: inherit; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
+.ui-pass .ui-pass__btn--bare { min-width: 24px; padding: 0 5px; border-color: transparent; color: var(--ui-pass-muted); font-weight: 400; }
 .ui-pass .ui-pass__btn:hover { background: color-mix(in srgb, var(--ui-pass-ink) 5%, var(--ui-pass-surface)); }
 .ui-pass .ui-pass__btn:focus-visible { outline: 2px solid var(--ui-pass-blue); outline-offset: 1px; }
 .ui-pass .ui-pass__btn svg { width: 15px; height: 15px; }

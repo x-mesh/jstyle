@@ -38,7 +38,7 @@ function pvFormat(ms: number): string {
 
 const PV_CSS = `
 .ui-pv, .ui-pv * { box-sizing: border-box; }
-:where(.ui-pv :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-pv :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-pv {
   width: 100%;
@@ -65,19 +65,19 @@ const PV_CSS = `
 }
 .ui-pv {
   --ui-pv-label: 150px; --ui-pv-end: 40px;
-  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-pv-ink); font-size: 13px;
+  font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-pv-ink); font-size: var(--jk-text-small, 12.5px);
 }
 .ui-pv__root {
   border: 1px solid var(--ui-pv-border); border-radius: var(--jk-radius-l, 12px);
-  background: var(--ui-pv-surface); padding: 14px 16px 10px;
+  background: var(--ui-pv-surface); padding: 10px 12px 7px;
 }
-.ui-pv__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 12px; min-width: 0; }
-.ui-pv__title { font-size: 15px; font-weight: 700; flex: none; }
-.ui-pv__task { font-size: 12.5px; color: var(--ui-pv-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-pv__sum { margin-left: auto; flex: none; font-size: 12px; color: var(--ui-pv-muted); font-variant-numeric: tabular-nums; }
-.ui-pv__body { display: flex; flex-direction: column; gap: 6px; }
-.ui-pv__row { display: flex; align-items: center; gap: 10px; min-height: 26px; }
-.ui-pv__label { width: var(--ui-pv-label); flex: none; display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; min-width: 0; }
+.ui-pv__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-bottom: 12px; min-width: 0; }
+.ui-pv__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; flex: none; }
+.ui-pv__task { font-size: var(--jk-text-caption, 11px); color: var(--ui-pv-muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-pv__sum { margin-left: auto; flex: none; font-size: var(--jk-text-caption, 11px); color: var(--ui-pv-muted); font-variant-numeric: tabular-nums; }
+.ui-pv__body { display: flex; flex-direction: column; gap: 5px; }
+.ui-pv__row { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.ui-pv__label { width: var(--ui-pv-label); flex: none; display: flex; align-items: center; gap: 5px; font-size: var(--jk-text-small, 12.5px); font-weight: 600; min-width: 0; }
 .ui-pv__licon { display: inline-flex; color: var(--ui-pv-muted); flex: none; }
 .ui-pv__ltitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-pv__track { position: relative; flex: 1; height: 22px; margin-right: var(--ui-pv-end); }
@@ -94,10 +94,10 @@ const PV_CSS = `
 @keyframes pv-shimmer { to { background-position: -220% 0; } }
 @media (max-width: 520px) { .ui-pv { --ui-pv-label: 104px; } }
 @media (prefers-reduced-motion: reduce) { .ui-pv__bar--run { animation: none; } }
-.ui-pv__num { position: absolute; z-index: 1; top: 0; padding: 0 4px; line-height: 22px; font-size: 11.5px; background: var(--ui-pv-surface); color: var(--ui-pv-muted); white-space: nowrap; }
+.ui-pv__num { position: absolute; z-index: 1; top: 0; padding: 0 4px; line-height: 19px; font-size: var(--jk-text-caption, 11px); background: var(--ui-pv-surface); color: var(--ui-pv-muted); white-space: nowrap; }
 .ui-pv__finalline { position: absolute; top: -1px; bottom: 20px; border-left: 1.5px dashed color-mix(in srgb, var(--ui-pv-amber) 65%, transparent); }
 .ui-pv__axis { position: relative; height: 20px; margin: 0 var(--ui-pv-end) 0 calc(var(--ui-pv-label) + 10px); border-top: 1px solid var(--ui-pv-border); }
-.ui-pv__tick { position: absolute; top: 4px; font-size: 11px; color: var(--ui-pv-muted); transform: translateX(-50%); white-space: nowrap; }
+.ui-pv__tick { position: absolute; top: 4px; font-size: var(--jk-text-caption, 11px); color: var(--ui-pv-muted); transform: translateX(-50%); white-space: nowrap; }
 .ui-pv__tick::before { content: ""; position: absolute; top: -5px; left: 50%; height: 4px; border-left: 1px solid var(--ui-pv-border); }
 `;
 

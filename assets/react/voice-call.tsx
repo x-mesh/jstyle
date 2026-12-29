@@ -145,7 +145,7 @@ function vsP50(values: number[]): number | null {
 
 const VS_CSS = `
 .ui-vs, .ui-vs * { box-sizing: border-box; }
-:where(.ui-vs :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-vs :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-vs {
   width: 100%;
@@ -189,19 +189,19 @@ const VS_CSS = `
 .ui-vs__head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 6px;
+  padding: 7px 10px;
   border-bottom: 1px solid var(--ui-vs-border);
 }
 .ui-vs__av {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   background: color-mix(in srgb, var(--ui-vs-muted) 14%, transparent);
   color: var(--ui-vs-muted);
@@ -230,23 +230,23 @@ const VS_CSS = `
   margin-right: auto;
 }
 .ui-vs__title {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .ui-vs__sub {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-vs-muted);
 }
 .ui-vs__badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
+  gap: 4px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
-  padding: 3px 8px;
+  padding: 3px 7px;
   border-radius: var(--jk-radius-pill, 999px);
   flex-shrink: 0;
 }
@@ -260,9 +260,9 @@ const VS_CSS = `
   border: 1px solid var(--ui-vs-border);
   background: transparent;
   color: var(--ui-vs-muted);
-  border-radius: var(--jk-radius-s, 8px);
-  width: 28px;
-  height: 28px;
+  border-radius: var(--jk-radius-xs, 6px);
+  width: 24px;
+  height: 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -279,29 +279,29 @@ const VS_CSS = `
   border-radius: var(--jk-radius, 10px);
   background: var(--ui-vs-surface);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
-  padding: 5px;
+  padding: 4px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 .ui-vs__msec {
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ui-vs-muted);
-  padding: 5px 8px 2px;
+  padding: 4px 7px 2px;
 }
 .ui-vs .ui-vs__mitem {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   width: 100%;
   border: 0;
   background: transparent;
   color: var(--ui-vs-ink);
-  font-size: 12px;
-  padding: 6px 8px;
+  font-size: var(--jk-text-caption, 11px);
+  padding: 4px 7px;
   border-radius: var(--jk-radius-xs, 6px);
   cursor: pointer;
   text-align: left;
@@ -309,14 +309,14 @@ const VS_CSS = `
 .ui-vs .ui-vs__mitem:hover { background: color-mix(in srgb, var(--ui-vs-muted) 10%, transparent); }
 .ui-vs__mcheck { margin-left: auto; color: var(--ui-vs-focus); display: inline-flex; }
 .ui-vs__transcript {
-  padding: 10px 14px;
+  padding: 7px 12px;
   border-bottom: 1px solid var(--ui-vs-border);
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
 .ui-vs__twho {
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -324,7 +324,7 @@ const VS_CSS = `
 }
 .ui-vs__ttext {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--jk-text-small, 12.5px);
   line-height: 1.5;
 }
 .ui-vs__cursor {
@@ -339,16 +339,16 @@ const VS_CSS = `
 .ui-vs__lanes {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px 14px;
+  gap: 6px;
+  padding: 8px 12px;
 }
 .ui-vs__lane {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .ui-vs__lname {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   width: 68px;
   flex-shrink: 0;
@@ -363,7 +363,7 @@ const VS_CSS = `
   align-items: center;
   gap: 2px;
   flex: 1;
-  height: 26px;
+  height: 24px;
   min-width: 0;
 }
 .ui-vs__bar {
@@ -377,43 +377,43 @@ const VS_CSS = `
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 18px;
-  padding: 10px 14px;
+  gap: 5px 14px;
+  padding: 7px 12px;
   border-top: 1px solid var(--ui-vs-border);
 }
 .ui-vs__big {
   display: flex;
   align-items: baseline;
-  gap: 5px;
+  gap: 4px;
 }
 .ui-vs__bignum {
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
 .ui-vs__bigunit, .ui-vs__budget { white-space: nowrap; }
-.ui-vs__bigunit { font-size: 11.5px; color: var(--ui-vs-muted); }
+.ui-vs__bigunit { font-size: var(--jk-text-caption, 11px); color: var(--ui-vs-muted); }
 .ui-vs__statlabel {
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-vs-muted);
 }
 .ui-vs__budget {
   margin-left: auto;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
-  padding: 3px 8px;
+  padding: 3px 7px;
   border-radius: var(--jk-radius-pill, 999px);
 }
 .ui-vs__foot {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
+  gap: 6px;
+  padding: 6px 10px;
   border-top: 1px solid var(--ui-vs-border);
 }
 .ui-vs__time {
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   margin-right: auto;
@@ -422,13 +422,13 @@ const VS_CSS = `
   border: 1px solid var(--ui-vs-border);
   background: transparent;
   color: var(--ui-vs-ink);
-  border-radius: var(--jk-radius-s, 8px);
-  height: 28px;
-  padding: 0 10px;
+  border-radius: var(--jk-radius-xs, 6px);
+  height: 24px;
+  padding: 0 8px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12px;
+  gap: 4px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 550;
   cursor: pointer;
 }

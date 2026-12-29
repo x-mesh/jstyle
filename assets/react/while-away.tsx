@@ -95,7 +95,7 @@ function fmtClock(since: Date | number | string): string {
 
 const AWS_CSS = `
 .ui-aws, .ui-aws * { box-sizing: border-box; }
-:where(.ui-aws :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-aws :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-aws {
   width: 100%;
@@ -129,24 +129,24 @@ const AWS_CSS = `
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
   max-width: 460px;
 }
-.ui-aws__divider { display: flex; align-items: center; gap: 10px; padding: 6px 2px; }
+.ui-aws__divider { display: flex; align-items: center; gap: 8px; padding: 4px 2px; }
 .ui-aws__dividerline { flex: 1; height: 1px; background: var(--ui-aws-border); }
-.ui-aws .ui-aws__divlabel { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; font: inherit; font-size: 12px; font-weight: 700; color: var(--ui-aws-muted); cursor: pointer; padding: 3px 6px; border-radius: var(--jk-radius-xs, 6px); }
+.ui-aws .ui-aws__divlabel { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; font: inherit; font-size: var(--jk-text-caption, 11px); font-weight: 700; color: var(--ui-aws-muted); cursor: pointer; padding: 3px 6px; border-radius: var(--jk-radius-xs, 6px); }
 .ui-aws .ui-aws__divlabel:hover { background: var(--ui-aws-soft); color: var(--ui-aws-ink); }
 .ui-aws__divlabel svg { width: 11px; height: 11px; }
-.ui-aws__card { border: 1px solid var(--ui-aws-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-aws-surface); padding: 14px 14px 10px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
-.ui-aws__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.ui-aws__title { font-size: 15px; font-weight: 700; }
-.ui-aws__time { margin-top: 2px; font-size: 12px; color: var(--ui-aws-muted); }
-.ui-aws__headright { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
-.ui-aws__chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: var(--jk-radius-pill, 999px); border: 1px solid var(--ui-aws-border); color: var(--ui-aws-muted); }
+.ui-aws__card { border: 1px solid var(--ui-aws-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-aws-surface); padding: 10px 12px 7px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
+.ui-aws__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ui-aws__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
+.ui-aws__time { margin-top: 2px; font-size: var(--jk-text-caption, 11px); color: var(--ui-aws-muted); }
+.ui-aws__headright { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.ui-aws__chip { display: inline-flex; align-items: center; gap: 4px; font-size: var(--jk-text-caption, 11px); font-weight: 700; padding: 2px 6px; border-radius: var(--jk-radius-pill, 999px); border: 1px solid var(--ui-aws-border); color: var(--ui-aws-muted); }
 .ui-aws__chip--needs-you { color: var(--ui-aws-amber); border-color: transparent; background: var(--ui-aws-amber-tint); }
 .ui-aws__chip--failed { color: var(--ui-aws-red); border-color: transparent; background: var(--ui-aws-red-tint); }
 .ui-aws__chip--done { color: var(--ui-aws-green); border-color: transparent; background: var(--ui-aws-green-tint); }
-.ui-aws .ui-aws__gotit { border: 1px solid var(--ui-aws-border); background: var(--ui-aws-soft); color: var(--ui-aws-muted); font: inherit; font-size: 12.5px; font-weight: 600; min-height: 28px; padding: 0 10px; border-radius: var(--jk-radius-s, 8px); cursor: pointer; }
+.ui-aws .ui-aws__gotit { border: 1px solid var(--ui-aws-border); background: var(--ui-aws-soft); color: var(--ui-aws-muted); font: inherit; font-size: var(--jk-text-caption, 11px); font-weight: 600; min-height: 24px; padding: 0 8px; border-radius: var(--jk-radius-xs, 6px); cursor: pointer; }
 .ui-aws .ui-aws__gotit:hover { color: var(--ui-aws-ink); }
 .ui-aws__rows { margin-top: 10px; display: grid; gap: 2px; }
-.ui-aws__row { display: flex; align-items: flex-start; gap: 9px; padding: 8px 9px; border-radius: var(--jk-radius, 10px); }
+.ui-aws__row { display: flex; align-items: flex-start; gap: 7px; padding: 6px 8px; border-radius: var(--jk-radius, 10px); }
 .ui-aws__row:hover { background: var(--ui-aws-soft); }
 .ui-aws__ricon { width: 24px; height: 24px; border-radius: var(--jk-radius-xs, 6px); display: grid; place-items: center; flex: none; margin-top: 1px; }
 .ui-aws__ricon svg { width: 13px; height: 13px; }
@@ -154,15 +154,15 @@ const AWS_CSS = `
 .ui-aws__ricon--failed { color: var(--ui-aws-red); background: var(--ui-aws-red-tint); }
 .ui-aws__ricon--done { color: var(--ui-aws-green); background: var(--ui-aws-green-tint); }
 .ui-aws__rinfo { flex: 1; min-width: 0; }
-.ui-aws__rtitle { font-size: 13.5px; font-weight: 600; }
-.ui-aws__rdetail { font-size: 12px; color: var(--ui-aws-muted); margin-top: 1px; line-height: 1.4; }
-.ui-aws .ui-aws__ract { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--ui-aws-border); background: var(--ui-aws-surface); font: inherit; font-size: 12.5px; font-weight: 600; min-height: 28px; padding: 0 10px; border-radius: var(--jk-radius-s, 8px); cursor: pointer; flex: none; margin-top: 1px; }
+.ui-aws__rtitle { font-size: var(--jk-text-small, 12.5px); font-weight: 600; }
+.ui-aws__rdetail { font-size: var(--jk-text-caption, 11px); color: var(--ui-aws-muted); margin-top: 1px; line-height: 1.4; }
+.ui-aws .ui-aws__ract { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--ui-aws-border); background: var(--ui-aws-surface); font: inherit; font-size: var(--jk-text-caption, 11px); font-weight: 600; min-height: 24px; padding: 0 8px; border-radius: var(--jk-radius-xs, 6px); cursor: pointer; flex: none; margin-top: 1px; }
 .ui-aws .ui-aws__ract:hover { background: var(--ui-aws-soft); }
 .ui-aws .ui-aws__ract:disabled { opacity: 0.6; cursor: default; }
 .ui-aws__ract svg { width: 11px; height: 11px; }
 @keyframes ui-aws-spin { to { transform: rotate(360deg); } }
 .ui-aws__spin { animation: ui-aws-spin 0.8s linear infinite; }
-.ui-aws .ui-aws__more { margin-top: 6px; border: 0; background: none; font: inherit; font-size: 12px; font-weight: 700; color: var(--ui-aws-muted); cursor: pointer; padding: 4px 9px; border-radius: var(--jk-radius-xs, 6px); }
+.ui-aws .ui-aws__more { margin-top: 6px; border: 0; background: none; font: inherit; font-size: var(--jk-text-caption, 11px); font-weight: 700; color: var(--ui-aws-muted); cursor: pointer; padding: 4px 8px; border-radius: var(--jk-radius-xs, 6px); }
 .ui-aws .ui-aws__more:hover { color: var(--ui-aws-ink); background: var(--ui-aws-soft); }
 @media (prefers-reduced-motion: reduce) {
   .ui-aws * { animation: none !important; transition: none !important; }

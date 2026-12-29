@@ -123,7 +123,7 @@ const TFL_TONE_COLOR: Record<string, string> = {
 
 const TFL_CSS = `
 .ui-tfl, .ui-tfl * { box-sizing: border-box; }
-:where(.ui-tfl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-tfl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-tfl {
   width: 100%;
@@ -151,16 +151,16 @@ const TFL_CSS = `
   background: var(--ui-tfl-surface);
   color: var(--ui-tfl-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  padding: 14px 16px;
+  padding: 10px 12px;
 }
 .ui-tfl__head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 12px;
 }
 .ui-tfl__title {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
   flex: 1;
   min-width: 0;
@@ -169,7 +169,7 @@ const TFL_CSS = `
   white-space: nowrap;
 }
 .ui-tfl__tot {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tfl-muted);
 }
 .ui-tfl__scroll {
@@ -188,17 +188,17 @@ const TFL_CSS = `
 .ui-tfl__col {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
 }
 .ui-tfl .ui-tfl__card {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   border: 1px solid var(--ui-tfl-border);
   border-radius: var(--jk-radius, 10px);
   background: var(--ui-tfl-surface);
-  padding: 7px 10px;
+  padding: 5px 8px;
   width: 168px;
   position: relative;
   color: inherit;
@@ -218,8 +218,8 @@ const TFL_CSS = `
 .ui-tfl__tile {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--jk-radius-xs, 6px);
   background: color-mix(in srgb, var(--tfl-c, var(--ui-tfl-muted)) 14%, var(--ui-tfl-surface));
   color: var(--tfl-c, var(--ui-tfl-muted));
@@ -235,7 +235,7 @@ const TFL_CSS = `
 }
 .ui-tfl__name {
   display: block;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 550;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -243,14 +243,14 @@ const TFL_CSS = `
 }
 .ui-tfl__path {
   display: block;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tfl-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .ui-tfl__val {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tfl-muted);
   flex-shrink: 0;
 }
@@ -258,18 +258,18 @@ const TFL_CSS = `
   display: flex;
   gap: 4px;
   max-width: 168px;
-  padding: 4px 0 0 10px;
+  padding: 4px 0 0 8px;
   flex-wrap: wrap;
 }
 .ui-tfl__app {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tfl-muted);
   border: 1px solid var(--ui-tfl-border);
   border-radius: var(--jk-radius-pill, 999px);
-  padding: 1px 7px;
+  padding: 1px 6px;
   background: var(--ui-tfl-surface);
 }
 .ui-tfl__appdot {
@@ -312,13 +312,13 @@ const TFL_CSS = `
   background: var(--ui-tfl-surface);
   border: 1px solid var(--ui-tfl-border);
   border-radius: var(--jk-radius-s, 8px);
-  padding: 6px 9px;
-  font-size: 11.5px;
+  padding: 4px 8px;
+  font-size: var(--jk-text-caption, 11px);
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
   pointer-events: none;
   white-space: nowrap;
   display: flex;
-  gap: 6px;
+  gap: 5px;
 }
 .ui-tfl__tip span {
   color: var(--ui-tfl-muted);
@@ -326,19 +326,19 @@ const TFL_CSS = `
 .ui-tfl .ui-tfl__links {
   list-style: none;
   margin: 12px 0 0;
-  padding: 8px 0 0;
+  padding: 6px 0 0;
   border-top: 1px solid var(--ui-tfl-border);
 }
 .ui-tfl .ui-tfl__link {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   border: 0;
   padding: 4px 2px;
   background: none;
   color: var(--ui-tfl-muted);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   text-align: left;
 }
 .ui-tfl button.ui-tfl__link {

@@ -92,7 +92,7 @@ function srlSpiral(turns: number) {
 
 const SRL_CSS = `
 .ui-srl, .ui-srl * { box-sizing: border-box; }
-:where(.ui-srl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-srl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-srl {
   width: 100%;
@@ -132,12 +132,12 @@ const SRL_CSS = `
 .ui-srl__head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 14px 10px;
+  gap: 6px;
+  padding: 8px 12px 7px;
   border-bottom: 1px solid var(--ui-srl-border);
 }
 .ui-srl__title {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -146,21 +146,21 @@ const SRL_CSS = `
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
   color: var(--ui-srl-muted);
   background: color-mix(in srgb, var(--ui-srl-ink) 6%, transparent);
   border-radius: var(--jk-radius-pill, 999px);
-  padding: 3px 10px;
+  padding: 3px 8px;
 }
 .ui-srl__status {
   margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12.5px;
+  gap: 4px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
   border-radius: var(--jk-radius-pill, 999px);
-  padding: 3px 10px;
+  padding: 3px 8px;
   border: 1px solid var(--ui-srl-border);
   color: var(--ui-srl-muted);
 }
@@ -182,7 +182,7 @@ const SRL_CSS = `
   position: relative;
   display: grid;
   align-content: center;
-  padding: 16px;
+  padding: 12px 12px;
   border-right: 1px solid var(--ui-srl-border);
 }
 .ui-srl__spiral {
@@ -213,7 +213,7 @@ const SRL_CSS = `
   pointer-events: none;
 }
 .ui-srl__scorenum {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 750;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -223,12 +223,12 @@ const SRL_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 .ui-srl__scoregoal {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-srl-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -236,14 +236,14 @@ const SRL_CSS = `
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 10px 12px;
+  padding: 7px 10px;
   min-width: 0;
 }
 .ui-srl__round {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-  padding: 7px 8px;
+  gap: 7px;
+  padding: 5px 7px;
   border-radius: var(--jk-radius-s, 8px);
 }
 .ui-srl__round:hover {
@@ -269,25 +269,25 @@ const SRL_CSS = `
 .ui-srl__roundtop {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
+  gap: 5px;
+  font-size: var(--jk-text-small, 12.5px);
 }
 .ui-srl__roundname {
   font-weight: 650;
 }
 .ui-srl__roundphase {
   color: var(--ui-srl-muted);
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
 }
 .ui-srl__roundcrit {
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
   color: var(--ui-srl-muted);
 }
 .ui-srl__sr {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
+  padding: 0 0;
   margin: -1px;
   overflow: hidden;
   clip-path: inset(50%);
@@ -299,11 +299,11 @@ const SRL_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   border-radius: var(--jk-radius-pill, 999px);
-  padding: 2px 8px;
+  padding: 2px 7px;
   border: 1px solid var(--ui-srl-border);
 }
 .ui-srl__roundscore--pass {
@@ -311,7 +311,7 @@ const SRL_CSS = `
   border-color: color-mix(in srgb, var(--ui-srl-green-fill) 40%, transparent);
 }
 .ui-srl__delta {
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   color: var(--ui-srl-green);
 }
@@ -339,8 +339,8 @@ const SRL_CSS = `
 .ui-srl__skel {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 7px 8px;
+  gap: 7px;
+  padding: 5px 7px;
   border-radius: var(--jk-radius-s, 8px);
 }
 .ui-srl__skelbar {
@@ -369,10 +369,10 @@ const SRL_CSS = `
 .ui-srl__foot {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 14px;
+  gap: 5px;
+  padding: 6px 12px;
   border-top: 1px solid var(--ui-srl-border);
-  font-size: 12.5px;
+  font-size: var(--jk-text-small, 12.5px);
   color: var(--ui-srl-muted);
   font-variant-numeric: tabular-nums;
 }

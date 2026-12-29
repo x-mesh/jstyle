@@ -116,7 +116,7 @@ function ruleMatch(rule: DecisionRule, values: Record<string, string | number | 
 
 const DMN_CSS = `
 .ui-dmn, .ui-dmn * { box-sizing: border-box; }
-:where(.ui-dmn :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-dmn :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-dmn {
   --ui-dmn-surface: var(--jk-surface, #ffffff);
@@ -158,7 +158,7 @@ const DMN_CSS = `
   container-type: inline-size; width: 100%;
 }
 .ui-dmn__head {
-  display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--ui-dmn-border);
+  display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-bottom: 1px solid var(--ui-dmn-border);
 }
 .ui-dmn__agent { display: grid; grid-template-columns: repeat(4, 4px); grid-auto-rows: 4px; gap: 1px; flex: none; }
 .ui-dmn__agent span { border-radius: 1px; background: var(--ui-dmn-border); }
@@ -167,32 +167,32 @@ const DMN_CSS = `
 .ui-dmn__agent--twinkle span:nth-child(3n) { animation-delay: .15s; }
 .ui-dmn__agent--twinkle span:nth-child(3n+1) { animation-delay: .3s; }
 @keyframes ui-dmn-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-.ui-dmn__name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
-.ui-dmn__version { font-size: 11px; color: var(--ui-dmn-muted); border: 1px solid var(--ui-dmn-border); border-radius: var(--jk-radius-pill, 999px); padding: 0 7px; }
+.ui-dmn__name { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; letter-spacing: -0.01em; }
+.ui-dmn__version { font-size: var(--jk-text-caption, 11px); color: var(--ui-dmn-muted); border: 1px solid var(--ui-dmn-border); border-radius: var(--jk-radius-pill, 999px); padding: 0 6px; }
 .ui-dmn__policy {
-  margin-left: auto; font-size: 11px; font-weight: 700; border: 1px solid var(--ui-dmn-border); border-radius: var(--jk-radius-xs, 6px);
+  margin-left: auto; font-size: var(--jk-text-caption, 11px); font-weight: 700; border: 1px solid var(--ui-dmn-border); border-radius: var(--jk-radius-xs, 6px);
   width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; color: var(--ui-dmn-muted);
 }
 .ui-dmn__req {
-  display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--ui-dmn-border);
+  display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-bottom: 1px solid var(--ui-dmn-border);
 }
 .ui-dmn__face {
-  width: 26px; height: 26px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-dmn-border); flex: none; overflow: hidden;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+  width: 24px; height: 24px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-dmn-border); flex: none; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; font-size: var(--jk-text-caption, 11px); font-weight: 700;
 }
 .ui-dmn__face img { width: 100%; height: 100%; object-fit: cover; }
-.ui-dmn__req-name { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
-.ui-dmn__req-sub { font-size: 11.5px; color: var(--ui-dmn-muted); line-height: 1.3; }
-.ui-dmn__req-chips { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.ui-dmn__req-name { font-size: var(--jk-text-small, 12.5px); font-weight: 600; line-height: 1.2; }
+.ui-dmn__req-sub { font-size: var(--jk-text-caption, 11px); color: var(--ui-dmn-muted); line-height: 1.3; }
+.ui-dmn__req-chips { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 .ui-dmn__chip {
-  display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; border: 1px solid var(--ui-dmn-border);
-  border-radius: var(--jk-radius-pill, 999px); padding: 1px 8px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px; font-size: var(--jk-text-caption, 11px); border: 1px solid var(--ui-dmn-border);
+  border-radius: var(--jk-radius-pill, 999px); padding: 1px 7px; white-space: nowrap;
 }
 .ui-dmn__chip-label { color: var(--ui-dmn-muted); }
-.ui-dmn__grid { padding: 0 14px 12px; }
+.ui-dmn__grid { padding: 0 12px 8px; }
 .ui-dmn__thead, .ui-dmn__row { display: grid; align-items: center; column-gap: 0; }
 .ui-dmn__th {
-  font-size: 11.5px; font-weight: 650; color: var(--ui-dmn-muted); padding: 8px 8px 6px; overflow: hidden;
+  font-size: var(--jk-text-caption, 11px); font-weight: 650; color: var(--ui-dmn-muted); padding: 6px 7px 4px; overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap;
 }
 .ui-dmn__divider {
@@ -205,38 +205,38 @@ const DMN_CSS = `
 .ui-dmn__row:last-child { border-bottom: none; }
 .ui-dmn__row--scan { background: var(--ui-dmn-blue-soft); }
 .ui-dmn__row--hit { background: var(--ui-dmn-green-soft); }
-.ui-dmn__td { padding: 7px 8px; font-size: 12px; min-width: 0; }
+.ui-dmn__td { padding: 5px 7px; font-size: var(--jk-text-caption, 11px); min-width: 0; }
 .ui-dmn__td--cond {
-  font-family: inherit; font-size: 11.5px; color: var(--ui-dmn-muted);
+  font-family: inherit; font-size: var(--jk-text-caption, 11px); color: var(--ui-dmn-muted);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .ui-dmn__td--cond.ui-dmn__td--any { color: var(--ui-dmn-muted); }
-.ui-dmn__out { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; }
+.ui-dmn__out { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
 .ui-dmn__out-logo {
   width: 14px; height: 14px; border-radius: 5px; background: var(--ui-dmn-border); flex: none;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; font-size: var(--jk-text-caption, 11px); font-weight: 700; overflow: hidden;
 }
 .ui-dmn__badge {
-  display: inline-flex; align-items: center; border-radius: var(--jk-radius-pill, 999px); padding: 1px 8px; font-size: 12px; font-weight: 650;
+  display: inline-flex; align-items: center; border-radius: var(--jk-radius-pill, 999px); padding: 1px 7px; font-size: var(--jk-text-caption, 11px); font-weight: 650;
 }
 .ui-dmn__badge--ok { color: var(--ui-dmn-green); background: var(--ui-dmn-green-tint); }
 .ui-dmn__badge--warn { color: var(--ui-dmn-amber); background: var(--ui-dmn-amber-tint); }
 .ui-dmn__badge--bad { color: var(--ui-dmn-red); background: var(--ui-dmn-red-tint); }
 .ui-dmn__badge--info { color: var(--ui-dmn-blue); background: var(--ui-dmn-blue-tint); }
-.ui-dmn__note { font-size: 11px; color: var(--ui-dmn-muted); padding: 0 8px 7px; font-style: italic; }
+.ui-dmn__note { font-size: var(--jk-text-caption, 11px); color: var(--ui-dmn-muted); padding: 0 7px 5px; font-style: italic; }
 .ui-dmn__foot {
-  display: flex; align-items: center; gap: 6px; padding: 9px 14px; border-top: 1px solid var(--ui-dmn-border);
-  font-size: 11.5px; color: var(--ui-dmn-muted);
+  display: flex; align-items: center; gap: 5px; padding: 6px 12px; border-top: 1px solid var(--ui-dmn-border);
+  font-size: var(--jk-text-caption, 11px); color: var(--ui-dmn-muted);
 }
 .ui-dmn .ui-dmn__hist {
   border: 1px solid var(--ui-dmn-border); border-radius: var(--jk-radius-pill, 999px); background: var(--ui-dmn-surface);
-  padding: 2px 4px; cursor: default; display: inline-flex; align-items: center; gap: 5px; font: inherit; color: inherit;
+  padding: 2px 4px; cursor: default; display: inline-flex; align-items: center; gap: 4px; font: inherit; color: inherit;
 }
 .ui-dmn .ui-dmn__hist--btn { cursor: pointer; }
 .ui-dmn .ui-dmn__hist--btn:hover { border-color: var(--ui-dmn-muted); }
 .ui-dmn__hist-face {
   width: 16px; height: 16px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-dmn-border); overflow: hidden; flex: none;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--ui-dmn-ink);
+  display: inline-flex; align-items: center; justify-content: center; font-size: var(--jk-text-caption, 11px); font-weight: 700; color: var(--ui-dmn-ink);
 }
 .ui-dmn__hist-face img { width: 100%; height: 100%; object-fit: cover; }
 @container (max-width: 640px) {

@@ -50,7 +50,7 @@ function fmtDur(ms: number): string {
 
 const FOG_CSS = `
 .ui-fog, .ui-fog * { box-sizing: border-box; }
-:where(.ui-fog :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-fog :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-fog {
   width: 100%;
@@ -86,23 +86,23 @@ const FOG_CSS = `
   --ui-fog-on-primary: var(--jk-on-primary, #18181b);
 }
 .ui-fog {
-  display: flex; flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column; gap: 8px;
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); color: var(--ui-fog-ink);
   background: var(--ui-fog-surface); border: 1px solid var(--ui-fog-border);
-  border-radius: var(--jk-radius-l, 12px); padding: 14px;
+  border-radius: var(--jk-radius-l, 12px); padding: 10px 12px;
 }
-.ui-fog__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ui-fog__icon { display: inline-flex; font-size: 14px; line-height: 1; }
-.ui-fog__title { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.ui-fog__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ui-fog__icon { display: inline-flex; font-size: var(--jk-text-ui, 13.5px); line-height: 1; }
+.ui-fog__title { font-weight: 700; font-size: var(--jk-text-ui, 13.5px); white-space: nowrap; }
 .ui-fog__job {
-  font-size: 12.5px; color: var(--ui-fog-muted); min-width: 0;
+  font-size: var(--jk-text-caption, 11px); color: var(--ui-fog-muted); min-width: 0;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.ui-fog__meta { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ui-fog-muted); white-space: nowrap; }
+.ui-fog__meta { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: var(--jk-text-caption, 11px); color: var(--ui-fog-muted); white-space: nowrap; }
 .ui-fog .ui-fog__retry {
-  font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer;
+  font: inherit; font-size: var(--jk-text-caption, 11px); font-weight: 550; cursor: pointer;
   color: var(--ui-fog-ink); background: transparent;
-  border: 1px solid var(--ui-fog-border); border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 10px;
+  border: 1px solid var(--ui-fog-border); border-radius: var(--jk-radius-xs, 6px); min-height: 24px; padding: 0 8px;
 }
 .ui-fog .ui-fog__retry:hover { border-color: var(--ui-fog-primary); color: var(--ui-fog-focus); }
 .ui-fog__grid {
@@ -111,7 +111,7 @@ const FOG_CSS = `
 }
 .ui-fog .ui-fog__cell {
   position: relative; aspect-ratio: 1; border-radius: 5px; overflow: hidden;
-  cursor: pointer; border: 1px solid transparent; padding: 0;
+  cursor: pointer; border: 1px solid transparent; padding: 0 0;
   background: color-mix(in srgb, var(--ui-fog-ink) 16%, var(--ui-fog-surface));
 }
 .ui-fog .ui-fog__cell[data-status="running"] { background: var(--ui-fog-blue); }
@@ -128,11 +128,11 @@ const FOG_CSS = `
 .ui-fog .ui-fog__cell:focus-visible { outline: 2px solid var(--ui-fog-focus); outline-offset: 1px; }
 .ui-fog .ui-fog__cell--sel { box-shadow: 0 0 0 2px var(--ui-fog-surface), 0 0 0 4px var(--ui-fog-ink); overflow: visible; }
 .ui-fog .ui-fog__cell--sel::after { border-radius: inherit; }
-.ui-fog__tray { display: flex; flex-wrap: wrap; gap: 6px; }
+.ui-fog__tray { display: flex; flex-wrap: wrap; gap: 5px; }
 .ui-fog .ui-fog__count {
-  font: inherit; font-size: 12.5px; cursor: pointer; display: inline-flex; gap: 5px; align-items: center;
+  font: inherit; font-size: var(--jk-text-caption, 11px); cursor: pointer; display: inline-flex; gap: 4px; align-items: center;
   color: var(--ui-fog-muted); background: transparent;
-  border: 1px solid var(--ui-fog-border); border-radius: var(--jk-radius-pill, 999px); padding: 2px 9px;
+  border: 1px solid var(--ui-fog-border); border-radius: var(--jk-radius-pill, 999px); padding: 2px 8px;
 }
 .ui-fog .ui-fog__count--on { color: var(--ui-fog-ink); border-color: var(--ui-fog-ink); }
 .ui-fog__dot { width: 7px; height: 7px; border-radius: 50%; }
@@ -142,21 +142,21 @@ const FOG_CSS = `
 .ui-fog__dot--done { background: var(--ui-fog-green-fill); }
 .ui-fog__dot--failed { background: var(--ui-fog-red-fill); }
 .ui-fog__card {
-  display: flex; flex-direction: column; gap: 6px;
-  border: 1px solid var(--ui-fog-border); border-radius: var(--jk-radius-s, 8px); padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 5px;
+  border: 1px solid var(--ui-fog-border); border-radius: var(--jk-radius-s, 8px); padding: 7px 10px;
 }
-.ui-fog__cardhead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.ui-fog__cardlabel { font-weight: 650; font-size: 13.5px; }
+.ui-fog__cardhead { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ui-fog__cardlabel { font-weight: 650; font-size: var(--jk-text-small, 12.5px); }
 .ui-fog__tag {
-  font-size: 12px; border-radius: var(--jk-radius-pill, 999px); padding: 1px 7px;
+  font-size: var(--jk-text-caption, 11px); border-radius: var(--jk-radius-pill, 999px); padding: 1px 6px;
   color: var(--ui-fog-muted); border: 1px solid var(--ui-fog-border);
 }
 .ui-fog__tag--done { color: var(--ui-fog-green); border-color: var(--ui-fog-green-fill); }
 .ui-fog__tag--failed { color: var(--ui-fog-red); border-color: var(--ui-fog-red-fill); }
 .ui-fog__tag--running { color: var(--ui-fog-blue); border-color: var(--ui-fog-blue); }
 .ui-fog__tag--retrying { color: var(--ui-fog-amber); border-color: var(--ui-fog-amber-fill); }
-.ui-fog__cardrow { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--ui-fog-muted); }
-.ui-fog__cardbody { font-size: 13px; line-height: 1.5; }
+.ui-fog__cardrow { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--jk-text-caption, 11px); color: var(--ui-fog-muted); }
+.ui-fog__cardbody { font-size: var(--jk-text-small, 12.5px); line-height: 1.5; }
 .ui-fog__cardbody--error { color: var(--ui-fog-red); }
 .ui-fog__sr {
   position: absolute; width: 1px; height: 1px; overflow: hidden;

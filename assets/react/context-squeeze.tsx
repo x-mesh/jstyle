@@ -72,7 +72,7 @@ const KIND_COLOR: Record<ContextEntry["kind"], string> = {
 
 const CP_CSS = `
 .ui-cpx, .ui-cpx * { box-sizing: border-box; }
-:where(.ui-cpx :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-cpx :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-cpx {
   width: 100%;
@@ -108,17 +108,17 @@ const CP_CSS = `
   overflow: hidden;
 }
 .ui-cpx__bar {
-  display: flex; align-items: center; gap: 8px; padding: 10px 13px;
+  display: flex; align-items: center; gap: 6px; padding: 7px 10px;
   border-bottom: 1px solid var(--ui-cpx-border);
 }
-.ui-cpx__title { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-cpx__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-cpx__model {
-  font-size: 11px; font-weight: 600; color: var(--ui-cpx-muted);
-  border: 1px solid var(--ui-cpx-border); border-radius: var(--jk-radius-pill, 999px); padding: 1px 7px; flex: none;
+  font-size: var(--jk-text-caption, 11px); font-weight: 600; color: var(--ui-cpx-muted);
+  border: 1px solid var(--ui-cpx-border); border-radius: var(--jk-radius-pill, 999px); padding: 1px 6px; flex: none;
 }
-.ui-cpx__pct { margin-left: auto; font-size: 12px; font-family: var(--ui-cpx-mono); font-weight: 650; flex: none; }
+.ui-cpx__pct { margin-left: auto; font-size: var(--jk-text-caption, 11px); font-family: var(--ui-cpx-mono); font-weight: 650; flex: none; }
 .ui-cpx__pct--hot { color: var(--ui-cpx-amber); }
-.ui-cpx__state { margin-left: auto; font-size: 11.5px; font-weight: 650; color: var(--ui-cpx-amber); flex: none; }
+.ui-cpx__state { margin-left: auto; font-size: var(--jk-text-caption, 11px); font-weight: 650; color: var(--ui-cpx-amber); flex: none; }
 .ui-cpx__track { position: relative; height: 10px; margin: 12px 13px 4px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-cpx-soft); overflow: hidden; }
 .ui-cpx__seg { position: absolute; top: 0; bottom: 0; }
 .ui-cpx__seg--shim {
@@ -130,9 +130,9 @@ const CP_CSS = `
   position: absolute; top: -2px; bottom: -2px; width: 0;
   border-left: 1.5px dashed var(--ui-cpx-muted); opacity: 0.7; pointer-events: none;
 }
-.ui-cpx__list { padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+.ui-cpx__list { padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
 .ui-cpx__row {
-  display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+  display: flex; align-items: center; gap: 6px; padding: 4px 7px;
   border-radius: var(--jk-radius-s, 8px); min-width: 0;
 }
 .ui-cpx__row:hover { background: var(--ui-cpx-soft); }
@@ -140,38 +140,38 @@ const CP_CSS = `
 @keyframes ui-cpx-rowshim { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 .ui-cpx__dot { width: 8px; height: 8px; border-radius: 2.5px; flex: none; }
 .ui-cpx__label {
-  font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+  font-size: var(--jk-text-small, 12.5px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
 }
-.ui-cpx__label--mono { font-family: inherit; font-size: 12px; }
+.ui-cpx__label--mono { font-family: inherit; font-size: var(--jk-text-caption, 11px); }
 .ui-cpx__count {
-  font-size: 11px; font-weight: 650; color: var(--ui-cpx-muted); flex: none;
+  font-size: var(--jk-text-caption, 11px); font-weight: 650; color: var(--ui-cpx-muted); flex: none;
   border: 1px solid var(--ui-cpx-border); border-radius: var(--jk-radius-pill, 999px); padding: 0 6px; line-height: 1.6;
 }
 .ui-cpx__before {
-  font-size: 11px; font-family: var(--ui-cpx-mono); color: var(--ui-cpx-muted); flex: none;
+  font-size: var(--jk-text-caption, 11px); font-family: var(--ui-cpx-mono); color: var(--ui-cpx-muted); flex: none;
   text-decoration: line-through; text-decoration-thickness: 1px;
 }
-.ui-cpx__tok { margin-left: auto; font-size: 11.5px; font-family: var(--ui-cpx-mono); font-weight: 600; color: var(--ui-cpx-muted); flex: none; }
+.ui-cpx__tok { margin-left: auto; font-size: var(--jk-text-caption, 11px); font-family: var(--ui-cpx-mono); font-weight: 600; color: var(--ui-cpx-muted); flex: none; }
 .ui-cpx__apps { display: flex; align-items: center; flex: none; }
 .ui-cpx__app {
   width: 18px; height: 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
-  margin-left: -5px; border: 1.5px solid var(--ui-cpx-surface); font-size: 11px; font-weight: 700; color: white;
+  margin-left: -5px; border: 1.5px solid var(--ui-cpx-surface); font-size: var(--jk-text-caption, 11px); font-weight: 700; color: white;
   overflow: hidden;
 }
 .ui-cpx__app:first-child { margin-left: 0; }
 .ui-cpx__app svg { width: 12px; height: 12px; }
 .ui-cpx__more {
   width: 18px; height: 18px; border-radius: 5px; margin-left: -5px; border: 1.5px solid var(--ui-cpx-surface);
-  background: var(--ui-cpx-soft); color: var(--ui-cpx-muted); font-size: 11px; font-weight: 700;
+  background: var(--ui-cpx-soft); color: var(--ui-cpx-muted); font-size: var(--jk-text-caption, 11px); font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center;
 }
 .ui-cpx__foot {
-  display: flex; align-items: center; gap: 8px; padding: 9px 13px;
-  border-top: 1px solid var(--ui-cpx-border); font-size: 12px; color: var(--ui-cpx-muted);
+  display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+  border-top: 1px solid var(--ui-cpx-border); font-size: var(--jk-text-caption, 11px); color: var(--ui-cpx-muted);
 }
 .ui-cpx .ui-cpx__compact {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
-  font-size: 12.5px; font-weight: 600; border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 10px;
+  margin-left: auto; display: inline-flex; align-items: center; gap: 4px;
+  font-size: var(--jk-text-small, 12.5px); font-weight: 600; border-radius: var(--jk-radius-xs, 6px); min-height: 24px; padding: 0 8px;
   border: 1px solid var(--ui-cpx-border); background: var(--ui-cpx-soft); color: var(--ui-cpx-ink); cursor: pointer;
 }
 .ui-cpx .ui-cpx__compact:hover { border-color: color-mix(in srgb, var(--ui-cpx-primary) 45%, var(--ui-cpx-border)); }

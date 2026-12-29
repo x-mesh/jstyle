@@ -82,7 +82,7 @@ const compact = new Intl.NumberFormat("en", {
 });
 const fmtDefault = (n: number) => compact.format(n);
 
-const H = 222;
+const H = 190;
 const PT = 28;
 const PB = 26;
 const PL = 10;
@@ -103,7 +103,7 @@ const toPath = (pts: [number, number][]) =>
 
 const CSS = `
 .ui-tf, .ui-tf * { box-sizing: border-box; }
-:where(.ui-tf :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-tf :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-tf {
   width: 100%;
@@ -127,20 +127,20 @@ border: 1px solid var(--ui-tf-border);
 border-radius: var(--jk-radius-l, 12px);
 background: var(--ui-tf-surface);
 color: var(--ui-tf-ink);
-padding: 16px;
+padding: 12px 12px;
 display: grid;
-gap: 12px;
+gap: 8px;
 }
 .ui-tf__head {
 display: flex;
 align-items: center;
 justify-content: space-between;
-gap: 12px;
+gap: 8px;
 flex-wrap: wrap;
 }
 .ui-tf__title {
 margin: 0;
-font-size: 15px;
+font-size: var(--jk-text-ui, 13.5px);
 font-weight: 700;
 }
 .ui-tf__periods {
@@ -157,8 +157,8 @@ border-radius: var(--jk-radius-xs, 6px);
 background: transparent;
 color: var(--ui-tf-muted);
 font: inherit;
-font-size: 12.5px;
-padding: 3px 9px;
+font-size: var(--jk-text-small, 12.5px);
+padding: 3px 8px;
 cursor: pointer;
 }
 .ui-tf .ui-tf__period[aria-pressed="true"] {
@@ -168,7 +168,7 @@ color: var(--ui-tf-ink);
 .ui-tf__nums {
 display: flex;
 align-items: baseline;
-gap: 16px;
+gap: 12px;
 flex-wrap: wrap;
 }
 .ui-tf__num {
@@ -176,22 +176,22 @@ display: grid;
 gap: 2px;
 }
 .ui-tf__num-label {
-font-size: 12px;
+font-size: var(--jk-text-caption, 11px);
 color: var(--ui-tf-muted);
 }
 .ui-tf__num-value {
-font-size: 20px;
+font-size: 17px;
 font-weight: 650;
 font-variant-numeric: tabular-nums;
 }
 .ui-tf__num-value small {
-font-size: 12.5px;
+font-size: var(--jk-text-small, 12.5px);
 font-weight: 400;
 color: var(--ui-tf-muted);
 margin-left: 3px;
 }
 .ui-tf__delta {
-font-size: 12.5px;
+font-size: var(--jk-text-small, 12.5px);
 font-weight: 600;
 }
 .ui-tf__delta[data-dir="up"] {
@@ -209,7 +209,7 @@ width: 100%;
 height: auto;
 }
 .ui-tf__tick {
-font-size: 11.5px;
+font-size: var(--jk-text-caption, 11px);
 fill: var(--ui-tf-muted);
 text-anchor: middle;
 }
@@ -233,13 +233,13 @@ border: 1px solid var(--ui-tf-border);
 border-radius: var(--jk-radius-s, 8px);
 background: var(--ui-tf-surface);
 box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
-padding: 8px 10px;
-font-size: 12px;
+padding: 6px 8px;
+font-size: var(--jk-text-caption, 11px);
 white-space: nowrap;
 z-index: 2;
 }
 .ui-tf__tip strong {
-font-size: 12px;
+font-size: var(--jk-text-caption, 11px);
 }
 .ui-tf__tip span {
 color: var(--ui-tf-muted);
@@ -251,7 +251,7 @@ display: inline-flex;
 align-items: center;
 gap: 4px;
 color: var(--ui-tf-blue);
-font-size: 11.5px;
+font-size: var(--jk-text-caption, 11px);
 font-weight: 600;
 white-space: nowrap;
 pointer-events: none;

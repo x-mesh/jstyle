@@ -380,7 +380,7 @@ export function ModelChooser({
 
 const MP_CSS = `
 .ui-mp, .ui-mp * { box-sizing: border-box; }
-:where(.ui-mp :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-mp :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-mp {
   --ui-mp-surface: var(--jk-surface, #ffffff);
@@ -413,14 +413,14 @@ const MP_CSS = `
 .ui-mp .ui-mp__trigger {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   border: 1px solid var(--ui-mp-border);
   background: var(--ui-mp-surface);
   color: var(--ui-mp-ink);
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
-  padding: 6px 10px;
+  padding: 4px 8px;
   border-radius: var(--jk-radius-pill, 999px);
   cursor: pointer;
 }
@@ -442,18 +442,18 @@ const MP_CSS = `
 .ui-mp__menu--end { right: 0; }
 .ui-mp__menu--bottom { top: calc(100% + 6px); }
 .ui-mp__menu--top { bottom: calc(100% + 6px); }
-.ui-mp__list { padding: 6px; display: flex; flex-direction: column; max-height: 320px; overflow-y: auto; }
+.ui-mp__list { padding: 4px; display: flex; flex-direction: column; max-height: 320px; overflow-y: auto; }
 .ui-mp .ui-mp__trigger:focus-visible, .ui-mp .ui-mp__row:focus-visible, .ui-mp .ui-mp__switch-row:focus-visible, .ui-mp .ui-mp__effort-cell:focus-visible { outline: 2px solid var(--ui-mp-blue); outline-offset: -2px; }
 .ui-mp .ui-mp__row {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   border: 0;
   background: none;
   font: inherit;
   text-align: left;
   color: inherit;
-  padding: 8px 10px;
+  padding: 6px 8px;
   border-radius: var(--jk-radius, 10px);
   cursor: pointer;
 }
@@ -464,42 +464,42 @@ const MP_CSS = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--jk-radius-s, 8px);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--jk-radius-xs, 6px);
   border: 1px solid var(--ui-mp-border);
   background: var(--ui-mp-surface);
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 700;
   color: var(--ui-mp-muted);
 }
 .ui-mp__row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.ui-mp__row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.ui-mp__row-name { font-size: 13.5px; font-weight: 600; }
+.ui-mp__row-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ui-mp__row-name { font-size: var(--jk-text-small, 12.5px); font-weight: 600; }
 .ui-mp__row-check { color: var(--ui-mp-blue); flex: none; }
-.ui-mp__row-desc { font-size: 12.5px; color: var(--ui-mp-muted); }
-.ui-mp__varies { font-size: 12px; color: var(--ui-mp-muted); font-style: italic; }
+.ui-mp__row-desc { font-size: var(--jk-text-caption, 11px); color: var(--ui-mp-muted); }
+.ui-mp__varies { font-size: var(--jk-text-caption, 11px); color: var(--ui-mp-muted); font-style: italic; }
 .ui-mp__bars { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; }
-.ui-mp__bar-row { display: flex; align-items: center; gap: 8px; }
-.ui-mp__bar-label { flex: none; width: 46px; font-size: 11.5px; color: var(--ui-mp-muted); }
+.ui-mp__bar-row { display: flex; align-items: center; gap: 6px; }
+.ui-mp__bar-label { flex: none; width: 46px; font-size: var(--jk-text-caption, 11px); color: var(--ui-mp-muted); }
 .ui-mp__bar-track { display: inline-flex; gap: 3px; flex: 1; }
 .ui-mp__bar-cell { flex: 1; height: 4px; border-radius: 2px; background: var(--ui-mp-border); transition: background-color 200ms ease; }
 .ui-mp__bar-cell--on { background: var(--ui-mp-blue); }
-.ui-mp__settings { border-top: 1px solid var(--ui-mp-border); padding: 6px 10px; }
+.ui-mp__settings { border-top: 1px solid var(--ui-mp-border); padding: 4px 8px; }
 .ui-mp .ui-mp__switch-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   border: 0;
   background: none;
   font: inherit;
   color: inherit;
-  padding: 6px 0;
+  padding: 4px 0;
   cursor: pointer;
 }
-.ui-mp__switch-label { font-size: 13.5px; }
+.ui-mp__switch-label { font-size: var(--jk-text-small, 12.5px); }
 .ui-mp__switch {
   position: relative;
   flex: none;
@@ -524,8 +524,8 @@ const MP_CSS = `
 .ui-mp__effort {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 0 8px;
+  gap: 6px;
+  padding: 4px 0 6px;
 }
 .ui-mp__effort-track { flex: 1; display: inline-flex; gap: 3px; }
 .ui-mp .ui-mp__effort-cell {
@@ -533,7 +533,7 @@ const MP_CSS = `
   border: 1px solid var(--ui-mp-border);
   background: var(--ui-mp-surface);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-mp-muted);
   padding: 3px 0;
   border-radius: var(--jk-radius-xs, 6px);
@@ -544,11 +544,11 @@ const MP_CSS = `
 .ui-mp__tray {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
+  gap: 5px;
+  padding: 6px 10px;
   border-top: 1px solid var(--ui-mp-border);
   background: var(--ui-mp-soft);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-mp-muted);
 }
 .ui-mp__tray-dot { color: var(--ui-mp-muted); }

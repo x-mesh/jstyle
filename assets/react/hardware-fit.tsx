@@ -213,7 +213,7 @@ export function HardwareFit({
 
 const MF_CSS = `
 .ui-mf, .ui-mf * { box-sizing: border-box; }
-:where(.ui-mf :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-mf :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-mf {
   width: 100%;
@@ -249,22 +249,22 @@ const MF_CSS = `
 .ui-mf {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
-  padding: 16px;
+  padding: 12px 12px;
   border: 1px solid var(--ui-mf-border);
   border-radius: var(--jk-radius-l, 12px);
   background: var(--ui-mf-surface);
   color: var(--ui-mf-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
 }
 
 .ui-mf__machine {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 7px 10px;
   border: 1px solid var(--ui-mf-border);
   border-radius: calc(var(--jk-radius-l, 12px) - 4px);
   background: color-mix(in srgb, var(--ui-mf-ink) 3%, transparent);
@@ -286,14 +286,14 @@ const MF_CSS = `
 .ui-mf__machine-name {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
   font-weight: 600;
 }
 
 .ui-mf__machine-detail {
   overflow: hidden;
   color: var(--ui-mf-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 400;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -301,7 +301,7 @@ const MF_CSS = `
 
 .ui-mf__machine-free {
   color: var(--ui-mf-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
 }
 
 .ui-mf__meter {
@@ -350,7 +350,7 @@ const MF_CSS = `
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .ui-mf__switch {
@@ -363,13 +363,13 @@ const MF_CSS = `
 }
 
 .ui-mf .ui-mf__switch-opt {
-  padding: 0 10px;
+  padding: 0 8px;
   border: 0;
   border-radius: var(--jk-radius-xs, 6px);
   background: transparent;
   color: var(--ui-mf-muted);
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   cursor: pointer;
   transition: background 150ms ease, color 150ms ease; min-height: 24px;
@@ -392,15 +392,15 @@ const MF_CSS = `
 
 .ui-mf__summary {
   color: var(--ui-mf-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
 }
 
 .ui-mf__models {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 6px 10px;
+  gap: 5px 8px;
   margin: 0;
-  padding: 0;
+  padding: 0 0;
   list-style: none;
 }
 
@@ -409,7 +409,7 @@ const MF_CSS = `
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
-  padding: 8px 10px;
+  padding: 6px 8px;
   border: 1px solid var(--ui-mf-border);
   border-radius: calc(var(--jk-radius-l, 12px) - 4px);
   transition: border-color 150ms ease;
@@ -435,7 +435,7 @@ const MF_CSS = `
 .ui-mf__model-name {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
   font-weight: 500;
 }
@@ -443,7 +443,7 @@ const MF_CSS = `
 .ui-mf__model-context {
   overflow: hidden;
   color: var(--ui-mf-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 400;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -459,7 +459,7 @@ const MF_CSS = `
 }
 
 .ui-mf__verdict {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   letter-spacing: 0.02em;
 }

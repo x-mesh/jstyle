@@ -94,8 +94,8 @@ function ticksFor(span: number, most: number) {
   return Array.from({ length: Math.max(0, Math.ceil(minutes / step) - 1) }, (_, i) => (i + 1) * step);
 }
 
-const LANE = 50;
-const BAR = 28;
+const LANE = 40;
+const BAR = 22;
 const STEP = BAR + 4;
 
 type Placed = { task: LaneTask; from: number; to: number; row: number };
@@ -295,7 +295,7 @@ const css = `
   --ui-aln-on-tone: #fff;
   --ui-aln-label: 158px;
   container-type: inline-size; width: 100%; max-width: 760px; padding-bottom: 10px; border: 1px solid var(--ui-aln-border); border-radius: var(--jk-radius-xl, 16px); background: var(--ui-aln-surface);
-  color: var(--ui-aln-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: 13px; line-height: 17px;
+  color: var(--ui-aln-ink); font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif); font-size: var(--jk-text-small, 12.5px); line-height: 17px;
   --ui-aln-primary: var(--jk-primary, #18181b);
   --ui-aln-on-primary: var(--jk-on-primary, #ffffff);
 }
@@ -315,34 +315,34 @@ const css = `
   --ui-aln-on-primary: var(--jk-on-primary, #18181b);
 }
 .ui-aln *, .ui-aln *::before, .ui-aln *::after { box-sizing: border-box; }
-.ui-aln__head { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--ui-aln-border); }
+.ui-aln__head { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-bottom: 1px solid var(--ui-aln-border); }
 .ui-aln__spark { flex: none; display: grid; width: 14px; height: 14px; color: var(--ui-aln-blue); }
-.ui-aln__title { overflow: hidden; font-size: 15px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.ui-aln__title { overflow: hidden; font-size: var(--jk-text-ui, 13.5px); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .ui-aln__count { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: 2px; color: var(--ui-aln-muted); font-variant-numeric: tabular-nums; }
 .ui-aln__count::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--ui-aln-muted) 50%, transparent); }
 .ui-aln__count[data-live]::before { background: var(--ui-aln-blue); animation: ui-aln-pulse 1.4s ease-in-out infinite; }
 .ui-aln__last { flex: none; margin-left: auto; padding: 1px 8px; border-radius: var(--jk-radius-xs, 6px); background: color-mix(in srgb, var(--ui-aln-ink) 6%, transparent); color: color-mix(in srgb, var(--ui-aln-ink) 72%, var(--ui-aln-surface)); }
-.ui-aln__axis { position: relative; height: 28px; margin: 0 16px 0 calc(16px + var(--ui-aln-label)); }
-.ui-aln__tick { position: absolute; top: 6px; color: var(--ui-aln-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; transform: translateX(-50%); }
-.ui-aln__now { position: absolute; top: 6px; right: 0; padding: 0 6px; border-radius: var(--jk-radius-xs, 5px); background: var(--ui-aln-blue-tint); color: var(--ui-aln-blue); font-size: 12.5px; }
-.ui-aln__lanes { position: relative; margin: 0 16px; }
+.ui-aln__axis { position: relative; height: 24px; margin: 0 12px 0 calc(12px + var(--ui-aln-label)); }
+.ui-aln__tick { position: absolute; top: 4px; color: var(--ui-aln-muted); font-size: var(--jk-text-caption, 11px); font-variant-numeric: tabular-nums; white-space: nowrap; transform: translateX(-50%); }
+.ui-aln__now { position: absolute; top: 4px; right: 0; padding: 0 6px; border-radius: var(--jk-radius-xs, 5px); background: var(--ui-aln-blue-tint); color: var(--ui-aln-blue); font-size: var(--jk-text-caption, 11px); }
+.ui-aln__lanes { position: relative; margin: 0 12px; }
 .ui-aln__plot { position: absolute; inset: 0 0 0 var(--ui-aln-label); pointer-events: none; }
 .ui-aln__plot svg { position: absolute; z-index: 2; inset: 0; overflow: visible; }
 .ui-aln__line { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--ui-aln-border); }
 .ui-aln__link { fill: none; stroke: color-mix(in srgb, var(--ui-aln-muted) 65%, transparent); stroke-width: 1.4; stroke-dasharray: 3.5 3.5; stroke-linecap: round; animation: ui-aln-fade 500ms ease-out backwards; }
 .ui-aln__link[data-live] { stroke: color-mix(in srgb, var(--ui-aln-blue) 70%, transparent); animation: ui-aln-fade 500ms ease-out backwards, ui-aln-dash 700ms linear infinite; }
 .ui-aln__lane { display: flex; }
-.ui-aln__id { flex: none; display: flex; align-items: center; gap: 10px; width: var(--ui-aln-label); height: 50px; min-width: 0; padding-right: 12px; }
-.ui-aln__av { flex: none; display: grid; place-items: center; width: 26px; height: 26px; overflow: hidden; border: 1px solid var(--ui-aln-border); border-radius: var(--jk-radius-s, 8px); background: var(--ui-aln-surface); color: var(--ui-aln-muted); font-size: 12px; font-weight: 550; box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-aln-ink) 5%, transparent); }
+.ui-aln__id { flex: none; display: flex; align-items: center; gap: 10px; width: var(--ui-aln-label); height: 40px; min-width: 0; padding-right: 12px; }
+.ui-aln__av { flex: none; display: grid; place-items: center; width: 26px; height: 26px; overflow: hidden; border: 1px solid var(--ui-aln-border); border-radius: var(--jk-radius-s, 8px); background: var(--ui-aln-surface); color: var(--ui-aln-muted); font-size: var(--jk-text-caption, 11px); font-weight: 550; box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-aln-ink) 5%, transparent); }
 .ui-aln__av svg { width: 15px; height: 15px; }
 .ui-aln__who { flex: 1; min-width: 0; }
 .ui-aln__name { display: flex; align-items: center; gap: 7px; font-weight: 500; }
 .ui-aln__name > span:first-child, .ui-aln__model { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-aln__model { display: block; color: var(--ui-aln-muted); font-size: 12.5px; }
-.ui-aln__tag { flex: none; padding: 0 5px; border-radius: var(--jk-radius-xs, 5px); background: color-mix(in srgb, var(--ui-aln-ink) 6%, transparent); color: var(--ui-aln-muted); font-size: 12px; font-weight: 400; animation: ui-aln-fade 300ms ease-out backwards; }
+.ui-aln__model { display: block; color: var(--ui-aln-muted); font-size: var(--jk-text-caption, 11px); }
+.ui-aln__tag { flex: none; padding: 0 5px; border-radius: var(--jk-radius-xs, 5px); background: color-mix(in srgb, var(--ui-aln-ink) 6%, transparent); color: var(--ui-aln-muted); font-size: var(--jk-text-caption, 11px); font-weight: 400; animation: ui-aln-fade 300ms ease-out backwards; }
 .ui-aln__tag[data-you] { background: var(--ui-aln-amber-tint); color: var(--ui-aln-amber); }
 .ui-aln__track { position: relative; flex: 1; min-width: 0; border-bottom: 1px solid var(--ui-aln-border); }
-.ui-aln__spot { position: absolute; right: 0; left: 0; height: 28px; pointer-events: none; }
+.ui-aln__spot { position: absolute; right: 0; left: 0; height: 22px; pointer-events: none; }
 .ui-aln__block { --tone: var(--ui-aln-muted); position: absolute; top: 0; height: 100%; min-width: 4px; border-radius: var(--jk-radius-s, 8px); outline: none; color: color-mix(in srgb, var(--ui-aln-ink) 66%, var(--ui-aln-surface)); pointer-events: auto; transition: color 400ms; }
 .ui-aln__block[role="button"] { cursor: pointer; }
 .ui-aln__block[data-status="running"] { --tone: var(--ui-aln-blue); color: var(--ui-aln-blue); }
@@ -364,11 +364,11 @@ const css = `
 .ui-aln__tool svg { width: 100%; height: 100%; }
 .ui-aln__blocktitle { overflow: hidden; font-weight: 500; text-overflow: ellipsis; }
 /* Buttons repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
-.ui-aln .ui-aln__btn { flex: none; margin: 0; min-height: 28px; padding: 0 10px; border: 1px solid var(--ui-aln-border); border-radius: var(--jk-radius-s, 8px); background: var(--ui-aln-surface); color: var(--ui-aln-ink); font: inherit; font-size: 12.5px; cursor: pointer; }
+.ui-aln .ui-aln__btn { flex: none; margin: 0; min-height: 28px; padding: 0 10px; border: 1px solid var(--ui-aln-border); border-radius: var(--jk-radius-s, 8px); background: var(--ui-aln-surface); color: var(--ui-aln-ink); font: inherit; font-size: var(--jk-text-caption, 11px); cursor: pointer; }
 .ui-aln .ui-aln__btn--ok { border-color: var(--ui-aln-primary); background: var(--ui-aln-primary); color: var(--ui-aln-on-primary); }
 .ui-aln .ui-aln__btn:hover { filter: brightness(0.94); }
 .ui-aln .ui-aln__btn:focus-visible { outline: 2px solid var(--ui-aln-blue); outline-offset: 1px; }
-.ui-aln__tip { position: absolute; z-index: 5; bottom: calc(100% + 6px); display: none; gap: 3px; width: max-content; max-width: 240px; padding: 9px 11px; border: 1px solid var(--ui-aln-border); border-radius: var(--jk-radius-s, 9px); background: var(--ui-aln-surface); box-shadow: 0 6px 20px color-mix(in srgb, var(--ui-aln-ink) 14%, transparent); color: var(--ui-aln-muted); font-size: 12.5px; line-height: 17px; }
+.ui-aln__tip { position: absolute; z-index: 5; bottom: calc(100% + 6px); display: none; gap: 3px; width: max-content; max-width: 240px; padding: 9px 11px; border: 1px solid var(--ui-aln-border); border-radius: var(--jk-radius-s, 9px); background: var(--ui-aln-surface); box-shadow: 0 6px 20px color-mix(in srgb, var(--ui-aln-ink) 14%, transparent); color: var(--ui-aln-muted); font-size: var(--jk-text-caption, 11px); line-height: 17px; }
 .ui-aln__block:hover + .ui-aln__tip, .ui-aln__block:focus-visible + .ui-aln__tip { display: grid; }
 .ui-aln__tiptitle, .ui-aln__tip b { color: var(--ui-aln-ink); font-weight: 550; }
 @container (max-width: 560px) {

@@ -101,9 +101,9 @@ function pixelRows(seed: string, n: number): boolean[] {
 }
 
 const HSW_BOX_W = 104;
-const HSW_BOX_H = 38;
+const HSW_BOX_H = 32;
 const HSW_PAD_X = 14;
-const HSW_PAD_Y = 16;
+const HSW_PAD_Y = 12;
 const HSW_LANE_W = 108;
 const HSW_CAPTION_H = 15;
 
@@ -133,7 +133,7 @@ function hswColumns(tasks: SwimTask[]): Map<string, number> {
 
 const HSW_CSS = `
 .ui-hsw, .ui-hsw * { box-sizing: border-box; }
-:where(.ui-hsw :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-hsw :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-hsw {
   width: 100%;
@@ -178,8 +178,8 @@ const HSW_CSS = `
 }
 
 .ui-hsw__bar {
-  padding: 10px 14px; border-bottom: 1px solid var(--ui-hsw-border);
-  font-size: 15px; font-weight: 700;
+  padding: 7px 12px; border-bottom: 1px solid var(--ui-hsw-border);
+  font-size: var(--jk-text-ui, 13.5px); font-weight: 700;
 }
 
 .ui-hsw__scroll { overflow-x: auto; position: relative; }
@@ -191,20 +191,20 @@ const HSW_CSS = `
 .ui-hsw__lane:last-of-type { border-bottom: 0; }
 .ui-hsw__lanehead {
   position: sticky; left: 0; z-index: 3;
-  display: flex; align-items: center; gap: 8px; flex: 0 0 auto;
-  padding: 0 6px 0 10px; width: var(--ui-hsw-lanew, 120px);
+  display: flex; align-items: center; gap: 6px; flex: 0 0 auto;
+  padding: 0 6px 0 8px; width: var(--ui-hsw-lanew, 120px);
   background: var(--ui-hsw-surface);
   border-right: 1px solid color-mix(in srgb, var(--ui-hsw-border) 60%, transparent);
 }
 .ui-hsw__lane:last-of-type .ui-hsw__lanehead::after { content: ""; position: absolute; top: 100%; right: -1px; width: 1px; height: var(--ui-hsw-foot, 0px); background: color-mix(in srgb, var(--ui-hsw-border) 60%, transparent); }
 .ui-hsw__laneavatar {
-  display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto;
+  display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 auto;
   border: 1px solid var(--ui-hsw-border); border-radius: var(--jk-radius-xs, 6px);
 }
 .ui-hsw__mark { display: inline-grid; grid-template-columns: repeat(4, 4px); gap: 1px; }
 .ui-hsw__px { width: 4px; height: 4px; border-radius: 0.5px; }
-.ui-hsw__lanename { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.2; }
-.ui-hsw__lanerole { display: block; font-size: 11.5px; color: var(--ui-hsw-muted); white-space: nowrap; }
+.ui-hsw__lanename { display: block; font-size: var(--jk-text-small, 12.5px); font-weight: 600; line-height: 1.2; }
+.ui-hsw__lanerole { display: block; font-size: var(--jk-text-caption, 11px); color: var(--ui-hsw-muted); white-space: nowrap; }
 
 .ui-hsw__area { position: relative; }
 .ui-hsw__wires { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
@@ -214,20 +214,20 @@ const HSW_CSS = `
 .ui-hsw .ui-hsw__task {
   position: absolute; display: flex; flex-direction: column;
   align-items: center; gap: 3px; cursor: pointer; text-align: center;
-  padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  padding: 0 0; border: 0; background: none; color: inherit; font: inherit;
 }
 .ui-hsw__shape {
-  display: grid; place-items: center; width: var(--ui-hsw-boxw, 104px); min-height: 38px;
+  display: grid; place-items: center; width: var(--ui-hsw-boxw, 104px); min-height: 32px;
   border: 1px solid var(--ui-hsw-border); border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-hsw-surface);
-  font-size: 12px; line-height: 1.25; padding: 5px 8px; overflow-wrap: anywhere;
+  font-size: var(--jk-text-caption, 11px); line-height: 1.25; padding: 4px 7px; overflow-wrap: anywhere;
 }
-.ui-hsw__shape--circle { width: 38px; height: 38px; min-height: 0; border-radius: 50%; padding: 0; font-size: 11px; }
+.ui-hsw__shape--circle { width: 32px; height: 32px; min-height: 0; border-radius: 50%; padding: 0 0; font-size: var(--jk-text-caption, 11px); }
 .ui-hsw__shape--diamond {
-  width: 54px; height: 54px; min-height: 0; padding: 0;
+  width: 54px; height: 54px; min-height: 0; padding: 0 0;
   transform: rotate(45deg); border-radius: var(--jk-radius-s, 8px);
 }
-.ui-hsw__diamondtext { transform: rotate(-45deg); font-size: 11px; max-width: 70px; }
+.ui-hsw__diamondtext { transform: rotate(-45deg); font-size: var(--jk-text-caption, 11px); max-width: 70px; }
 .ui-hsw__shape--queued { color: var(--ui-hsw-muted); }
 .ui-hsw__shape--active {
   border-color: color-mix(in srgb, var(--ui-hsw-accent, var(--ui-hsw-blue)) 60%, var(--ui-hsw-border));
@@ -244,29 +244,29 @@ const HSW_CSS = `
 }
 .ui-hsw__shape--skipped { color: var(--ui-hsw-muted); text-decoration: line-through; opacity: 0.7; }
 .ui-hsw__shape--diamond + .ui-hsw__dur { margin-top: 10px; }
-.ui-hsw__dur { font-size: 11px; color: var(--ui-hsw-muted); }
+.ui-hsw__dur { font-size: var(--jk-text-caption, 11px); color: var(--ui-hsw-muted); }
 .ui-hsw .ui-hsw__task:focus-visible { outline: 2px solid var(--ui-hsw-focus); outline-offset: 2px; border-radius: var(--jk-radius-s, 8px); }
 
 .ui-hsw__card {
   position: absolute; z-index: 5; width: 200px;
   border: 1px solid var(--ui-hsw-border); border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-hsw-surface); box-shadow: 0 6px 18px color-mix(in srgb, black 14%, transparent);
-  padding: 10px; font-size: 12.5px; text-align: left;
+  padding: 7px 8px; font-size: var(--jk-text-caption, 11px); text-align: left;
 }
-.ui-hsw__cardtitle { font-weight: 600; font-size: 13.5px; margin-bottom: 2px; }
+.ui-hsw__cardtitle { font-weight: 600; font-size: var(--jk-text-small, 12.5px); margin-bottom: 2px; }
 .ui-hsw__carddetail { color: var(--ui-hsw-muted); margin-bottom: 6px; }
-.ui-hsw__cardmeta { display: flex; gap: 8px; color: var(--ui-hsw-muted); font-size: 12px; margin-bottom: 6px; }
-.ui-hsw__cardbtns { display: flex; gap: 6px; }
+.ui-hsw__cardmeta { display: flex; gap: 6px; color: var(--ui-hsw-muted); font-size: var(--jk-text-caption, 11px); margin-bottom: 6px; }
+.ui-hsw__cardbtns { display: flex; gap: 5px; }
 .ui-hsw .ui-hsw__approve {
   display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
   border: 1px solid color-mix(in srgb, var(--ui-hsw-green-fill) 50%, var(--ui-hsw-border));
-  border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 10px; font: inherit; font-size: 12.5px;
+  border-radius: var(--jk-radius-xs, 6px); min-height: 24px; padding: 0 8px; font: inherit; font-size: var(--jk-text-caption, 11px);
   color: var(--ui-hsw-green); background: var(--ui-hsw-surface);
 }
 .ui-hsw .ui-hsw__reject {
   display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
-  border: 1px solid var(--ui-hsw-border); border-radius: var(--jk-radius-s, 8px); min-height: 28px; padding: 0 10px;
-  font: inherit; font-size: 12.5px; color: var(--ui-hsw-muted); background: var(--ui-hsw-surface);
+  border: 1px solid var(--ui-hsw-border); border-radius: var(--jk-radius-xs, 6px); min-height: 24px; padding: 0 8px;
+  font: inherit; font-size: var(--jk-text-caption, 11px); color: var(--ui-hsw-muted); background: var(--ui-hsw-surface);
 }
 .ui-hsw .ui-hsw__approve:hover { background: var(--ui-hsw-green-tint); }
 .ui-hsw .ui-hsw__reject:hover { background: color-mix(in srgb, var(--ui-hsw-ink) 6%, transparent); }
@@ -305,8 +305,8 @@ function hswPlace(
   for (const task of tasks) {
     const col = cols.get(task.id) ?? 0;
     const lane = laneIdx.get(task.lane) ?? 0;
-    const w = task.kind === "start" || task.kind === "end" ? 38 : task.kind === "gate" ? 54 : boxW;
-    const h = task.kind === "start" || task.kind === "end" ? 38 : task.kind === "gate" ? 54 : HSW_BOX_H;
+    const w = task.kind === "start" || task.kind === "end" ? 32 : task.kind === "gate" ? 54 : boxW;
+    const h = task.kind === "start" || task.kind === "end" ? 32 : task.kind === "gate" ? 54 : HSW_BOX_H;
     const cell = cellOf(task);
     const count = cellSize.get(cell) ?? 1;
     const nth = cellUsed.get(cell) ?? 0;

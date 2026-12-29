@@ -45,7 +45,7 @@ export type FlameNode = {
 
 const FLAME_CSS = `
 .ui-afl, .ui-afl * { box-sizing: border-box; }
-:where(.ui-afl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-afl :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-afl {
   width: 100%;
@@ -84,26 +84,26 @@ const FLAME_CSS = `
   background: var(--ui-afl-surface);
   color: var(--ui-afl-ink);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   overflow: hidden;
 }
 .ui-afl__bar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: 8px;
+  padding: 7px 12px;
   border-bottom: 1px solid var(--ui-afl-border);
   flex-wrap: wrap;
 }
-.ui-afl__title { font-size: 15px; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-afl__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-afl__seg { display: inline-flex; border: 0; border-radius: var(--jk-radius-s, 8px);  flex: none; gap: 2px; padding: 2px; background: var(--ui-afl-track); }
 .ui-afl .ui-afl__segbtn {
-  padding: 0 10px;
+  padding: 0 8px;
   border: 0;
   
   background: transparent;
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-afl-muted);
   cursor: pointer; min-height: 24px; border-radius: var(--jk-radius-xs, 6px); font-weight: 600;
 }
@@ -112,8 +112,8 @@ const FLAME_CSS = `
 .ui-afl__search {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
+  gap: 5px;
+  padding: 4px 7px;
   border: 1px solid var(--ui-afl-border);
   border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-afl-soft);
@@ -124,21 +124,21 @@ const FLAME_CSS = `
   border: none;
   background: none;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-afl-ink);
   outline: none;
 }
 .ui-afl .ui-afl__search input:focus-visible { outline: none; }
 .ui-afl__search svg { color: var(--ui-afl-muted); }
-.ui-afl .ui-afl__clear { display: inline-flex; border: none; background: none; padding: 0; color: var(--ui-afl-muted); cursor: pointer; }
-.ui-afl__crumbs { display: flex; align-items: center; gap: 4px; padding: 7px 14px; border-bottom: 1px solid var(--ui-afl-border); flex-wrap: wrap; font-size: 12px; color: var(--ui-afl-muted); }
+.ui-afl .ui-afl__clear { display: inline-flex; border: none; background: none; padding: 0 0; color: var(--ui-afl-muted); cursor: pointer; }
+.ui-afl__crumbs { display: flex; align-items: center; gap: 4px; padding: 5px 12px; border-bottom: 1px solid var(--ui-afl-border); flex-wrap: wrap; font-size: var(--jk-text-caption, 11px); color: var(--ui-afl-muted); }
 .ui-afl .ui-afl__crumb {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   border: none;
   background: none;
-  padding: 0;
+  padding: 0 0;
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -146,7 +146,7 @@ const FLAME_CSS = `
 .ui-afl .ui-afl__crumb:hover { color: var(--ui-afl-ink); }
 .ui-afl .ui-afl__crumb--cur { color: var(--ui-afl-ink); font-weight: 600; cursor: default; }
 .ui-afl__share { margin-left: auto; font-variant-numeric: tabular-nums; }
-.ui-afl__canvas { position: relative; padding: 8px 0; overflow-x: hidden; }
+.ui-afl__canvas { position: relative; padding: 6px 0; overflow-x: hidden; }
 .ui-afl__row { position: relative; height: 22px; margin-bottom: 2px; }
 .ui-afl .ui-afl__block {
   position: absolute;
@@ -160,7 +160,7 @@ const FLAME_CSS = `
   border: 1px solid color-mix(in srgb, var(--tone) 42%, var(--ui-afl-surface));
   border-radius: 4px;
   font: inherit;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-afl-ink);
   text-align: left;
   cursor: pointer;
@@ -176,37 +176,37 @@ const FLAME_CSS = `
 .ui-afl .ui-afl__block:focus-visible { outline: 2px solid var(--ui-afl-focus); outline-offset: 1px; z-index: 4; }
 .ui-afl__bicon { display: inline-flex; flex: none; }
 .ui-afl__blabel { overflow: hidden; text-overflow: ellipsis; }
-.ui-afl__card { flex-wrap: wrap; border-top: 1px solid var(--ui-afl-border); background: var(--ui-afl-soft); padding: 10px 14px; display: flex; gap: 14px; }
-.ui-afl__cardicon { display: inline-flex; flex: none; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-afl-surface); border: 1px solid var(--ui-afl-border); }
+.ui-afl__card { flex-wrap: wrap; border-top: 1px solid var(--ui-afl-border); background: var(--ui-afl-soft); padding: 7px 12px; display: flex; gap: 10px; }
+.ui-afl__cardicon { display: inline-flex; flex: none; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-afl-surface); border: 1px solid var(--ui-afl-border); }
 .ui-afl__cardbody { flex: 1 1 200px; min-width: 0; }
-.ui-afl__cardhead { display: flex; align-items: center; gap: 8px; }
+.ui-afl__cardhead { display: flex; align-items: center; gap: 6px; }
 .ui-afl__cardname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-afl__cardkind { font-size: 11.5px; color: var(--ui-afl-muted); border: 1px solid var(--ui-afl-border); border-radius: var(--jk-radius-pill, 999px); padding: 1px 7px; flex: none; }
-.ui-afl .ui-afl__cardclose { margin-left: auto; display: inline-flex; border: none; background: none; color: var(--ui-afl-muted); cursor: pointer; padding: 0; }
-.ui-afl__cardfields { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 12px; color: var(--ui-afl-muted); }
+.ui-afl__cardkind { font-size: var(--jk-text-caption, 11px); color: var(--ui-afl-muted); border: 1px solid var(--ui-afl-border); border-radius: var(--jk-radius-pill, 999px); padding: 1px 6px; flex: none; }
+.ui-afl .ui-afl__cardclose { margin-left: auto; display: inline-flex; border: none; background: none; color: var(--ui-afl-muted); cursor: pointer; padding: 0 0; }
+.ui-afl__cardfields { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: var(--jk-text-caption, 11px); color: var(--ui-afl-muted); }
 .ui-afl__cardfield b { color: var(--ui-afl-ink); font-weight: 600; }
-.ui-afl__carddetail { margin-top: 6px; font-size: 12.5px; }
-.ui-afl__carderror { margin-top: 6px; display: flex; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--ui-afl-red); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace; }
+.ui-afl__carddetail { margin-top: 6px; font-size: var(--jk-text-caption, 11px); }
+.ui-afl__carderror { margin-top: 6px; display: flex; gap: 5px; align-items: flex-start; font-size: var(--jk-text-caption, 11px); color: var(--ui-afl-red); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace; }
 .ui-afl .ui-afl__retry {
   flex: none;
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 28px; padding: 0 10px;
+  gap: 4px;
+  min-height: 24px; padding: 0 8px;
   border: 1px solid var(--ui-afl-border);
-  border-radius: var(--jk-radius-s, 8px);
+  border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-afl-surface);
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-afl-ink);
   cursor: pointer;
 }
 .ui-afl .ui-afl__retry:focus-visible, .ui-afl .ui-afl__segbtn:focus-visible, .ui-afl .ui-afl__crumb:focus-visible, .ui-afl .ui-afl__cardclose:focus-visible, .ui-afl .ui-afl__clear:focus-visible { outline: 2px solid var(--ui-afl-focus); outline-offset: -2px; }
 .ui-afl__search:focus-within { outline: 2px solid var(--ui-afl-focus); outline-offset: 1px; }
-.ui-afl__actions { flex: none; align-self: flex-start; display: flex; flex-wrap: wrap; gap: 6px; }
+.ui-afl__actions { flex: none; align-self: flex-start; display: flex; flex-wrap: wrap; gap: 5px; }
 .ui-afl .ui-afl__retry:hover { border-color: var(--ui-afl-primary); color: var(--ui-afl-focus); }
-.ui-afl__retry kbd { font-size: 11px; color: var(--ui-afl-muted); border: 1px solid var(--ui-afl-border); border-radius: 3px; padding: 0 3px; }
+.ui-afl__retry kbd { font-size: var(--jk-text-caption, 11px); color: var(--ui-afl-muted); border: 1px solid var(--ui-afl-border); border-radius: 3px; padding: 0 3px; }
 @media (prefers-reduced-motion: reduce) {
   .ui-afl .ui-afl__block { transition: none; }
 }

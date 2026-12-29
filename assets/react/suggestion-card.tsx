@@ -64,7 +64,7 @@ const lowerFirst = (s: string) => (/^\p{Lu}\p{Ll}/u.test(s) ? s.charAt(0).toLowe
 
 const SR_CSS = `
 .ui-sr, .ui-sr * { box-sizing: border-box; }
-:where(.ui-sr :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-sr :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-sr {
   --ui-sr-surface: var(--jk-surface, #ffffff);
@@ -118,7 +118,7 @@ const SR_CSS = `
   /* Like the Chat Composer: the white card on a gray tray, the actions live in the tray below */
   background: var(--ui-sr-tray);
   /* The gray tray frames the white card on every side */
-  padding: 6px;
+  padding: 4px;
   border-radius: var(--jk-radius-xl, 16px);
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
   color: var(--ui-sr-ink);
@@ -129,7 +129,7 @@ const SR_CSS = `
 .ui-sr button:focus-visible { outline: 2px solid var(--ui-sr-focus); outline-offset: 2px; }
 
 .ui-sr__card {
-  padding: 6px 8px 8px;
+  padding: 4px 7px 6px;
   background: var(--ui-sr-card);
   border: 1px solid var(--ui-sr-border);
   border-radius: var(--jk-radius-l, 12px);
@@ -138,10 +138,10 @@ const SR_CSS = `
 .ui-sr .ui-sr__head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   height: 40px;
-  padding: 0 10px;
+  padding: 0 8px;
   border: 0;
   border-radius: var(--jk-radius-l, 12px);
   background: transparent;
@@ -151,13 +151,13 @@ const SR_CSS = `
 .ui-sr .ui-sr__head:hover { background: var(--ui-sr-head-hover); }
 .ui-sr button.ui-sr__head:focus-visible { outline-offset: -2px; }
 .ui-sr__spark { flex: none; color: var(--ui-sr-accent-text); }
-.ui-sr__title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; font-weight: 700; }
+.ui-sr__title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
 .ui-sr__pill {
   flex: none;
-  padding: 1px 8px;
+  padding: 1px 7px;
   border-radius: var(--jk-radius-pill, 999px);
   background: var(--ui-sr-pill);
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 500;
   color: var(--ui-sr-pill-text);
 }
@@ -173,9 +173,9 @@ const SR_CSS = `
   min-height: 0;
   overflow: hidden;
   margin: 0;
-  padding: 0 10px;
-  font-size: 14px;
-  line-height: 21px;
+  padding: 0 8px;
+  font-size: var(--jk-text-ui, 13.5px);
+  line-height: 18px;
   color: var(--ui-sr-text);
   text-align: start;
   white-space: pre-line;
@@ -191,15 +191,15 @@ const SR_CSS = `
   /* Narrow containers: the actions move below the signal instead of running out of the tray */
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 10px;
-  min-height: 50px;
-  padding: 8px 8px 8px 16px;
+  gap: 6px 8px;
+  min-height: 42px;
+  padding: 6px 7px 6px 12px;
 }
 .ui-sr__signal {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
+  gap: 6px;
+  font-size: var(--jk-text-small, 12.5px);
   white-space: nowrap;
   color: var(--ui-sr-muted);
 }
@@ -220,16 +220,16 @@ const SR_CSS = `
 .ui-sr__signal[data-level="0"] .ui-sr__bars span:first-child { background: var(--ui-sr-muted); }
 
 /* Never wider than the row – a long label shortens in its button instead of running out of the tray */
-.ui-sr__actions { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; margin-left: auto; }
+.ui-sr__actions { display: flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; margin-left: auto; }
 .ui-sr__alt, .ui-sr .ui-sr__actions > .ui-sr__btn:not(.ui-sr__btn--primary) { flex: none; }
 .ui-sr .ui-sr__btn {
-  height: 32px;
-  padding: 0 12px;
+  height: 28px;
+  padding: 0 10px;
   border: 0;
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-sr-btn);
   box-shadow: 0 0 0 1px var(--ui-sr-border);
-  font-size: 13.5px !important;
+  font-size: var(--jk-text-small, 12.5px) !important;
   font-weight: 500;
   min-width: 0;
   max-width: 100%;
@@ -249,10 +249,10 @@ const SR_CSS = `
 .ui-sr__done {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
   padding-right: 4px;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 500;
   color: var(--ui-sr-ok);
   animation: ui-sr-swap 300ms var(--ui-sr-ease);
@@ -289,22 +289,22 @@ const SR_CSS = `
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  min-height: 34px;
-  padding: 0 10px;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 8px;
   border: 0;
   border-radius: var(--jk-radius-s, 8px);
   background: transparent;
-  font-size: 13.5px !important;
+  font-size: var(--jk-text-small, 12.5px) !important;
   text-align: left;
 }
 .ui-sr .ui-sr__option:hover { background: var(--ui-sr-option-hover); }
 .ui-sr .ui-sr__option[aria-checked="true"] { background: var(--ui-sr-option-on); }
 .ui-sr button.ui-sr__option:focus-visible { outline-offset: -2px; }
-.ui-sr__option-label { display: inline-flex; flex: 0 1 auto; align-items: center; gap: 6px; min-width: 0; }
+.ui-sr__option-label { display: inline-flex; flex: 0 1 auto; align-items: center; gap: 5px; min-width: 0; }
 .ui-sr__option-name, .ui-sr__done-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ui-sr__tag, .ui-sr__mini { flex: none; }
-.ui-sr__tag { padding: 0 6px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-sr-tag); font-size: 12px; font-weight: 500; line-height: 16px; color: var(--ui-sr-accent-text); }
+.ui-sr__tag { padding: 0 6px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-sr-tag); font-size: var(--jk-text-caption, 11px); font-weight: 500; line-height: 16px; color: var(--ui-sr-accent-text); }
 
 @keyframes ui-sr-swap { from { opacity: 0; transform: translateY(2px); } }
 @keyframes ui-sr-drop { from { opacity: 0; transform: translateY(4px) scale(0.98); } }

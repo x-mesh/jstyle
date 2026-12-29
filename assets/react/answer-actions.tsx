@@ -649,7 +649,7 @@ export function AnswerActions({
 
 const MA_CSS = `
 .ui-ma, .ui-ma * { box-sizing: border-box; }
-:where(.ui-ma :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-ma :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-ma {
   --ui-ma-surface: var(--jk-surface, #ffffff);
@@ -685,14 +685,14 @@ const MA_CSS = `
   min-width: 0;
   container-type: inline-size;
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
-  font-size: 13.5px;
-  line-height: 20px;
+  font-size: var(--jk-text-small, 12.5px);
+  line-height: 18px;
   color: var(--ui-ma-ink);
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
 .ui-ma *, .ui-ma *::before, .ui-ma *::after { box-sizing: border-box; }
-:where(.ui-ma) button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:where(.ui-ma) button { margin: 0; padding: 0 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ui-ma button:focus-visible { outline: 2px solid var(--ui-ma-focus); outline-offset: 2px; }
 /* Typing in a field: no ring – the caret shows where you are, the edge only firms up a little */
 .ui-ma .ui-ma__input:is(:focus, :focus-visible) { outline: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-ma-ink) 14%, transparent); }
@@ -701,7 +701,7 @@ const MA_CSS = `
 
 /* ----- The bar: quiet until the message is hovered, something inside is focused or busy ----- */
 /* Wraps to a second row in a very narrow message instead of running out of it */
-.ui-ma__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-height: 30px; transition: opacity 240ms ease; }
+.ui-ma__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-height: 26px; transition: opacity 240ms ease; }
 .ui-ma[data-quiet] .ui-ma__bar { opacity: 0.6; }
 .ui-ma[data-quiet]:hover .ui-ma__bar,
 .ui-ma[data-quiet]:focus-within .ui-ma__bar,
@@ -709,7 +709,7 @@ const MA_CSS = `
 .ui-ma[data-quiet][data-hot] .ui-ma__bar { opacity: 1; }
 
 .ui-ma__item { position: relative; display: inline-flex; flex: none; }
-.ui-ma .ui-ma__btn { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--jk-radius-s, 8px); color: var(--ui-ma-muted); transition: background-color 160ms ease, color 160ms ease; }
+.ui-ma .ui-ma__btn { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--jk-radius-s, 8px); color: var(--ui-ma-muted); transition: background-color 160ms ease, color 160ms ease; }
 .ui-ma .ui-ma__btn:hover { background: var(--ui-ma-soft); color: var(--ui-ma-ink); }
 .ui-ma__btn:active .ui-ma__icon { transform: scale(0.9); }
 .ui-ma .ui-ma__btn[aria-pressed="true"] { color: var(--ui-ma-ink); }
@@ -747,7 +747,7 @@ const MA_CSS = `
 .ui-ma__eq[data-on] i:nth-child(4) { animation-delay: -140ms; animation-duration: 820ms; }
 
 /* ----- Tooltips: above the button, on hover after a beat, on keyboard focus, and briefly after Copy ----- */
-.ui-ma__tip { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 3; display: block; width: max-content; padding: 3px 7px; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ma-ink); font-size: 12.5px; font-weight: 500; line-height: 16px; color: var(--ui-ma-surface); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 3px); transition: opacity 140ms ease, transform 200ms var(--ui-ma-ease); }
+.ui-ma__tip { position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 3; display: block; width: max-content; padding: 3px 6px; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ma-ink); font-size: var(--jk-text-caption, 11px); font-weight: 500; line-height: 16px; color: var(--ui-ma-surface); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 3px); transition: opacity 140ms ease, transform 200ms var(--ui-ma-ease); }
 .ui-ma__btn:focus-visible + .ui-ma__tip,
 .ui-ma__item[data-flash] .ui-ma__tip { opacity: 1; transform: translate(-50%, 0); transition-delay: 0ms; }
 /* The failure text is wider than the space left of the first button. */
@@ -765,7 +765,7 @@ const MA_CSS = `
 .ui-ma__step .ui-ma__glyph { width: 14px; height: 14px; }
 .ui-ma .ui-ma__step:hover:not(:disabled) { background: var(--ui-ma-soft); color: var(--ui-ma-ink); }
 .ui-ma .ui-ma__step:disabled { cursor: default; opacity: 0.4; }
-.ui-ma__count { display: inline-flex; align-items: center; gap: 2px; padding: 0 1px; font-size: 12.5px; color: var(--ui-ma-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ui-ma__count { display: inline-flex; align-items: center; gap: 2px; padding: 0 1px; font-size: var(--jk-text-caption, 11px); color: var(--ui-ma-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-ma__count-now { color: var(--ui-ma-ink); font-weight: 500; }
 
 /* ----- Swapping text ----- */
@@ -777,23 +777,23 @@ const MA_CSS = `
 .ui-ma__fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 420ms var(--ui-ma-ease), opacity 220ms ease; }
 .ui-ma__fold[data-open] { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 420ms var(--ui-ma-ease), opacity 320ms ease 80ms; }
 .ui-ma__clip { min-height: 0; overflow: hidden; margin: -1px; padding: 1px; }  /* the 1px keeps the card's hairline from being clipped */
-.ui-ma__panel { max-width: 440px; margin: 6px 0 0; padding: 12px 14px 14px; border-radius: var(--jk-radius-xl, 16px); background: var(--ui-ma-surface); box-shadow: 0 0 0 1px var(--ui-ma-border); }
-.ui-ma__panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
-.ui-ma__ask { font-size: 13px; font-weight: 500; color: var(--ui-ma-ink); }
-.ui-ma .ui-ma__close { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin-right: -4px; border-radius: var(--jk-radius-s, 8px); color: var(--ui-ma-muted); transition: background-color 160ms ease, color 160ms ease; }
+.ui-ma__panel { max-width: 440px; margin: 6px 0 0; padding: 8px 12px 10px; border-radius: var(--jk-radius-xl, 16px); background: var(--ui-ma-surface); box-shadow: 0 0 0 1px var(--ui-ma-border); }
+.ui-ma__panel-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 24px; }
+.ui-ma__ask { font-size: var(--jk-text-small, 12.5px); font-weight: 500; color: var(--ui-ma-ink); }
+.ui-ma .ui-ma__close { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin-right: -4px; border-radius: var(--jk-radius-xs, 6px); color: var(--ui-ma-muted); transition: background-color 160ms ease, color 160ms ease; }
 .ui-ma__close .ui-ma__glyph { width: 14px; height: 14px; }
 .ui-ma .ui-ma__close:hover { background: var(--ui-ma-soft); color: var(--ui-ma-ink); }
-.ui-ma__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
-.ui-ma .ui-ma__chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; height: 26px; padding: 0 9px; border-radius: var(--jk-radius-s, 8px); background: var(--ui-ma-soft); font-size: 12.5px; color: var(--ui-ma-ink); white-space: nowrap; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, opacity 200ms ease; }
+.ui-ma__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
+.ui-ma .ui-ma__chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; height: 24px; padding: 0 8px; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ma-soft); font-size: var(--jk-text-caption, 11px); color: var(--ui-ma-ink); white-space: nowrap; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, opacity 200ms ease; }
 .ui-ma .ui-ma__chip:hover:not(:disabled) { background: var(--ui-ma-border); color: var(--ui-ma-ink); }
 .ui-ma .ui-ma__chip[aria-pressed="true"], .ui-ma .ui-ma__chip[aria-pressed="true"]:hover:not(:disabled) { background: var(--ui-ma-accent-bg); color: var(--ui-ma-blue); }
 .ui-ma .ui-ma__chip:disabled { cursor: default; }
 .ui-ma .ui-ma__chip:disabled:not([aria-pressed="true"]) { opacity: 0.45; }
-.ui-ma .ui-ma__send { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 26px; margin-left: auto; padding: 0 11px; border-radius: var(--jk-radius-s, 8px); background: var(--ui-ma-primary); font-size: 12.5px; font-weight: 500; color: var(--ui-ma-on-primary); white-space: nowrap; transition: background-color 220ms ease, color 220ms ease, opacity 200ms ease; }
+.ui-ma .ui-ma__send { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 24px; margin-left: auto; padding: 0 9px; border-radius: var(--jk-radius-xs, 6px); background: var(--ui-ma-primary); font-size: var(--jk-text-caption, 11px); font-weight: 500; color: var(--ui-ma-on-primary); white-space: nowrap; transition: background-color 220ms ease, color 220ms ease, opacity 200ms ease; }
 .ui-ma .ui-ma__send:disabled { cursor: default; opacity: 0.32; }
 .ui-ma .ui-ma__send[data-sent] { cursor: default; background: var(--ui-ma-ok-bg); color: var(--ui-ma-green); }
 .ui-ma__send .ui-ma__glyph { width: 13px; height: 13px; stroke-width: 2.2; }
-.ui-ma .ui-ma__input { display: block; width: 100%; height: 30px; margin-top: 8px; padding: 0 10px; border: 0; border-radius: var(--jk-radius-s, 8px); background: var(--ui-ma-soft); font: inherit; font-size: 13px; color: var(--ui-ma-ink); outline: none; }
+.ui-ma .ui-ma__input { display: block; width: 100%; height: 30px; margin-top: 8px; padding: 0 8px; border: 0; border-radius: var(--jk-radius-s, 8px); background: var(--ui-ma-soft); font: inherit; font-size: var(--jk-text-small, 12.5px); color: var(--ui-ma-ink); outline: none; }
 .ui-ma .ui-ma__input::placeholder { color: var(--ui-ma-muted); }
 
 /* ----- Message text that crossfades between versions (MessageText) ----- */
@@ -817,11 +817,11 @@ const MA_CSS = `
 
 @media (pointer: coarse) {
   .ui-ma[data-quiet] .ui-ma__bar { opacity: 1; }
-  .ui-ma .ui-ma__btn { width: 38px; height: 38px; border-radius: var(--jk-radius, 10px); }
+  .ui-ma .ui-ma__btn { width: 32px; height: 32px; border-radius: var(--jk-radius, 10px); }
   .ui-ma .ui-ma__step { width: 28px; height: 38px; }
-  .ui-ma .ui-ma__chip, .ui-ma .ui-ma__send { height: 34px; }
-  .ui-ma .ui-ma__close { width: 32px; height: 32px; }
-  .ui-ma .ui-ma__input { height: 38px; }
+  .ui-ma .ui-ma__chip, .ui-ma .ui-ma__send { height: 28px; }
+  .ui-ma .ui-ma__close { width: 28px; height: 28px; }
+  .ui-ma .ui-ma__input { height: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

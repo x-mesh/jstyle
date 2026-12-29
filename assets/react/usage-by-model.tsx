@@ -344,7 +344,7 @@ function UsageCard({ id, row, side, metric, value: fmt }: UsageCardProps) {
 
 const MU_CSS = `
 .ui-mu, .ui-mu * { box-sizing: border-box; }
-:where(.ui-mu :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-mu :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-mu {
   width: 100%;
@@ -374,8 +374,8 @@ const MU_CSS = `
 .ui-mu {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 20px;
+  gap: 14px;
+  padding: 14px 14px;
   color: var(--ui-mu-ink);
   background: var(--ui-mu-surface);
   border: 1px solid var(--ui-mu-border);
@@ -386,23 +386,23 @@ const MU_CSS = `
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 .ui-mu__title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
   color: var(--ui-mu-muted);
 }
 .ui-mu__total-row {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   margin-top: 4px;
 }
 .ui-mu__total {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 650;
   letter-spacing: -0.02em;
 }
@@ -410,7 +410,7 @@ const MU_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 550;
 }
 .ui-mu__delta--good { color: var(--ui-mu-green); }
@@ -427,9 +427,9 @@ const MU_CSS = `
   appearance: none;
   border: 0;
   border-radius: var(--jk-radius-xs, 6px);
-  padding: 0 10px;
+  padding: 0 8px;
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   color: var(--ui-mu-muted);
   background: transparent;
@@ -449,7 +449,7 @@ const MU_CSS = `
   position: relative;
   display: flex;
   align-items: flex-end;
-  gap: 14px;
+  gap: 10px;
 }
 .ui-mu__col {
     flex: 1;
@@ -457,7 +457,7 @@ const MU_CSS = `
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .ui-mu .ui-mu__track {
   display: flex;
@@ -465,7 +465,7 @@ const MU_CSS = `
   width: 100%;
   max-width: 56px;
   height: 148px;
-  padding: 0;
+  padding: 0 0;
   border: 0;
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-mu-soft);
@@ -486,7 +486,7 @@ const MU_CSS = `
   justify-content: center;
   width: 18px;
   height: 18px;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   line-height: 1;
 }
 .ui-mu__name {
@@ -494,7 +494,7 @@ const MU_CSS = `
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 550;
   color: var(--ui-mu-muted);
 }
@@ -506,7 +506,7 @@ const MU_CSS = `
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-mu-soft);
   color: var(--ui-mu-muted);
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
 }
 .ui-mu__card {
   position: absolute;
@@ -515,7 +515,7 @@ const MU_CSS = `
   z-index: 10;
   min-width: 220px;
   max-width: 280px;
-  padding: 12px;
+  padding: 8px 10px;
   border: 1px solid var(--ui-mu-border);
   border-radius: var(--jk-radius, 10px);
   background: var(--ui-mu-surface);
@@ -531,11 +531,11 @@ const MU_CSS = `
 .ui-mu__card-head {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   padding-bottom: 8px;
   margin-bottom: 6px;
   border-bottom: 1px solid var(--ui-mu-border);
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
 }
 .ui-mu__card-total {
   margin-left: auto;
@@ -544,9 +544,9 @@ const MU_CSS = `
 .ui-mu__card-row {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   padding: 3px 0;
-  font-size: 13px;
+  font-size: var(--jk-text-small, 12.5px);
 }
 .ui-mu__dot {
   flex: none;
@@ -570,26 +570,26 @@ const MU_CSS = `
   text-align: right;
   color: var(--ui-mu-muted);
 }
-.ui-mu__tasks { display: flex; flex-direction: column; gap: 8px; }
+.ui-mu__tasks { display: flex; flex-direction: column; gap: 6px; }
 .ui-mu__tasks-title {
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 550;
   color: var(--ui-mu-muted);
 }
 .ui-mu__task-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 6px;
+  gap: 5px;
 }
 .ui-mu__task {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: 6px;
+  padding: 6px 8px;
   border: 1px solid var(--ui-mu-border);
   border-radius: var(--jk-radius-s, 8px);
-  font-size: 13px;
+  font-size: var(--jk-text-small, 12.5px);
 }
 .ui-mu__task-icon {
   display: inline-flex;

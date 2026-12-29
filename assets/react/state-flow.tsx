@@ -58,10 +58,10 @@ export type StateFlowProps = {
 };
 
 const CARD_W = 152;
-const CARD_H = 84;
+const CARD_H = 82;
 const CELL_W = 268;
-const CELL_H = 132;
-const PAD = 26;
+const CELL_H = 122;
+const PAD = 20;
 const PAD_X = 14;
 const COLS = 3;
 
@@ -176,8 +176,8 @@ const ASM_CSS = `
 .ui-asm__mark { display: grid; grid-template-columns: repeat(4, 5px); grid-auto-rows: 5px; gap: 1px; flex: none; }
 .ui-asm__markcell { border-radius: 1.5px; background: color-mix(in srgb, var(--ui-asm-blue) 85%, transparent); }
 .ui-asm__markcell--off { background: color-mix(in srgb, var(--ui-asm-muted) 16%, transparent); }
-.ui-asm__headname { font-size: 15px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-asm__headmodel { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ui-asm-muted); margin-left: auto; white-space: nowrap; }
+.ui-asm__headname { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-asm__headmodel { display: flex; align-items: center; gap: 4px; font-size: var(--jk-text-caption, 11px); color: var(--ui-asm-muted); margin-left: auto; white-space: nowrap; }
 .ui-asm__headmodel svg { width: 12px; height: 12px; }
 .ui-asm__stage { position: relative; border: 1px solid var(--ui-asm-border); border-radius: var(--jk-radius-l, 12px); background: var(--ui-asm-surface); overflow: auto; }
 .ui-asm__canvas { position: relative; }
@@ -199,24 +199,24 @@ const ASM_CSS = `
 .ui-asm__card--error { border-color: color-mix(in srgb, var(--ui-asm-red-fill) 55%, transparent); background: var(--ui-asm-red-soft); }
 .ui-asm__card--final { border-color: color-mix(in srgb, var(--ui-asm-green-fill) 45%, transparent); }
 .ui-asm__card--finalreached { border-color: var(--ui-asm-green-fill); background: var(--ui-asm-green-soft); }
-.ui-asm__cardtitle { display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 700; min-width: 0; }
+.ui-asm__cardtitle { display: flex; align-items: center; gap: 5px; font-size: var(--jk-text-small, 12.5px); font-weight: 700; min-width: 0; }
 .ui-asm__cardtitle span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-asm__dot { width: 8px; height: 8px; border-radius: var(--jk-radius-pill, 999px); background: var(--s-color, var(--ui-asm-blue)); flex: none; }
 .ui-asm__kindicon { margin-left: auto; display: inline-flex; color: var(--ui-asm-muted); }
 .ui-asm__card--waiting .ui-asm__kindicon { color: var(--ui-asm-amber); }
 .ui-asm__card--error .ui-asm__kindicon { color: var(--ui-asm-red); }
 .ui-asm__card--final .ui-asm__kindicon { color: var(--ui-asm-green); }
-.ui-asm__cardmeta { display: flex; gap: 8px; font-size: 11px; color: var(--ui-asm-muted); font-variant-numeric: tabular-nums; }
+.ui-asm__cardmeta { display: flex; gap: 8px; font-size: var(--jk-text-caption, 11px); color: var(--ui-asm-muted); font-variant-numeric: tabular-nums; }
 .ui-asm__tools { display: flex; margin-top: auto; }
-.ui-asm__tool { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--ui-asm-border); background: var(--ui-asm-surface); margin-right: -5px; font-size: 11px; font-weight: 700; color: var(--ui-asm-muted); }
+.ui-asm__tool { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--ui-asm-border); background: var(--ui-asm-surface); margin-right: -5px; font-size: var(--jk-text-caption, 11px); font-weight: 700; color: var(--ui-asm-muted); }
 .ui-asm__tool svg { width: 11px; height: 11px; }
-.ui-asm__desc { font-size: 11px; color: var(--ui-asm-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-asm__desc { font-size: var(--jk-text-caption, 11px); color: var(--ui-asm-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-asm__approve { display: flex; gap: 5px; margin-top: auto; }
-.ui-asm .ui-asm__approvebtn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 3px; border-radius: var(--jk-radius-xs, 6px); border: 1px solid var(--ui-asm-border); background: var(--ui-asm-surface); font-size: 12px; font-weight: 600; padding: 0; cursor: pointer; color: inherit; min-height: 24px; }
+.ui-asm .ui-asm__approvebtn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 3px; border-radius: var(--jk-radius-xs, 6px); border: 1px solid var(--ui-asm-border); background: var(--ui-asm-surface); font-size: var(--jk-text-caption, 11px); font-weight: 600; padding: 0; cursor: pointer; color: inherit; min-height: 24px; }
 .ui-asm .ui-asm__approvebtn--ok { border-color: var(--ui-asm-primary); color: var(--ui-asm-on-primary); background: var(--ui-asm-primary); }
 .ui-asm .ui-asm__approvebtn--no {  color: var(--ui-asm-red); }
 .ui-asm__approvebtn svg { width: 9px; height: 9px; }
-.ui-asm .ui-asm__badge { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--ui-asm-border); border-radius: var(--jk-radius-pill, 999px); background: var(--ui-asm-surface); padding: 1px 6px; font-size: 11px; font-weight: 700; color: var(--ui-asm-muted); cursor: pointer; pointer-events: auto; white-space: nowrap; }
+.ui-asm .ui-asm__badge { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 3px; border: 1px solid var(--ui-asm-border); border-radius: var(--jk-radius-pill, 999px); background: var(--ui-asm-surface); padding: 1px 6px; font-size: var(--jk-text-caption, 11px); font-weight: 700; color: var(--ui-asm-muted); cursor: pointer; pointer-events: auto; white-space: nowrap; }
 .ui-asm .ui-asm__badge--count { border-color: transparent; color: var(--ui-asm-blue); background: var(--ui-asm-blue-tint); }
 .ui-asm .ui-asm__badge--sel { border-color: var(--ui-asm-blue); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-asm-blue) 20%, transparent); }
 @media (prefers-reduced-motion: reduce) {

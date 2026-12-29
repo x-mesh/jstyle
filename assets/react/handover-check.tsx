@@ -172,7 +172,7 @@ function HandoffCard({ text, handoff, agents, tasks, flash, canDrag, onRestore, 
 
 const HANDOFF_CSS = `
 .ui-ah, .ui-ah * { box-sizing: border-box; }
-:where(.ui-ah :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-ah :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-ah {
   width: 100%;
@@ -209,7 +209,7 @@ const HANDOFF_CSS = `
   display: flex;
   gap: 22px;
   overflow-x: auto;
-  padding: 4px 2px 10px;
+  padding: 4px 2px 7px;
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
   color: var(--ui-ah-ink);
 }
@@ -217,7 +217,7 @@ const HANDOFF_CSS = `
 .ui-ah__col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   min-width: 196px;
   flex: 1;
   max-width: 260px;
@@ -226,8 +226,8 @@ const HANDOFF_CSS = `
 .ui-ah__agent {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 7px 10px;
   border: 1px solid var(--ui-ah-border);
   border-radius: var(--jk-radius-l, 12px);
   background: var(--ui-ah-surface);
@@ -254,13 +254,13 @@ const HANDOFF_CSS = `
 .ui-ah__avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 .ui-ah__agentinfo { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.ui-ah__agentinfo b { font-size: 13.5px; font-weight: 650; }
-.ui-ah__model { font-size: 12px; color: var(--ui-ah-muted); }
+.ui-ah__agentinfo b { font-size: var(--jk-text-small, 12.5px); font-weight: 650; }
+.ui-ah__model { font-size: var(--jk-text-caption, 11px); color: var(--ui-ah-muted); }
 
 .ui-ah .ui-ah__desc {
   margin: 0;
   padding: 0 4px;
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   line-height: 1.4;
   color: var(--ui-ah-muted);
 }
@@ -268,20 +268,20 @@ const HANDOFF_CSS = `
 .ui-ah__task {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 10px;
+  gap: 6px;
+  padding: 5px 8px;
   border: 1px solid color-mix(in srgb, var(--ui-ah-border) 70%, transparent);
   border-radius: var(--jk-radius-s, 8px);
   background: color-mix(in srgb, var(--ui-ah-soft) 70%, var(--ui-ah-surface));
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
 }
 
 .ui-ah__tasklogo { display: inline-flex; flex-shrink: 0; }
 .ui-ah__tasklogo svg { width: 14px; height: 14px; }
 .ui-ah__tasktitle { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 550; }
-.ui-ah__note { font-size: 12px; color: var(--ui-ah-muted); flex-shrink: 0; }
+.ui-ah__note { font-size: var(--jk-text-caption, 11px); color: var(--ui-ah-muted); flex-shrink: 0; }
 .ui-ah__uplabel {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -301,7 +301,7 @@ const HANDOFF_CSS = `
   border: 1px solid var(--ui-ah-border);
   border-radius: var(--jk-radius-l, 12px);
   background: var(--ui-ah-surface);
-  padding: 9px 11px 10px;
+  padding: 6px 9px 7px;
   box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
 }
 .ui-ah__card--drag { cursor: grab; }
@@ -315,30 +315,30 @@ const HANDOFF_CSS = `
   100% { border-color: var(--ui-ah-border); box-shadow: 0 2px 8px rgb(0 0 0 / 6%); }
 }
 
-.ui-ah__cardhead { display: flex; align-items: center; gap: 7px; }
-.ui-ah__cardtitle { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-ah__cardhead { display: flex; align-items: center; gap: 6px; }
+.ui-ah__cardtitle { flex: 1; min-width: 0; font-size: var(--jk-text-small, 12.5px); font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.ui-ah__route { margin-top: 3px; font-size: 12px; color: var(--ui-ah-muted); }
+.ui-ah__route { margin-top: 3px; font-size: var(--jk-text-caption, 11px); color: var(--ui-ah-muted); }
 .ui-ah__arrow { color: var(--ui-ah-blue); }
 
-.ui-ah .ui-ah__items { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
-.ui-ah__item { display: flex; align-items: center; gap: 7px; font-size: 12.5px; }
+.ui-ah .ui-ah__items { list-style: none; margin: 8px 0 0; padding: 0 0; display: flex; flex-direction: column; gap: 4px; }
+.ui-ah__item { display: flex; align-items: center; gap: 6px; font-size: var(--jk-text-caption, 11px); }
 .ui-ah__itemicon { display: inline-flex; color: var(--ui-ah-muted); flex-shrink: 0; }
 .ui-ah__itemicon svg { width: 13px; height: 13px; }
 .ui-ah__itemtext { flex: 1; min-width: 0; display: grid; }
-.ui-ah__why { font-size: 12px; line-height: 1.35; color: var(--ui-ah-muted); }
+.ui-ah__why { font-size: var(--jk-text-caption, 11px); line-height: 1.35; color: var(--ui-ah-muted); }
 .ui-ah__itemlabel { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ui-ah__item--lost .ui-ah__itemlabel { text-decoration: line-through; color: var(--ui-ah-muted); }
 
 .ui-ah .ui-ah__addback {
   flex-shrink: 0;
   border: 1px solid color-mix(in srgb, var(--ui-ah-blue) 45%, var(--ui-ah-border));
-  border-radius: var(--jk-radius-s, 8px);
+  border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-ah-blue-tint);
   color: var(--ui-ah-blue);
-  font-size: 12.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
-  min-height: 28px; padding: 0 10px;
+  min-height: 24px; padding: 0 8px;
   cursor: pointer;
 }
 .ui-ah .ui-ah__addback:hover { background: var(--ui-ah-blue-tint); }

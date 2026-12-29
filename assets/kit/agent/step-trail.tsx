@@ -57,7 +57,7 @@ export default function Demo() {
     setNow(Date.now());
   }, [over]);
   return (
-    <div style={{ width: "100%", maxWidth: 360, minHeight: 330 }}>
+    <div style={{ width: "100%", maxWidth: 360, minHeight: 285 }}>
       <StepTrail
         title="결제 오류 고치기"
         agent={{ name: "개발 담당", logo: trailIcon("#d97757", "M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4") }}

@@ -195,7 +195,7 @@ export function ThinkingSteps({
 
 const TS_CSS = `
 .ui-ts, .ui-ts * { box-sizing: border-box; }
-:where(.ui-ts :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-ts :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-ts {
   --ui-ts-surface: var(--jk-surface, #ffffff);
@@ -230,33 +230,33 @@ const TS_CSS = `
 .ui-ts__head {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 14px;
+  gap: 6px;
+  padding: 7px 12px;
   border-bottom: 1px solid var(--ui-ts-border);
   background: var(--ui-ts-soft);
 }
 .ui-ts__head-icon { color: var(--ui-ts-blue); }
 .ui-ts__head-icon--live { animation: ui-ts-pulse 1.4s ease-in-out infinite; }
-.ui-ts__title { font-size: 15px; font-weight: 700; }
+.ui-ts__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; }
 .ui-ts__done-check { color: var(--ui-ts-green); }
 .ui-ts__timer {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-variant-numeric: tabular-nums;
   color: var(--ui-ts-muted);
 }
 .ui-ts__list {
   list-style: none;
   margin: 0;
-  padding: 6px 0;
+  padding: 4px 0;
   display: flex;
   flex-direction: column;
 }
 .ui-ts__row {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 6px 14px;
+  gap: 7px;
+  padding: 4px 12px;
   animation: ui-ts-in 220ms ease both;
 }
 .ui-ts__row--pending .ui-ts__label { color: var(--ui-ts-muted); font-style: italic; }
@@ -268,16 +268,16 @@ const TS_CSS = `
   background: var(--ui-ts-blue);
 }
 .ui-ts__dot--pulse { background: var(--ui-ts-muted); animation: ui-ts-pulse 1.2s ease-in-out infinite; }
-.ui-ts__label { font-size: 13.5px; color: var(--ui-ts-muted); }
+.ui-ts__label { font-size: var(--jk-text-small, 12.5px); color: var(--ui-ts-muted); }
 .ui-ts__chips { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 4px; }
 .ui-ts .ui-ts__chip {
   display: inline-flex;
   align-items: center;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: var(--jk-radius-pill, 999px);
   border: 1px solid var(--ui-ts-border);
   background: var(--ui-ts-soft);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-ts-muted);
   text-decoration: none;
 }

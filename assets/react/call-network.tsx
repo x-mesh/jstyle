@@ -182,7 +182,7 @@ function tcnPixelRows(seed: string, n: number): boolean[] {
 
 const TCN_CSS = `
 .ui-tcn, .ui-tcn * { box-sizing: border-box; }
-:where(.ui-tcn :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-tcn :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-tcn {
   width: 100%;
@@ -225,12 +225,12 @@ const TCN_CSS = `
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 10px 12px;
+  gap: 5px;
+  padding: 7px 10px;
   border-bottom: 1px solid var(--ui-tcn-border);
 }
 .ui-tcn__title {
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
   margin-right: auto;
 }
@@ -242,11 +242,11 @@ const TCN_CSS = `
 .ui-tcn__search {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   border: 1px solid var(--ui-tcn-border);
   border-radius: var(--jk-radius-xs, 6px);
-  padding: 3px 8px;
-  font-size: 12px;
+  padding: 3px 7px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tcn-ink);
   background: transparent;
   min-width: 130px;
@@ -260,7 +260,7 @@ const TCN_CSS = `
   border: 0;
   background: transparent;
   outline: none;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tcn-ink);
   width: 100%;
   font-family: inherit;
@@ -270,9 +270,9 @@ const TCN_CSS = `
   border-radius: var(--jk-radius-pill, 999px);
   background: transparent;
   color: var(--ui-tcn-muted);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 550;
-  padding: 3px 9px;
+  padding: 3px 8px;
   cursor: pointer; min-height: 24px;
 }
 .ui-tcn .ui-tcn__chip[data-sel] {
@@ -283,10 +283,10 @@ const TCN_CSS = `
 .ui-tcn__head {
   display: grid;
   grid-template-columns: 18px minmax(0, 1.4fr) minmax(0, 1fr) 84px 56px 72px 64px;
-  gap: 8px;
-  padding: 5px 12px;
+  gap: 6px;
+  padding: 4px 10px;
   border-bottom: 1px solid var(--ui-tcn-border);
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   color: var(--ui-tcn-muted);
 }
@@ -296,7 +296,7 @@ const TCN_CSS = `
   color: inherit;
   font: inherit;
   cursor: pointer;
-  padding: 0;
+  padding: 0 0;
   text-align: left;
   display: flex;
   align-items: center;
@@ -312,11 +312,11 @@ const TCN_CSS = `
 .ui-tcn__row {
   display: grid;
   grid-template-columns: 18px minmax(0, 1.4fr) minmax(0, 1fr) 84px 56px 72px 64px;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
-  padding: 4px 12px;
+  padding: 4px 10px;
   border-bottom: 1px solid color-mix(in srgb, var(--ui-tcn-border) 55%, transparent);
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   cursor: pointer;
 }
 .ui-tcn__row:hover {
@@ -337,7 +337,7 @@ const TCN_CSS = `
 .ui-tcn__name {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
 }
 .ui-tcn__icon {
@@ -346,7 +346,7 @@ const TCN_CSS = `
   height: 14px;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   flex-shrink: 0;
 }
 .ui-tcn__label {
@@ -361,7 +361,7 @@ const TCN_CSS = `
   text-overflow: ellipsis;
 }
 .ui-tcn__ldetail {
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tcn-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -371,7 +371,7 @@ const TCN_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   white-space: nowrap;
 }
 .ui-tcn__sdot {
@@ -381,7 +381,7 @@ const TCN_CSS = `
   flex-shrink: 0;
 }
 .ui-tcn__num {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tcn-muted);
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -403,29 +403,29 @@ const TCN_CSS = `
   height: 100%;
 }
 .ui-tcn__empty {
-  padding: 24px;
+  padding: 24px 24px;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tcn-muted);
 }
 .ui-tcn__detail {
   border-bottom: 1px solid color-mix(in srgb, var(--ui-tcn-border) 55%, transparent);
   background: color-mix(in srgb, var(--ui-tcn-muted) 4%, transparent);
-  padding: 8px 12px 12px 38px;
+  padding: 6px 10px 8px 38px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .ui-tcn__dcols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 .ui-tcn__dblock {
   min-width: 0;
 }
 .ui-tcn__dlabel {
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 650;
   color: var(--ui-tcn-muted);
   margin-bottom: 3px;
@@ -435,9 +435,9 @@ const TCN_CSS = `
   border: 1px solid var(--ui-tcn-border);
   border-radius: var(--jk-radius-xs, 6px);
   background: color-mix(in srgb, var(--ui-tcn-ink) 3%, transparent);
-  padding: 7px 9px;
+  padding: 5px 8px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", var(--jk-font, sans-serif), monospace;
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   line-height: 1.5;
   white-space: pre;
   overflow-x: auto;
@@ -447,11 +447,11 @@ const TCN_CSS = `
 }
 .ui-tcn .ui-tcn__more {
   border: 1px solid var(--ui-tcn-border);
-  border-radius: var(--jk-radius-s, 8px);
+  border-radius: var(--jk-radius-xs, 6px);
   background: var(--ui-tcn-surface);
   color: var(--ui-tcn-muted);
-  font-size: 12.5px;
-  min-height: 28px; padding: 0 10px;
+  font-size: var(--jk-text-small, 12.5px);
+  min-height: 24px; padding: 0 8px;
   cursor: pointer;
   margin-top: 3px;
 }
@@ -461,13 +461,13 @@ const TCN_CSS = `
 .ui-tcn__retries {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 .ui-tcn__retry {
   border: 1px solid var(--ui-tcn-border);
   border-radius: var(--jk-radius-xs, 6px);
-  padding: 3px 8px;
-  font-size: 11.5px;
+  padding: 3px 7px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tcn-muted);
 }
 .ui-tcn__retry b {
@@ -477,8 +477,8 @@ const TCN_CSS = `
 .ui-tcn__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  font-size: 11.5px;
+  gap: 4px 10px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-tcn-muted);
 }
 .ui-tcn__meta b {

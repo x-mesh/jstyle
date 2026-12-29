@@ -211,7 +211,7 @@ export function TokenTrace({
 
 const TRACE_CSS = `
 .ui-it, .ui-it * { box-sizing: border-box; }
-:where(.ui-it :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-it :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-it {
   width: 100%;
@@ -236,24 +236,24 @@ const TRACE_CSS = `
   font-family: var(--jk-font, ui-sans-serif, system-ui, sans-serif);
   border: 1px solid var(--ui-it-border);
   border-radius: var(--jk-radius-l, 12px);
-  padding: 16px;
+  padding: 12px 12px;
 }
 .ui-it__head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   margin-bottom: 16px;
 }
-.ui-it__model { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ui-it__model { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ui-it__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  font-size: 16px;
+  width: 28px;
+  height: 28px;
+  font-size: var(--jk-text-body, 15px);
   background: var(--ui-it-soft);
   border: 1px solid var(--ui-it-border);
   border-radius: var(--jk-radius-s, 8px);
@@ -262,39 +262,39 @@ const TRACE_CSS = `
 .ui-it__model-text { min-width: 0; }
 .ui-it__model-name {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.ui-it__model-detail { margin: 2px 0 0; font-size: 12.5px; color: var(--ui-it-muted); }
-.ui-it__stats { display: flex; gap: 16px; margin: 0; flex: none; }
+.ui-it__model-detail { margin: 2px 0 0; font-size: var(--jk-text-caption, 11px); color: var(--ui-it-muted); }
+.ui-it__stats { display: flex; gap: 12px; margin: 0; flex: none; }
 .ui-it__stat { text-align: right; }
 .ui-it__stat dt {
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--ui-it-muted);
 }
 .ui-it__stat dd {
   margin: 2px 0 0;
-  font-size: 14px;
+  font-size: var(--jk-text-ui, 13.5px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .ui-it__body {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
-  gap: 10px;
+  gap: 8px;
 }
 .ui-it__labels { display: flex; flex-direction: column; }
 .ui-it__row-label {
-  height: 26px;
+  height: 24px;
   margin-bottom: 6px;
   display: flex;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-it-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -318,8 +318,8 @@ const TRACE_CSS = `
   border-left: 1px dashed var(--ui-it-focus);
   opacity: 0.8;
 }
-.ui-it__rows { list-style: none; margin: 0; padding: 0; }
-.ui-it__row { position: relative; height: 26px; margin-bottom: 6px; }
+.ui-it__rows { list-style: none; margin: 0; padding: 0 0; }
+.ui-it__row { position: relative; height: 24px; margin-bottom: 6px; }
 .ui-it__bar {
   position: absolute;
   top: 3px;
@@ -328,7 +328,7 @@ const TRACE_CSS = `
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  padding: 0;
+  padding: 0 0;
   min-width: 3px;
   box-sizing: border-box;
   overflow: hidden;
@@ -343,9 +343,9 @@ const TRACE_CSS = `
 .ui-it__bar::before { content: ""; width: 0; height: 18px; }
 .ui-it__bar-detail {
   flex: none;
-  padding: 0 7px;
-  line-height: 18px;
-  font-size: 12px;
+  padding: 0 6px;
+  line-height: 16px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   color: var(--ui-it-ink);
   white-space: nowrap;
@@ -355,7 +355,7 @@ const TRACE_CSS = `
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  font-size: 11.5px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-it-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -366,7 +366,7 @@ const TRACE_CSS = `
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
+  padding: 0 0;
   margin: -1px;
   overflow: hidden;
   clip: rect(0 0 0 0);

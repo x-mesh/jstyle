@@ -191,7 +191,7 @@ function wrtTicks(from: number, to: number) {
 
 const WRT_CSS = `
 .ui-wrt, .ui-wrt * { box-sizing: border-box; }
-:where(.ui-wrt :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+:where(.ui-wrt :is(button, input, textarea, select)) { margin: 0; border: 0; padding: 0 0; background: none; color: inherit; font: inherit; }
 /* Buttons and fields repeat the root class: kit.css loads later and its .jk :where(button) reset would win a tie. */
 .ui-wrt {
   --ui-wrt-surface: var(--jk-surface, #ffffff);
@@ -227,21 +227,21 @@ const WRT_CSS = `
 .ui-wrt__head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: 8px;
+  padding: 7px 12px;
   border-bottom: 1px solid var(--ui-wrt-border);
 }
-.ui-wrt__title { font-size: 15px; font-weight: 700; white-space: nowrap; }
-.ui-wrt__sum { font-size: 12px; color: var(--ui-wrt-muted); }
+.ui-wrt__title { font-size: var(--jk-text-ui, 13.5px); font-weight: 700; white-space: nowrap; }
+.ui-wrt__sum { font-size: var(--jk-text-caption, 11px); color: var(--ui-wrt-muted); }
 .ui-wrt__sum b { font-weight: 650; color: var(--ui-wrt-ink); }
 .ui-wrt__shift { margin-left: auto; display: inline-flex; gap: 4px; }
 .ui-wrt .ui-wrt__sbtn {
   border: 1px solid var(--ui-wrt-border);
   background: transparent;
   color: var(--ui-wrt-ink);
-  border-radius: var(--jk-radius-s, 8px);
-  width: 28px;
-  height: 28px;
+  border-radius: var(--jk-radius-xs, 6px);
+  width: 24px;
+  height: 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -251,15 +251,15 @@ const WRT_CSS = `
 .ui-wrt__legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  padding: 7px 14px;
+  gap: 4px 8px;
+  padding: 5px 12px;
   border-bottom: 1px solid var(--ui-wrt-border);
 }
 .ui-wrt__litem {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
+  gap: 4px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-wrt-muted);
 }
 .ui-wrt__ldot { width: 7px; height: 7px; border-radius: 2px; }
@@ -271,20 +271,20 @@ const WRT_CSS = `
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 10px;
+  padding: 0 8px;
   border-bottom: 1px solid color-mix(in srgb, var(--ui-wrt-border) 60%, transparent);
   min-width: 0;
 }
 .ui-wrt__lrow:last-child { border-bottom: none; }
 .ui-wrt__lname {
-  font-size: 13.5px;
+  font-size: var(--jk-text-small, 12.5px);
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .ui-wrt__lsub {
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-wrt-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -302,7 +302,7 @@ const WRT_CSS = `
 .ui-wrt__ticklabel {
   position: absolute;
   top: 3px;
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   color: var(--ui-wrt-muted);
   transform: translateX(-50%);
   font-variant-numeric: tabular-nums;
@@ -313,7 +313,7 @@ const WRT_CSS = `
   position: absolute;
   top: 2px;
   transform: translateX(-50%);
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 700;
   color: var(--ui-wrt-red);
   background: var(--ui-wrt-surface);
@@ -341,7 +341,7 @@ const WRT_CSS = `
   overflow: hidden; background: color-mix(in srgb, var(--tone) 18%, var(--ui-wrt-surface)); border: 1px solid color-mix(in srgb, var(--tone) 42%, var(--ui-wrt-surface)); color: var(--ui-wrt-ink);
 }
 .ui-wrt__segtxt {
-  font-size: 11px;
+  font-size: var(--jk-text-caption, 11px);
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -359,9 +359,9 @@ const WRT_CSS = `
   mask-image: linear-gradient(90deg, black 85%, transparent);
 }
 .ui-wrt__row[data-sched] .ui-wrt__seg { opacity: 0.85; }
-.ui-wrt__empty { padding: 18px 14px; font-size: 12.5px; color: var(--ui-wrt-muted); }
+.ui-wrt__empty { padding: 12px 12px; font-size: var(--jk-text-caption, 11px); color: var(--ui-wrt-muted); }
 @container (max-width: 480px) {
-  .ui-wrt__head { flex-wrap: wrap; gap: 4px 10px; }
+  .ui-wrt__head { flex-wrap: wrap; gap: 4px 8px; }
   .ui-wrt__sum { order: 3; flex: 1 1 100%; }
   .ui-wrt__axis .ui-wrt__ticklabel:nth-child(even) { display: none; }
   .ui-wrt__seg { padding: 0 3px; container-type: inline-size; }

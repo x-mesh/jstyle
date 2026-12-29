@@ -103,3 +103,78 @@ test("library resources and navigation resolve", () => {
     assert.ok(fs.statSync(resolved).isFile(), target);
   }
 });
+
+const linked = (doc) => [...fs.readFileSync(path.join(ROOT, doc), "utf8").matchAll(/\]\(([^)]+)\)/g)]
+  .filter(([, target]) => !target.includes("://"))
+  .map(([, target]) => path.resolve(ROOT, path.dirname(doc), target.split("#")[0]));
+
+const sectionNames = (doc) => [...fs.readFileSync(path.join(ROOT, doc), "utf8").replace(/^```[\s\S]*?^```$/gm, "").matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+
+test("a full redesign studies the past and records the decision", () => {
+  const redesign = "references/extended/redesign.md";
+  for (const [doc, targets] of [
+    ["SKILL.md", [redesign]],
+    ["references/extended/existing-projects.md", [redesign]],
+    [redesign, ["references/style-explorer.md", "references/task-explore.md", "references/extended/design-system.md", "references/extended/kit.md"]],
+    ["references/extended/kit.md", [redesign]],
+  ]) {
+    const found = linked(doc);
+    for (const target of targets) assert.ok(found.includes(path.join(ROOT, target)), `${doc} does not link ${target}`);
+  }
+  const system = fs.readFileSync(path.join(ROOT, "references", "extended", "design-system.md"), "utf8");
+  const template = system.match(/^```markdown\n([\s\S]*?)^```$/m)[1];
+  const headings = [...template.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  assert.deepEqual(["결정 기록", "기준 시스템"].filter((name) => !headings.includes(name)), []);
+  assert.deepEqual(sectionNames(redesign), ["과거 찾기", "바꾼 이유와 요소 나누기", "세 안 비교", "결정 기록"]);
+  const text = fs.readFileSync(path.join(ROOT, redesign), "utf8");
+  for (const marker of ["- 지킬 것:", "- 되살릴 것:", "- 버릴 것:", "- 새로 풀 것:", "이유 모름", '"baseline": true']) assert.ok(text.includes(marker), marker);
+});
+
+test("a new product finishes the front before the backend", () => {
+  const front = "references/extended/frontend-first.md";
+  const system = "references/extended/design-system.md";
+  for (const [doc, target] of [["SKILL.md", front], [front, "references/extended/interactions.md"], [system, front]]) {
+    assert.ok(linked(doc).includes(path.join(ROOT, target)), `${doc} does not link ${target}`);
+  }
+  const template = fs.readFileSync(path.join(ROOT, system), "utf8").match(/^```markdown\n([\s\S]*?)^```$/m)[1];
+  assert.ok(!/^## .*화면 계약/m.test(template));
+  assert.ok(fs.readFileSync(path.join(ROOT, front), "utf8").includes("screen-contract.md"));
+  assert.deepEqual(sectionNames(front), ["그리기 전에", "화면 완성", "승인", "화면 계약", "백엔드를 붙인 뒤"]);
+  const contract = fs.readFileSync(path.join(ROOT, front), "utf8").match(/^```markdown\n([\s\S]*?)^```$/m)[1];
+  for (const field of ["데이터", "빈 값", "권한", "동작", "실패", "백엔드가 정할 것"]) assert.ok(contract.includes(`- ${field}:`), field);
+});
+
+test("screen layouts pair a good layout with a common failure", () => {
+  const layouts = "references/screen-layouts.md";
+  for (const [doc, target] of [["SKILL.md", layouts], [layouts, "references/extended/workspaces.md"], [layouts, "references/direction-persuasion.md"]]) {
+    assert.ok(linked(doc).includes(path.join(ROOT, target)), `${doc} does not link ${target}`);
+  }
+  const sections = fs.readFileSync(path.join(ROOT, layouts), "utf8").split(/^## /m).slice(1);
+  for (const type of ["목록", "상세", "편집", "대시보드", "랜딩"]) {
+    const matching = sections.filter((section) => section.split("\n")[0].includes(type));
+    assert.equal(matching.length, 1, type);
+    for (const marker of ["좋은 배치", "흔한 실패", "이유"]) {
+      assert.equal(matching[0].split("\n").filter((line) => line.startsWith(`- ${marker}:`)).length, 1, `${type}: ${marker}`);
+    }
+  }
+});
+
+test("the skill comparison keeps fixed tasks and a blind method", () => {
+  const bench = "tests/bench/skill-compare.md";
+  const text = fs.readFileSync(path.join(ROOT, bench), "utf8");
+  assert.ok(!/[\u3400-\u4dbf\u4e00-\u9fff]/.test(text));
+  const links = linked(bench);
+  for (const target of links) assert.ok(inside(target) && fs.statSync(target).isFile(), target);
+  assert.ok(links.includes(path.join(ROOT, "references", "style-explorer.md")));
+  const sections = new Map(text.split(/^## /m).slice(1).map((section) => [section.split("\n")[0], section]));
+  assert.deepEqual(["비교할 스킬 버전", "과제 자료", "고정 과제", "비교 방법"].filter((name) => !sections.has(name)), []);
+  const tasks = sections.get("고정 과제").split(/^### /m).slice(1);
+  assert.ok(tasks.length >= 5 && tasks.length <= 6, `${tasks.length} tasks`);
+  for (const task of tasks) {
+    for (const marker of ["요청", "시작 자료", "볼 것"]) {
+      assert.equal(task.split("\n").filter((line) => line.startsWith(`- ${marker}:`)).length, 1, `${task.split("\n")[0]}: ${marker}`);
+    }
+  }
+  assert.ok(!packaged().includes(path.join(ROOT, bench)));
+  assert.ok(!linked("SKILL.md").includes(path.join(ROOT, bench)));
+});

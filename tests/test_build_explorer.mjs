@@ -312,14 +312,14 @@ test("native viewport errors are collected with other manifest problems", (t) =>
 
 test("default viewports and narrow native canvas fitting", () => {
   const template = readText(TEMPLATE);
-  const fit = before(after(template, " function fit(s){"), "\n const fitAll=");
+  const fit = before(after(template, " function fit(s,again=true){"), "\n const fitAll=");
   const program = String.raw`
 const SIZES={desktop:{w:1280,h:900},mobile:{w:390,h:844}},st={viewport:'desktop'};
 const byId={a:{}},viewOf=s=>byId[s.dataset.id],innerHeight=844,$=selector=>({offsetHeight:selector==='#bar'?100:0});
 const narrow=()=>true,getComputedStyle=()=>({paddingLeft:'12',paddingRight:'12',paddingTop:'16',paddingBottom:'16'});
 const m={style:{}},box={clientWidth:390,clientHeight:0,dataset:{zoom:'fit'},classList:{contains:()=>false}};
 const s={isConnected:true,dataset:{id:'a'},parentElement:box,querySelectorAll:()=>[m],style:{}};
-` + "function fit(s){" + fit + String.raw`
+` + "function fit(s,again=true){" + fit + String.raw`
 const result=[];
 fit(s);result.push({...m.style,stage:{...s.style}});
 st.viewport='mobile';fit(s);result.push({...m.style,stage:{...s.style}});
@@ -357,7 +357,8 @@ test("rendered native viewports fit cards, loupe and actual size", { skip: CHROM
   );
   f.save();
   f.build();
-  const probe = String.raw`<script>
+  // Classic scrollbars take up width; macOS overlay ones would hide a stale measurement.
+  const probe = String.raw`<style>.slide::-webkit-scrollbar{width:15px;height:15px}</style><script>
 (async()=>{
  const tick=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
  const measure=s=>{

@@ -831,6 +831,7 @@ function useCrewPaths(
       const host = hostRef.current;
       if (!host) return;
       const hb = host.getBoundingClientRect();
+      const zoom = host.currentCSSZoom ?? 1;
       setPaths(
         links.map((l) => {
           const a = refs.current.get(l.a);
@@ -838,10 +839,10 @@ function useCrewPaths(
           if (!a || !b) return { key: l.key, d: "", run: l.run };
           const ra = a.getBoundingClientRect();
           const rb = b.getBoundingClientRect();
-          const x1 = ra.left + ra.width / 2 - hb.left;
-          const y1 = ra.bottom - hb.top;
-          const x2 = rb.left + rb.width / 2 - hb.left;
-          const y2 = rb.top - hb.top;
+          const x1 = (ra.left + ra.width / 2 - hb.left) / zoom;
+          const y1 = (ra.bottom - hb.top) / zoom;
+          const x2 = (rb.left + rb.width / 2 - hb.left) / zoom;
+          const y2 = (rb.top - hb.top) / zoom;
           const my = (y1 + y2) / 2;
           return { key: l.key, d: `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`, run: l.run };
         }),

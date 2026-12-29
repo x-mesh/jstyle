@@ -404,18 +404,19 @@ export function TokenStreams({
     if (!stage) return;
     const measure = () => {
       const base = stage.getBoundingClientRect();
+      const zoom = stage.currentCSSZoom ?? 1;
       const next = links.map((l) => {
         const from = cardRefs.current.get(l.from)?.getBoundingClientRect();
         const to = cardRefs.current.get(l.to)?.getBoundingClientRect();
         if (!from || !to) return null;
-        const x1 = from.right - base.left;
-        const y1 = from.top + from.height / 2 - base.top;
-        const y2 = to.top + to.height / 2 - base.top;
+        const x1 = (from.right - base.left) / zoom;
+        const y1 = (from.top + from.height / 2 - base.top) / zoom;
+        const y2 = (to.top + to.height / 2 - base.top) / zoom;
         if (to.left < from.right) {
-          const back = to.right - base.left;
+          const back = (to.right - base.left) / zoom;
           return `M ${x1} ${y1} C ${x1 + 36} ${y1}, ${back + 36} ${y2}, ${back} ${y2}`;
         }
-        const x2 = to.left - base.left;
+        const x2 = (to.left - base.left) / zoom;
         const mx = (x1 + x2) / 2;
         return `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
       });
@@ -489,7 +490,8 @@ export function TokenStreams({
                   style={{ cursor: onSelectLink ? "pointer" : undefined }}
                   onPointerMove={(e) => {
                     const base = stageRef.current!.getBoundingClientRect();
-                    setTip({ x: e.clientX - base.left, y: e.clientY - base.top, i });
+                    const zoom = stageRef.current!.currentCSSZoom ?? 1;
+                    setTip({ x: (e.clientX - base.left) / zoom, y: (e.clientY - base.top) / zoom, i });
                   }}
                   onPointerLeave={() => setTip(null)}
                   onClick={() => onSelectLink?.(l)}

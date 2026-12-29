@@ -466,7 +466,7 @@ export function SharedEditing({
     if (!el || page.scrollHeight <= page.clientHeight) return;
     const box = page.getBoundingClientRect();
     const at = el.getBoundingClientRect();
-    if (at.top < box.top + 24 || at.bottom > box.bottom - 40) page.scrollTop += at.top - box.top - box.height / 3;
+    if (at.top < box.top + 24 || at.bottom > box.bottom - 40) page.scrollTop += (at.top - box.top - box.height / 3) / (page.currentCSSZoom ?? 1);
   }, [followedBlock]);
 
   // A name that would run past the page opens to the left of its caret
@@ -476,7 +476,7 @@ export function SharedEditing({
     const edge = page.getBoundingClientRect().right - 8;
     for (const el of page.querySelectorAll<HTMLElement>(".ui-ac__caret > .ui-ac__flag")) {
       const caret = el.parentElement?.getBoundingClientRect().left ?? 0;
-      el.toggleAttribute("data-left", caret + el.offsetWidth > edge);
+      el.toggleAttribute("data-left", caret + el.offsetWidth * (el.currentCSSZoom ?? 1) > edge);
     }
   });
 

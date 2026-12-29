@@ -387,7 +387,7 @@ export function SuggestionCard({
     const card = alt?.closest<HTMLElement>(".ui-sr");
     if (!menu || !alt || !pop || !card || getComputedStyle(alt).position === "static") return setFlip(false);
     // Some slack: a menu that only grazes the edge (as in the demo) keeps opening to the left
-    setFlip(alt.getBoundingClientRect().right - pop.offsetWidth < card.getBoundingClientRect().left - 24);
+    setFlip(alt.getBoundingClientRect().right - pop.offsetWidth * (pop.currentCSSZoom ?? 1) < card.getBoundingClientRect().left - 24);
   }, [menu]);
 
   useEffect(() => {

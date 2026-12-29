@@ -428,7 +428,8 @@ function useSortable(ids: string[], onMove: (from: number, to: number) => void) 
       const grip = target.closest("[data-grip]");
       if (e.button !== 0 || (!grip && (e.pointerType === "touch" || target.closest("button, input")))) return;
       const boxes = ids.map((row) => rows.current.get(row)!.getBoundingClientRect());
-      press.current = { id, from: index, y: e.clientY, rows: boxes.map(({ top, height }) => ({ top, height })), moving: false };
+      const zoom = e.currentTarget.currentCSSZoom ?? 1;
+      press.current = { id, from: index, y: e.clientY, rows: boxes.map(({ top, height }) => ({ top: top / zoom, height: height / zoom })), moving: false };
     },
     onPointerMove: (e: ReactPointerEvent<HTMLLIElement>) => {
       const held = press.current;
@@ -442,7 +443,7 @@ function useSortable(ids: string[], onMove: (from: number, to: number) => void) 
       const { rows: boxes, from } = held;
       const own = boxes[from];
       const end = boxes[boxes.length - 1];
-      const dy = Math.min(end.top + end.height - own.top - own.height, Math.max(boxes[0].top - own.top, e.clientY - held.y));
+      const dy = Math.min(end.top + end.height - own.top - own.height, Math.max(boxes[0].top - own.top, (e.clientY - held.y) / (e.currentTarget.currentCSSZoom ?? 1)));
       const middle = (row: { top: number; height: number }) => row.top + row.height / 2;
       const down = boxes.filter((row, i) => i > from && own.top + own.height + dy > middle(row)).length;
       const up = boxes.filter((row, i) => i < from && own.top + dy < middle(row)).length;

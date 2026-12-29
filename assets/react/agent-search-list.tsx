@@ -532,11 +532,12 @@ export function AgentSearchList({
     const body = bodyRef.current;
     if (e.button !== 0 || touched.current || !body) return;
     const base = body.getBoundingClientRect();
+    const zoom = body.currentCSSZoom ?? 1;
     const from = Object.fromEntries(
       [...body.querySelectorAll<HTMLElement>("[data-key]")].map((el) => {
         const box = el.getBoundingClientRect();
         const spot = spots?.[el.dataset.key ?? ""];
-        return [el.dataset.key ?? "", spot ?? { x: box.left - base.left + body.scrollLeft, y: box.top - base.top }];
+        return [el.dataset.key ?? "", spot ?? { x: (box.left - base.left) / zoom + body.scrollLeft, y: (box.top - base.top) / zoom }];
       }),
     );
     drag.current = { key, x: e.clientX, y: e.clientY, from, now: null };
@@ -545,8 +546,9 @@ export function AgentSearchList({
   const moveDrag = (e: PointerEvent<HTMLElement>) => {
     const one = drag.current;
     if (!one) return;
-    const dx = e.clientX - one.x;
-    const dy = e.clientY - one.y;
+    const zoom = e.currentTarget.currentCSSZoom ?? 1;
+    const dx = (e.clientX - one.x) / zoom;
+    const dy = (e.clientY - one.y) / zoom;
     if (!one.now && Math.abs(dx) + Math.abs(dy) < 4) return;
     const start = one.from[one.key];
     const widest = (bodyRef.current?.clientWidth ?? 0) - ITEM_W;
@@ -616,11 +618,12 @@ export function AgentSearchList({
     },
     onContextMenu: (e: MouseEvent) => {
       const win = winRef.current?.getBoundingClientRect();
+      const zoom = winRef.current?.currentCSSZoom ?? 1;
       if (!win || entries(target).length === 0) return;
       e.preventDefault();
       endDrag(true);
       select(target);
-      setMenu({ x: e.clientX - win.left, y: e.clientY - win.top, pointer: true });
+      setMenu({ x: (e.clientX - win.left) / zoom, y: (e.clientY - win.top) / zoom, pointer: true });
     },
   });
   const status = (target: FinderTarget) => {

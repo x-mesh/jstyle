@@ -348,7 +348,7 @@ export function LimitPlanner({
     const target = e.target as HTMLElement;
     if (target.closest("button, input, select")) return;
     const row = e.currentTarget;
-    dragRef.current = { id: r.id, x0: e.clientX, at0: place(r.at), width: row.offsetWidth };
+    dragRef.current = { id: r.id, x0: e.clientX, at0: place(r.at), width: row.getBoundingClientRect().width };
     row.setPointerCapture(e.pointerId);
     pick(r.id);
   };

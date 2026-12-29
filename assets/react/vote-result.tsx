@@ -56,11 +56,12 @@ function useGeometry(anchorRef: RefObject<SVGSVGElement | null>, agentRefs: Elem
     ];
     const measure = () => {
       const base = anchor.getBoundingClientRect();
+      const zoom = anchor.currentCSSZoom ?? 1;
       const next: Geometry = {};
       for (const { key, el, right } of cards) {
         if (!el) continue;
         const r = el.getBoundingClientRect();
-        next[key] = { x: (right ? r.right : r.left) - base.left, y: r.top - base.top + r.height / 2 };
+        next[key] = { x: ((right ? r.right : r.left) - base.left) / zoom, y: (r.top - base.top + r.height / 2) / zoom };
       }
       setGeo(next);
     };

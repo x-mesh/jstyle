@@ -16,14 +16,15 @@
     let theme = null;
     try { theme = localStorage.getItem("jk-doc-theme"); } catch { /* Storage may be blocked; keep the default theme. */ }
     if (theme) document.documentElement.dataset.jkTheme = theme;
+    try { document.documentElement.dataset.docSize = localStorage.getItem("jk-doc-size") ?? "s"; } catch { /* Storage may be blocked; keep the default size. */ }
   })();
 </script>
 <link rel="stylesheet" href="kit.css?v=green-default">
-<link rel="stylesheet" href="doc.css?v=code">
+<link rel="stylesheet" href="doc.css?v=size">
 <script src="agent-react.js" defer></script>
 <script src="agent-flow.js" defer></script>
 <script src="agent-search.js" defer></script>
-<script src="doc.js?v=code" defer></script>
+<script src="doc.js?v=size" defer></script>
 <script src="kit.js" defer></script>
 </head>
 <body class="jk">
@@ -31,6 +32,7 @@
 <nav class="doc-nav" aria-label="에이전트 컴포넌트">
   <div class="doc-brand"><b>jstyle kit</b><span class="jk-hint">에이전트 컴포넌트</span></div>
   <div class="jk-period doc-scheme" role="group" aria-label="화면 모드" data-doc-scheme><button type="button" value="system" aria-pressed="true">자동</button><button type="button" value="light" aria-pressed="false">밝게</button><button type="button" value="dark" aria-pressed="false">어둡게</button></div>
+  <div class="jk-period doc-scheme" role="group" aria-label="컴포넌트 크기" data-doc-size-switch><button type="button" value="s" aria-pressed="true">작게</button><button type="button" value="m" aria-pressed="false">보통</button><button type="button" value="l" aria-pressed="false">크게</button></div>
   <div class="doc-theme-switch" role="group" aria-label="키트 테마" data-jk="pressed" data-jk-mode="single" data-doc-theme-switch aria-controls="kit-main"><button type="button" value="" data-jk-theme="green" aria-pressed="true" aria-label="Green (Default)" title="Green (Default)"></button><button type="button" value="graphite" data-jk-theme="graphite" aria-pressed="false" aria-label="Graphite" title="Graphite"></button><button type="button" value="indigo" data-jk-theme="indigo" aria-pressed="false" aria-label="Indigo" title="Indigo"></button><button type="button" value="blue" data-jk-theme="blue" aria-pressed="false" aria-label="Blue" title="Blue"></button><button type="button" value="purple" data-jk-theme="purple" aria-pressed="false" aria-label="Purple" title="Purple"></button><button type="button" value="lime" data-jk-theme="lime" aria-pressed="false" aria-label="Lime" title="Lime"></button><button type="button" value="yellow" data-jk-theme="yellow" aria-pressed="false" aria-label="Yellow" title="Yellow"></button><button type="button" value="orange" data-jk-theme="orange" aria-pressed="false" aria-label="Orange" title="Orange"></button></div>
   <div class="doc-search" role="search">
     <label class="jk-search"><svg class="jk-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="jk-sr">컴포넌트 검색</span><input type="search" placeholder="컴포넌트 검색" autocomplete="off" spellcheck="false" aria-keyshortcuts="/" aria-controls="doc-results"></label>

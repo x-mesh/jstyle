@@ -380,12 +380,13 @@ export function SplitAndMerge({
       const base = el.getBoundingClientRect();
       const tr = trackEl.current?.getBoundingClientRect();
       if (!tr) return;
+      const zoom = el.currentCSSZoom ?? 1;
       const rows: Record<string, number> = {};
       for (const [id, node] of rowEls.current) {
         const r = node.getBoundingClientRect();
-        rows[id] = r.top - base.top + r.height / 2;
+        rows[id] = (r.top - base.top + r.height / 2) / zoom;
       }
-      setGeo({ trackX: tr.left - base.left, trackW: tr.width, rows });
+      setGeo({ trackX: (tr.left - base.left) / zoom, trackW: tr.width / zoom, rows });
     };
     measure();
     const ro = new ResizeObserver(measure);

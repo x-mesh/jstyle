@@ -279,7 +279,7 @@ export function TeamTalk({
     const el = list?.querySelector<HTMLElement>(`[data-msg="${CSS.escape(jumpRef.current)}"]`);
     jumpRef.current = null;
     if (!list || !el) return;
-    const top = el.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
+    const top = (el.getBoundingClientRect().top - list.getBoundingClientRect().top) / (list.currentCSSZoom ?? 1) + list.scrollTop;
     list.scrollTop = top - (list.clientHeight - el.offsetHeight) / 2;
   });
 

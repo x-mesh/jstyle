@@ -295,7 +295,7 @@ function keepInView(pop: HTMLElement | null) {
   if (!pop) return;
   const box = pop.getBoundingClientRect();
   const shift = box.left < 8 ? 8 - box.left : Math.min(0, document.documentElement.clientWidth - 8 - box.right);
-  pop.style.marginLeft = `${shift}px`;
+  pop.style.marginLeft = `${shift / (pop.currentCSSZoom ?? 1)}px`;
 }
 
 /**

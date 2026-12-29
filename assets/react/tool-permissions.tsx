@@ -560,14 +560,15 @@ export function ToolPermissions({
     const map = mapRef.current?.getBoundingClientRect();
     const hub = agentRef.current?.getBoundingClientRect();
     if (!map || !hub) return;
+    const zoom = mapRef.current?.currentCSSZoom ?? 1;
     const next: Record<string, string> = {};
     for (const el of mapRef.current?.querySelectorAll<HTMLElement>("[data-tool]") ?? []) {
       const box = el.getBoundingClientRect();
       const onLeft = box.left < hub.left;
-      const x1 = (onLeft ? box.right : box.left) - map.left;
-      const y1 = box.top + box.height / 2 - map.top;
-      const x2 = (onLeft ? hub.left : hub.right) - map.left;
-      const y2 = hub.top + hub.height / 2 - map.top;
+      const x1 = ((onLeft ? box.right : box.left) - map.left) / zoom;
+      const y1 = (box.top + box.height / 2 - map.top) / zoom;
+      const x2 = ((onLeft ? hub.left : hub.right) - map.left) / zoom;
+      const y2 = (hub.top + hub.height / 2 - map.top) / zoom;
       const mid = (x1 + x2) / 2;
       next[el.dataset.tool ?? ""] = `M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`;
     }

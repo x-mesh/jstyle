@@ -515,8 +515,8 @@ const css = `
 .ui-aal__group { height: 20px; margin: 8px 0 4px; font-size: var(--jk-text-caption, 11px); font-weight: 500; color: var(--ui-aal-muted); }
 .ui-aal__entry:first-child .ui-aal__group { margin-top: 0; }
 .ui-aal__rail { position: absolute; inset: 0 auto 0 0; }
-.ui-aal__seg { position: absolute; width: 1.5px; margin-left: -0.75px; background: var(--ui-aal-border); }
-.ui-aal__curve { position: absolute; overflow: visible; fill: none; stroke: var(--ui-aal-border); stroke-width: 1.5; }
+.ui-aal__seg { position: absolute; width: 1.5px; margin-left: -0.75px; background: var(--ui-aal-rail); opacity: .75; }
+.ui-aal__curve { position: absolute; overflow: visible; fill: none; stroke: var(--ui-aal-rail); stroke-width: 1.5; opacity: .75; }
 .ui-aal__dot {
   position: absolute; top: var(--y); width: 6px; height: 6px; margin: -3px 0 0 -3px;
   border-radius: 50%; background: var(--ui-aal-rail); box-shadow: 0 0 0 2.5px var(--ui-aal-bg);

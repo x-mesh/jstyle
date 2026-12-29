@@ -60,6 +60,8 @@ body { margin: 0; background: var(--jk-p-f4f4f5); }
 .doc-example > h3 { padding: 12px var(--doc-inset); border-bottom: 1px solid var(--jk-line-soft); color: var(--jk-sub); font-size: 12.5px; font-weight: 600; }
 .doc-demo { padding: 28px var(--doc-inset); }
 .doc-demo-canvas { background: var(--jk-canvas); }
+[data-doc-size=m] [data-agent-demo] .doc-stack { zoom: 1.12; }
+[data-doc-size=l] [data-agent-demo] .doc-stack { zoom: 1.28; }
 .doc-demo-flush { padding: 0; }
 .doc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 /* minmax(0, 1fr): a nowrap row inside must not widen the column past the demo on narrow screens. */

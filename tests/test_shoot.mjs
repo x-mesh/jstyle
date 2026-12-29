@@ -982,10 +982,12 @@ browserTest("preview denies sibling paths and escaping symlinks", async (ctx) =>
           const module = await import('/nested/module.mjs');
           if (module.value !== 'module-works') console.error('LEGIT_RESOURCE_BLOCKED');
           console.error('AUDIT_FINISHED');
-        })().catch(() => console.error('AUDIT_FAILED'));</script>`, "PATHS", JSON.stringify(blocked));
+        })().catch(() => console.error('AUDIT_FAILED'))
+          .finally(() => document.body.insertAdjacentHTML('beforeend', '<p id="audit-done">done</p>'));</script>`, "PATHS", JSON.stringify(blocked));
   editPage(ctx, "</body>", probe + "</body>");
   const output = path.join(ctx.folder, "boundary-shots");
-  await shoot(ctx, output, "--wait", "4000");
+  // A hosted Windows runner can take many seconds for these requests, so the capture waits for the audit instead of a fixed time.
+  await shoot(ctx, output, "--steps", "waitfor #audit-done", "--timeout-scale", "6");
   const issues = report(output)[0].issues.join("\n");
   includes(issues, "AUDIT_FINISHED");
   for (const marker of ["SECURITY_LEAK", "LEGIT_RESOURCE_BLOCKED", "AUDIT_FAILED"]) excludes(issues, marker);

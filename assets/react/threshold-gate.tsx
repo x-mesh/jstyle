@@ -135,16 +135,22 @@ const CG_CSS = `
   background: var(--ui-cg-ink); color: var(--ui-cg-surface);
   border-radius: 4px; padding: 1px 5px; white-space: nowrap;
 }
+.ui-cg__rail { position: relative; }
+.ui-cg__rail::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 7px; height: 4px;
+  border-radius: var(--jk-radius-pill, 999px); background: var(--ui-cg-border);
+}
 .ui-cg .ui-cg__slider {
+  position: relative; display: block;
   -webkit-appearance: none; appearance: none; width: 100%; height: 18px; margin: 6px 0 0;
   background: transparent; cursor: ew-resize;
 }
-.ui-cg .ui-cg__slider::-webkit-slider-runnable-track { height: 4px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-cg-border); }
+.ui-cg .ui-cg__slider::-webkit-slider-runnable-track { height: 4px; background: none; }
 .ui-cg .ui-cg__slider::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -5px;
   border-radius: var(--jk-radius-pill, 999px); background: var(--ui-cg-surface); border: 2px solid var(--ui-cg-ink);
 }
-.ui-cg .ui-cg__slider::-moz-range-track { height: 4px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-cg-border); }
+.ui-cg .ui-cg__slider::-moz-range-track { height: 4px; background: none; }
 .ui-cg .ui-cg__slider::-moz-range-thumb { width: 12px; height: 12px; border-radius: var(--jk-radius-pill, 999px); background: var(--ui-cg-surface); border: 2px solid var(--ui-cg-ink); }
 .ui-cg .ui-cg__slider:focus-visible { outline: 2px solid var(--ui-cg-focus); outline-offset: 2px; border-radius: var(--jk-radius-pill, 999px); }
 .ui-cg__stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
@@ -295,17 +301,19 @@ export function ThresholdGate({
           <span className="ui-cg__linelabel">{threshold.toFixed(2)}</span>
         </div>
       </div>
-      <input
-        type="range"
-        className="ui-cg__slider"
-        style={{ marginLeft: -7, width: `calc(${(100 * (count - 1)) / count}% + 14px)` }}
-        min={min}
-        max={1}
-        step={STEP}
-        value={threshold}
-        onChange={(e) => setThreshold(Number(e.target.value))}
-        aria-label={text.threshold}
-      />
+      <div className="ui-cg__rail">
+        <input
+          type="range"
+          className="ui-cg__slider"
+          style={{ marginLeft: -7, width: `calc(${(100 * (count - 1)) / count}% + 14px)` }}
+          min={min}
+          max={1}
+          step={STEP}
+          value={threshold}
+          onChange={(e) => setThreshold(Number(e.target.value))}
+          aria-label={text.threshold}
+        />
+      </div>
       <div className="ui-cg__stats">
         <span className="ui-cg__stat"><b>{autoCount}</b> {auto?.label ?? text.auto}</span>
         <span className="ui-cg__stat"><b>{shown.length - autoCount}</b> {review?.label ?? text.review}</span>

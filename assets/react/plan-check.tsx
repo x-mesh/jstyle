@@ -94,7 +94,7 @@ const PV_CSS = `
 @keyframes pv-shimmer { to { background-position: -220% 0; } }
 @media (max-width: 520px) { .ui-pv { --ui-pv-label: 104px; } }
 @media (prefers-reduced-motion: reduce) { .ui-pv__bar--run { animation: none; } }
-.ui-pv__num { position: absolute; top: 0; line-height: 22px; font-size: 11.5px; background: var(--ui-pv-surface); color: var(--ui-pv-muted); white-space: nowrap; }
+.ui-pv__num { position: absolute; z-index: 1; top: 0; padding: 0 4px; line-height: 22px; font-size: 11.5px; background: var(--ui-pv-surface); color: var(--ui-pv-muted); white-space: nowrap; }
 .ui-pv__finalline { position: absolute; top: -1px; bottom: 20px; border-left: 1.5px dashed color-mix(in srgb, var(--ui-pv-amber) 65%, transparent); }
 .ui-pv__axis { position: relative; height: 20px; margin: 0 var(--ui-pv-end) 0 calc(var(--ui-pv-label) + 10px); border-top: 1px solid var(--ui-pv-border); }
 .ui-pv__tick { position: absolute; top: 4px; font-size: 11px; color: var(--ui-pv-muted); transform: translateX(-50%); white-space: nowrap; }
@@ -203,7 +203,7 @@ export function PlanCheck({
                   )}
                   {!waiting && (
                     <span className="ui-pv__num"
-                      style={{ left: `calc(${pct(numAt)} + 6px)` }}>
+                      style={{ left: `calc(${pct(numAt)} + 2px)` }}>
                       {words.time(aEnd ?? now)}
                     </span>
                   )}

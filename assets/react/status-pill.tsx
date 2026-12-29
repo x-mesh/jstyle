@@ -166,7 +166,7 @@ function StepList({ steps, status }: { steps: IslandStep[]; status: IslandStatus
           <li
             key={step.id}
             className={cn("ui-ais__step", active && "ui-ais__step--active")}
-            style={active ? { color: KIND_COLOR[step.kind ?? "think"] } : undefined}
+            style={active ? { color: `color-mix(in srgb, ${KIND_COLOR[step.kind ?? "think"]} 65%, var(--ui-ais-ink))` } : undefined}
           >
             <Icon className="ui-ais__stepicon" aria-hidden />
             <span className="ui-ais__steplabel">{step.label}</span>

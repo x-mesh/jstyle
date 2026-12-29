@@ -730,7 +730,7 @@ const MA_CSS = `
 .ui-ma__btn:focus-visible + .ui-ma__tip,
 .ui-ma__item[data-flash] .ui-ma__tip { opacity: 1; transform: translate(-50%, 0); transition-delay: 0ms; }
 /* The failure text is wider than the space left of the first button. */
-.ui-ma__item[data-flash] .ui-ma__btn[data-failed] + .ui-ma__tip { left: 0; transform: none; transition: opacity 140ms ease; }
+.ui-ma__item[data-flash] .ui-ma__btn[data-failed] + .ui-ma__tip { top: calc(100% + 6px); bottom: auto; left: 0; transform: none; transition: opacity 140ms ease; }
 @media (hover: hover) {
   .ui-ma__item:hover .ui-ma__tip { opacity: 1; transform: translate(-50%, 0); transition-delay: 380ms; }
 }

@@ -166,7 +166,6 @@ const ALGL_CSS = `
   border-bottom: 1px solid var(--ui-algl-border);
 }
 .ui-algl__row:last-child { border-bottom: none; border-radius: 0 0 var(--jk-radius-l, 12px) var(--jk-radius-l, 12px); }
-.ui-algl__row:last-child .ui-algl__note { top: auto; bottom: calc(100% - 4px); }
 .ui-algl__row--up { background: var(--ui-algl-blue-soft); }
 .ui-algl__row--lit { background: var(--ui-algl-blue-soft); }
 .ui-algl__row--lit::before,
@@ -240,13 +239,14 @@ const ALGL_CSS = `
 .ui-algl__note {
   position: absolute;
   right: 16px;
-  top: calc(100% - 4px);
+  /* Below this row's own button and clear of the next row's */
+  top: 43px;
   z-index: 5;
   display: none;
-  /* It covers the buttons of the next row */
   pointer-events: none;
-  width: 230px;
-  padding: 8px 10px;
+  width: max-content;
+  max-width: 340px;
+  padding: 6px 10px;
   border: 1px solid var(--ui-algl-border);
   border-radius: var(--jk-radius-s, 8px);
   background: var(--ui-algl-surface);
@@ -257,6 +257,10 @@ const ALGL_CSS = `
 }
 .ui-algl__row:hover .ui-algl__note,
 .ui-algl__row:focus-within .ui-algl__note { display: block; }
+.ui-algl__acts:empty + .ui-algl__note { top: 10px; }
+@media (max-width: 560px) {
+  .ui-algl__note { position: static; grid-column: 2 / -1; width: auto; box-shadow: none; }
+}
 `;
 
 export function UndoLedger({

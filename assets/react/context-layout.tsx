@@ -384,7 +384,7 @@ export function ContextLayout({
             className="ui-cmap__tip"
             style={{
               ...(hoverTile.x + hoverTile.w / 2 > MAP_W / 2 ? { right: `${100 - ((hoverTile.x + hoverTile.w) / MAP_W) * 100}%` } : { left: `${(hoverTile.x / MAP_W) * 100}%` }),
-              ...(hoverTile.y + hoverTile.h / 2 > MAP_H / 2 ? { bottom: MAP_H - hoverTile.y + 6 } : { top: hoverTile.y + hoverTile.h + 6 }),
+              ...(hoverTile.h > MAP_H * 0.6 ? { top: hoverTile.y + 44 } : hoverTile.y + hoverTile.h / 2 > MAP_H / 2 ? { bottom: MAP_H - hoverTile.y + 6 } : { top: hoverTile.y + hoverTile.h + 6 }),
             }}
           >
             <strong>{hoverTile.b.label} · {fmtTok(hoverTile.b.tokens)}</strong>

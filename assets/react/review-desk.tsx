@@ -368,7 +368,10 @@ const RC_CSS = `
 .ui-rc__rejectwrap { position: relative; display: inline-flex; }
 @media (max-width: 560px) {
   .ui-rc__list { border-right: 0; }
-  .ui-rc__reasons { left: auto; right: 0; }
+  /* The reject button can wrap to either edge, so the menu hangs from the whole button row. */
+  .ui-rc__foot { position: relative; }
+  .ui-rc__rejectwrap { position: static; }
+  .ui-rc__reasons { left: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .ui-rc .ui-rc__row, .ui-rc .ui-rc__filter { transition: none; } }
 `;

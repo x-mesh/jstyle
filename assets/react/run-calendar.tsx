@@ -132,7 +132,7 @@ const SRS_CSS = `
 .ui-srs__chip:not(.ui-srs__chip--fixed):active { cursor: grabbing; }
 .ui-srs__chip--faded { opacity: .3; }
 .ui-srs__chiplogo { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: color-mix(in srgb, var(--ui-srs-muted) 22%, transparent); font-size: 11px; font-weight: 700; overflow: hidden; flex: none; }
-.ui-srs__chiptitle { flex: 1; min-width: 0; font-size: 12px; font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-srs__chiptitle { flex: 1; min-width: 0; font-size: 12px; font-weight: 550; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; overflow-wrap: anywhere; }
 .ui-srs__chip:focus-visible, .ui-srs__stackcard:focus-visible { outline: 2px solid var(--ui-srs-focus); outline-offset: 1px; }
 .ui-srs__chip[aria-pressed="true"], .ui-srs__stackcard[aria-pressed="true"] { border-color: var(--ui-srs-primary); box-shadow: 0 0 0 1px var(--ui-srs-primary); }
 .ui-srs__chip--fixed { cursor: default; }
@@ -454,7 +454,7 @@ export function RunCalendar({
         </div>
       </div>
       <div className="ui-srs__gridwrap">
-        <div className="ui-srs__grid" style={{ gridTemplateColumns: `auto repeat(${days.length}, minmax(134px, 1fr))` }}>
+        <div className="ui-srs__grid" style={{ gridTemplateColumns: `auto repeat(${days.length}, minmax(130px, 1fr))` }}>
           <div className="ui-srs__corner" />
           {days.map((d, di) => (
             <div key={di} className="ui-srs__dayhead">

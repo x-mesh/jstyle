@@ -350,6 +350,10 @@ const INBOX_CSS = `
 /* The title takes the first line of a card, so every state tag starts on the second line. */
 .ui-ai__grid .ui-ai__titlebox { flex-basis: calc(100% - 24px); }
 .ui-ai__grid .ui-ai__meta { order: 1; }
+@media (max-width: 560px) {
+  .ui-ai__list .ui-ai__titlebox { flex-basis: calc(100% - 24px); }
+  .ui-ai__list .ui-ai__meta { order: 1; }
+}
 .ui-ai__title { font-size: 13.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ui-ai__desc { font-size: 12.5px; color: var(--ui-ai-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 

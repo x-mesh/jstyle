@@ -434,10 +434,18 @@ function Card({
     const card = ref.current;
     const stage = card?.parentElement;
     if (!card || !stage) return;
+    card.style.maxHeight = "";
     const beside = Math.max(8, Math.min(box.y - card.offsetHeight / 2, stage.clientHeight - card.offsetHeight - 8));
     const below = box.y + box.half + (box.above ? 0 : box.labelHeight) + 8;
     const above = box.y - box.half - (box.above ? box.labelHeight : 0) - 8 - card.offsetHeight;
-    const top = left === side ? beside : below + card.offsetHeight <= stage.clientHeight - 8 ? below : above >= 8 ? above : beside;
+    let top = beside;
+    if (left !== side) {
+      const roomBelow = stage.clientHeight - 8 - below;
+      const roomAbove = above + card.offsetHeight - 8;
+      const under = roomBelow >= card.offsetHeight || roomBelow >= roomAbove;
+      top = under ? below : Math.max(8, above);
+      card.style.maxHeight = `${under ? roomBelow : roomAbove}px`;
+    }
     card.style.top = `${top}px`;
   });
   const related = calls

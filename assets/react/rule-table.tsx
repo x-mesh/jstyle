@@ -252,6 +252,9 @@ const DMN_CSS = `
       linear-gradient(270deg, color-mix(in srgb, var(--ui-dmn-ink) 18%, transparent), transparent) 100% 0 / 14px 100% no-repeat scroll;
   }
   .ui-dmn__thead, .ui-dmn__rows { min-width: 620px; }
+  /* Translucent, so the edge shadow behind the rows stays unbroken */
+  .ui-dmn__row--scan { background: color-mix(in srgb, var(--ui-dmn-blue) 6%, transparent); }
+  .ui-dmn__row--hit { background: color-mix(in srgb, var(--ui-dmn-green) 6%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) { .ui-dmn__agent--twinkle span { animation: none; } }
 `;

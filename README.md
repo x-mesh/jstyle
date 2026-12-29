@@ -16,7 +16,7 @@ The pattern library has nine visual and entry effects and 25 card patterns. Sele
 
 ## Install
 
-To install the skill and the `jstyle` command for all projects, run this command. It needs Node 22 or later and `claude` or `codex` on `PATH`.
+To install the skill and the `jstyle` command for all projects, run this command. It needs Node 22 or later and `claude`, `codex`, or `agy` (Antigravity CLI 1.5.16 or later) on `PATH`.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/x-mesh/jstyle/main/install.sh | bash

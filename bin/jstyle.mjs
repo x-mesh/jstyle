@@ -1048,7 +1048,7 @@ const NPX_INSTALL = "npx skills add x-mesh/jstyle -g -s jstyle";
 const UPDATE_HELP = `usage: jstyle update [--check] [--force]
 
 GitHub main의 버전과 지금 버전을 비교하고, 다르면 main의 install.sh를 받아 실행합니다.
-install.sh는 PATH의 에이전트(claude, codex)마다 스킬을 업데이트하고 jstyle 명령을 다시 연결합니다.
+install.sh는 PATH의 에이전트(claude, codex, agy)마다 스킬을 업데이트하고 jstyle 명령을 다시 연결합니다.
 
   --check  버전만 비교하고 설치하지 않습니다
   --force  버전이 같거나 main이 더 이전 버전이어도 설치합니다
@@ -1153,7 +1153,7 @@ async function updateCommand(argv) {
   if (result.status !== 0) return fail(`install.sh가 실패했습니다(종료 코드 ${result.status ?? result.signal})`, 1);
   const now = installedVersion();
   if (now !== latest) {
-    // install.sh picks ~/.agents or ~/.claude by whether codex is on PATH, so it can write a copy other than this one.
+    // install.sh picks ~/.agents or ~/.claude by whether codex or agy is on PATH, so it can write a copy other than this one.
     // Success is what the jstyle found on PATH runs, the command the user types next.
     const command = commandOnPath();
     const running = command ? commandVersion(command) : null;

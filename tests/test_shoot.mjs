@@ -1527,6 +1527,105 @@ body{margin:0;padding:40px;font:16px/1.6 sans-serif;color:var(--jk-ink);backgrou
   assert.ok(!lint.contrastLow, JSON.stringify(lint.contrastLow));
 });
 
+browserTest("lint finds uneven gaps between sibling cards and sections", async (ctx) => {
+  writePage(ctx, `<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>
+body{margin:0;padding:24px;font:16px/1.6 sans-serif}
+.row{display:flex}.card{width:120px;height:60px;margin-right:16px}.card:nth-child(2){margin-right:11px}
+.card{transform:translateY(0);translate:0 0%}
+section{height:40px;margin-bottom:24px}section.b{margin-bottom:17px}
+</style></head><body><div class="row"><div class="card">가</div><div class="card">나</div><div class="card">다</div></div>
+<main><section class="a">첫째</section><section class="b">둘째</section><section class="c">셋째</section><section>넷째</section></main>
+</body></html>`);
+  const output = path.join(ctx.folder, "gap");
+  await shoot(ctx, output, "--size", "1280x800");
+  const gap = report(output)[0].lint.find((item) => item.rule === "unevenGap");
+  assert.equal(gap?.count, 2, JSON.stringify(gap));
+  assert.match(gap.examples.join("\n"), /div\.row.*\(가로 11px, 16px\)/);
+  assert.match(gap.examples.join("\n"), /main.*\(세로 17px, 24px\)/);
+});
+
+browserTest("lint spares intended and unmeasured gaps", async (ctx) => {
+  writePage(ctx, `<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>
+body{margin:0;padding:24px;font:16px/1.6 sans-serif}
+i{display:block;font-style:normal;width:80px;height:30px}
+.ends{display:flex;width:600px}.ends i:last-child{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(3,100px);gap:12px}
+.wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;width:220px}.wrap i:first-child{width:60px;height:50px}.wrap i:nth-child(2){width:150px}.wrap i:nth-child(n+3){width:200px}
+.near{display:flex;gap:8px}.near i:nth-child(2){margin-right:1px}
+.sep{display:flex;gap:8px}.sep b{width:10px;height:20px}.sep i{width:40px}
+kbd{display:inline-block;width:20px}
+.drag i{margin-bottom:8px}.drag i:nth-child(2){transform:translateY(-3px)}
+</style></head><body>
+<div class="ends"><i>가</i><i>나</i><i>다</i></div>
+<div class="grid"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div>
+<div class="wrap"><i>1</i><i>2</i><i>3</i><i>4</i></div>
+<div class="near"><i>가</i><i>나</i><i>다</i></div>
+<div class="sep"><i>1</i><i>2</i><b aria-hidden="true"></b><i>3</i><i>4</i></div>
+<p><kbd>[</kbd> <kbd>]</kbd> 이동 <kbd>F</kbd></p>
+<div class="drag"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+</body></html>`);
+  const output = path.join(ctx.folder, "gap-spared");
+  await shoot(ctx, output, "--size", "1280x800");
+  assert.deepEqual(report(output)[0].lint.filter((item) => item.rule === "unevenGap"), []);
+});
+
+const GAP_PAGE = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>
+body{margin:0;padding:24px;font:16px/1.6 sans-serif}
+.row{display:flex;margin-bottom:40px}.row div{width:80px;height:40px}.row div:nth-child(2){margin:0 11px}.row div:nth-child(3){margin-left:5px}
+h2,p,footer{margin:0;height:30px}h2{margin-bottom:12px}p{margin-bottom:15px}
+</style></head><body><div class="row"><div>가</div><div>나</div><div>다</div></div>
+<main><h2>제목</h2><p>본문</p><footer>끝</footer></main></body></html>`;
+
+browserTest("gap overlay is a separate file and leaves other captures unchanged", async (ctx) => {
+  writePage(ctx, GAP_PAGE);
+  const args = ["--size", "800x600", "--mark", "h2", "--mask"];
+  const plain = path.join(ctx.folder, "gap-off");
+  await shoot(ctx, plain, ...args);
+  const output = path.join(ctx.folder, "gap-on");
+  const result = await shoot(ctx, output, ...args, "--gaps");
+  assertArtifacts(output, ["page.png", "page-marked.png", "page-gaps.png", "page-masked.png"]);
+  for (const file of ["page.png", "page-marked.png", "page-masked.png"]) assert.ok(sameBytes(path.join(plain, file), path.join(output, file)), file);
+  assert.ok(!sameBytes(path.join(output, "page.png"), path.join(output, "page-gaps.png")));
+  includes(result.stdout, "page-gaps.png");
+  includes(result.stderr, "[3/4] page-gaps.png");
+  assert.ok(!("gaps" in report(plain)[0]));
+});
+
+browserTest("gap report lists uneven and near spacing and keeps near out of lint", async (ctx) => {
+  writePage(ctx, GAP_PAGE);
+  const output = path.join(ctx.folder, "gap-kinds");
+  await shoot(ctx, output, "--size", "800x600", "--gaps");
+  const [entry] = report(output);
+  assert.deepEqual(entry.gaps.map((g) => [g.target.split(' "')[0], g.direction, g.values, g.kind]), [
+    ["div.row", "가로", [11, 16], "uneven"],
+    ["main", "세로", [12, 15], "near"],
+  ]);
+  const uneven = entry.lint.filter((item) => item.rule === "unevenGap");
+  assert.equal(uneven[0]?.count, 1, JSON.stringify(uneven));
+  assert.ok(!JSON.stringify(entry.lint).includes("15px"), JSON.stringify(entry.lint));
+  assert.ok(!("gapsOmitted" in entry));
+});
+
+browserTest("gap bands stop at the limit and report the rest", async (ctx) => {
+  writePage(ctx, `<!doctype html><link rel="icon" href="data:,"><style>body{margin:0}i{display:block;height:4px;margin-bottom:6px;width:80px}</style>${"<i></i>".repeat(46)}`);
+  const output = path.join(ctx.folder, "gap-limit");
+  const result = await shoot(ctx, output, "--size", "800x600", "--gaps");
+  assert.equal(report(output)[0].gapsOmitted, 5);
+  includes(result.stderr, "5개를 그리지 못했습니다");
+  includes(result.stdout, "5개를 그리지 못했습니다");
+});
+
+test("gap option is listed by dry-run and help and rejected with thumb", async () => {
+  const parsed = await dry("--gaps");
+  assert.ok(parsed.flags.includes("gaps"));
+  const thumb = await node(["page.html", "--dry-run", "--gaps", "--thumb"]);
+  assert.notEqual(thumb.status, 0);
+  includes(thumb.stderr, "--gaps");
+  const help = await node(["--help"]);
+  includes(help.stdout, "--gaps");
+  includes(help.stdout, "<상태>-gaps.png");
+});
+
 browserTest("compare against reference", async (ctx) => {
   const reference = path.join(ctx.folder, "reference");
   await shoot(ctx, reference, "--states", "a", "--size", "800x600");

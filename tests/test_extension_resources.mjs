@@ -175,7 +175,8 @@ test("the skill comparison keeps fixed tasks and a blind method", () => {
   const sections = new Map(text.split(/^## /m).slice(1).map((section) => [section.split("\n")[0], section]));
   assert.deepEqual(["비교할 스킬 버전", "과제 자료", "고정 과제", "비교 방법"].filter((name) => !sections.has(name)), []);
   const tasks = sections.get("고정 과제").split(/^### /m).slice(1);
-  assert.ok(tasks.length >= 5 && tasks.length <= 6, `${tasks.length} tasks`);
+  assert.ok(tasks.length >= 5 && tasks.length <= 7, `${tasks.length} tasks`);
+  assert.ok(tasks.some((task) => task.startsWith("기존 화면 다듬기\n")));
   for (const task of tasks) {
     for (const marker of ["요청", "시작 자료", "볼 것"]) {
       assert.equal(task.split("\n").filter((line) => line.startsWith(`- ${marker}:`)).length, 1, `${task.split("\n")[0]}: ${marker}`);
@@ -183,4 +184,14 @@ test("the skill comparison keeps fixed tasks and a blind method", () => {
   }
   assert.ok(!packaged().includes(path.join(ROOT, bench)));
   assert.ok(!linked("SKILL.md").includes(path.join(ROOT, bench)));
+
+  const fixture = "tests/bench/uneven-dashboard.html";
+  assert.ok(text.includes(fixture));
+  assert.ok(!packaged().includes(path.join(ROOT, fixture)));
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, fixture), "utf8"), /https?:|(?:src|href)\s*=\s*["']?\/\/|@import|\bimport\b|url\(\s*["']?\/\/|<script[^>]*\ssrc=|<link[^>]*stylesheet/i);
+});
+
+test("the tool guide explains the gap report", () => {
+  const tools = fs.readFileSync(path.join(ROOT, "references", "tools.md"), "utf8");
+  for (const marker of ["`unevenGap`", "`--gaps`", "`gapsOmitted`"]) assert.ok(tools.includes(marker), marker);
 });

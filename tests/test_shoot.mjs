@@ -1531,7 +1531,7 @@ browserTest("lint finds uneven gaps between sibling cards and sections", async (
   writePage(ctx, `<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>
 body{margin:0;padding:24px;font:16px/1.6 sans-serif}
 .row{display:flex}.card{width:120px;height:60px;margin-right:16px}.card:nth-child(2){margin-right:11px}
-.card{transform:translateY(0)}
+.card{transform:translateY(0);translate:0 0%}
 section{height:40px;margin-bottom:24px}section.b{margin-bottom:17px}
 </style></head><body><div class="row"><div class="card">가</div><div class="card">나</div><div class="card">다</div></div>
 <main><section class="a">첫째</section><section class="b">둘째</section><section class="c">셋째</section><section>넷째</section></main>

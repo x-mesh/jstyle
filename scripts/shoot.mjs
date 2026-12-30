@@ -809,7 +809,7 @@ function layoutMeasure() {
   // 형제 간격: unevenGap은 같은 종류끼리만 봅니다. 48px를 넘는 차이는 양 끝 정렬처럼 의도한 배치로 봅니다.
   const spaced = new Set(all);
   // transform으로 옮긴 요소(끄는 카드, 등장 중인 카드)는 그려진 자리와 배치된 자리가 다릅니다.
-  const moved = (s) => (s.transform !== "none" && !new DOMMatrix(s.transform).isIdentity) || !/^(none|0px)$/.test(s.translate || "none");
+  const moved = (s) => (s.transform !== "none" && !new DOMMatrix(s.transform).isIdentity) || /[1-9]/.test(s.translate || "none");
   const sibling = (el) => {
     if (!spaced.has(el) || !shown(el) || el.matches("table,pre,code")) return false;
     const s = css(el);

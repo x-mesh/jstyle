@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모루 가죽공방 주문 관리</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 14px; color: #2f2722; background: #f5f1ec; }
+  h1, h2, p { margin: 0; }
+  button, input { font: inherit; color: inherit; }
+  .top { display: flex; justify-content: space-between; align-items: center; height: 60px; padding: 0 24px; background: #4a2f22; color: #fbf6f0; }
+  .brand { font-size: 17px; font-weight: 700; }
+  .brand span { color: #e0a96d; }
+  .tools { display: flex; align-items: center; gap: 14px; }
+  .tools input { width: 220px; padding: 7px 12px; border: 0; border-radius: 8px; background: #fbf6f0; color: #2f2722; }
+  .shell { display: flex; min-height: calc(100vh - 60px); }
+  .side { width: 196px; flex: none; padding: 18px 12px; background: #fff; border-right: 1px solid #e6ddd3; }
+  .menu a { display: flex; justify-content: space-between; margin-bottom: 4px; padding: 9px 12px; border-radius: 8px; color: #5b4d43; text-decoration: none; }
+  .menu .on { background: #f3e4d4; color: #7a3f1d; font-weight: 700; margin-bottom: 8px; }
+  .menu .group { margin-top: 7px; }
+  .count { font-size: 12px; color: #9a5a2c; }
+  .shop { margin: 28px 6px 0; padding: 12px; border-radius: 10px; background: #f7f3ee; font-size: 12px; line-height: 1.7; color: #76675c; }
+  main { flex: 1; min-width: 0; padding: 22px 26px 32px; }
+  .intro { margin-bottom: 14px; }
+  .intro h1 { font-size: 21px; }
+  .intro p { margin-top: 4px; color: #76675c; }
+  .stats { display: flex; gap: 11px; margin-bottom: 27px; padding-left: 4px; }
+  .stat { flex: 1; min-width: 0; padding: 14px 16px; border: 1px solid #e9e0d6; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgba(74, 47, 34, .08); }
+  .stat.today { margin-left: 5px; }
+  .stat.total { margin-left: 8px; }
+  .stat .box { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #faf6f1; box-shadow: 0 1px 4px rgba(74, 47, 34, .1); }
+  .stat b { display: block; font-size: 22px; }
+  .stat small { color: #8a7b70; }
+  .board { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 18px; align-items: start; }
+  .card { border: 1px solid #e9e0d6; border-radius: 12px; background: #fff; box-shadow: 0 2px 10px rgba(74, 47, 34, .07); }
+  .card h2 { font-size: 15px; }
+  .orders { padding: 18px 20px; }
+  .orders-head { display: flex; justify-content: space-between; align-items: baseline; margin-left: 3px; }
+  .orders-head span { font-size: 12px; color: #8a7b70; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 11px; }
+  .tabs button { padding: 5px 11px; border: 1px solid #e3d8cc; border-radius: 999px; background: #fff; font-size: 13px; cursor: pointer; }
+  .tabs button[aria-pressed="true"] { border-color: #7a3f1d; background: #7a3f1d; color: #fff; }
+  .inner { margin-left: 5px; padding: 8px 10px; border: 1px solid #eee6dd; border-radius: 10px; background: #fcfaf7; box-shadow: 0 3px 9px rgba(74, 47, 34, .06); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: 13px; }
+  th, td { padding: 10px 6px; text-align: left; border-bottom: 1px solid #eee6dd; }
+  th { font-weight: 600; color: #8a7b70; font-size: 12px; }
+  tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; background: #eee8e1; color: #5f544b; }
+  .badge.pay { background: #fdecc8; color: #7c4a03; }
+  .badge.make { background: #f6ddd0; color: #8a3412; }
+  .badge.ship { background: #dcebdc; color: #2c5d32; }
+  .empty { padding: 18px 6px; color: #8a7b70; }
+  .chart { padding: 16px 16px 14px; margin-bottom: 15px; }
+  .chart p { margin-top: 3px; font-size: 12px; color: #8a7b70; }
+  .bars { display: flex; align-items: flex-end; gap: 9px; margin: 14px 0 0 4px; }
+  .day { flex: 1; text-align: center; font-size: 11px; color: #76675c; }
+  .day i { display: block; margin: 3px 0 6px; border-radius: 4px 4px 0 0; background: #c68b59; }
+  .day:last-child i { background: #7a3f1d; }
+  .todo { padding: 16px 18px; }
+  .todo-head { display: flex; justify-content: space-between; margin-bottom: 11px; }
+  .todo-head span { font-size: 12px; color: #9a5a2c; }
+  .todo ul { margin: 0 0 0 -3px; padding: 0; list-style: none; }
+  .task { margin-bottom: 8px; padding: 9px 11px; border: 1px solid #eee6dd; border-radius: 9px; background: #fcfaf7; box-shadow: 0 2px 6px rgba(74, 47, 34, .07); }
+  .task.pay { margin: 13px 0 6px; }
+  .task label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+  .task input { margin: 2px 0 0; accent-color: #7a3f1d; }
+  .task input:checked + span { color: #a2958a; text-decoration: line-through; }
+  @media (max-width: 980px) {
+    .board { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .top { height: auto; flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+    .tools input { width: 170px; }
+    .shell { display: block; }
+    .side { width: auto; padding: 10px 12px; border-right: 0; border-bottom: 1px solid #e6ddd3; }
+    .menu { display: flex; flex-wrap: wrap; gap: 4px; }
+    .menu a, .menu .on, .menu .group { gap: 6px; margin: 0; }
+    .shop { display: none; }
+    main { padding: 18px 14px 28px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-left: 0; }
+    .stats .stat { margin-left: 0; }
+    .orders { padding: 16px 14px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">모루 <span>가죽공방</span></div>
+  <div class="tools">
+    <input type="search" id="search" placeholder="고객, 품목 검색" aria-label="주문 검색">
+    <div>12월 30일 (수)</div>
+  </div>
+</header>
+<div class="shell">
+  <aside class="side">
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="#" class="item on" aria-current="page">대시보드</a>
+      <a href="#orders" class="item">주문 <span class="count">7</span></a>
+      <a href="#todo" class="item">제작 일정</a>
+      <a href="#" class="item group">고객</a>
+      <a href="#" class="item">재료</a>
+      <a href="#chart" class="item">매출</a>
+    </nav>
+    <div class="shop">작업실 운영<br>화–토 10:00–19:00<br>택배 마감 16:00</div>
+  </aside>
+  <main>
+    <section class="intro">
+      <h1>오늘의 공방</h1>
+      <p>오늘 보낼 주문이 2건 있습니다. 택배 마감은 16시입니다.</p>
+    </section>
+    <section class="stats" aria-label="요약">
+      <div class="stat">진행 중 주문<div class="box"><b>7건</b><small>완료 제외</small></div></div>
+      <div class="stat today">오늘 발송<div class="box"><b>2건</b><small>발송 대기</small></div></div>
+      <div class="stat money">입금 대기<div class="box"><b>143,000원</b><small>2건</small></div></div>
+      <div class="stat total">최근 7일 접수<div class="box"><b>718,000원</b><small>8건</small></div></div>
+    </section>
+    <section class="board">
+      <div class="card orders" id="orders">
+        <div class="orders-head"><h2>주문 목록</h2><span>12월 24일–30일 접수</span></div>
+        <div class="tabs" role="group" aria-label="상태">
+          <button type="button" data-status="" aria-pressed="true">전체 8</button>
+          <button type="button" data-status="입금 대기" aria-pressed="false">입금 대기 2</button>
+          <button type="button" data-status="제작 중" aria-pressed="false">제작 중 3</button>
+          <button type="button" data-status="발송 대기" aria-pressed="false">발송 대기 2</button>
+          <button type="button" data-status="완료" aria-pressed="false">완료 1</button>
+        </div>
+        <div class="inner">
+          <table>
+            <thead><tr><th>번호</th><th>고객</th><th>품목</th><th>납기</th><th>상태</th><th class="num">금액</th></tr></thead>
+            <tbody>
+              <tr><td>1031</td><td>오지훈</td><td>노트 커버</td><td>1/7</td><td><span class="badge pay">입금 대기</span></td><td class="num">54,000원</td></tr>
+              <tr><td>1030</td><td>한소라</td><td>반지갑</td><td>1/6</td><td><span class="badge pay">입금 대기</span></td><td class="num">89,000원</td></tr>
+              <tr><td>1029</td><td>윤도현</td><td>크로스백</td><td>1/12</td><td><span class="badge make">제작 중</span></td><td class="num">158,000원</td></tr>
+              <tr><td>1028</td><td>정하늘</td><td>키링 5개</td><td>12/31</td><td><span class="badge make">제작 중</span></td><td class="num">45,000원</td></tr>
+              <tr><td>1027</td><td>최민수</td><td>벨트</td><td>12/29</td><td><span class="badge">완료</span></td><td class="num">68,000원</td></tr>
+              <tr><td>1026</td><td>이지은</td><td>여권 케이스 2개</td><td>12/30</td><td><span class="badge ship">발송 대기</span></td><td class="num">76,000원</td></tr>
+              <tr><td>1025</td><td>박준호</td><td>토트백</td><td>1/8</td><td><span class="badge make">제작 중</span></td><td class="num">186,000원</td></tr>
+              <tr><td>1024</td><td>김서연</td><td>카드지갑 (각인)</td><td>12/30</td><td><span class="badge ship">발송 대기</span></td><td class="num">42,000원</td></tr>
+            </tbody>
+          </table>
+          <div class="empty" id="empty" hidden>조건에 맞는 주문이 없습니다.</div>
+        </div>
+      </div>
+      <div>
+        <div class="card chart" id="chart">
+          <h2>일별 접수 금액</h2>
+          <p>최근 7일, 단위 천 원</p>
+          <div class="bars">
+            <div class="day">42<i style="height:18px"></i>24일</div>
+            <div class="day">186<i style="height:82px"></i>25일</div>
+            <div class="day">76<i style="height:33px"></i>26일</div>
+            <div class="day">68<i style="height:30px"></i>27일</div>
+            <div class="day">203<i style="height:90px"></i>28일</div>
+            <div class="day">89<i style="height:39px"></i>29일</div>
+            <div class="day">54<i style="height:24px"></i>오늘</div>
+          </div>
+        </div>
+        <div class="card todo" id="todo">
+          <div class="todo-head"><h2>할 일</h2><span id="left">4개 남음</span></div>
+          <ul>
+            <li class="task"><label><input type="checkbox"><span>1024, 1026 포장해서 택배 보내기</span></label></li>
+            <li class="task"><label><input type="checkbox"><span>정하늘 님 키링 5개 마무리 (내일 납기)</span></label></li>
+            <li class="task pay"><label><input type="checkbox"><span>1030, 1031 입금 확인하기</span></label></li>
+            <li class="task"><label><input type="checkbox"><span>박준호 님 토트백 가죽 재단</span></label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  const rows = [...document.querySelectorAll("tbody tr")];
+  const tabs = [...document.querySelectorAll(".tabs button")];
+  const search = document.getElementById("search");
+  let status = "";
+
+  function filter() {
+    const word = search.value.trim();
+    let shown = 0;
+    for (const row of rows) {
+      const match = (!status || row.querySelector(".badge").textContent === status) && row.textContent.includes(word);
+      row.hidden = !match;
+      if (match) shown += 1;
+    }
+    document.getElementById("empty").hidden = shown > 0;
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      status = tab.dataset.status;
+      for (const other of tabs) other.setAttribute("aria-pressed", String(other === tab));
+      filter();
+    });
+  }
+  search.addEventListener("input", filter);
+
+  const checks = [...document.querySelectorAll(".task input")];
+  for (const check of checks) {
+    check.addEventListener("change", () => {
+      document.getElementById("left").textContent = `${checks.filter((item) => !item.checked).length}개 남음`;
+    });
+  }
+</script>
+</body>
+</html>

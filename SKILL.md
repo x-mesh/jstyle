@@ -37,6 +37,7 @@ metadata:
 - 버튼 반응과 화면 전환: [움직임](references/motion.md).
 - 게임·뽑기·다이얼·손짓 입력: [게임과 손으로 다루는 화면](references/play.md), [게임 상태](references/extended/game-states.md).
 - 기존 UI 다듬기·흐름 고치기·새 기능: [기존 프로젝트](references/extended/existing-projects.md).
+- 배치와 내용을 지킨 채 화면을 다듬을 때: [화면 다듬기](references/extended/polish.md).
 - 화면의 전체 배치를 다시 짤 때: [전체 개편](references/extended/redesign.md).
 - 백엔드가 없는 새 제품·새 핵심 흐름: [프론트 먼저](references/extended/frontend-first.md).
 - 폼·오류·팝업·반응형: [상호작용](references/extended/interactions.md).

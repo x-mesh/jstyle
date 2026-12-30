@@ -175,7 +175,7 @@ test("the skill comparison keeps fixed tasks and a blind method", () => {
   const sections = new Map(text.split(/^## /m).slice(1).map((section) => [section.split("\n")[0], section]));
   assert.deepEqual(["비교할 스킬 버전", "과제 자료", "고정 과제", "비교 방법"].filter((name) => !sections.has(name)), []);
   const tasks = sections.get("고정 과제").split(/^### /m).slice(1);
-  assert.ok(tasks.length >= 5 && tasks.length <= 6, `${tasks.length} tasks`);
+  assert.ok(tasks.length >= 5 && tasks.length <= 7, `${tasks.length} tasks`);
   for (const task of tasks) {
     for (const marker of ["요청", "시작 자료", "볼 것"]) {
       assert.equal(task.split("\n").filter((line) => line.startsWith(`- ${marker}:`)).length, 1, `${task.split("\n")[0]}: ${marker}`);
@@ -183,4 +183,40 @@ test("the skill comparison keeps fixed tasks and a blind method", () => {
   }
   assert.ok(!packaged().includes(path.join(ROOT, bench)));
   assert.ok(!linked("SKILL.md").includes(path.join(ROOT, bench)));
+
+  const fixture = "tests/bench/uneven-dashboard.html";
+  assert.ok(text.includes(fixture));
+  assert.ok(!packaged().includes(path.join(ROOT, fixture)));
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, fixture), "utf8"), /https?:|(?:src|href)\s*=\s*["']?\/\/|@import|\bimport\b|url\(\s*["']?\/\/|<script[^>]*\ssrc=|<link[^>]*stylesheet/i);
+});
+
+test("polishing fixes spacing before color and keeps the content", () => {
+  const polish = "references/extended/polish.md";
+  for (const [doc, targets] of [
+    ["SKILL.md", [polish]],
+    ["references/extended/existing-projects.md", [polish]],
+    ["references/tools.md", [polish]],
+    [polish, ["references/extended/redesign.md", "references/style-explorer.md", "references/visual-language.md", "references/extended/kit.md"]],
+  ]) {
+    const found = linked(doc);
+    for (const target of targets) assert.ok(found.includes(path.join(ROOT, target)), `${doc} does not link ${target}`);
+  }
+  const names = ["쓸 때", "재기", "맞추기", "덜어내기", "구분하기", "내용 점검", "전후 비교"];
+  assert.deepEqual(sectionNames(polish), names);
+  const text = fs.readFileSync(path.join(ROOT, polish), "utf8");
+  const sections = new Map(text.split(/^## /m).slice(1).map((section) => [section.split("\n")[0], section]));
+  for (const [name, rules] of [
+    ["쓸 때", ["작은 수정에는 이 절차를 적용하지 않습니다", "배치 자체가 문제면 다듬기를 멈추고"]],
+    ["맞추기", ["일부러 벌린 간격까지 맞추지 않습니다"]],
+    ["덜어내기", ["기능과 정보는 지우지 않습니다"]],
+    ["구분하기", ["화면을 다시 잰 뒤에만 색과 아이콘을 바꿉니다", "글자 대비가 부족하거나 사용자가 색을 직접 부탁한 경우는 예외", "원래 있던 글자는 빼지 않습니다", "뜻 없는 색을 넣지 않습니다", "키트의 색과 모서리를 유지합니다"]],
+    ["내용 점검", ["실제로 있는 데이터로만", "데이터는 지어내지 않습니다", "제안만 합니다"]],
+    ["전후 비교", ["단계별 비교는 사용자가 부탁했을 때만", "이 전후 비교에 적용하지 않습니다", "직접 고칠 수 없으므로"]],
+  ]) {
+    for (const rule of rules) assert.ok(sections.get(name).includes(rule), `${name}: ${rule}`);
+  }
+  const { candidates } = JSON.parse(sections.get("전후 비교").match(/^```json\n([\s\S]*?)^```$/m)[1]);
+  assert.deepEqual(candidates.map((c) => [c.id, c.baseline === true, c.kind]), [["before", true, "image"], ["after", false, "image"]]);
+  const tools = fs.readFileSync(path.join(ROOT, "references", "tools.md"), "utf8");
+  for (const marker of ["`unevenGap`", "`--gaps`"]) assert.ok(tools.includes(marker), marker);
 });

@@ -33,6 +33,7 @@ const HELP = `자주 쓰는 명령:
   --sheet               상태를 나란히 모읍니다. --mask와 함께 쓰면 가린 모음도 만듭니다.
   --no-sheet            여러 대상을 찍어도 sheet.png를 자동으로 만들지 않습니다.
   --mark "1=<선택자>"   요소에 테두리와 번호를 표시합니다. 번호가 없으면 차례로 붙입니다.
+  --gaps                형제 사이의 간격(px)과 첫 화면 글의 왼쪽 시작점을 그린 파일도 만듭니다. 어긋난 간격과 비슷하지만 다른 간격은 report.json의 gaps에 남깁니다.
   --steps "<동작>"      여러 번 쓸 수 있습니다. 묶음마다 페이지를 다시 엽니다. 예: "고친 뒤 저장: click .save"
   --steps-file <파일>   한 줄에 "이름: 동작" 묶음 하나를 적은 파일. 빈 줄과 #으로 시작하는 줄은 건너뜁니다. --steps와 함께 쓸 수 있습니다.
   --record              묶음마다 녹화하고 마지막 동작의 시작·중간·끝 프레임을 남깁니다.
@@ -94,7 +95,7 @@ doubleclick=dblclick, press=key, sleep=wait도 쓸 수 있습니다.
 @2x는 픽셀 밀도이며 브라우저의 200% 확대·다시 배치 확인을 대신하지 않습니다.
 
 저장 파일:
-  <상태>.png, <상태>-masked.png, <상태>-marked.png, sheet.png, sheet-masked.png, <상태>-compare.png
+  <상태>.png, <상태>-masked.png, <상태>-marked.png, <상태>-gaps.png, sheet.png, sheet-masked.png, <상태>-compare.png
   record.mp4, motion-start/mid/end.jpg
   이름이 있는 묶음: record-<이름>.mp4, motion-<이름>-start/mid/end.jpg
   첫 등장: record-entry.mp4, motion-entry-start/mid/end.jpg
@@ -257,7 +258,7 @@ if (!args.length || args.includes("--help") || args.includes("-h")) { console.lo
 const opt = { out: "shots", size: "390x844", param: "state", zoom: "1", hold: "1200", wait: "400" };
 const options = [...HELP.matchAll(/^  (--\S+)/gm)].map((m) => m[1]);
 options.push("--label", "--columns", "--frames");
-const booleanOptions = new Set(["full", "thumb", "mask", "sheet", "record", "motion", "entry", "evidence", "dry-run", "force", "no-sheet"]);
+const booleanOptions = new Set(["full", "thumb", "mask", "sheet", "record", "motion", "entry", "evidence", "dry-run", "force", "no-sheet", "gaps"]);
 const flags = new Set(), stepsInputs = [], positional = [], suppliedOptions = new Set(), stitchInputs = [];
 let lastFlag = null;
 for (let i = 0; i < args.length; i++) {
@@ -375,7 +376,7 @@ const captureMotion = flags.has("record") || opt.frames !== undefined;
 if (opt.columns !== undefined && (!/^\d+$/.test(opt.columns) || !Number.isSafeInteger(+opt.columns) || +opt.columns < 1)) fail(`--columns에는 양의 정수가 필요합니다. 받은 값: ${opt.columns}. 예: --stitch before.png --stitch after.png --columns 2`);
 if (opt.columns !== undefined && !stitching && opt.frames === undefined) fail(`--columns는 --stitch나 --frames와 함께 써야 합니다. 받은 값: --columns ${opt.columns}. 예: page.html --record --frames 8 --columns 4`);
 if (flags.has("thumb")) {
-  const badThumb = [...["full", "mask", "record", "motion", "entry", "evidence"].filter((k) => flags.has(k)).map((k) => "--" + k), ...(opt.frames !== undefined ? ["--frames"] : []), ...(opt.mark ? ["--mark"] : []), ...(opt.compare ? ["--compare"] : [])];
+  const badThumb = [...["full", "mask", "record", "motion", "entry", "evidence"].filter((k) => flags.has(k)).map((k) => "--" + k), ...(opt.frames !== undefined ? ["--frames"] : []), ...(opt.mark ? ["--mark"] : []), ...(flags.has("gaps") ? ["--gaps"] : []), ...(opt.compare ? ["--compare"] : [])];
   if (badThumb.length) fail(`--thumb는 작은 미리보기에만 쓰므로 다음 선택지와 함께 쓸 수 없습니다: ${badThumb.join(", ")}. 예: page.html --size desktop --thumb --out shots`);
   if (!suppliedOptions.has("wait")) opt.wait = "150";
 }
@@ -780,32 +781,99 @@ async function check() {
   return [...problems, ...found];
 }
 
-// ---------- 읽기 쉬움과 그리기 안내: 대비, 작은 글자, 좁은 줄 간격, 투명한 채 멈춤, 잘린 글자, 클릭 대상, 맞춤선, 키트 밖 색 ----------
+// ---------- 읽기 쉬움과 그리기 안내: 대비, 작은 글자, 좁은 줄 간격, 투명한 채 멈춤, 잘린 글자, 클릭 대상, 맞춤선, 형제 간격, 키트 밖 색 ----------
 // 페이지 안에서 실행하므로 바깥 변수를 참조할 수 없습니다.
-function lintPage() {
+// lint와 --gaps 그림이 같은 값을 보도록 화면 배치는 여기서만 잽니다. 페이지 안에서 실행합니다.
+function layoutMeasure() {
+  const describe = (el) => {
+    const cls = typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "";
+    const text = (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 24);
+    return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + cls + (text ? ' "' + text + '"' : "");
+  };
+  const css = (el, pseudo) => getComputedStyle(el, pseudo);
+  const shown = (el) => {
+    const r = el.getBoundingClientRect(), s = css(el);
+    return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
+  };
+  const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
+  const all = [...document.body.querySelectorAll("*")].slice(0, 8000)
+    .filter((el) => !el.closest("svg,script,style,noscript,template,head,[aria-hidden='true'],#jstyle-mark"));
+  const texts = all.filter((el) => ownText(el).length >= 2 && shown(el));
+
+  // 첫 화면의 왼쪽 시작점: 다른 어떤 글과도 줄이 맞지 않는 시작점이 여럿이면 배치가 흩어져 보입니다.
+  const edges = texts.filter((el) => {
+    const r = el.getBoundingClientRect();
+    return r.top < innerHeight && r.bottom > 0 && r.width >= 40 && css(el).display !== "inline" && !el.closest("table,nav,button,[role='tab'],ul,ol,label,a,code,pre");
+  }).map((el) => ({ el, x: Math.round(el.getBoundingClientRect().left) }));
+  const lone = edges.filter((e) => !edges.some((o) => o !== e && Math.abs(o.x - e.x) <= 2));
+  // 형제 간격: unevenGap은 같은 종류끼리만 봅니다. 48px를 넘는 차이는 양 끝 정렬처럼 의도한 배치로 봅니다.
+  const spaced = new Set(all);
+  // transform으로 옮긴 요소(끄는 카드, 등장 중인 카드)는 그려진 자리와 배치된 자리가 다릅니다.
+  const moved = (s) => (s.transform !== "none" && !new DOMMatrix(s.transform).isIdentity) || !/^(none|0px)$/.test(s.translate || "none");
+  const sibling = (el) => {
+    if (!spaced.has(el) || !shown(el) || el.matches("table,pre,code")) return false;
+    const s = css(el);
+    return s.display !== "inline" && s.float === "none" && !/absolute|fixed|sticky/.test(s.position) && parseFloat(s.opacity) > 0.01 && !moved(s);
+  };
+  const kind = (el) => el.matches("section,article") ? el.tagName : el.tagName + "." + (el.classList[0] || "");
+  // 사이에 글자나 자리를 차지하는 요소(aria-hidden 구분선, 빈 막대)가 있으면 연속한 형제가 아닙니다.
+  const adjacent = (a, b) => {
+    for (let node = a.nextSibling; node && node !== b; node = node.nextSibling) {
+      if (node.nodeType === 3 && node.textContent.trim()) return false;
+      if (node.nodeType !== 1 || /absolute|fixed/.test(css(node).position)) continue;
+      const r = node.getBoundingClientRect();
+      if (r.width > 0 || r.height > 0) return false;
+    }
+    return true;
+  };
+  const groups = [];
+  for (const parent of [document.body, ...all]) {
+    if (parent.children.length < 2 || parent.closest("table,pre,code")) continue;
+    const kids = [...parent.children].filter(sibling);
+    if (kids.length < 2) continue;
+    const same = kids.every((el) => kind(el) === kind(kids[0]));
+    const rects = kids.map((el) => el.getBoundingClientRect());
+    for (const [axis, start, end, crossStart, crossEnd] of [["가로", "left", "right", "top", "bottom"], ["세로", "top", "bottom", "left", "right"]]) {
+      const values = [], bands = [];
+      let neighbors = 0;
+      for (let i = 1; i < rects.length; i += 1) {
+        const a = rects[i - 1], b = rects[i], gap = Math.round((b[start] - a[end]) * 2) / 2;
+        if (gap < 0 || Math.min(a[crossEnd], b[crossEnd]) <= Math.max(a[crossStart], b[crossStart])) continue;
+        neighbors += 1;
+        if (!adjacent(kids[i - 1], kids[i])) continue;
+        values.push(gap);
+        const from = Math.max(a[crossStart], b[crossStart]), size = Math.min(a[crossEnd], b[crossEnd]) - from;
+        bands.push(axis === "가로" ? { x: a[end], y: from, width: gap, height: size, value: gap } : { x: from, y: a[end], width: size, height: gap, value: gap });
+      }
+      const spread = Math.max(...values) - Math.min(...values);
+      const distinct = [...new Set(values)].sort((a, b) => a - b);
+      const uneven = same && values.length >= 2 && spread > 1 && spread <= 48;
+      // 비슷하지만 다른 간격은 종류가 섞인 형제도 봅니다. 그림과 report.json의 gaps에만 쓰고 lint에는 넣지 않습니다.
+      const near = distinct.some((low, i) => low >= 4 && distinct.slice(i + 1).some((high) => high - low > 1 && high - low <= Math.max(4, high * 0.25)));
+      if (values.length) groups.push({ parent, axis, values: distinct, bands, kind: uneven ? "uneven" : near ? "near" : null });
+      // 옆으로 놓인 형제가 있으면 줄바꿈된 목록이나 격자입니다. 줄 사이의 세로 거리는 높이에 따라 달라지므로 재지 않습니다.
+      if (neighbors) break;
+    }
+  }
+
+  return { describe, css, shown, ownText, all, texts, edges, lone, groups };
+}
+
+function lintPage({ describe, css, shown, ownText, all, texts, edges, lone, groups }) {
   const LABELS = {
     contrastLow: "글자 대비가 WCAG AA에 못 미칩니다(본문 4.5:1, 큰 글자 3:1 미만. 키트 주색 위 --jk-on-primary 글자는 키트가 정한 예외)",
     smallText: "11px보다 작은 본문", tightLeading: "여러 줄 본문의 줄 간격이 너무 좁습니다",
     stuck: "첫 화면에 투명한 채 멈춘 내용이 있습니다(등장 애니메이션이 시작되지 않았을 수 있습니다)",
     clipped: "말줄임표 없이 잘린 글자", smallTarget: "24px보다 작은 클릭 대상", overlapTarget: "서로 겹친 클릭 대상",
     scatteredEdges: "첫 화면에서 다른 글과 줄이 맞지 않는 왼쪽 시작점", offKitColor: "키트 토큰에 없는 색",
+    unevenGap: "같은 종류의 형제 사이에서 서로 다른 간격",
   };
   const found = new Map();
-  const describe = (el) => {
-    const cls = typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "";
-    const text = (el.innerText || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 24);
-    return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + cls + (text ? ' "' + text + '"' : "");
-  };
   const add = (rule, el, note) => {
     let r = found.get(rule);
     if (!r) found.set(rule, r = { rule, label: LABELS[rule], count: 0, examples: [] });
     r.count++;
     if (r.examples.length < 3) r.examples.push(describe(el) + (note ? "(" + note + ")" : ""));
-  };
-  const css = (el, pseudo) => getComputedStyle(el, pseudo);
-  const shown = (el) => {
-    const r = el.getBoundingClientRect(), s = css(el);
-    return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
   };
   // 색을 캔버스에 그린 뒤 다시 읽습니다. 그래서 oklch, color-mix로 쓴 색도 비교할 수 있습니다.
   const canvas = document.createElement("canvas");
@@ -865,11 +933,6 @@ function lintPage() {
   const kitPrimary = kitPrimaryValue ? rgba(kitPrimaryValue) : null;
   const kitOnPrimary = kitPrimary ? rgba(getComputedStyle(document.documentElement).getPropertyValue("--jk-on-primary").trim() || "#fff") : null;
   const sameColor = (a, b) => Math.abs(a.r - b.r) <= 2 && Math.abs(a.g - b.g) <= 2 && Math.abs(a.b - b.b) <= 2;
-  const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
-  const all = [...document.body.querySelectorAll("*")].slice(0, 8000)
-    .filter((el) => !el.closest("svg,script,style,noscript,template,head,[aria-hidden='true'],#jstyle-mark"));
-  const texts = all.filter((el) => ownText(el).length >= 2 && shown(el));
-
   const isAncestor = (anc, node) => {
     for (let p = node; p; p = p.parentElement) if (p === anc) return true;
     return false;
@@ -1005,13 +1068,9 @@ function lintPage() {
     }
   }
 
-  // 첫 화면의 왼쪽 시작점: 다른 어떤 글과도 줄이 맞지 않는 시작점이 여럿이면 배치가 흩어져 보입니다.
-  const edges = texts.filter((el) => {
-    const r = el.getBoundingClientRect();
-    return r.top < innerHeight && r.bottom > 0 && r.width >= 40 && css(el).display !== "inline" && !el.closest("table,nav,button,[role='tab'],ul,ol,label,a,code,pre");
-  }).map((el) => ({ el, x: Math.round(el.getBoundingClientRect().left) }));
-  const lone = edges.filter((e) => !edges.some((o) => o !== e && Math.abs(o.x - e.x) <= 2));
   if (edges.length >= 8 && lone.length >= 4) for (const e of lone) add("scatteredEdges", e.el, `x=${e.x}`);
+
+  for (const g of groups) if (g.kind === "uneven") add("unevenGap", g.parent, `${g.axis} ${g.values.map((v) => v + "px").join(", ")}`);
 
   // 키트를 쓰는 화면에서 키트 토큰에 없는 색: 정적 검사가 못 보는 인라인·JS 스타일까지 잡습니다.
   // 글자가 없는 채움(아이콘 타일, 차트 막대)은 키트 문서가 잰 값을 그대로 쓰도록 허용하므로 보지 않습니다.
@@ -1076,7 +1135,7 @@ async function styleSpread() {
 async function lint() {
   const failed = (error) => [{ rule: "lintError", label: "읽기 쉬움 검사를 끝내지 못했습니다", count: 1, examples: [error.message.slice(0, 160)] }];
   // Apart, so that a tally that fails does not throw away what the page checks found.
-  const page = await evaluate(`(${lintPage.toString()})()`).catch(failed);
+  const page = await evaluate(`(${lintPage.toString()})((${layoutMeasure.toString()})())`).catch(failed);
   return [...page, ...await styleSpread().catch(failed)];
 }
 const lintLine = (items) => items.map((i) => `${i.label} ${i.count}${i.unit ?? "곳"}(${i.examples.join(", ")})`).join("; ");
@@ -1184,6 +1243,64 @@ async function mark() {
   if (result.length) throw new Error(`--mark로 표시할 요소를 찾지 못했습니다: ${result.join("; ")}`);
 }
 const unmark = () => evaluate(`(document.getElementById("jstyle-mark")?.remove(), true)`);
+
+// 간격 그림: 띠는 어긋난 묶음, 비슷한 묶음, 나머지 순서로 그립니다. 색을 구분하지 못해도 읽도록 선 굵기와 무늬를 다르게 합니다.
+const GAP_BAND_LIMIT = 40;
+function drawGaps({ describe, edges, lone, groups }, full, clip, limit) {
+  const area = full ? null : clip || { x: scrollX, y: scrollY, width: innerWidth, height: innerHeight };
+  const layer = document.createElement("div");
+  layer.id = "jstyle-gaps";
+  layer.style.cssText = "position:absolute;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none";
+  const box = (x, y, width, height, style) => {
+    const el = document.createElement("div");
+    el.style.cssText = "position:absolute;box-sizing:border-box;margin:0;left:" + x + "px;top:" + y + "px;width:" + width + "px;height:" + height + "px;" + style;
+    layer.append(el);
+    return el;
+  };
+  const starts = [];
+  for (const edge of [...edges].sort((a, b) => a.x - b.x)) {
+    if (!starts.length || edge.x - starts.at(-1).x > 2) starts.push({ x: edge.x, lone: lone.some((l) => l.x === edge.x) });
+  }
+  for (const start of starts) box(start.x + scrollX, scrollY, 0, innerHeight, "border-left:" + (start.lone ? "2px dashed #d6004c" : "1px solid rgba(13,118,110,.75)"));
+  const styles = {
+    uneven: { band: "border:2px solid #d6004c;background:repeating-linear-gradient(45deg,rgba(214,0,76,.4) 0 2px,rgba(214,0,76,.1) 2px 6px)", tag: "background:#d6004c;color:#fff;border:2px solid #fff" },
+    near: { band: "border:2px dashed #b45309;background:radial-gradient(rgba(180,83,9,.6) 1px,rgba(253,230,138,.35) 1.5px) 0 0/5px 5px", tag: "background:#fde68a;color:#451a03;border:2px dashed #b45309" },
+    rest: { band: "border:1px solid rgba(37,99,235,.7);background:rgba(37,99,235,.16)", tag: "background:#fff;color:#1d4ed8;border:1px solid #1d4ed8" },
+  };
+  const order = ["uneven", "near", "rest"];
+  const visible = (r) => !area || (r.x <= area.x + area.width && r.x + r.width >= area.x && r.y < area.y + area.height && r.y + r.height > area.y);
+  // 0px 간격은 어긋난 묶음에서만 값으로 보입니다.
+  const bands = groups.flatMap((g) => g.bands.filter((b) => g.kind || b.value > 0)
+    .map((b) => ({ ...b, x: b.x + scrollX, y: b.y + scrollY, kind: g.kind || "rest" })))
+    .filter(visible).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+  const drawn = bands.slice(0, limit);
+  for (const b of drawn) box(b.x, b.y, Math.max(b.width, 2), Math.max(b.height, 2), styles[b.kind].band);
+  document.body.append(layer);
+  const placed = [];
+  for (const b of drawn) {
+    const tag = document.createElement("span");
+    tag.textContent = b.value + "px";
+    tag.style.cssText = "position:absolute;box-sizing:border-box;white-space:nowrap;padding:0 3px;border-radius:3px;font:700 11px/13px ui-monospace,Menlo,monospace;letter-spacing:0;text-transform:none;" + styles[b.kind].tag;
+    layer.append(tag);
+    const w = tag.offsetWidth, h = tag.offsetHeight, along = b.width >= b.height;
+    // 겹치면 띠를 따라 옮기고, 그래도 겹치면 띠 옆으로 비킵니다.
+    const spots = [0, 1, -1, 2, -2, 3, -3].flatMap((side) => [0.5, 0.25, 0.75, 0.05, 0.95].map((at) => ({
+      x: Math.max(0, b.x + b.width * (along ? at : 0.5) - w / 2 + (along ? 0 : side * (w + 1))),
+      y: Math.max(0, b.y + b.height * (along ? 0.5 : at) - h / 2 + (along ? side * (h + 1) : 0)),
+    })));
+    const free = (p) => placed.every((o) => p.x + w <= o.x || o.x + o.w <= p.x || p.y + h <= o.y || o.y + o.h <= p.y);
+    const spot = spots.find(free) || spots[0];
+    placed.push({ ...spot, w, h });
+    tag.style.left = spot.x + "px";
+    tag.style.top = spot.y + "px";
+  }
+  return {
+    gaps: groups.filter((g) => g.kind).map((g) => ({ target: describe(g.parent), direction: g.axis, values: g.values, kind: g.kind })),
+    omitted: bands.length - drawn.length,
+  };
+}
+const gapOverlay = (clip) => evaluate(`(${drawGaps.toString()})((${layoutMeasure.toString()})(), ${flags.has("full")}, ${JSON.stringify(clip)}, ${GAP_BAND_LIMIT})`);
+const removeGaps = () => evaluate(`(document.getElementById("jstyle-gaps")?.remove(), true)`);
 
 // ---------- 동작 ----------
 // Serialized into the page; each helper includes its own dependencies.
@@ -2038,7 +2155,7 @@ function skipped(file, metadata, reason) {
 function retryItem(file, metadata, extra = "") {
   const group = groups.find((g) => g.reportName === (metadata.group || "") && !(evidence && file.endsWith(".png")));
   const steps = group?.steps.length ? (group.reportName ? group.reportName + ": " : "") + group.steps.map((s) => s.raw).join("; ") : "";
-  const variant = file.endsWith("-masked.png") ? " --mask" : file.endsWith("-marked.png") ? ` --mark ${quoteArg(opt.mark)}` : file.endsWith("-compare.png") ? ` --compare ${quoteArg(refImage)}` : "";
+  const variant = file.endsWith("-masked.png") ? " --mask" : file.endsWith("-marked.png") ? ` --mark ${quoteArg(opt.mark)}` : file.endsWith("-gaps.png") ? " --gaps" : file.endsWith("-compare.png") ? ` --compare ${quoteArg(refImage)}` : "";
   const isSheet = file.endsWith(".png") && metadata.state === undefined && states.length > 1;
   if (autoSheet && file === "sheet.png") return `node ${quoteArg(resolve(process.argv[1]))} ${args.map(quoteArg).join(" ")} --timeout-scale 2`;
   const command = stitching ? retryCommand : `node ${quoteArg(resolve(process.argv[1]))} ${quoteArg(activeTarget.target)} --timeout-scale 2`;
@@ -2072,7 +2189,7 @@ async function captureBatch(selectedStates, selectedZooms, selectedGroups, useMa
     for (const stateIndex of selectedStates) {
       const state = states[stateIndex];
       const preferred = [candidatePrefix(), batchMode && state === null ? "" : stateIds[stateIndex], suffix].filter(Boolean).join("-");
-      const name = reserveFamily(preferred, (stem) => [`${stem}.png`, ...(useMask ? [`${stem}-masked.png`] : []), ...(marks.length ? [`${stem}-marked.png`] : []), ...(refImage ? [`${stem}-compare.png`] : [])]);
+      const name = reserveFamily(preferred, (stem) => [`${stem}.png`, ...(useMask ? [`${stem}-masked.png`] : []), ...(marks.length ? [`${stem}-marked.png`] : []), ...(flags.has("gaps") ? [`${stem}-gaps.png`] : []), ...(refImage ? [`${stem}-compare.png`] : [])]);
       const meta = { ...(batchMode ? { target: activeTarget.target, name: activeTarget.name || targetStem(activeTarget) } : {}), state, size: `${w}x${h}`, zoom, ...(group.reportName ? { group: group.reportName } : {}) };
       const thumb = flags.has("thumb");
       const settleBudget = thumb ? 300 : 2000;
@@ -2095,7 +2212,7 @@ async function captureBatch(selectedStates, selectedZooms, selectedGroups, useMa
         if (batchMode) targetShots.push({ path: file, label: [meta.name, state, suffix].filter(Boolean).join(" · ") });
       });
       if (!shots.some((shot) => basename(shot.path) === `${name}.png`)) {
-        for (const extra of [marks.length && "marked", useMask && "masked", refImage && "compare"].filter(Boolean)) {
+        for (const extra of [marks.length && "marked", flags.has("gaps") && "gaps", useMask && "masked", refImage && "compare"].filter(Boolean)) {
           skipped(`${name}-${extra}.png`, meta, `원래 캡처 ${name}.png가 실패해 이 항목을 만들 수 없습니다`);
         }
         continue;
@@ -2104,6 +2221,18 @@ async function captureBatch(selectedStates, selectedZooms, selectedGroups, useMa
         if (retried) await prepare();
         try { await mark(); lines.push(basename(await screenshot(join(out, `${name}-marked.png`), flags.has("full"), selector ? await selectorClip() : null))); }
         finally { if (!browserNeedsRestart) await unmark(); }
+      });
+      if (flags.has("gaps")) await item(`${name}-gaps.png`, meta, async (retried) => {
+        if (retried) await prepare();
+        try {
+          const clip = selector ? await selectorClip() : null;
+          const { gaps, omitted } = await gapOverlay(clip);
+          await screenshot(join(out, `${name}-gaps.png`), flags.has("full"), clip);
+          entry.gaps = gaps;
+          const note = omitted ? `간격 띠는 ${GAP_BAND_LIMIT}개까지 그립니다. ${omitted}개를 그리지 못했습니다` : "";
+          if (omitted) { entry.gapsOmitted = omitted; console.error(`shoot: ${name}-gaps.png: ${note}`); }
+          lines.push(`${name}-gaps.png${note ? "  ⚠ " + note : ""}`);
+        } finally { if (!browserNeedsRestart) await removeGaps(); }
       });
       if (useMask) await item(`${name}-masked.png`, meta, async (retried) => {
         if (retried) await prepare();
@@ -2162,7 +2291,7 @@ async function recording(group, entry, zoom, multipleZooms = false) {
     if (evidence && result.failed) { report.at(-1).issues.push(result.message); process.exitCode = 1; }
   }, `${opt.frames !== undefined ? ` --frames ${opt.frames}` : ""}${flags.has("record") || opt.frames === undefined ? " --record" : ""}${entry ? " --entry" : ""}`);
 }
-const shotCount = (n, z, g, mask, sheet) => sizes.length * z * g * (n * (1 + Number(mask) + Number(marks.length > 0) + Number(!!refImage)) + (sheet && !flags.has("no-sheet") && n > 1 ? 1 + Number(mask) : 0));
+const shotCount = (n, z, g, mask, sheet) => sizes.length * z * g * (n * (1 + Number(mask) + Number(marks.length > 0) + Number(flags.has("gaps")) + Number(!!refImage)) + (sheet && !flags.has("no-sheet") && n > 1 ? 1 + Number(mask) : 0));
 const batchMask = states.length > 1 || flags.has("mask");
 progressTotal = evidence
   ? (suppliedOptions.has("zoom") ? shotCount(states.length, zooms.length, 1, batchMask, states.length > 1) : shotCount(states.length, 1, 1, batchMask, states.length > 1) + shotCount(1, 1, 1, flags.has("mask"), false)) + Math.max(1, groups.length) + 1 + groups.length
